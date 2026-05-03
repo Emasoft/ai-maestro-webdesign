@@ -1,4 +1,51 @@
 # Style Details — Aizfographics Design DNA
+
+## Table of Contents
+
+- [The Big Picture](#the-big-picture)
+- [Border Radius](#border-radius)
+- [Card Border Style](#card-border-style)
+- [Shadows & Glow Effects](#shadows-glow-effects)
+  - [Your Glow System](#your-glow-system)
+  - [Top Glow Colors (Use these first)](#top-glow-colors-use-these-first)
+- [Spacing System (8px Grid)](#spacing-system-8px-grid)
+- [Decorative Elements & Backgrounds](#decorative-elements-backgrounds)
+  - [Background Texture (39% of designs have texture)](#background-texture-39-of-designs-have-texture)
+  - [Geometric Shapes (used in many gaming infographics)](#geometric-shapes-used-in-many-gaming-infographics)
+- [Logo Treatment (95% of your infographics have logos)](#logo-treatment-95-of-your-infographics-have-logos)
+- [Progress Bars (45/175 designs — 26%)](#progress-bars-45175-designs-26)
+- [Dense Table (Primary Data Component)](#dense-table-primary-data-component)
+- [Composition Rules (from 175 designs)](#composition-rules-from-175-designs)
+- [Atmospheric Depth Techniques (inline, no external files)](#atmospheric-depth-techniques-inline-no-external-files)
+  - [Noise Grain — SVG feTurbulence Filter](#noise-grain-svg-feturbulence-filter)
+  - [Gradient Mesh Background](#gradient-mesh-background)
+  - [Scanline Overlay — Cyber Aesthetic](#scanline-overlay-cyber-aesthetic)
+  - [Paper Texture — Editorial Aesthetic](#paper-texture-editorial-aesthetic)
+  - [Glassmorphism Accent Panels](#glassmorphism-accent-panels)
+- [Annotation System](#annotation-system)
+  - [Direct Label CSS](#direct-label-css)
+  - [Callout Line Technique](#callout-line-technique)
+  - [Insight Callout Box](#insight-callout-box)
+  - [Threshold / Benchmark Line](#threshold-benchmark-line)
+- [Premium Typography](#premium-typography)
+  - [Tabular Numbers](#tabular-numbers)
+  - [Minor Third Type Scale (1.25 ratio)](#minor-third-type-scale-125-ratio)
+  - [Weight-Based Hierarchy](#weight-based-hierarchy)
+  - [Letter-Spacing Rules](#letter-spacing-rules)
+- [Reduction Pass Examples](#reduction-pass-examples)
+  - [Example A — Gridline Removal](#example-a-gridline-removal)
+  - [Example B — Legend → Direct Label Conversion](#example-b-legend-direct-label-conversion)
+  - [Example C — Decoration Removal](#example-c-decoration-removal)
+- [Reference Image Patterns (Vision Analysis — 12 real pieces)](#reference-image-patterns-vision-analysis-12-real-pieces)
+  - [Full-Width Section Separator Bands](#full-width-section-separator-bands)
+  - [Vertical Flow Diagram with Labeled Arrows](#vertical-flow-diagram-with-labeled-arrows)
+  - [Character Card Grid (Game)](#character-card-grid-game)
+  - [Swim-Lane Architecture Diagram](#swim-lane-architecture-diagram)
+  - [Blockchain Chain Color Tokens](#blockchain-chain-color-tokens)
+  - [Outer Canvas Border](#outer-canvas-border)
+  - [Section Header Pill Badge (Ecosystem style)](#section-header-pill-badge-ecosystem-style)
+
+
 # Extracted from 175 real infographics via Claude Vision analysis
 # Last updated: March 2026
 
