@@ -14,7 +14,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Radar chart — Chart.js for game stats + multi-axis comparison
 
 ## What it does
@@ -123,5 +122,5 @@ readable.
 - [TECH-chart-selection-guide](TECH-chart-selection-guide.md) — when radar is the right choice.
 - [TECH-game-overview-playbook](TECH-game-overview-playbook.md) — where radar charts shine.
 - [TECH-line-chart](TECH-line-chart.md) — the other Chart.js type in the library.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

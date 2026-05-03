@@ -7,6 +7,16 @@ also-in: cc-plugin-text-visualizations-main/README.md
 
 # TECH-footnote-tags-deployment — post-diagram SLAs / owners / repos
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Keeps the diagram frame tight by moving deployment metadata (SLAs, team
@@ -18,7 +28,7 @@ URLs.
 
 - Any architecture diagram shared in an ADR or runbook where owners and
   URLs are referenced externally
-- Diagrams published in a `docs/architecture.md` that will be linked
+- Diagrams published in a [architecture](docs/architecture.md) that will be linked
   from multiple places
 - Team-shared diagrams where the reader needs to know who to page
 
@@ -70,5 +80,5 @@ Component details:
 
 - [TECH-c4-zoom-levels](./TECH-c4-zoom-levels.md)
 - [TECH-platform-component-tags](./TECH-platform-component-tags.md)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

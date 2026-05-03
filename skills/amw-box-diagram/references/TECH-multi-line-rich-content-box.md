@@ -13,7 +13,6 @@ also-in: box-diagram-master/skills/amw-box-diagram/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-multi-line-rich-content-box — title + separator + body lines
 
 ## What it does
@@ -55,7 +54,7 @@ Last line: `╰──────────╯`
 ## Gotchas
 
 - Width of every body line MUST match the frame — the validator enforces
-  this via `TECH-width-mismatch-rule.md`.
+  this via [TECH-width-mismatch-rule](TECH-width-mismatch-rule.md).
 - Blank body lines are allowed and render as `│` + spaces + `│` — useful
   for visual spacing between related groups of lines.
 - Title line + body > 7 total lines gets harder to scan at a glance;
@@ -64,7 +63,7 @@ Last line: `╰──────────╯`
 ## Cross-references
 
 - [TECH-unicode-rounded-corner-set](./TECH-unicode-rounded-corner-set.md)
-- `../../amw-ascii-creator/references/TECH-multi-line-box-body.md`
+- [TECH-multi-line-box-body](../../amw-ascii-creator/references/TECH-multi-line-box-body.md)
 - `../../amw-box-diagram/examples/incident-response.txt`
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

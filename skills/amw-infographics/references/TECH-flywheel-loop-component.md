@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # `flywheel_loop` — rectangular nodes → circular back to start
 
 ## What it does
@@ -149,5 +148,5 @@ circularity. Flywheel is specifically for closed loops.
 - [TECH-token-economics-playbook](TECH-token-economics-playbook.md) — where flywheels appear most.
 - [TECH-flow-poster-archetype](TECH-flow-poster-archetype.md) — archetype for flywheel-dominant
   pieces.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

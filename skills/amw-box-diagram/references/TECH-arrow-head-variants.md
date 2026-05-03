@@ -13,7 +13,6 @@ also-in: diagram-skill-main/ASCII-STYLES.md, box-diagram-master/README.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-arrow-head-variants — `▸ ▾ ▴ ◂` vs banned `▶ ▼ ▲ ◀`
 
 ## What it does
@@ -64,8 +63,8 @@ Vertical:     │               ▴
 
 ## Cross-references
 
-- `../../amw-ascii-validator/references/TECH-forbidden-chars-banlist.md`
-- `../../amw-ascii-validator/references/TECH-safe-char-palette.md`
+- [TECH-forbidden-chars-banlist](../../amw-ascii-validator/references/TECH-forbidden-chars-banlist.md)
+- [TECH-safe-char-palette](../../amw-ascii-validator/references/TECH-safe-char-palette.md)
 - [TECH-unicode-rounded-corner-set](./TECH-unicode-rounded-corner-set.md)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

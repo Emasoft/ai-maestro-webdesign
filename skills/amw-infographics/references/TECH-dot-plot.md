@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Dot plot — distribution + individual points
 
 ## What it does
@@ -107,5 +106,5 @@ shape without forcing them to read every dot.
 - [TECH-chart-selection-guide](TECH-chart-selection-guide.md) — when to reach for dot plot.
 - [TECH-annotated-bar-chart](TECH-annotated-bar-chart.md) — bar alternative.
 - [TECH-slope-chart](TECH-slope-chart.md) — 2-point alternative.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

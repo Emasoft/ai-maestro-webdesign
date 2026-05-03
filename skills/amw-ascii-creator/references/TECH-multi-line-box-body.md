@@ -13,7 +13,6 @@ also-in: box-diagram-master/README.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-multi-line-box-body — rich multi-row boxes via `body[]`
 
 ## What it does
@@ -82,5 +81,5 @@ The renderer computes the frame width as `max(len(label), max(len(line) for line
 
 - [TECH-render-mode-diagram](./TECH-render-mode-diagram.md)
 - `../../amw-box-diagram/examples/incident-response.txt`
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

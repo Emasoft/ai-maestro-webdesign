@@ -14,7 +14,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # `feSpecularLighting` + `feDiffuseLighting` — physics-based shading
 
 ## What it does
@@ -91,5 +90,5 @@ horizon.
 - [TECH-glassmorphism-filter](TECH-glassmorphism-filter.md) — specular + displacement for glass.
 - [TECH-five-zone-lighting](TECH-five-zone-lighting.md) — the artistic model for when you
   don't want physics.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

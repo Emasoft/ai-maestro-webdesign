@@ -13,7 +13,6 @@ also-in: ascii-diagrams-skill-main/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-classic-k8s-topology — Ingress → Service → Pods fan-out
 
 ## What it does
@@ -62,7 +61,7 @@ K8s intro doc.
 ## Gotchas
 
 - Fan-out beyond 5 pods gets cramped in 78 cols — use ellipsis between pods
-  (`Pod(1) ... Pod(N)`) or switch to `TECH-render-mode-layers.md`.
+  (`Pod(1) ... Pod(N)`) or switch to [TECH-render-mode-layers](TECH-render-mode-layers.md).
 - For DaemonSets / StatefulSets / Jobs, the topology shape differs — this
   pattern is specifically for Deployment → Service → Pods.
 
@@ -71,5 +70,5 @@ K8s intro doc.
 - [TECH-classic-multi-service-architecture](./TECH-classic-multi-service-architecture.md)
 - [TECH-classic-namespace-nesting](./TECH-classic-namespace-nesting.md)
 - [network-topology](./network-topology.md) (legacy pattern file)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

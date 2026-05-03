@@ -13,7 +13,6 @@ also-in: diagram-skill-main/SKILL.md, diagram-skill-main/EXAMPLES.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-yaml-canonical-schema — `meta / nodes / edges / groups / notes`
 
 ## What it does
@@ -115,5 +114,5 @@ edges:
 - [TECH-version-history-yaml](./TECH-version-history-yaml.md)
 - [TECH-export-mermaid-plantuml-d2](./TECH-export-mermaid-plantuml-d2.md)
 - [formats](./formats.md) (existing reference)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

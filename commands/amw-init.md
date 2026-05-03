@@ -5,6 +5,26 @@ description: "Shortcut for users who want to install the plugin runtime dependen
 
 # /amw-init
 
+## Table of Contents
+
+- [Prerequisites (user must install these first)](#prerequisites-user-must-install-these-first)
+- [Action](#action)
+  - [1. Bun](#1-bun)
+  - [2. ffmpeg](#2-ffmpeg)
+  - [3. dev-browser CLI](#3-dev-browser-cli)
+  - [4. Python packages (prefer uv over system pip)](#4-python-packages-prefer-uv-over-system-pip)
+  - [5. Optional: designlang](#5-optional-designlang)
+  - [6. Hyperframes external monorepo](#6-hyperframes-external-monorepo)
+  - [7. Mermaid render backend](#7-mermaid-render-backend)
+  - [8. Optional: Pillow (only if the user will use `excalidraw-illustrations`)](#8-optional-pillow-only-if-the-user-will-use-excalidraw-illustrations)
+  - [9. Cross-format diagram tooling (xmllint, tidy, mmdc)](#9-cross-format-diagram-tooling-xmllint-tidy-mmdc)
+  - [10. Optional: Python HTML/SVG parsers (lxml, beautifulsoup4)](#10-optional-python-htmlsvg-parsers-lxml-beautifulsoup4)
+  - [11. Verify](#11-verify)
+- [Output](#output)
+- [Failure modes](#failure-modes)
+- [What this command does NOT do](#what-this-command-does-not-do)
+
+
 Install and verify every runtime dependency. This command is **idempotent** — re-running it on an already-configured machine should be a no-op plus a green status report.
 
 ## Prerequisites (user must install these first)
@@ -115,7 +135,7 @@ Can be deferred — `npx designlang` downloads on first use.
 ### 6. Hyperframes external monorepo
 
 Required for the `hyperframes-bridge` skill (HTML → MP4 video). Idempotent —
-skip if `external/hyperframes/package.json` already exists.
+skip if [package](external/hyperframes/package.json) already exists.
 
 ```bash
 if [ ! -f "external/hyperframes/package.json" ]; then
@@ -167,7 +187,7 @@ fi
 ```
 
 Skip entirely if the user has no intent to render Mermaid diagrams — the
-wrapper `bin/amw-mermaid-render.sh` calls `npm install` lazily on first
+wrapper [amw-mermaid-render](bin/amw-mermaid-render.sh) calls `npm install` lazily on first
 render. This step exists so `/amw-init` can do everything up-front when
 the user wants a fully-primed environment.
 
@@ -175,7 +195,7 @@ the user wants a fully-primed environment.
 
 The `excalidraw-illustrations` skill's primary path uses only the Python
 stdlib — Pillow is needed ONLY for the two-phase visual-then-text-overlay
-fallback (`skills/amw-excalidraw-illustrations/scripts/generate.py` without
+fallback ([generate](skills/amw-excalidraw-illustrations/scripts/generate.py) without
 `--visual-only`). Skip this step if the user will not use that skill or
 only plans to use the single-call Pro path.
 
@@ -206,7 +226,7 @@ whether the env var is set.
 
 ### 9. Cross-format diagram tooling (xmllint, tidy, mmdc)
 
-Required by the Phase 0 validators (`bin/amw-validate-svg-diagram.sh`, `bin/amw-validate-html-diagram.sh`, `bin/amw-mermaid-lint.sh`) and by `/amw-validate-any-diagram-format`. All three are small-footprint and safe to install proactively.
+Required by the Phase 0 validators ([amw-validate-svg-diagram](bin/amw-validate-svg-diagram.sh), [amw-validate-html-diagram](bin/amw-validate-html-diagram.sh), [amw-mermaid-lint](bin/amw-mermaid-lint.sh)) and by `/amw-validate-any-diagram-format`. All three are small-footprint and safe to install proactively.
 
 ```bash
 # xmllint — usually pre-installed on macOS via libxml2, shipped with
@@ -242,7 +262,7 @@ Ask the user before any sudo call. On Apple Silicon with Homebrew in user-owned 
 
 ### 10. Optional: Python HTML/SVG parsers (lxml, beautifulsoup4)
 
-Phase 1 parsers (`bin/amw-parse-html-diagram.py`, `bin/amw-parse-svg-diagram.py`, `bin/amw-dom-to-ir.py`) use `lxml` and `beautifulsoup4`. These are not required for Phase 0 (the MVP raw-source stub in `bin/amw-diagram-ir.py` does not need them) but `/amw-init` offers to install them for users who will run the full conversion matrix.
+Phase 1 parsers ([amw-parse-html-diagram](bin/amw-parse-html-diagram.py), [amw-parse-svg-diagram](bin/amw-parse-svg-diagram.py), [amw-dom-to-ir](bin/amw-dom-to-ir.py)) use `lxml` and `beautifulsoup4`. These are not required for Phase 0 (the MVP raw-source stub in [amw-diagram-ir](bin/amw-diagram-ir.py) does not need them) but `/amw-init` offers to install them for users who will run the full conversion matrix.
 
 ```bash
 if command -v uv >/dev/null 2>&1 && [ -n "${PLUGIN_VENV:-}" ]; then
@@ -278,5 +298,5 @@ Print a brief log of what was installed (or skipped because present), then the f
 - Does not set environment variables beyond the current shell session.
 - Does not configure API keys — that's the user's responsibility per-skill.
 - Clones the `external/hyperframes/` monorepo ONLY when the user explicitly opts in at step 6. If skipped, the `hyperframes-bridge` skill clones on first render as a fallback.
-- Runs `npm install` inside `external/mermaid-render/` ONLY when the user opts in at step 7. If skipped, `bin/amw-mermaid-render.sh` installs lazily on first use.
+- Runs `npm install` inside `external/mermaid-render/` ONLY when the user opts in at step 7. If skipped, [amw-mermaid-render](bin/amw-mermaid-render.sh) installs lazily on first use.
 - Installs Pillow ONLY when the user opts in at step 8. If skipped, `excalidraw-illustrations` single-call path still works — only the two-phase text-overlay fallback is unavailable.

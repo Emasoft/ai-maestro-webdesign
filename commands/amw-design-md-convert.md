@@ -5,6 +5,19 @@ description: "Convert a Variant 2 (community 9-section) DESIGN.md into the canon
 
 # /amw-design-md-convert
 
+## Table of Contents
+
+- [Arguments](#arguments)
+- [Action](#action)
+  - [1. Confirm the input is Variant 2](#1-confirm-the-input-is-variant-2)
+  - [2. Run the converter](#2-run-the-converter)
+  - [3. Lint the output (default)](#3-lint-the-output-default)
+  - [4. Surface the result](#4-surface-the-result)
+- [Non-negotiables](#non-negotiables)
+- [Failure modes](#failure-modes)
+- [Cross-references](#cross-references)
+
+
 Translate a community 9-section DESIGN.md (the format used by VoltAgent's pre-paywall corpus) into the canonical Variant 1 format with YAML frontmatter and the 8 fixed-order prose sections. Variant 1 is the format expected by the official `@google/design.md` linter and by every plugin agent that consumes DESIGN.md.
 
 ## Arguments
@@ -15,7 +28,7 @@ Translate a community 9-section DESIGN.md (the format used by VoltAgent's pre-pa
 
 Optional flags:
 
-- `--out <path>` — output Variant 1 DESIGN.md path (default: `<input-basename>.v1.md` next to the input)
+- `--out <path>` — output Variant 1 DESIGN.md path (default: [<input-basename>.v1](<input-basename>.v1.md) next to the input)
 - `--no-lint` — skip the post-conversion lint pass (default: lint runs automatically)
 
 If no input path is provided, ask: *"Which DESIGN.md file should I convert?"* and stop.
@@ -72,5 +85,5 @@ If lint fails, surface the error list and recommend `/amw-design-md-audit <outpu
 - [TECH-13-converting-variant2-to-1](skills/amw-design-md/references/TECH-13-converting-variant2-to-1.md)
 - [community-9-section-spec](skills/amw-design-md/references/community-9-section-spec.md)
 - [canonical-spec-google-alpha](skills/amw-design-md/references/canonical-spec-google-alpha.md)
-- `bin/amw-design-md-convert-v2-to-v1.py`
-- `bin/amw-design-md-lint.sh`
+- [amw-design-md-convert-v2-to-v1](bin/amw-design-md-convert-v2-to-v1.py)
+- [amw-design-md-lint](bin/amw-design-md-lint.sh)

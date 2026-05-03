@@ -7,6 +7,23 @@ also-in: image-generation/create-infographics/resources/layout-patterns.md
 
 # Token-Economics playbook — 35% of body of work (62/175)
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [Color system](#color-system)
+- [Typography](#typography)
+- [Standard component prevalence (across 62 pieces)](#standard-component-prevalence-across-62-pieces)
+- [Visual properties](#visual-properties)
+- [Signature layout pattern (portrait-tall, 10+ content blocks)](#signature-layout-pattern-portrait-tall-10-content-blocks)
+- [CSS variables](#css-variables)
+- [Font pair](#font-pair)
+- [Reference template](#reference-template)
+- [Density rule](#density-rule)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 The playbook for token-economics infographics — the single most
@@ -91,7 +108,7 @@ Bebas Neue (display) + Montserrat (body).
 
 ## Reference template
 
-`templates/token-economics.html`
+[token-economics](templates/token-economics.html)
 
 ## Density rule
 
@@ -114,5 +131,5 @@ between sections: 24-32px; within sections: 8-12px.
 - [TECH-stacked-reference-archetype](TECH-stacked-reference-archetype.md) — the default archetype.
 - [TECH-progress-bar-vesting](TECH-progress-bar-vesting.md) — the vesting component.
 - [TECH-svg-pie-chart](TECH-svg-pie-chart.md) — the allocation chart.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

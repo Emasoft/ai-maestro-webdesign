@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: UX process — Handoff & Iterate (Phase 5)
 
 ## What it does
@@ -56,7 +55,7 @@ Spec for Sarah's "basics rail" button:
 - All items out of stock → swap label to "See alternatives"
 ```
 
-*Attributed to the ux-designer skill — `SKILLS-TO-INTEGRATE/web-design/ux-designer/SKILL.md`.*
+*Attributed to the ux-designer skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/ux-designer/SKILL.md).*
 
 ## Gotchas
 
@@ -68,4 +67,4 @@ Spec for Sarah's "basics rail" button:
 ## Cross-references
 
 - [TECH-ux-process-prototype](TECH-ux-process-prototype.md) — upstream (Phase 4)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

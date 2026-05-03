@@ -23,7 +23,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Reduction Pass — strip everything that doesn't encode data
 
 ## What it does
@@ -149,5 +148,5 @@ Usually border alone is enough.
 - [TECH-anti-frontend-checklist](TECH-anti-frontend-checklist.md) — the pre-delivery check that
   includes this.
 - [TECH-dense-editorial-dna](TECH-dense-editorial-dna.md) — the "don't reduce density" rule.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

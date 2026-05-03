@@ -5,6 +5,18 @@ description: "Shortcut for users who want to enter the Phase A ASCII iteration l
 
 # /amw-sketch — ASCII plan-phase loop
 
+## Table of Contents
+
+- [The loop (this is the shape of the command, not a one-shot)](#the-loop-this-is-the-shape-of-the-command-not-a-one-shot)
+- [Step 1 — Orchestrator check (run once, at the start of a new loop)](#step-1-orchestrator-check-run-once-at-the-start-of-a-new-loop)
+- [Step 2 — Produce the variants](#step-2-produce-the-variants)
+- [Step 3 — Solicit feedback and iterate](#step-3-solicit-feedback-and-iterate)
+- [Step 4 — Hand off](#step-4-hand-off)
+- [AI-slop checks on the sketches themselves](#ai-slop-checks-on-the-sketches-themselves)
+- [Do NOT](#do-not)
+- [When to use](#when-to-use)
+
+
 This command is **the entire plan phase** for designing a webpage. The user explicitly wants to iterate on positions, sizes, alignments, and components in ASCII — not in HTML — because ASCII costs a tiny fraction of the tokens and renders instantly. HTML is only written after the user approves the final ASCII.
 
 ## The loop (this is the shape of the command, not a one-shot)

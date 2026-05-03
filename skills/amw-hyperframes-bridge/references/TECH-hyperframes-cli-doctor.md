@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: `hyperframes doctor` + environment utilities
 
 ## What it does
@@ -92,16 +91,16 @@ FFmpeg: 6.1.1 /opt/homebrew/bin/ffmpeg
 - **Node.js too old** — upgrade to 22+ (hyperframes uses modern ESM + fetch)
 - **Low RAM** — reduce `--workers` on `render` to 2 or 1
 
-*Attributed to the hyperframes-cli skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes-cli/SKILL.md`.*
+*Attributed to the hyperframes-cli skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes-cli/SKILL.md).*
 
 ## Gotchas
 
 - `doctor` reports green but `render` still fails = the issue is composition-specific, not environmental. Drop to `lint` + `preview` to diagnose.
 - The bundled Chromium is Ubuntu-flavored and may not match system Chrome colors exactly for some fonts or emoji. For strict color-reproduction, use `--docker` on `render`.
-- `hyperframes upgrade` performs the actual upgrade interactively (prompts "Upgrade now?") or non-interactively with `--yes`. Use `--check` if you only want to check the available version without prompting. Source: `commands/upgrade.ts` uses `execSync(installCmd, { stdio: "inherit" })` when the user confirms or `--yes` is passed.
+- `hyperframes upgrade` performs the actual upgrade interactively (prompts "Upgrade now?") or non-interactively with `--yes`. Use `--check` if you only want to check the available version without prompting. Source: [upgrade](commands/upgrade.ts) uses `execSync(installCmd, { stdio: "inherit" })` when the user confirms or `--yes` is passed.
 
 ## Cross-references
 
 - [TECH-hyperframes-cli-render](TECH-hyperframes-cli-render.md) — the command this diagnoses
 - [TECH-hyperframes-cli-lint](TECH-hyperframes-cli-lint.md), [TECH-hyperframes-cli-preview](TECH-hyperframes-cli-preview.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

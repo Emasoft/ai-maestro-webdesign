@@ -1,5 +1,34 @@
 # Design Laws and Heuristics
 
+## Table of Contents
+
+- [I. Gestalt's five principles (organizing the visual field)](#i-gestalts-five-principles-organizing-the-visual-field)
+  - [1. Proximity](#1-proximity)
+  - [2. Similarity](#2-similarity)
+  - [3. Closure](#3-closure)
+  - [4. Continuity](#4-continuity)
+  - [5. Figure-Ground](#5-figure-ground)
+- [II. Fitts's Law](#ii-fittss-law)
+  - [Application](#application)
+- [III. Hick's Law](#iii-hicks-law)
+  - [Application](#application)
+  - [Counter-example](#counter-example)
+- [IV. Miller's Law (7 ± 2)](#iv-millers-law-7-2)
+  - [Application](#application)
+- [V. Jakob's Law](#v-jakobs-law)
+  - [Application](#application)
+- [VI. The four dimensions of visual hierarchy](#vi-the-four-dimensions-of-visual-hierarchy)
+  - [Counter-example (no hierarchy)](#counter-example-no-hierarchy)
+  - [Correct example (clear hierarchy)](#correct-example-clear-hierarchy)
+- [VII. F-Pattern vs Z-Pattern reading](#vii-f-pattern-vs-z-pattern-reading)
+  - [F-Pattern (long content / text-dense)](#f-pattern-long-content-text-dense)
+  - [Z-Pattern (short content / visually driven)](#z-pattern-short-content-visually-driven)
+- [VIII. Peak-End Rule](#viii-peak-end-rule)
+  - [Application](#application)
+- [IX. Aesthetic-Usability Effect](#ix-aesthetic-usability-effect)
+- [Self-check list](#self-check-list)
+
+
 > These are **classic design laws** that hold across eras and styles. Violating them is like violating physics — the user experience is guaranteed to suffer.
 
 ---

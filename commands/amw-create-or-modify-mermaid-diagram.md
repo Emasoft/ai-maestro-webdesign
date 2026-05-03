@@ -5,7 +5,7 @@ description: "Shortcut for users who know they want a Mermaid source file create
 
 # /amw-create-or-modify-mermaid-diagram
 
-Thin dispatcher over `skills/amw-mermaid-diagram/` (create + modify — SOURCE authoring) and [modify-flow](skills/amw-diagram-formats/references/modify-flow.md) (shared modify pipeline). Emits exactly one `.mmd` (Mermaid source) file. Rendering to SVG/PNG/ASCII is delegated to `skills/amw-mermaid-render/` via `bin/amw-mermaid-render.sh` — NOT emitted by this command.
+Thin dispatcher over `skills/amw-mermaid-diagram/` (create + modify — SOURCE authoring) and [modify-flow](skills/amw-diagram-formats/references/modify-flow.md) (shared modify pipeline). Emits exactly one `.mmd` (Mermaid source) file. Rendering to SVG/PNG/ASCII is delegated to `skills/amw-mermaid-render/` via [amw-mermaid-render](bin/amw-mermaid-render.sh) — NOT emitted by this command.
 
 ## Dispatch
 
@@ -17,14 +17,14 @@ Thin dispatcher over `skills/amw-mermaid-diagram/` (create + modify — SOURCE a
 
 2. **Route:**
    - Create path → [SKILL](skills/amw-mermaid-diagram/SKILL.md) pipeline. Grammar type is selected from brief cues (flowchart default for "flow"/"process"; sequenceDiagram for "request/response"/"handshake"; erDiagram for "schema"; etc — see [mermaid](skills/amw-diagram-formats/references/mermaid.md) §2).
-   - Modify path → shared 6-step pipeline at [modify-flow](skills/amw-diagram-formats/references/modify-flow.md): detect → `bin/amw-parse-mermaid-diagram.py` → IR-patch → `bin/amw-diagram-ir.py emit --format mermaid` → `bin/amw-mermaid-lint.sh`. Retry budget = 3. Atomic move on PASS.
+   - Modify path → shared 6-step pipeline at [modify-flow](skills/amw-diagram-formats/references/modify-flow.md): detect → [amw-parse-mermaid-diagram](bin/amw-parse-mermaid-diagram.py) → IR-patch → `bin/amw-diagram-ir.py emit --format mermaid` → [amw-mermaid-lint](bin/amw-mermaid-lint.sh). Retry budget = 3. Atomic move on PASS.
 
 3. **Optional flags:**
    - `--type flowchart|sequence|state|class|er|gantt|pie|journey|mindmap` — force the grammar type (create path only).
    - `--direction TD|TB|LR|BT|RL` — flowchart/graph direction suffix (create path, flowchart only). Default: `LR`.
-   - `--render svg|png|ascii` — after source save, delegate to `bin/amw-mermaid-render.sh` for a companion rendered artifact.
+   - `--render svg|png|ascii` — after source save, delegate to [amw-mermaid-render](bin/amw-mermaid-render.sh) for a companion rendered artifact.
 
-4. **Output contract:** exactly one `.mmd` source file at the user's working directory with a descriptive Title-Case filename. `bin/amw-mermaid-lint.sh` PASS is non-skippable — a FAIL aborts with hints verbatim and leaves the original file (if any) untouched.
+4. **Output contract:** exactly one `.mmd` source file at the user's working directory with a descriptive Title-Case filename. [amw-mermaid-lint](bin/amw-mermaid-lint.sh) PASS is non-skippable — a FAIL aborts with hints verbatim and leaves the original file (if any) untouched.
 
 ## Cross-references
 
@@ -32,5 +32,5 @@ Thin dispatcher over `skills/amw-mermaid-diagram/` (create + modify — SOURCE a
 - [SKILL](skills/amw-mermaid-render/SKILL.md) — rendering skill (source → SVG/PNG/ASCII). THIS COMMAND DELEGATES RENDERING; it does not emit rendered output itself.
 - [mermaid](skills/amw-diagram-formats/references/mermaid.md) — authoritative Mermaid format spec + 40-technique catalog.
 - [modify-flow](skills/amw-diagram-formats/references/modify-flow.md) — shared modify pipeline.
-- `bin/amw-mermaid-lint.sh`, `bin/amw-parse-mermaid-diagram.py`, `bin/amw-diagram-ir.py`, `bin/amw-mermaid-render.sh` — backing tools.
+- [amw-mermaid-lint](bin/amw-mermaid-lint.sh), [amw-parse-mermaid-diagram](bin/amw-parse-mermaid-diagram.py), [amw-diagram-ir](bin/amw-diagram-ir.py), [amw-mermaid-render](bin/amw-mermaid-render.sh) — backing tools.
 - `/amw-convert-any-diagram-format` — natural next step if user wants the Mermaid source rendered to a different format.

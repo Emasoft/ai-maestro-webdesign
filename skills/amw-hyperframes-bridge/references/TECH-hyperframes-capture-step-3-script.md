@@ -16,7 +16,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Step 3 — Write SCRIPT.md
 
 ## What it does
@@ -47,7 +46,7 @@ One beat per paragraph. Beats are numbered. Each beat has the narration text + o
 
 ## Gate
 
-`SCRIPT.md` exists. Read aloud — does it sound natural? Does it match the DESIGN.md voice? If either answer is no, rewrite.
+[SCRIPT](SCRIPT.md) exists. Read aloud — does it sound natural? Does it match the DESIGN.md voice? If either answer is no, rewrite.
 
 ## Minimal example
 
@@ -72,7 +71,7 @@ One beat per paragraph. Beats are numbered. Each beat has the narration text + o
 
 Word count: ~80 words. At Kokoro 160 wpm default → ~30 seconds. Matches the requested 25-30s launch teaser.
 
-*Attributed to the website-to-hyperframes skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/website-to-hyperframes/SKILL.md`.*
+*Attributed to the website-to-hyperframes skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/website-to-hyperframes/SKILL.md).*
 
 ## Gotchas
 
@@ -84,4 +83,4 @@ Word count: ~80 words. At Kokoro 160 wpm default → ~30 seconds. Matches the re
 ## Cross-references
 
 - [TECH-hyperframes-capture-step-2-design](TECH-hyperframes-capture-step-2-design.md), [TECH-hyperframes-capture-step-4-storyboard](TECH-hyperframes-capture-step-4-storyboard.md), [TECH-hyperframes-capture-step-5-vo](TECH-hyperframes-capture-step-5-vo.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

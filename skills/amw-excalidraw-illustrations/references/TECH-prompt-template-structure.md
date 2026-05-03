@@ -7,6 +7,18 @@ also-in: skills/amw-excalidraw-illustrations/references/prompt-template-en.md
 
 # TECH-prompt-template-structure
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+  - [Section order and purpose](#section-order-and-purpose)
+  - [Template skeleton](#template-skeleton)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Structures every Gemini prompt into **seven mandatory sections** in a
@@ -88,7 +100,7 @@ Imitate the visual style of the provided reference images faithfully.
 
 Concept: "Realism vs Naturalism" — two-panel layout with contrasting
 palettes. Attributed to
-`skills/amw-excalidraw-illustrations/references/prompt-template-en.md`:
+[prompt-template-en](skills/amw-excalidraw-illustrations/references/prompt-template-en.md):
 
 ```
 Generate a HIGH-QUALITY Excalidraw / hand-drawn-style illustration for educational material IN ENGLISH.
@@ -152,7 +164,7 @@ Imitate the visual style of the provided reference images faithfully.
 
 ## Cross-references
 
-- `../SKILL.md` — prompt structure overview
+- [SKILL](../SKILL.md) — prompt structure overview
 - [prompt-template-en](prompt-template-en.md) / [prompt-template-es](prompt-template-es.md) — full worked
   examples
 - [TECH-reference-image-priming](TECH-reference-image-priming.md) — the references this prompt

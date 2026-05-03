@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-type-er
 
 ## What it does
@@ -131,7 +130,7 @@ Two-entity ER (User 1—∞ Order), accent on the focal entity:
 
 ## Cross-references
 
-- `../SKILL.md` — 13-type table
+- [SKILL](../SKILL.md) — 13-type table
 - [primitive-annotation](primitive-annotation.md) — for in-margin field explanations
 - [design-system](design-system.md) — row-height / font-size rules
 - [TECH-type-architecture](TECH-type-architecture.md) — if the intent is component-level topology

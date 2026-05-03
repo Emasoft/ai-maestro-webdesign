@@ -7,6 +7,16 @@ also-in: SKILL-15.md (accordion.ts demo), pretext-frontend-motion-main (Accordio
 
 # Accordion panel height (expand/collapse with known height)
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 **Category:** motion
 **Status:** stable
 

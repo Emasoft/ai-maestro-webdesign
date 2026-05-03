@@ -16,7 +16,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-split-large-flows-subflow-linking
 
 ## What it does
@@ -162,7 +161,7 @@ markers.
 
 ## Cross-references
 
-- `../SKILL.md` — Phase 2 of the workflow
+- [SKILL](../SKILL.md) — Phase 2 of the workflow
 - [mermaid-patterns](mermaid-patterns.md) — the full reference bundled in the skill
 - [TECH-mermaid-flowchart-screen-map](TECH-mermaid-flowchart-screen-map.md) — the overview flow pattern
 - [TECH-4-phase-mandatory-workflow](TECH-4-phase-mandatory-workflow.md) — when to invoke the split

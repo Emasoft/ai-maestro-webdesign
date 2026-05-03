@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-prd-to-usecases
 
 ## What it does
@@ -27,7 +26,7 @@ downstream phase (diagrams, wireframes, handoff).
 ## When to use
 
 - **Phase 1 of the `ux-flows` skill** — every invocation starts here.
-- **Whenever a PRD exists** at `docs/product/prd.md`, read it first.
+- **Whenever a PRD exists** at [prd](docs/product/prd.md), read it first.
 - **When no PRD exists**, ask the user for a feature list. Do NOT
   invent use cases from thin air — that produces false requirements
   downstream.
@@ -49,7 +48,7 @@ For each use case, document:
 | `Alternative Flows` | Branches, error paths, edge cases |
 | `Postconditions` | What is true after the flow completes |
 
-Save the list to `docs/ux-flows/use-cases.md`.
+Save the list to [use-cases](docs/ux-flows/use-cases.md).
 
 Present the list to the user for approval:
 
@@ -124,7 +123,7 @@ Registration use case:
 
 ## Cross-references
 
-- `../SKILL.md` — Phase 1 of the workflow
+- [SKILL](../SKILL.md) — Phase 1 of the workflow
 - [TECH-4-phase-mandatory-workflow](TECH-4-phase-mandatory-workflow.md) — the overall pipeline
 - [TECH-use-case-document-schema](TECH-use-case-document-schema.md) — the file shape written to disk
 - [TECH-mermaid-flowchart-screen-map](TECH-mermaid-flowchart-screen-map.md) — Phase 2 consumes these use

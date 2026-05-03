@@ -1,5 +1,22 @@
 # Rule: User Research
 
+## Table of Contents
+
+- [Description](#description)
+- [Conducting User Interviews](#conducting-user-interviews)
+  - [Planning](#planning)
+  - [During the Interview](#during-the-interview)
+  - [Synthesis](#synthesis)
+  - [Good vs. Bad Interview Questions](#good-vs-bad-interview-questions)
+- [Creating Effective Personas](#creating-effective-personas)
+  - [Creation Process](#creation-process)
+  - [What to Include](#what-to-include)
+  - [Example](#example)
+    - [Good Persona](#good-persona)
+    - [Bad Persona](#bad-persona)
+- [Common Mistakes](#common-mistakes)
+
+
 **Priority:** CRITICAL
 **Category:** User Research
 

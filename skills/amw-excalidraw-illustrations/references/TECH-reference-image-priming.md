@@ -14,7 +14,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-reference-image-priming
 
 ## What it does
@@ -73,7 +72,7 @@ Base64-encode both references once per call, embed them as
 ## Minimal example
 
 Python snippet loading and embedding the references (from the skill's
-`scripts/generate.py`):
+[generate](scripts/generate.py)):
 
 ```python
 REF_DIR = SKILL_DIR / "references"
@@ -118,8 +117,8 @@ parts = [
 
 ## Cross-references
 
-- `../SKILL.md` — model + reference-images requirement
-- `../scripts/generate.py` — the reference-loading helper
+- [SKILL](../SKILL.md) — model + reference-images requirement
+- [generate](../scripts/generate.py) — the reference-loading helper
 - [TECH-prompt-template-structure](TECH-prompt-template-structure.md) — the accompanying text prompt
 - [TECH-letter-by-letter-spelling-block](TECH-letter-by-letter-spelling-block.md) — the spell-out technique
   that makes text render correctly

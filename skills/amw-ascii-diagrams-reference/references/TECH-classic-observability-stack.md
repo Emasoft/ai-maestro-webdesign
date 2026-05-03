@@ -13,7 +13,6 @@ also-in: ascii-diagrams-skill-main/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-classic-observability-stack — exporters → tsdb → alertmanager → sinks
 
 ## What it does
@@ -74,5 +73,5 @@ Discord).
 - [TECH-classic-multi-service-architecture](./TECH-classic-multi-service-architecture.md)
 - [TECH-classic-namespace-nesting](./TECH-classic-namespace-nesting.md)
 - [network-topology](./network-topology.md) (legacy pattern file)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

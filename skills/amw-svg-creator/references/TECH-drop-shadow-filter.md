@@ -15,7 +15,6 @@ also-in: image-generation/svg-creator/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Drop shadow, contact shadow, cast shadow (three filter chains)
 
 ## What it does
@@ -114,5 +113,5 @@ expected.
 - [TECH-soft-glow-filter](TECH-soft-glow-filter.md) — the positive cousin (glow instead of shadow).
 - [TECH-specular-diffuse-lighting](TECH-specular-diffuse-lighting.md) — physics-based alternative for
   surface-realistic shading.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

@@ -4,10 +4,9 @@
 - [Validation](#validation)
 - [Cross-references](#cross-references)
 
-
 # Community 9-section DESIGN.md template (Variant 2)
 
-Copy the block below to a new `DESIGN.md`. Fill every `{{placeholder}}` with a real value. Do not leave `TBD`, `???`, or `<TODO>` — the review rubric ([review-rubric](review-rubric.md)) fails any file containing those.
+Copy the block below to a new [DESIGN](DESIGN.md). Fill every `{{placeholder}}` with a real value. Do not leave `TBD`, `???`, or `<TODO>` — the review rubric ([review-rubric](review-rubric.md)) fails any file containing those.
 
 This format dominates the public DESIGN.md corpus (58-brand pre-paywall, 98-brand design-swatches). Use it when matching an existing collection style; otherwise prefer the canonical template.
 
@@ -319,7 +318,7 @@ stateDiagram-v2
 
 ## Optional extension sections
 
-Append Sections 10-14 only on explicit user request. See `../extension-sections-10-14.md` for the templates.
+Append Sections 10-14 only on explicit user request. See [extension-sections-10-14](../extension-sections-10-14.md) for the templates.
 
 ## Validation
 
@@ -334,8 +333,8 @@ bash <plugin-root>/bin/amw-design-md-lint.sh DESIGN.v1.md
 
 ## Cross-references
 
-- `community-9-section-spec.md` — full Variant 2 spec
-- `canonical-template.md` — Variant 1 template
-- `review-rubric.md` — Variant 2 quality scoring
-- `audit-passes.md` — 5-pass audit
-- `TECH-13-converting-variant2-to-1.md` — V2 → V1 conversion details
+- [community-9-section-spec](community-9-section-spec.md) — full Variant 2 spec
+- [canonical-template](canonical-template.md) — Variant 1 template
+- [review-rubric](review-rubric.md) — Variant 2 quality scoring
+- [audit-passes](audit-passes.md) — 5-pass audit
+- [TECH-13-converting-variant2-to-1](TECH-13-converting-variant2-to-1.md) — V2 → V1 conversion details

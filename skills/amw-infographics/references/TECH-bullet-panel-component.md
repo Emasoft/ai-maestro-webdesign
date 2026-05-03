@@ -16,7 +16,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # `bullet_panel` component — DEFAULT for text content
 
 ## What it does
@@ -136,5 +135,5 @@ bullet or use a table.
 - [TECH-dense-table-component](TECH-dense-table-component.md) — when the data is tabular.
 - [TECH-section-variety-rule](TECH-section-variety-rule.md) — the rule this component satisfies.
 - [TECH-copy-guide-bullets](TECH-copy-guide-bullets.md) — writing the bullet text.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

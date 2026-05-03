@@ -13,7 +13,6 @@ also-in: box-diagram-master/skills/amw-box-diagram/validate.py
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-safe-char-palette — the characters that always render 1-col
 
 ## What it does
@@ -65,6 +64,6 @@ Arrows:       → ← ↑ ↓ ↔ ↕
 
 - [TECH-forbidden-chars-banlist](./TECH-forbidden-chars-banlist.md)
 - [TECH-wide-character-detection](./TECH-wide-character-detection.md)
-- `../../amw-box-diagram/SKILL.md` (character set table)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [SKILL](../../amw-box-diagram/SKILL.md) (character set table)
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

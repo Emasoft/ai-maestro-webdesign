@@ -13,10 +13,9 @@
 - [How `amw-design-md-author-agent` uses the rubric on its own output](#how-amw-design-md-author-agent-uses-the-rubric-on-its-own-output)
 - [Cross-references](#cross-references)
 
-
 # DESIGN.md review rubric
 
-**Adapted from:** `docs_dev/extracted/google-labs/design-md-builder-main/design-md-builder-main/references/review-rubric.md` (Apache-2.0 / MIT, attributed to design-md-builder).
+**Adapted from:** [review-rubric](docs_dev/extracted/google-labs/design-md-builder-main/design-md-builder-main/references/review-rubric.md) (Apache-2.0 / MIT, attributed to design-md-builder).
 
 This is a deterministic, structured rubric used by `amw-design-md-auditor-agent` and the `amw-design-md` skill's pre-delivery checklist. The rubric is **pass/fail per check** and produces a single JSON verdict. It applies to BOTH variants — pure-V1 files skip the V2-specific checks (`S2`-`S4` XML boundary, `S5/S6` Mermaid). The auditor agent picks the right subset based on which variant it detects.
 
@@ -90,12 +89,12 @@ The auditor produces this JSON object (no markdown fences in the actual output):
 
 | id | check |
 |---|---|
-| `X1` | Every color token name in DESIGN.md appears in `tokens.json` (if present) |
-| `X2` | Every color token's value matches between DESIGN.md and `tokens.json` (no drift) |
-| `X3` | `tokens.json` follows W3C Design Tokens format: tokens have `$value` and `$type` fields |
-| `X4` | `CLAUDE.md` (if present) contains a literal instruction to read DESIGN.md at session start |
-| `X5` | `CLAUDE.md` does not contradict DESIGN.md (e.g., different font family stated) |
-| `X6` | `tokens.css` CSS variable values match DESIGN.md frontmatter values |
+| `X1` | Every color token name in DESIGN.md appears in [tokens](tokens.json) (if present) |
+| `X2` | Every color token's value matches between DESIGN.md and [tokens](tokens.json) (no drift) |
+| `X3` | [tokens](tokens.json) follows W3C Design Tokens format: tokens have `$value` and `$type` fields |
+| `X4` | [CLAUDE](CLAUDE.md) (if present) contains a literal instruction to read DESIGN.md at session start |
+| `X5` | [CLAUDE](CLAUDE.md) does not contradict DESIGN.md (e.g., different font family stated) |
+| `X6` | [tokens](tokens.css) CSS variable values match DESIGN.md frontmatter values |
 
 `n/a` if companion files do not exist. Only fails if files exist AND values drifted.
 
@@ -125,7 +124,7 @@ The auditor produces this JSON object (no markdown fences in the actual output):
 | `A3` | Focus-ring color or formula is declared somewhere |
 | `A4` | If animation tokens are present, a reduced-motion fallback is documented |
 
-`A1` runs via `bin/amw-design-md-contrast.py`.
+`A1` runs via [amw-design-md-contrast](bin/amw-design-md-contrast.py).
 
 ---
 
@@ -168,9 +167,9 @@ P2 (warn only, doesn't block):
 
 After authoring a draft DESIGN.md, the author agent:
 
-1. Runs `bin/amw-design-md-validate.py` (catches `S*`, `T*`).
-2. Runs `bin/amw-design-md-contrast.py` (catches `A1`, `A2`).
-3. Runs `bin/amw-design-md-lint.sh` if Variant 1 (the official linter).
+1. Runs [amw-design-md-validate](bin/amw-design-md-validate.py) (catches `S*`, `T*`).
+2. Runs [amw-design-md-contrast](bin/amw-design-md-contrast.py) (catches `A1`, `A2`).
+3. Runs [amw-design-md-lint](bin/amw-design-md-lint.sh) if Variant 1 (the official linter).
 4. Computes the rubric score on its own output.
 5. If `score < 85` or any `P0`/`P1` failure remains: iterate. Cap at 3 self-revision rounds; if still failing, deliver as `status=partial` with the failures in `blocking_issues`.
 
@@ -181,6 +180,6 @@ After authoring a draft DESIGN.md, the author agent:
 - [audit-passes](./audit-passes.md) — 5-pass audit (broader than the rubric)
 - [canonical-spec-google-alpha](./canonical-spec-google-alpha.md) — Variant 1 spec
 - [community-9-section-spec](./community-9-section-spec.md) — Variant 2 spec
-- `../../../bin/amw-design-md-validate.py` — runs `S*` / `T*` checks
-- `../../../bin/amw-design-md-contrast.py` — runs `A1` / `A2`
-- `../../../bin/amw-design-md-lint.sh` — runs the official linter
+- [amw-design-md-validate](../../../bin/amw-design-md-validate.py) — runs `S*` / `T*` checks
+- [amw-design-md-contrast](../../../bin/amw-design-md-contrast.py) — runs `A1` / `A2`
+- [amw-design-md-lint](../../../bin/amw-design-md-lint.sh) — runs the official linter

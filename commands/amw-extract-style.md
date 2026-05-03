@@ -5,6 +5,19 @@ description: "Shortcut for users who want to extract design tokens from a specif
 
 # /amw-extract-style
 
+## Table of Contents
+
+- [Arguments](#arguments)
+- [Action](#action)
+  - [1. Prerequisite check](#1-prerequisite-check)
+  - [2. Capture the page with dev-browser](#2-capture-the-page-with-dev-browser)
+  - [3. Extract tokens with design-extract](#3-extract-tokens-with-design-extract)
+  - [4. Produce the report](#4-produce-the-report)
+  - [5. Hand back to design-principles](#5-hand-back-to-design-principles)
+- [Non-negotiables](#non-negotiables)
+- [Failure modes](#failure-modes)
+
+
 Pipe a live URL through `dev-browser` (for the page render / DOM / screenshot) and `design-extract` (for token extraction via `designlang`) so design-principles has concrete context to work from. This satisfies Rule 1 of design-principles (gather context before designing) when the user wants to match or reference an existing site.
 
 ## Arguments
@@ -25,9 +38,9 @@ Use the `dev-browser` CLI (via [SKILL](skills/amw-dev-browser/SKILL.md)) to:
 - Wait for `networkidle` or a 3-second settle, whichever is shorter.
 - Capture a full-page screenshot to a temp path like `/tmp/amw-extract-<slug>-full.png`.
 - Capture above-the-fold screenshot to `/tmp/amw-extract-<slug>-hero.png`.
-- Dump the DOM + computed styles for the top 3 heading tags, primary buttons, and body text to `/tmp/amw-extract-<slug>-dom.json`.
+- Dump the DOM + computed styles for the top 3 heading tags, primary buttons, and body text to [amw-extract-<slug>-dom](/tmp/amw-extract-<slug>-dom.json).
 
-Prefer `bin/amw-dev-browser-wrapper.sh` for the exact invocation once Phase B2 lands; until then, use the underlying `dev-browser` CLI directly.
+Prefer [amw-dev-browser-wrapper](bin/amw-dev-browser-wrapper.sh) for the exact invocation once Phase B2 lands; until then, use the underlying `dev-browser` CLI directly.
 
 ### 3. Extract tokens with design-extract
 
@@ -40,7 +53,7 @@ If design-extract is missing, fall back to the dev-browser computed-style dump o
 
 ### 4. Produce the report
 
-Write one markdown file the user can read directly: `/tmp/amw-extract-<slug>-report.md`. Include:
+Write one markdown file the user can read directly: [amw-extract-<slug>-report](/tmp/amw-extract-<slug>-report.md). Include:
 
 **Source**
 - URL, capture timestamp, viewport size, dev-browser and designlang versions.
@@ -74,7 +87,7 @@ If they say yes, proceed via `design-principles` with the extracted tokens as th
 
 ## Non-negotiables
 
-- **dev-browser is the only interactive browser automation.** Do not open the page with Playwright directly, Chrome DevTools MCP, or puppeteer. The rendering backend in `bin/amw-html-export.py` is not a substitute — it is for output HTML→PNG, not for loading arbitrary URLs.
+- **dev-browser is the only interactive browser automation.** Do not open the page with Playwright directly, Chrome DevTools MCP, or puppeteer. The rendering backend in [amw-html-export](bin/amw-html-export.py) is not a substitute — it is for output HTML→PNG, not for loading arbitrary URLs.
 - **Respect robots.txt and the site's terms of service.** If the URL returns a `X-Robots-Tag: noindex` or the site's robots.txt disallows scraping, warn the user and stop.
 - **Do not persist tokens inside the plugin repo.** All outputs go under `/tmp/` unless the user explicitly asks to save to a project directory.
 - **Never bypass login walls.** If the URL redirects to a login page, stop and ask the user to supply a public URL.

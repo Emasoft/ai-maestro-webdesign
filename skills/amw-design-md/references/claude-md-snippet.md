@@ -1,20 +1,19 @@
 ## Table of Contents
 
-- [Snippet — paste into the project's `CLAUDE.md`](#snippet-paste-into-the-projects-claudemd)
+- [Snippet — paste into the project's [CLAUDE](CLAUDE.md)](#snippet-paste-into-the-projects-claudemd)
 - [Where this goes in CLAUDE.md](#where-this-goes-in-claudemd)
 - [What `{{placeholders}}` get filled with](#what-placeholders-get-filled-with)
 - [Cross-references](#cross-references)
 
-
 # CLAUDE.md snippet for projects using DESIGN.md
 
-When a project adopts DESIGN.md as its visual source of truth, the project's `CLAUDE.md` (the file Claude Code reads at session start) MUST instruct Claude to read DESIGN.md before generating any UI. The snippet below is what `amw-design-md-author-agent` adds to a project's `CLAUDE.md` (or includes alongside an authored DESIGN.md as a starter).
+When a project adopts DESIGN.md as its visual source of truth, the project's [CLAUDE](CLAUDE.md) (the file Claude Code reads at session start) MUST instruct Claude to read DESIGN.md before generating any UI. The snippet below is what `amw-design-md-author-agent` adds to a project's [CLAUDE](CLAUDE.md) (or includes alongside an authored DESIGN.md as a starter).
 
 Adjust the relative path to match where DESIGN.md lives in the project (default: project root).
 
 ---
 
-## Snippet — paste into the project's `CLAUDE.md`
+## Snippet — paste into the project's [CLAUDE](CLAUDE.md)
 
 ```markdown
 ## Design source of truth — DESIGN.md
@@ -79,11 +78,11 @@ DESIGN.md changes. Do not edit them by hand; edit DESIGN.md and re-run the emitt
 
 ## Where this goes in CLAUDE.md
 
-If the project already has a `CLAUDE.md`:
-- Add the snippet under a new `## Design source of truth — DESIGN.md` section, near the top, after any "what this repo is" section.
+If the project already has a [CLAUDE](CLAUDE.md):
+- Add the snippet under a new [## Design source of truth — DESIGN](## Design source of truth — DESIGN.md) section, near the top, after any "what this repo is" section.
 - Update the existing CLAUDE.md sections that reference styling/UI to defer to DESIGN.md.
 
-If the project does NOT have a `CLAUDE.md`:
+If the project does NOT have a [CLAUDE](CLAUDE.md):
 - Create one with the snippet as its first content block.
 - Add a one-line "What this repo is" section above the snippet.
 
@@ -95,6 +94,6 @@ The author agent fills `{{primary-hex}}`, `{{surface-hex}}`, etc. by reading the
 
 ## Cross-references
 
-- `canonical-spec-google-alpha.md` — what's normative in DESIGN.md
-- `TECH-12-companion-files.md` — the tokens.css / tokens.json / component-inventory companion files
-- `TECH-15-design-md-as-input.md` — how downstream Phase B agents consume DESIGN.md
+- [canonical-spec-google-alpha](canonical-spec-google-alpha.md) — what's normative in DESIGN.md
+- [TECH-12-companion-files](TECH-12-companion-files.md) — the tokens.css / tokens.json / component-inventory companion files
+- [TECH-15-design-md-as-input](TECH-15-design-md-as-input.md) — how downstream Phase B agents consume DESIGN.md

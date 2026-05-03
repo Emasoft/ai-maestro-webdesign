@@ -13,7 +13,6 @@ also-in: SKILL-11.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Progressive enhancement (pretext as feature gate)
 
 **Category:** integrate
@@ -55,7 +54,7 @@ if (result === null) return  // fall back to CSS-only layout
 ## Gotchas
 
 - If you depend on pretext's output for layout structure, you lose that in the fallback — design the base state to work without it.
-- `esm.sh` availability affects progressive enhancement — consider vendoring (TECH-65).
+- [esm](esm.sh) availability affects progressive enhancement — consider vendoring (TECH-65).
 
 ## Cross-references
 

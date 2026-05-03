@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: AI-assisted content principles
 
 ## What it does
@@ -68,7 +67,7 @@ The second version adds:
 
 The first is generic; an editor (human) replaced it with specifics the AI didn't have.
 
-*Attributed to the seo-fundamentals skill — `SKILLS-TO-INTEGRATE/web-design/seo-fundamentals/SKILL.md`.*
+*Attributed to the seo-fundamentals skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/seo-fundamentals/SKILL.md).*
 
 ## Gotchas
 
@@ -81,4 +80,4 @@ The first is generic; an editor (human) replaced it with specifics the AI didn't
 
 - [TECH-seo-eeat](TECH-seo-eeat.md) — quality lens AI content must pass
 - [TECH-seo-content-quality](TECH-seo-content-quality.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

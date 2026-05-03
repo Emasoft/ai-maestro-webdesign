@@ -19,7 +19,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Data attributes — clip + composition schema
 
 ## What it does
@@ -130,7 +129,7 @@ Sub-compositions loaded via `data-composition-src` use `<template>` in the exter
 </template>
 ```
 
-Referenced from root `index.html`:
+Referenced from root [index](index.html):
 
 ```html
 <div id="el-1"
@@ -193,7 +192,7 @@ Key rules:
 - CSS custom properties (`var(--card-color, fallback)`) are the cleanest way to apply color tokens.
 - **`data-var-*` (e.g. `data-var-title`) is NOT auto-bound.** Hyperframes explicitly does not auto-bind these attributes into the composition DOM or CSS. `data-variable-values` + manual script application is the only supported variable injection path.
 
-*Attributed to the hyperframes skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes/SKILL.md`.*
+*Attributed to the hyperframes skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes/SKILL.md).*
 
 ## Gotchas
 
@@ -207,4 +206,4 @@ Key rules:
 
 - [TECH-hyperframes-composition-core](TECH-hyperframes-composition-core.md), [TECH-hyperframes-timeline-contract](TECH-hyperframes-timeline-contract.md)
 - [TECH-hyperframes-non-negotiables](TECH-hyperframes-non-negotiables.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

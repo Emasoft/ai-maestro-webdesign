@@ -13,7 +13,6 @@ also-in: image-generation/svg-creator/references/advanced-techniques.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Data visualization in SVG — bars, donuts, grids
 
 ## What it does
@@ -77,9 +76,9 @@ Key moves:
 
 ## Cross-references
 
-- `../../amw-infographics/references/TECH-svg-pie-chart.md` — full-pie
+- [TECH-svg-pie-chart](../../amw-infographics/references/TECH-svg-pie-chart.md) — full-pie
   alternative for infographics.
 - [TECH-multi-stop-gradients](TECH-multi-stop-gradients.md) — gradient patterns for chart fills.
 - [TECH-drop-shadow-filter](TECH-drop-shadow-filter.md) — the shadow filter used above.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

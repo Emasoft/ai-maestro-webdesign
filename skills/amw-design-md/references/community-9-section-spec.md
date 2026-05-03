@@ -18,14 +18,13 @@
 - [Comparison vs Variant 1](#comparison-vs-variant-1)
 - [Cross-references](#cross-references)
 
-
 # Community 9-section DESIGN.md spec — Variant 2 (VoltAgent / getdesign.md style)
 
-**Source:** `docs_dev/extracted/google-labs/design-md-creator-skill-main/design-md-creator-skill-main/.claude/skills/design-md-creator/DESIGN_MD_SPEC.md`. The author of that skill reverse-engineered the format from analysis of 58 brand DESIGN.md files in the public corpus (`docs_dev/extracted/google-labs/awesome-design-md-pre-paywall-main/`).
+**Source:** [DESIGN_MD_SPEC](docs_dev/extracted/google-labs/design-md-creator-skill-main/design-md-creator-skill-main/.claude/skills/design-md-creator/DESIGN_MD_SPEC.md). The author of that skill reverse-engineered the format from analysis of 58 brand DESIGN.md files in the public corpus (`docs_dev/extracted/google-labs/awesome-design-md-pre-paywall-main/`).
 
-This is the **Variant 2** format. It dominates real-world DESIGN.md files in the wild (the 58-brand pre-paywall corpus and the parallel 98-brand `design-swatches` corpus). When a user provides a Variant 2 file, the plugin accepts it and converts to Variant 1 (canonical) via `bin/amw-design-md-convert-v2-to-v1.py`.
+This is the **Variant 2** format. It dominates real-world DESIGN.md files in the wild (the 58-brand pre-paywall corpus and the parallel 98-brand `design-swatches` corpus). When a user provides a Variant 2 file, the plugin accepts it and converts to Variant 1 (canonical) via [amw-design-md-convert-v2-to-v1](bin/amw-design-md-convert-v2-to-v1.py).
 
-When the user explicitly asks for Variant 2 output (because they are matching an existing collection), the plugin can author Variant 2 directly using `references/community-9-section-template.md`.
+When the user explicitly asks for Variant 2 output (because they are matching an existing collection), the plugin can author Variant 2 directly using [community-9-section-template](references/community-9-section-template.md).
 
 ---
 
@@ -292,4 +291,4 @@ The plugin's default canonical output is Variant 1. Variant 2 is accepted as inp
 - [community-9-section-template](./community-9-section-template.md) — fillable Variant 2 skeleton
 - [review-rubric](./review-rubric.md) — Variant 2 quality scoring
 - [TECH-13-converting-variant2-to-1](./TECH-13-converting-variant2-to-1.md) — V2 → V1 conversion details
-- `../../../bin/amw-design-md-convert-v2-to-v1.py` — conversion bin script
+- [amw-design-md-convert-v2-to-v1](../../../bin/amw-design-md-convert-v2-to-v1.py) — conversion bin script

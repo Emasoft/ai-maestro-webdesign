@@ -19,7 +19,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Scene transitions (non-negotiable rules)
 
 ## What it does
@@ -99,7 +98,7 @@ Two-scene composition skeleton:
 </div>
 ```
 
-*Attributed to the hyperframes skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes/SKILL.md`.*
+*Attributed to the hyperframes skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes/SKILL.md).*
 
 ## Gotchas
 
@@ -112,4 +111,4 @@ Two-scene composition skeleton:
 
 - [TECH-hyperframes-composition-core](TECH-hyperframes-composition-core.md), [TECH-hyperframes-timeline-contract](TECH-hyperframes-timeline-contract.md)
 - [TECH-hyperframes-non-negotiables](TECH-hyperframes-non-negotiables.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

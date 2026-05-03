@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Diagram file organization — folder layout for `.mmd` libraries
 
 ## What it does
@@ -90,8 +89,8 @@ done
 
 ## Cross-references
 
-- `../../amw-mermaid-render/references/TECH-batch-rendering.md` — the
+- [TECH-batch-rendering](../../amw-mermaid-render/references/TECH-batch-rendering.md) — the
   batch script.
 - [TECH-flowchart-grammar](TECH-flowchart-grammar.md) — what goes inside each file.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

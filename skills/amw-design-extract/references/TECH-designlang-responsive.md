@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: `--responsive` — breakpoint capture
 
 ## What it does
@@ -51,7 +50,7 @@ Resulting Markdown includes:
 - max-width: 100% (mobile) → 720px (tablet) → 1200px (desktop)
 ```
 
-*Attributed to designlang — `designlang-design-extract/SKILL.md`.*
+*Attributed to designlang — [SKILL](designlang-design-extract/SKILL.md).*
 
 ## Gotchas
 
@@ -61,4 +60,4 @@ Resulting Markdown includes:
 ## Cross-references
 
 - [TECH-designlang-full-mode](TECH-designlang-full-mode.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

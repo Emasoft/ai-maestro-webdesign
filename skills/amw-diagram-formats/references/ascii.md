@@ -25,23 +25,22 @@
   - [S9 — Cross-cutting style rules](#s9-cross-cutting-style-rules)
 - [8. Migration note (2026-04-22)](#8-migration-note-2026-04-22)
 
-
 # ASCII — canonical format reference
 
 This file is the single authoritative spec for ASCII diagrams in the `ai-maestro-webdesign` plugin. Every skill that creates, modifies, validates, or converts ASCII pulls from this file. Format semantics, parsing rules, emission rules, validation rules, and the full technique catalog (95 techniques, migrated from `ascii-creator/` and `ascii-to-html/` into this canonical home) are all below.
 
 **Consumers (cross-references):**
-- `../../amw-ascii-creator/SKILL.md` — single-artifact ASCII authoring (structured + freeform modes)
-- `../../amw-ascii-validator/SKILL.md` — validation gate for every ASCII emitter
-- `../../amw-ascii-sketch/SKILL.md` — plan-phase 3-variant loop
-- `../../amw-ascii-to-html/SKILL.md` — ASCII → HTML pipeline (consumes technique catalog S7-S9)
-- `../../amw-ascii-to-svg/SKILL.md` — ASCII → SVG pipeline
-- `../../amw-box-diagram/SKILL.md` — Unicode rounded-corner box author
-- `../../text-visual-{workflows,arch,state,cheatsheets,retro}/SKILL.md` — specialized ASCII archetypes
-- `../../bin/amw-ascii-parse.py` — tokenizer (IR input)
-- `../../bin/amw-ascii-render.py` — renderer (4 JSON modes)
-- `../../bin/amw-validate-ascii.py` — validator (Perl, mandatory gate)
-- `../../bin/amw-validate-ascii.py` — validator (Python mirror)
+- [SKILL](../../amw-ascii-creator/SKILL.md) — single-artifact ASCII authoring (structured + freeform modes)
+- [SKILL](../../amw-ascii-validator/SKILL.md) — validation gate for every ASCII emitter
+- [SKILL](../../amw-ascii-sketch/SKILL.md) — plan-phase 3-variant loop
+- [SKILL](../../amw-ascii-to-html/SKILL.md) — ASCII → HTML pipeline (consumes technique catalog S7-S9)
+- [SKILL](../../amw-ascii-to-svg/SKILL.md) — ASCII → SVG pipeline
+- [SKILL](../../amw-box-diagram/SKILL.md) — Unicode rounded-corner box author
+- [SKILL](../../text-visual-{workflows,arch,state,cheatsheets,retro}/SKILL.md) — specialized ASCII archetypes
+- [amw-ascii-parse](../../bin/amw-ascii-parse.py) — tokenizer (IR input)
+- [amw-ascii-render](../../bin/amw-ascii-render.py) — renderer (4 JSON modes)
+- [amw-validate-ascii](../../bin/amw-validate-ascii.py) — validator (Perl, mandatory gate)
+- [amw-validate-ascii](../../bin/amw-validate-ascii.py) — validator (Python mirror)
 - [ir-schema](./ir-schema.md) — when ASCII is a source of the diagram IR
 - [conversion-matrix](./conversion-matrix.md) — ASCII → {HTML, SVG, Mermaid, PNG} cells
 - [modify-flow](./modify-flow.md) — edit flow applied to existing `.txt` / `.md` artifacts
@@ -102,7 +101,7 @@ Inline bracketed tokens carry semantic meaning (picked up by parsers and the HTM
 
 ## 2. Dimensional constraints
 
-- **Max width**: `78` columns (PR-friendly), also accepts `66` / `72` / `79` profile widths (TECH-93). Renderer's `MAX_WIDTH` constant = 78 (see `../../bin/amw-ascii-render.py`).
+- **Max width**: `78` columns (PR-friendly), also accepts `66` / `72` / `79` profile widths (TECH-93). Renderer's `MAX_WIDTH` constant = 78 (see [amw-ascii-render](../../bin/amw-ascii-render.py)).
 - **Min horizontal spacing**: 5 chars between adjacent nodes (TECH-76).
 - **Min vertical spacing**: 2 blank lines between stacked nodes (TECH-76).
 - **Max label length**: 20 characters; truncate with `...` (TECH-77).
@@ -111,7 +110,7 @@ Inline bracketed tokens carry semantic meaning (picked up by parsers and the HTM
 
 ## 3. Parse rules
 
-Parser: `../../bin/amw-ascii-parse.py`. Exposes these functions that produce IR ([ir-schema](./ir-schema.md)) for downstream emitters:
+Parser: [amw-ascii-parse](../../bin/amw-ascii-parse.py). Exposes these functions that produce IR ([ir-schema](./ir-schema.md)) for downstream emitters:
 
 | Function | Returns | Drives |
 |---|---|---|
@@ -122,13 +121,13 @@ Parser: `../../bin/amw-ascii-parse.py`. Exposes these functions that produce IR 
 | `find_wireframe_components(grid)` | Form / button / radio / check tokens | HTML emission (TECH-95) |
 | `to_grid(text, MAX_GRID_DIM)` | 2D char array | Entry point (TECH-96) |
 
-Pipeline emits intermediate JSON to `/tmp/amw-ascii-<slug>-layout.json` (TECH-97) — downstream emitters read the JSON, never the raw ASCII.
+Pipeline emits intermediate JSON to [amw-ascii-<slug>-layout](/tmp/amw-ascii-<slug>-layout.json) (TECH-97) — downstream emitters read the JSON, never the raw ASCII.
 
 ---
 
 ## 4. Emission rules
 
-Renderer: `../../bin/amw-ascii-render.py`. Reads JSON from stdin, writes ASCII to stdout. **Alignment is guaranteed by construction** — the renderer builds a character grid and places glyphs by coordinate.
+Renderer: [amw-ascii-render](../../bin/amw-ascii-render.py). Reads JSON from stdin, writes ASCII to stdout. **Alignment is guaranteed by construction** — the renderer builds a character grid and places glyphs by coordinate.
 
 ### 4.1 Four JSON modes
 
@@ -154,7 +153,7 @@ All modes output ≤78 columns. All modes go through the same Grid primitive (TE
 
 ## 5. Validation rules
 
-Validator: `../../bin/amw-validate-ascii.py` (canonical) + `../../bin/amw-validate-ascii.py` (Python mirror). Output contract per [validation-dispatcher](./validation-dispatcher.md).
+Validator: [amw-validate-ascii](../../bin/amw-validate-ascii.py) (canonical) + [amw-validate-ascii](../../bin/amw-validate-ascii.py) (Python mirror). Output contract per [validation-dispatcher](./validation-dispatcher.md).
 
 ### 5.1 Checks
 
@@ -167,7 +166,7 @@ Validator: `../../bin/amw-validate-ascii.py` (canonical) + `../../bin/amw-valida
 
 ### 5.2 Validation is MANDATORY before delivery
 
-Every skill that emits ASCII MUST pipe through `../../bin/amw-validate-ascii.py` and refuse to ship on FAIL. `mermaid-render` pipes ASCII output through the validator as warn-only (variable-width Mermaid labels are a known issue). All other emitters fail-fast.
+Every skill that emits ASCII MUST pipe through [amw-validate-ascii](../../bin/amw-validate-ascii.py) and refuse to ship on FAIL. `mermaid-render` pipes ASCII output through the validator as warn-only (variable-width Mermaid labels are a known issue). All other emitters fail-fast.
 
 ---
 
@@ -179,10 +178,10 @@ Every skill that emits ASCII MUST pipe through `../../bin/amw-validate-ascii.py`
 | S2 | `ascii-diagrams-skill` (CHI'24 refs, 7 files) | TECH-16 .. TECH-36 | Classic `+-|` idioms, decisions, sequences, trees |
 | S3 | `cc-plugin-text-visualizations` (5 skills) | TECH-37 .. TECH-53 | Swimlanes, heatmaps, timelines, cheatsheets |
 | S4 | `perfect-ascii` renderer | TECH-54 .. TECH-62 | Render invariants, lane labels, bus fan-out |
-| S5 | `diagram-skill/ASCII-STYLES.md` | TECH-63 .. TECH-72 | DB shapes, sync/async edges, grouping containers |
+| S5 | [ASCII-STYLES](diagram-skill/ASCII-STYLES.md) | TECH-63 .. TECH-72 | DB shapes, sync/async edges, grouping containers |
 | S6 | `baybee-diagram` (SVG ASCII equivalents) | TECH-73 .. TECH-77 | Actors, decisions, spacing, label truncation |
 | S7 | `diagram-design-editorial` | TECH-78 .. TECH-87 | 4px grid, one-accent, density, editorial masthead |
-| S8 | `bin/amw-validate-ascii.py` (in-repo) | TECH-88 .. TECH-90 | Structural pairing rules enforced by validator |
+| S8 | [amw-validate-ascii](bin/amw-validate-ascii.py) (in-repo) | TECH-88 .. TECH-90 | Structural pairing rules enforced by validator |
 | S9 | Cross-cutting style rules | TECH-91 .. TECH-95 | Mix bans, widths, blank gaps |
 
 Total: **95 techniques**, 9 sources.
@@ -233,7 +232,7 @@ TECH-32 stack-top-bottom: `TOP --> +-----+` / items stacked / `+-----+     BOTTO
 TECH-33 byte-offset-header: `Offset  0         4         8` ruler above a struct box with same-width fields | source: data-structures.md:7-11 | applies-to: data tables with fixed cell widths, field-layout diagrams
 TECH-34 comparison-triptych: three `0) Before` / `1) After` / `2) Combined` labels heading vertical subtrees side-by-side | source: graphs-annotations.md:54-69 | applies-to: before/after, A/B/C variants inside one artifact
 TECH-35 ui-mockup-sidebar-grid: `+---+---+---------+` with `Sidebar | Main | ...` cells, `Card 1  Card 2` sub-boxes inside the main area | source: graphs-annotations.md:77-90 | applies-to: dashboard / app-shell wireframe outer structure
-TECH-36 tree-branch-pipes: `+-- src/` / `|   +-- utils/` / `|   |   +-- helpers.py` for indented hierarchy | source: trees.md:6-23 | applies-to: file trees, component hierarchy sidebars, nav trees
+TECH-36 tree-branch-pipes: `+-- src/` / `|   +-- utils/` / [|   |   +-- helpers](|   |   +-- helpers.py) for indented hierarchy | source: trees.md:6-23 | applies-to: file trees, component hierarchy sidebars, nav trees
 
 ### S3 — cc-plugin-text-visualizations (5 skills)
 
@@ -320,7 +319,7 @@ TECH-95 dot-separator-pair: `  ·  ` (space-dot-space, 3 chars) as semantic paus
 ## 8. Migration note (2026-04-22)
 
 This file is the **canonical home** for the ASCII technique catalog. It supersedes (in migration order):
-- `skills/amw-ascii-creator/references/techniques.md` (95 techniques, moved here in full)
-- `skills/amw-ascii-to-html/references/techniques.md` (100 techniques → S7/S9 of [html](./html.md); ASCII-parse hooks S9 mirrored here in §3)
+- [techniques](skills/amw-ascii-creator/references/techniques.md) (95 techniques, moved here in full)
+- [techniques](skills/amw-ascii-to-html/references/techniques.md) (100 techniques → S7/S9 of [html](./html.md); ASCII-parse hooks S9 mirrored here in §3)
 
 Both original files are preserved at `docs_dev/backups/<timestamp>-phase0-refs/` and now carry a 3-line pointer referencing this file. Future edits to technique catalogs go here, not in per-skill references.

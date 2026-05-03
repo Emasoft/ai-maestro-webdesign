@@ -13,7 +13,6 @@ also-in: diagrams-skills/Pretty-mermaid-skills-main/references/THEMES.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Mono Mode — 2-color theme foundation
 
 ## What it does
@@ -70,5 +69,5 @@ const svg = await renderMermaid(diagram, {
 - [TECH-enriched-mode](TECH-enriched-mode.md) — override specific derived tokens.
 - [TECH-built-in-themes](TECH-built-in-themes.md) — the 15 pre-baked background/foreground color pairs.
 - [TECH-shiki-theme-import](TECH-shiki-theme-import.md) — map a VS Code theme to a Mono Mode pair.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

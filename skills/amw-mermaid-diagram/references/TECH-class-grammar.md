@@ -17,7 +17,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Class diagram grammar
 
 ## What it does
@@ -123,5 +122,5 @@ classDiagram
 
 - [TECH-er-grammar](TECH-er-grammar.md) — for database schemas (structurally similar).
 - [TECH-flowchart-grammar](TECH-flowchart-grammar.md) — for non-class graph structures.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

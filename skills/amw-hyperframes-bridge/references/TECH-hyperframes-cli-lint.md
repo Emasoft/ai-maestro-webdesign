@@ -14,16 +14,15 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: `hyperframes lint` — static validation
 
 ## What it does
 
-Lints `index.html` and every file in `compositions/` against the hyperframes schema. Catches: missing `data-composition-id`, overlapping tracks, unregistered timelines, banned attributes (`data-layer`, `data-end`), invalid `data-composition-src` paths, and other structural errors.
+Lints [index](index.html) and every file in `compositions/` against the hyperframes schema. Catches: missing `data-composition-id`, overlapping tracks, unregistered timelines, banned attributes (`data-layer`, `data-end`), invalid `data-composition-src` paths, and other structural errors.
 
 ## When to use
 
-After every edit. First gate in the bridge's pre-render sequence (`lint → validate → inspect → render`). The linter is the cheapest, fastest gate — running it every few edits catches errors while they're still small. Upstream skills also reference `preview` as a developer-loop step; the bridge intentionally drops `preview` for unattended Phase B pipelines (see `../SKILL.md` gate-sequence note).
+After every edit. First gate in the bridge's pre-render sequence (`lint → validate → inspect → render`). The linter is the cheapest, fastest gate — running it every few edits catches errors while they're still small. Upstream skills also reference `preview` as a developer-loop step; the bridge intentionally drops `preview` for unattended Phase B pipelines (see [SKILL](../SKILL.md) gate-sequence note).
 
 ## How it works
 
@@ -66,7 +65,7 @@ $ npx hyperframes lint
   # Fails the job on any error
 ```
 
-*Attributed to the hyperframes-cli skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes-cli/SKILL.md`.*
+*Attributed to the hyperframes-cli skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes-cli/SKILL.md).*
 
 ## Gotchas
 
@@ -78,4 +77,4 @@ $ npx hyperframes lint
 
 - [TECH-hyperframes-cli-preview](TECH-hyperframes-cli-preview.md), [TECH-hyperframes-cli-render](TECH-hyperframes-cli-render.md), [TECH-hyperframes-cli-validate](TECH-hyperframes-cli-validate.md)
 - [TECH-hyperframes-non-negotiables](TECH-hyperframes-non-negotiables.md) — rules the linter enforces
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

@@ -29,7 +29,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # 13 named palette recipes
 
 ## What it does
@@ -154,5 +153,5 @@ Use: DeFi reports, investment summaries, fintech.
 - [TECH-glow-system](TECH-glow-system.md) — the glow layer on top of these palettes.
 - [TECH-per-type-signature-palettes](TECH-per-type-signature-palettes.md) — when the content type
   dictates the palette.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

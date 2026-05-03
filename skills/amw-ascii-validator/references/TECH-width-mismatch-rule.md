@@ -7,6 +7,16 @@ also-in: ascii-diagram-validator-main/README.md, box-diagram-master/skills/amw-b
 
 # TECH-width-mismatch-rule — every frame line shares one display width
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 The validator asserts that every line in a framed ASCII diagram has the same
@@ -55,5 +65,5 @@ Issues Found:
 - [TECH-fix-hint-actionable-format](./TECH-fix-hint-actionable-format.md)
 - [TECH-group-aware-width-detection](./TECH-group-aware-width-detection.md)
 - [TECH-wide-character-detection](./TECH-wide-character-detection.md)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

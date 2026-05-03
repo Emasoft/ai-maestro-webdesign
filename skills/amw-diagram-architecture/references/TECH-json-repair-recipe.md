@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-json-repair-recipe
 
 ## What it does
@@ -134,5 +133,5 @@ The sequence handled:
   is needed
 - [TECH-stage1-graph-validation](TECH-stage1-graph-validation.md) — downstream; consumes parsed object
 - [TECH-graph-json-schema](TECH-graph-json-schema.md) — the target schema
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

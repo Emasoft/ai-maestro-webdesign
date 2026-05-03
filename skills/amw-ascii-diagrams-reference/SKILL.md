@@ -6,7 +6,36 @@ version: 0.1.0
 
 # ASCII Diagrams Reference
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Core principles (inherit from the source paper)](#core-principles-inherit-from-the-source-paper)
+  - [1. Alignment is everything](#1-alignment-is-everything)
+  - [2. Prefer plain ASCII that renders everywhere](#2-prefer-plain-ascii-that-renders-everywhere)
+  - [3. Keep it minimal](#3-keep-it-minimal)
+  - [4. Connect to the code](#4-connect-to-the-code)
+  - [5. Show what text cannot](#5-show-what-text-cannot)
+- [Character cheat-sheet](#character-cheat-sheet)
+  - [Extended connection-type vocabulary](#extended-connection-type-vocabulary)
+- [Reference library](#reference-library)
+- [Writing diagrams inside code comments](#writing-diagrams-inside-code-comments)
+- [Non-negotiables](#non-negotiables)
+- [Common mistakes to avoid](#common-mistakes-to-avoid)
+- [Instructions](#instructions)
+- [Technique selection](#technique-selection)
+- [References](#references)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+- [Prerequisites](#prerequisites)
+- [Examples](#examples)
+- [Resources](#resources)
+- [Error Handling](#error-handling)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 > Executor. Narrow technical triggers only — the orchestrator routes here when the user wants a text-based diagram for code comments / READMEs / ADRs / design docs, rendered with the classic `+--+ | -` ASCII character set.
 
 ## Overview
@@ -16,7 +45,6 @@ Reference library of battle-tested ASCII diagram forms for code comments, README
 ## Activation
 
 No dedicated slash command — this skill has no matching `/amw-*` shortcut. Invoked by the `design-principles` orchestrator during **Phase B** when the user has approved an ASCII-first plan and the deliverable is a technical diagram (code comments, ADRs, READMEs). May also be invoked directly by users who already know they want a classic `+--+` ASCII reference without going through the plan phase.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -130,7 +158,7 @@ When the diagram lives inside a `//` / `#` / `*` comment block:
 
 ## Non-negotiables
 
-Every ASCII diagram this skill emits **MUST** pass `../../bin/amw-validate-ascii.py` before presentation to the user. See `../amw-ascii-validator/SKILL.md` for the validator contract.
+Every ASCII diagram this skill emits **MUST** pass [amw-validate-ascii](../../bin/amw-validate-ascii.py) before presentation to the user. See [SKILL](../amw-ascii-validator/SKILL.md) for the validator contract.
 
 ```bash
 python3 bin/amw-validate-ascii.py /tmp/ascii-diagram-<slug>.txt
@@ -158,7 +186,7 @@ Beyond the mechanical validator:
 2. Select the closest reference file from `references/` using the category table; do not re-invent patterns.
 3. Copy the matching pattern and substitute real identifiers from the user's code or brief.
 4. Decide context: classic `+--+` ASCII for source-file comments or maximum portability, Unicode box-drawing (`┌─┐`) for GitHub-rendered READMEs.
-5. Validate with `bin/amw-validate-ascii.py`; if running inside a comment block, re-validate after adding the language comment prefix.
+5. Validate with [amw-validate-ascii](bin/amw-validate-ascii.py); if running inside a comment block, re-validate after adding the language comment prefix.
 6. Emit the validated diagram; never present a FAIL output.
 
 ## Technique selection
@@ -349,18 +377,18 @@ Every technique in this skill is documented as a single reference file under `./
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-ascii-diagrams-reference/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-ascii-diagrams-reference/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. validated ASCII `.txt` diagrams matching one of the CHI'24 archetypes). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. validated ASCII `.txt` diagrams matching one of the CHI'24 archetypes). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -370,7 +398,7 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context
@@ -398,13 +426,13 @@ See the worked examples in the per-mode sub-sections above and in references/.
 
 ## Resources
 
-- `../amw-ascii-validator/SKILL.md` — MANDATORY validation gate; all emitted ASCII passes `validate-ascii.py`
-- `../../bin/amw-validate-ascii.py` — the validator itself (Python, exits non-zero on failure, emits `FIX:` hints)
-- `../amw-box-diagram/SKILL.md` — Unicode rounded-corner counterpart for terminal / GitHub-README contexts
-- `../amw-ascii-sketch/SKILL.md` — framed rectangular wireframe layouts (different output medium)
-- `../amw-ascii-to-svg/SKILL.md` — downstream: convert an approved ASCII diagram to SVG
-- `../amw-diagram-svg/SKILL.md` — skip ASCII entirely, go direct to SVG
-- `../amw-design-principles/ai-slop-avoid.md` — misaligned ASCII is a form of AI-slop
+- [SKILL](../amw-ascii-validator/SKILL.md) — MANDATORY validation gate; all emitted ASCII passes [validate-ascii](validate-ascii.py)
+- [amw-validate-ascii](../../bin/amw-validate-ascii.py) — the validator itself (Python, exits non-zero on failure, emits `FIX:` hints)
+- [SKILL](../amw-box-diagram/SKILL.md) — Unicode rounded-corner counterpart for terminal / GitHub-README contexts
+- [SKILL](../amw-ascii-sketch/SKILL.md) — framed rectangular wireframe layouts (different output medium)
+- [SKILL](../amw-ascii-to-svg/SKILL.md) — downstream: convert an approved ASCII diagram to SVG
+- [SKILL](../amw-diagram-svg/SKILL.md) — skip ASCII entirely, go direct to SVG
+- [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) — misaligned ASCII is a form of AI-slop
 - [[flowcharts](references/flowcharts.md)](references/flowcharts.md) — control-flow / decision trees / pipelines
 - [[state-machines](references/state-machines.md)](references/state-machines.md) — protocol states, lifecycles
 - [[trees](references/trees.md)](references/trees.md) — hierarchies, file trees, class trees

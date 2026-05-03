@@ -13,14 +13,13 @@ also-in: diagram-skill-main/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-version-history-yaml — v1 / v2 / ... + history.yaml + rollback
 
 ## What it does
 
 Persists every saved revision of a diagram to a per-diagram folder
-(`claude-diagrams/<name>/v1.yaml`, `v2.yaml`, ...) plus a
-`history.yaml` log that tracks which version is current and when each
+([v1](claude-diagrams/<name>/v1.yaml), [v2](v2.yaml), ...) plus a
+[history](history.yaml) log that tracks which version is current and when each
 was saved. Lets the caller `/diagram rollback 3` or `/diagram diff 2 4`
 without losing prior work.
 
@@ -45,7 +44,7 @@ claude-diagrams/
     └── history.yaml      Log of { version, timestamp, message }
 ```
 
-`history.yaml`:
+[history](history.yaml):
 
 ```yaml
 versions:
@@ -82,16 +81,16 @@ Claude: Versiones de auth-flow:
 
 ## Gotchas
 
-- `current.yaml` is a copy, not a symlink — easier to diff but requires
+- [current](current.yaml) is a copy, not a symlink — easier to diff but requires
   an explicit write after every save.
 - Versions are numbered sequentially; deleted/rolled-back versions leave
   gaps (`v1, v3, v5` is valid).
-- `history.yaml.current` is the authoritative pointer; `current.yaml`
-  the artifact. If they disagree, `history.yaml` wins.
+- `history.yaml.current` is the authoritative pointer; [current](current.yaml)
+  the artifact. If they disagree, [history](history.yaml) wins.
 
 ## Cross-references
 
 - [TECH-yaml-canonical-schema](./TECH-yaml-canonical-schema.md)
 - [TECH-export-mermaid-plantuml-d2](./TECH-export-mermaid-plantuml-d2.md)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

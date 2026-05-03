@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-svg-output-robustness
 
 ## What it does
@@ -112,9 +111,9 @@ Here's your diagram:
 
 ## Cross-references
 
-- `../SKILL.md` — Robustness Rules section
+- [SKILL](../SKILL.md) — Robustness Rules section
 - [TECH-canvas-1000x1000](TECH-canvas-1000x1000.md) — the canvas constraint (complements these
   rules)
 - [TECH-svg-group-structure](TECH-svg-group-structure.md) — the structural convention
-- `../../../bin/amw-svg-render.py` — render-verify-fix loop; treat its output
+- [amw-svg-render](../../../bin/amw-svg-render.py) — render-verify-fix loop; treat its output
   as ground truth for "valid SVG that renders"

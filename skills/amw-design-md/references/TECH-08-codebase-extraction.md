@@ -22,14 +22,13 @@ status: stable
 - [When this is the wrong tool](#when-this-is-the-wrong-tool)
 - [Cross-references](#cross-references)
 
-
 # TECH: Codebase scan → DESIGN.md extraction
 
 ## What it does
 
 Scans a project directory and extracts design tokens from existing source files (Tailwind configs, CSS variables, theme files, package.json, frequency of utility classes, font packages) to draft a Variant 1 DESIGN.md.
 
-The bin script is `bin/amw-design-md-from-codebase.py`. Pure-Python (stdlib only — no external deps). The agent owner is `amw-design-md-extractor-agent`.
+The bin script is [amw-design-md-from-codebase](bin/amw-design-md-from-codebase.py). Pure-Python (stdlib only — no external deps). The agent owner is `amw-design-md-extractor-agent`.
 
 ## When to use
 
@@ -43,12 +42,12 @@ The script walks the project directory tree (skipping `node_modules`, `.git`, `d
 
 | File pattern | What it extracts |
 |---|---|
-| `package.json` | Framework (next, vite, expo), UI libraries (shadcn, radix, mui, chakra, mantine), font packages (@fontsource, next/font), tailwind version |
+| [package](package.json) | Framework (next, vite, expo), UI libraries (shadcn, radix, mui, chakra, mantine), font packages (@fontsource, next/font), tailwind version |
 | `tailwind.config.{js,ts,mjs,cjs}` | Heuristic regex extraction of `colors:`, `borderRadius:`, `spacing:`, `fontFamily:` from the theme block (cannot eval JS safely) |
-| `globals.css`, `*.css`, `*.scss` | `:root { --X: Y }` blocks → CSS custom properties |
-| `app.css`, `theme.css`, `tokens.css` | Same as above, prioritized for token files |
+| [globals](globals.css), [*](*.css), `*.scss` | `:root { --X: Y }` blocks → CSS custom properties |
+| [app](app.css), [theme](theme.css), [tokens](tokens.css) | Same as above, prioritized for token files |
 | `*.tsx`, `*.jsx`, `*.vue`, `*.svelte`, `*.astro` | Tailwind class frequency: `text-xl`, `p-4`, `m-2`, `rounded-md`, `font-sans`, etc. |
-| `tokens.json`, `design-tokens.json` | If present, treated as already-canonical |
+| [tokens](tokens.json), [design-tokens](design-tokens.json) | If present, treated as already-canonical |
 
 The script is intentionally regex-based. It cannot eval JavaScript safely (no jiti dependency in pure Python), so for complex Tailwind configs with computed values, it falls back to flagging "complex config detected; review manually" in the output.
 
@@ -60,7 +59,7 @@ python3 bin/amw-design-md-from-codebase.py <project-root> [--max-files N] [--out
 
 - `<project-root>`: project directory to scan. Required.
 - `--max-files N`: cap on number of files inspected (default 1500).
-- `--out PATH`: output DESIGN.md path. Default: `<project-root>/DESIGN.md`.
+- `--out PATH`: output DESIGN.md path. Default: [DESIGN](<project-root>/DESIGN.md).
 - `--name NAME`: design system name. Default: from `package.json:name` or directory name.
 
 ## Extraction heuristics
@@ -71,7 +70,7 @@ Three sources, in priority:
 
 1. **CSS custom properties** in `:root` blocks. Direct mapping `--primary: #hex` → `colors.primary: "#hex"`. HSL triplets like `--primary: 220 8% 11%` are converted to hex.
 2. **Tailwind config `colors:` block**. Regex pattern matches the colors object, then for each key extracts hex/rgb/hsl literals.
-3. **Hex-frequency in source files** (only if 1 and 2 are absent). Top 10 most-used hex values across `*.tsx` / `*.css` files are emitted as `colors.discovered-N` placeholders for the user to rename.
+3. **Hex-frequency in source files** (only if 1 and 2 are absent). Top 10 most-used hex values across `*.tsx` / [*](*.css) files are emitted as `colors.discovered-N` placeholders for the user to rename.
 
 Token-name normalization:
 - `--primary-DEFAULT` → `primary`
@@ -115,7 +114,7 @@ A draft Variant 1 DESIGN.md at the specified path:
   - `## Components` — extracted button/input/card placeholders.
   - `## Do's and Don'ts` — generic placeholder rules; user customizes.
 
-Plus an `extraction-notes.md` adjacent file with:
+Plus an [extraction-notes](extraction-notes.md) adjacent file with:
 - Source files inspected
 - Tokens that needed manual disambiguation
 - Tokens with low confidence
@@ -125,15 +124,15 @@ Plus an `extraction-notes.md` adjacent file with:
 
 | Failure | Cause | Recovery |
 |---|---|---|
-| No `package.json` found | Project is not Node-based | Try heuristic on CSS files only; emit minimal DESIGN.md with `warnings` |
-| Complex Tailwind config not regex-parseable | Computed values, function calls in `colors` | Emit partial extraction; flag in `extraction-notes.md` for manual review |
+| No [package](package.json) found | Project is not Node-based | Try heuristic on CSS files only; emit minimal DESIGN.md with `warnings` |
+| Complex Tailwind config not regex-parseable | Computed values, function calls in `colors` | Emit partial extraction; flag in [extraction-notes](extraction-notes.md) for manual review |
 | No CSS variables, no Tailwind, custom CSS only | Project rolled its own | Fall back to hex-frequency in source files; mark all tokens as `discovered-*` |
 | Project uses styled-components / emotion / vanilla-extract | CSS-in-JS, regex doesn't capture | Currently out of scope; emit warning, suggest manual authoring |
 
 ## When this is the wrong tool
 
 - The user has a Tailwind config and globals.css and wants pure mechanical conversion → use `bin/amw-design-md-from-tailwind.mjs` instead (jiti-based; can eval the config). See [TECH-10-tailwind-conversion](TECH-10-tailwind-conversion.md).
-- The user wants extraction from a deployed URL → use `bin/amw-design-md-from-url.sh`. See [TECH-07-url-extraction](TECH-07-url-extraction.md).
+- The user wants extraction from a deployed URL → use [amw-design-md-from-url](bin/amw-design-md-from-url.sh). See [TECH-07-url-extraction](TECH-07-url-extraction.md).
 - The user has a finished DESIGN.md and wants to audit drift → use `amw-design-md-auditor-agent` Pass 2 (which calls this script under the hood).
 
 ## Cross-references
@@ -141,4 +140,4 @@ Plus an `extraction-notes.md` adjacent file with:
 - [TECH-07-url-extraction](./TECH-07-url-extraction.md) — URL extraction
 - [TECH-10-tailwind-conversion](./TECH-10-tailwind-conversion.md) — Tailwind-specific extraction (more accurate for TW projects)
 - [audit-passes](./audit-passes.md) — Pass 2 (drift) uses this internally
-- `../../../bin/amw-design-md-from-codebase.py` — the bin script
+- [amw-design-md-from-codebase](../../../bin/amw-design-md-from-codebase.py) — the bin script

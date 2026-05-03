@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Core Web Vitals — page-experience signals
 
 ## What it does
@@ -65,7 +64,7 @@ Interpretation:
 - INP 180ms → pass.
 - CLS 0.18 → fail. Ads or embedded elements loading after initial paint; reserve space with explicit `width` / `height`.
 
-*Attributed to the seo-fundamentals skill — `SKILLS-TO-INTEGRATE/web-design/seo-fundamentals/SKILL.md`.*
+*Attributed to the seo-fundamentals skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/seo-fundamentals/SKILL.md).*
 
 ## Gotchas
 
@@ -77,5 +76,5 @@ Interpretation:
 ## Cross-references
 
 - [TECH-seo-eeat](TECH-seo-eeat.md), [TECH-seo-technical](TECH-seo-technical.md), [TECH-seo-content-quality](TECH-seo-content-quality.md)
-- `../SKILL.md`
-- `../../amw-dev-browser/SKILL.md` — live capture for CWV diagnostics
+- [SKILL](../SKILL.md)
+- [SKILL](../../amw-dev-browser/SKILL.md) — live capture for CWV diagnostics

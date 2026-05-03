@@ -14,7 +14,6 @@
   - [SVG Height Calculation](#svg-height-calculation)
 - [Format 4: `png`](#format-4-png)
 
-
 # Architecture Canvas — Output Format Transforms
 
 All four formats start from the same graph JSON produced by the LLM call.

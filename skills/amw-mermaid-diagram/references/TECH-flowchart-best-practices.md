@@ -14,7 +14,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Flowchart authoring best practices
 
 ## What it does
@@ -91,5 +90,5 @@ flowchart TD
 - [TECH-flowchart-grammar](TECH-flowchart-grammar.md) — the syntax catalog.
 - [TECH-subgraph-grouping](TECH-subgraph-grouping.md) — when to reach for grouped clusters.
 - [TECH-edge-best-practices](TECH-edge-best-practices.md) — arrow conventions.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

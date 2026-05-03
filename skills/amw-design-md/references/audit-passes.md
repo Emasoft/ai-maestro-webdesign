@@ -10,14 +10,13 @@
 - [Pre-flight checks](#pre-flight-checks)
 - [Cross-references](#cross-references)
 
-
 # 5-pass DESIGN.md audit
 
-**Adapted from:** `docs_dev/extracted/google-labs/MDDesign-main/MDDesign-main/commands/critique.md` (Apache-2.0). The MDDesign skill defines a 5-pass audit; this file ports the audit dimensions to the plugin's `amw-design-md-auditor-agent` and the `bin/amw-design-md-validate.py` offline validator.
+**Adapted from:** [critique](docs_dev/extracted/google-labs/MDDesign-main/MDDesign-main/commands/critique.md) (Apache-2.0). The MDDesign skill defines a 5-pass audit; this file ports the audit dimensions to the plugin's `amw-design-md-auditor-agent` and the [amw-design-md-validate](bin/amw-design-md-validate.py) offline validator.
 
 The 5-pass audit is broader than [review-rubric](review-rubric.md). The rubric is a structured pass/fail checklist for a single file; the audit examines a DESIGN.md against the **actual code** of the project that uses it, looking for drift, orphan tokens, contrast failures, and consistency gaps.
 
-The auditor produces `<DESIGN.md>.critique.md` adjacent to the input, listing findings with stable IDs (`F1`, `F2`, ...) and proposed fixes. The auditor never edits DESIGN.md itself.
+The auditor produces [<DESIGN.md>.critique](<DESIGN.md>.critique.md) adjacent to the input, listing findings with stable IDs (`F1`, `F2`, ...) and proposed fixes. The auditor never edits DESIGN.md itself.
 
 ---
 
@@ -25,7 +24,7 @@ The auditor produces `<DESIGN.md>.critique.md` adjacent to the input, listing fi
 
 **Goal:** Verify the file is structurally valid against the relevant spec.
 
-**Checks (delegate to `bin/amw-design-md-lint.sh` for Variant 1):**
+**Checks (delegate to [amw-design-md-lint](bin/amw-design-md-lint.sh) for Variant 1):**
 
 - Frontmatter starts at line 1 with `---` and ends with `---` (V1 only).
 - YAML between delimiters is well-formed.
@@ -37,7 +36,7 @@ The auditor produces `<DESIGN.md>.critique.md` adjacent to the input, listing fi
 - `fontWeight` values are integers 100-900 (V1).
 
 **Tools:**
-- Variant 1: `bin/amw-design-md-lint.sh DESIGN.md`
+- Variant 1: [amw-design-md-lint.sh DESIGN](bin/amw-design-md-lint.sh DESIGN.md)
 - Variant 2: rule-based parser in `bin/amw-design-md-validate.py --variant 2`
 
 **Findings format:**
@@ -60,11 +59,11 @@ F<n>: [Pass 1 / structural / P<0|1|2>]
 - **Orphan tokens:** Tokens declared in DESIGN.md frontmatter but never used in the project's source code (e.g., `colors.tertiary` declared but no `bg-tertiary`, `text-tertiary`, or `var(--tertiary)` reference anywhere).
 - **Leak tokens:** Hex values, named CSS colors, or font families that appear in code but were not declared in DESIGN.md (e.g., `<div style="background: #ff0000">` when `#ff0000` is not in the palette).
 - **Near-duplicate tokens:** Color pairs with ΔE < 5 (perceptually similar enough to be unintended duplicates) or radii within ±1px of each other.
-- **Stale companion files:** `tokens.css` / `tokens.json` whose values don't match DESIGN.md's frontmatter.
+- **Stale companion files:** [tokens](tokens.css) / [tokens](tokens.json) whose values don't match DESIGN.md's frontmatter.
 
 **Tools:**
 - `bin/amw-design-md-from-codebase.py <project-root>` — produces a draft DESIGN.md from current code; the auditor diffs the draft against the existing DESIGN.md to find drift.
-- Filesystem scan for `*.css`, `*.tsx`, `*.jsx`, `*.vue`, `*.svelte`, `*.html` files containing hex/rgb literals.
+- Filesystem scan for [*](*.css), `*.tsx`, `*.jsx`, `*.vue`, `*.svelte`, [*](*.html) files containing hex/rgb literals.
 
 **Findings format:**
 ```
@@ -92,7 +91,7 @@ F<n>: [Pass 2 / drift / P1]
 - **Error-state contrast:** Danger color vs surface ≥ 4.5:1 for the typical use case (error message text).
 
 **Tools:**
-- `bin/amw-design-md-contrast.py DESIGN.md` — outputs every color-pair contrast ratio.
+- [amw-design-md-contrast.py DESIGN](bin/amw-design-md-contrast.py DESIGN.md) — outputs every color-pair contrast ratio.
 
 **Findings format:**
 ```
@@ -152,7 +151,7 @@ F<n>: [Pass 5 / consistency / P2]
 
 ## Output file format
 
-The auditor writes `<DESIGN.md>.critique.md` adjacent to the input file. Structure:
+The auditor writes [<DESIGN.md>.critique](<DESIGN.md>.critique.md) adjacent to the input file. Structure:
 
 ```markdown
 # DESIGN.md Audit — <YYYY-MM-DD HH:MM:SS ±HHMM>
@@ -199,7 +198,7 @@ The auditor writes `<DESIGN.md>.critique.md` adjacent to the input file. Structu
 <numbered actionable list>
 ```
 
-The auditor also appends a one-line summary to `progress.md` (if present at project root).
+The auditor also appends a one-line summary to [progress](progress.md) (if present at project root).
 
 ---
 
@@ -209,13 +208,13 @@ The auditor also appends a one-line summary to `progress.md` (if present at proj
 - **Never edits source code.** Read-only on the project tree.
 - **Never recommends new tokens that aren't clearly required by the codebase.**
 - **Never marks PASS with any P0 finding outstanding.**
-- **Never invents WCAG numbers** — every contrast ratio comes from `bin/amw-design-md-contrast.py`.
+- **Never invents WCAG numbers** — every contrast ratio comes from [amw-design-md-contrast](bin/amw-design-md-contrast.py).
 
 ## Pre-flight checks
 
 Before starting Pass 1:
 
-1. Verify `DESIGN.md` exists at the path passed in. If absent, return immediately with `status=failed`, `blocking_issues=["DESIGN.md not found at <path>"]`.
+1. Verify [DESIGN](DESIGN.md) exists at the path passed in. If absent, return immediately with `status=failed`, `blocking_issues=["DESIGN.md not found at <path>"]`.
 2. Detect variant by inspecting line 1 (V1: `---`; V2: `# Design System Inspired by ...`).
 3. For Pass 2 / Pass 4, verify `<project_root>` is provided and contains source files. If not, those passes are skipped with `status=partial`.
 
@@ -224,8 +223,8 @@ Before starting Pass 1:
 - [review-rubric](./review-rubric.md) — single-file pass/fail checklist
 - [canonical-spec-google-alpha](./canonical-spec-google-alpha.md) — Variant 1 spec
 - [community-9-section-spec](./community-9-section-spec.md) — Variant 2 spec
-- `../../../bin/amw-design-md-lint.sh` — official linter
-- `../../../bin/amw-design-md-validate.py` — pure-Python validator
-- `../../../bin/amw-design-md-contrast.py` — contrast checker
-- `../../../bin/amw-design-md-from-codebase.py` — codebase scanner (used in Pass 2)
-- `../../../agents/amw-design-md-auditor-agent.md` — the agent that runs the 5 passes
+- [amw-design-md-lint](../../../bin/amw-design-md-lint.sh) — official linter
+- [amw-design-md-validate](../../../bin/amw-design-md-validate.py) — pure-Python validator
+- [amw-design-md-contrast](../../../bin/amw-design-md-contrast.py) — contrast checker
+- [amw-design-md-from-codebase](../../../bin/amw-design-md-from-codebase.py) — codebase scanner (used in Pass 2)
+- [amw-design-md-auditor-agent](../../../agents/amw-design-md-auditor-agent.md) — the agent that runs the 5 passes

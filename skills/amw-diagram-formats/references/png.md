@@ -9,8 +9,8 @@
   - [2.4 Mermaid → PNG (direct via `mmdc -t png` OR via SVG)](#24-mermaid-png-direct-via-mmdc-t-png-or-via-svg)
   - [2.5 Hand-drawn-style PNG (via `excalidraw-illustrations`)](#25-hand-drawn-style-png-via-excalidraw-illustrations)
 - [3. Refusal path implementation](#3-refusal-path-implementation)
-  - [3.1 `bin/amw-diagram-detect-format.sh`](#31-binamw-diagram-detect-formatsh)
-  - [3.2 `bin/amw-validate-diagram.sh` — PNG branch](#32-binamw-validate-diagramsh-png-branch)
+  - [3.1 [amw-diagram-detect-format](bin/amw-diagram-detect-format.sh)](#31-binamw-diagram-detect-formatsh)
+  - [3.2 [amw-validate-diagram](bin/amw-validate-diagram.sh) — PNG branch](#32-binamw-validate-diagramsh-png-branch)
   - [3.3 Conversion dispatcher](#33-conversion-dispatcher)
 - [4. Per-source technique catalog](#4-per-source-technique-catalog)
   - [S1 — bin/amw-svg-render.py + cairosvg](#s1-binamw-svg-renderpy-cairosvg)
@@ -18,11 +18,10 @@
   - [S3 — bin/amw-mermaid-render.sh + beautiful-mermaid + mmdc](#s3-binamw-mermaid-rendersh-beautiful-mermaid-mmdc)
   - [S4 — Hand-drawn (excalidraw-illustrations)](#s4-hand-drawn-excalidraw-illustrations)
 - [5. PNG as INPUT is refused — the full story](#5-png-as-input-is-refused-the-full-story)
-  - [5.1 Format detection (`bin/amw-diagram-detect-format.sh`)](#51-format-detection-binamw-diagram-detect-formatsh)
+  - [5.1 Format detection ([amw-diagram-detect-format](bin/amw-diagram-detect-format.sh))](#51-format-detection-binamw-diagram-detect-formatsh)
   - [5.2 Per-command refusal](#52-per-command-refusal)
   - [5.3 No OCR, no vision-model retry](#53-no-ocr-no-vision-model-retry)
 - [6. Failure modes](#6-failure-modes)
-
 
 # PNG — canonical format reference (OUTPUT-ONLY)
 
@@ -33,13 +32,13 @@
 > This file documents how each source format **rasterizes TO** PNG, and explicitly documents the refusal of PNG as input.
 
 **Consumers (cross-references):**
-- `../../amw-excalidraw-illustrations/SKILL.md` — hand-drawn-style PNG via Gemini API (GATED, cost-consent required)
-- `../../amw-infographics/SKILL.md` — HTML → PNG/PDF producer (Playwright screenshot)
-- `../../amw-hyperframes-bridge/SKILL.md` — HTML → MP4 (uses same Playwright stack)
-- `../../bin/amw-html-export.py` — HTML → PNG via Playwright screenshot
-- `../../bin/amw-svg-render.py` — SVG → PNG via cairosvg
-- `../../bin/amw-mermaid-render.sh` — Mermaid → SVG then → PNG
-- `../../bin/amw-validate-diagram.sh` (planned; Task 0c) — unified validator dispatcher, PNG branch = hardcoded refusal
+- [SKILL](../../amw-excalidraw-illustrations/SKILL.md) — hand-drawn-style PNG via Gemini API (GATED, cost-consent required)
+- [SKILL](../../amw-infographics/SKILL.md) — HTML → PNG/PDF producer (Playwright screenshot)
+- [SKILL](../../amw-hyperframes-bridge/SKILL.md) — HTML → MP4 (uses same Playwright stack)
+- [amw-html-export](../../bin/amw-html-export.py) — HTML → PNG via Playwright screenshot
+- [amw-svg-render](../../bin/amw-svg-render.py) — SVG → PNG via cairosvg
+- [amw-mermaid-render](../../bin/amw-mermaid-render.sh) — Mermaid → SVG then → PNG
+- [amw-validate-diagram](../../bin/amw-validate-diagram.sh) (planned; Task 0c) — unified validator dispatcher, PNG branch = hardcoded refusal
 - [conversion-matrix](./conversion-matrix.md) — PNG-input row = all `impossible`
 - [validation-dispatcher](./validation-dispatcher.md) — PNG branch = fixed-message refusal
 
@@ -53,7 +52,7 @@
 
 ### 1.1 Refusal messages (verbatim)
 
-Emitted by `bin/amw-validate-diagram.sh`, `bin/amw-diagram-detect-format.sh`, and the conversion / compare commands:
+Emitted by [amw-validate-diagram](bin/amw-validate-diagram.sh), [amw-diagram-detect-format](bin/amw-diagram-detect-format.sh), and the conversion / compare commands:
 
 | Context | Exact message |
 |---|---|
@@ -68,7 +67,7 @@ Emitted by `bin/amw-validate-diagram.sh`, `bin/amw-diagram-detect-format.sh`, an
 
 ### 2.1 SVG → PNG (via cairosvg)
 
-**Already available** — `cairosvg` auto-installs via `bin/amw-svg-render.py` on first use; also declared by `/amw-init`.
+**Already available** — `cairosvg` auto-installs via [amw-svg-render](bin/amw-svg-render.py) on first use; also declared by `/amw-init`.
 
 ```python
 import cairosvg
@@ -86,7 +85,7 @@ Wrapper: `../../bin/amw-svg-render.py render <file>` rasterizes to PNG in the pl
 
 ### 2.2 HTML → PNG (via Playwright screenshot)
 
-Already used by `infographics/` — `../../bin/amw-html-export.py` wraps Playwright:
+Already used by `infographics/` — [amw-html-export](../../bin/amw-html-export.py) wraps Playwright:
 
 ```python
 from playwright.sync_api import sync_playwright
@@ -147,17 +146,17 @@ GATED behind a cost-consent prompt (Gemini API cost per call). Not a rasterizati
 # Requires $GEMINI_API_KEY; emits single .png
 ```
 
-See `../../amw-excalidraw-illustrations/SKILL.md` for the full protocol and cost-consent contract.
+See [SKILL](../../amw-excalidraw-illustrations/SKILL.md) for the full protocol and cost-consent contract.
 
 ---
 
 ## 3. Refusal path implementation
 
-### 3.1 `bin/amw-diagram-detect-format.sh`
+### 3.1 [amw-diagram-detect-format](bin/amw-diagram-detect-format.sh)
 
 Recognizes `.png` extension + PNG magic bytes (`89 50 4E 47 0D 0A 1A 0A`). Returns format `png`.
 
-### 3.2 `bin/amw-validate-diagram.sh` — PNG branch
+### 3.2 [amw-validate-diagram](bin/amw-validate-diagram.sh) — PNG branch
 
 Hardcoded:
 
@@ -218,7 +217,7 @@ Total: **12 techniques**, 4 sources.
 
 The refusal is enforced at THREE layers:
 
-### 5.1 Format detection (`bin/amw-diagram-detect-format.sh`)
+### 5.1 Format detection ([amw-diagram-detect-format](bin/amw-diagram-detect-format.sh))
 
 Returns `png` for PNG-extension + magic-byte match. All downstream dispatchers see `png` and route to their refusal branch.
 

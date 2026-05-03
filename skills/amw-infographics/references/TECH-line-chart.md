@@ -14,7 +14,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Line chart — Chart.js with designer theming
 
 ## What it does
@@ -121,5 +120,5 @@ renders at 0×0 and you get an invisible chart.
 - [TECH-chart-selection-guide](TECH-chart-selection-guide.md) — when to choose line vs other.
 - [TECH-radar-chart](TECH-radar-chart.md) — other Chart.js type.
 - [TECH-annotation-first](TECH-annotation-first.md) — why legend is disabled.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

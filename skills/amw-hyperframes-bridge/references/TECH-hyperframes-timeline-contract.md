@@ -17,7 +17,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Timeline contract — GSAP integration
 
 ## What it does
@@ -110,7 +109,7 @@ gsap.set('#clip-from-scene-3', { opacity: 0 });
 tl.set('#clip-from-scene-3', { opacity: 0 }, 15);
 ```
 
-*Attributed to the hyperframes skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes/SKILL.md`.*
+*Attributed to the hyperframes skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes/SKILL.md).*
 
 ## Gotchas
 
@@ -123,4 +122,4 @@ tl.set('#clip-from-scene-3', { opacity: 0 }, 15);
 
 - [TECH-hyperframes-composition-core](TECH-hyperframes-composition-core.md), [TECH-hyperframes-layout-before-animation](TECH-hyperframes-layout-before-animation.md), [TECH-hyperframes-data-attributes](TECH-hyperframes-data-attributes.md)
 - [TECH-hyperframes-non-negotiables](TECH-hyperframes-non-negotiables.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

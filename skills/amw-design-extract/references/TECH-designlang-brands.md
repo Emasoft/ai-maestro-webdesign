@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: `designlang brands` — N-way brand comparison matrix
 
 ## What it does
@@ -37,7 +36,7 @@ designlang runs a full extraction on each URL, then performs:
 - **Spacing matrix** — base-unit comparison (4px cohort vs 8px cohort)
 - **Shadow matrix** — elevation stacks side-by-side
 
-Output is two files: `brands.md` (Markdown summary) and `brands.html` (interactive grid).
+Output is two files: [brands](brands.md) (Markdown summary) and [brands](brands.html) (interactive grid).
 
 ## Minimal example
 
@@ -45,7 +44,7 @@ Output is two files: `brands.md` (Markdown summary) and `brands.html` (interacti
 npx designlang brands stripe.com vercel.com github.com linear.app
 ```
 
-*Attributed to designlang — `designlang-design-extract/SKILL.md`.*
+*Attributed to designlang — [SKILL](designlang-design-extract/SKILL.md).*
 
 ## Gotchas
 
@@ -57,4 +56,4 @@ npx designlang brands stripe.com vercel.com github.com linear.app
 
 - [TECH-designlang-diff](TECH-designlang-diff.md) — pairwise version
 - [TECH-designlang-score](TECH-designlang-score.md) — rank the N brands before comparing
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

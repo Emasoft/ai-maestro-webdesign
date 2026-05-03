@@ -17,7 +17,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Universal pre-delivery checklist
 
 ## What it does
@@ -26,7 +25,7 @@ Every design system the generator produces is accompanied by a universal pre-del
 
 ## When to use
 
-As the final gate before emitting any production output. `ux-evaluator` uses this checklist as the baseline pass criteria; `design-principles` enforces it via `ai-slop-avoid.md`. The checklist runs on every variant, not just the final one.
+As the final gate before emitting any production output. `ux-evaluator` uses this checklist as the baseline pass criteria; `design-principles` enforces it via [ai-slop-avoid](ai-slop-avoid.md). The checklist runs on every variant, not just the final one.
 
 ## How it works
 
@@ -78,18 +77,18 @@ for item in ds.checklist:
 # ✓ No emojis as primary icons — use Lucide or SF Symbols
 ```
 
-*Attributed to ui-ux-pro-max-skill — `SKILLS-TO-INTEGRATE/web-design/ui-ux-pro-max-skill/SKILL.md`.*
+*Attributed to ui-ux-pro-max-skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/ui-ux-pro-max-skill/SKILL.md).*
 
 ## Gotchas
 
-- The checklist is necessary but not sufficient — a design can pass every item and still be ai-slop. Run `../../amw-design-principles/ai-slop-avoid.md` alongside.
+- The checklist is necessary but not sufficient — a design can pass every item and still be ai-slop. Run [ai-slop-avoid](../../amw-design-principles/ai-slop-avoid.md) alongside.
 - The contrast rule is AA, not AAA. AAA is 7:1 for normal text and is the correct target for legal, medical, and government content.
 - "Animations use transform/opacity only" rules out layout-triggering properties (width, height, top, left, padding, margin). Scale + translate achieve the same visual result without layout recalc.
 
 ## Cross-references
 
-- `../SKILL.md`
+- [SKILL](../SKILL.md)
 - [TECH-uiux-design-system-generator](TECH-uiux-design-system-generator.md)
 - [TECH-uiux-rules-catalog](TECH-uiux-rules-catalog.md) — industry-specific anti-patterns stack on top of this baseline
-- `../../amw-design-principles/ai-slop-avoid.md` — non-skippable final filter
-- `../../amw-ux-evaluator/SKILL.md` — pairs with this checklist at delivery time
+- [ai-slop-avoid](../../amw-design-principles/ai-slop-avoid.md) — non-skippable final filter
+- [SKILL](../../amw-ux-evaluator/SKILL.md) — pairs with this checklist at delivery time

@@ -11,7 +11,6 @@
   - [Incorrect: agent uses Skill tool with a vague English prompt](#incorrect-agent-uses-skill-tool-with-a-vague-english-prompt)
 - [Enforcement](#enforcement)
 
-
 # Skill invocation protocol — how agents invoke skills without creating orchestration loops
 
 Every agent under `agents/` must invoke skills by skill path, not by command syntax, and must avoid any tool-call text that would re-trigger the design-principles orchestrator. This document specifies the protocol.
@@ -21,7 +20,7 @@ Every agent under `agents/` must invoke skills by skill path, not by command syn
 Claude Code's orchestration layer routes prompts through two dispatchers:
 
 1. **Slash-command dispatcher** — user types `/amw-sketch`, which activates the orchestrator skill and routes to `ascii-sketch`.
-2. **Trigger-phrase dispatcher** — user types "design a dashboard", which matches `design-principles/SKILL.md`'s trigger phrases and activates the orchestrator.
+2. **Trigger-phrase dispatcher** — user types "design a dashboard", which matches [SKILL](design-principles/SKILL.md)'s trigger phrases and activates the orchestrator.
 
 Both dispatchers are designed for user input. If an agent — which is downstream of the orchestrator — emits a prompt that looks like user input to either dispatcher, the dispatcher will activate the orchestrator again. The orchestrator will then look at its routing table, see broad design vocabulary, and route back to the main-agent. The main-agent sees the same request, dispatches to a sub-agent, and the loop is complete.
 
@@ -31,7 +30,7 @@ This is a recursion trap. It does not crash; it silently burns context and produ
 
 ### DO
 
-**Read skill files for know-how.** When an agent needs to produce an artifact in a skill's domain, it reads the skill's `SKILL.md` and referenced files directly:
+**Read skill files for know-how.** When an agent needs to produce an artifact in a skill's domain, it reads the skill's [SKILL](SKILL.md) and referenced files directly:
 ```
 Read skills/amw-ascii-to-html/SKILL.md
 Read skills/amw-ascii-to-html/references/TECH-01-*.md
@@ -76,7 +75,7 @@ Read skills/amw-ascii-to-html/SKILL.md
 "Run the infographics template renderer for the stat-poster type using the brief at <path>"
 ```
 
-**Do not invoke `design-principles` skill directly.** The orchestrator is upstream of every agent. An agent that reads and applies `design-principles/SKILL.md` usurps the orchestrator's role. If an agent needs design-principles rules (color-system, typography-system, ai-slop-avoid), it reads those specific reference files:
+**Do not invoke `design-principles` skill directly.** The orchestrator is upstream of every agent. An agent that reads and applies [SKILL](design-principles/SKILL.md) usurps the orchestrator's role. If an agent needs design-principles rules (color-system, typography-system, ai-slop-avoid), it reads those specific reference files:
 ```
 # OK
 Read skills/amw-design-principles/ai-slop-avoid.md
@@ -143,6 +142,6 @@ The Skill tool's selector might match this to `design-principles` or to a broade
 
 ## Enforcement
 
-- Structural smoke test greps every `agents/*.md` file for `/amw-` substrings in code blocks or Operations sections. A match is a failure.
-- Structural smoke test greps every `agents/*.md` file's `description` frontmatter field for broad design vocabulary. A match without a narrowing qualifier is a failure.
+- Structural smoke test greps every [*](agents/*.md) file for `/amw-` substrings in code blocks or Operations sections. A match is a failure.
+- Structural smoke test greps every [*](agents/*.md) file's `description` frontmatter field for broad design vocabulary. A match without a narrowing qualifier is a failure.
 - Every agent spec contains a `## Skill Invocation Protocol` section that cites this document and includes the DO/DON'T block.

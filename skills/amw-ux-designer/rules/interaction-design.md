@@ -1,5 +1,21 @@
 # Rule: Interaction Design
 
+## Table of Contents
+
+- [Description](#description)
+- [User Flow Best Practices](#user-flow-best-practices)
+  - [Design Principles](#design-principles)
+  - [Multi-Step Flows](#multi-step-flows)
+  - [Error Recovery](#error-recovery)
+  - [Good vs. Bad Flow](#good-vs-bad-flow)
+- [Microcopy Guidelines](#microcopy-guidelines)
+  - [Buttons & CTAs](#buttons-ctas)
+  - [Error Messages](#error-messages)
+  - [Empty States](#empty-states)
+  - [Confirmation Dialogs](#confirmation-dialogs)
+- [Common Mistakes](#common-mistakes)
+
+
 **Priority:** HIGH
 **Category:** Interaction Design
 

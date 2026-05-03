@@ -8,7 +8,6 @@
 - [Accessibility caveat](#accessibility-caveat)
 - [Source citation](#source-citation)
 
-
 # Primitive — Sketchy filter (hand-drawn variant)
 
 > **Cross-type primitive.** Applies to any of the 13 editorial diagram types
@@ -82,5 +81,5 @@ can push it below comfortable readability. Either:
 
 ## Source citation
 
-Ported from `diagram-design-editorial/SKILL.md` lines 441-455 (source SKILL.md
+Ported from [SKILL](diagram-design-editorial/SKILL.md) lines 441-455 (source SKILL.md
 on disk at `SKILLS-TO-INTEGRATE/diagrams-skills/diagram-design-editorial/`).

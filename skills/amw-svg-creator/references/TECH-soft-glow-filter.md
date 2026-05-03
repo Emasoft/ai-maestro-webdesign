@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Soft glow filter
 
 ## What it does
@@ -97,5 +96,5 @@ gets clipped.
 - [TECH-drop-shadow-filter](TECH-drop-shadow-filter.md) — the negative cousin (shadow instead of glow).
 - [TECH-colored-shadows](TECH-colored-shadows.md) — color theory for tinted glows.
 - [TECH-specular-diffuse-lighting](TECH-specular-diffuse-lighting.md) — physics-based alternative.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

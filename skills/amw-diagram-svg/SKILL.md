@@ -6,23 +6,52 @@ version: 0.1.0
 
 # Diagram SVG
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Prerequisites](#prerequisites)
+- [Usage](#usage)
+  - [Canvas](#canvas)
+  - [Structure](#structure)
+  - [Node types](#node-types)
+  - [Node style](#node-style)
+  - [Text labels](#text-labels)
+  - [Connections](#connections)
+  - [Layout](#layout)
+  - [Flowchart rules](#flowchart-rules)
+  - [Architecture diagram rules](#architecture-diagram-rules)
+  - [Optional: Animation](#optional-animation)
+  - [Render-verify loop (mandatory)](#render-verify-loop-mandatory)
+- [Resources](#resources)
+- [Instructions](#instructions)
+- [Technique selection](#technique-selection)
+- [References](#references)
+- [Examples](#examples)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+- [Non-negotiables](#non-negotiables)
+- [Error Handling](#error-handling)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 > Executor. Narrow technical triggers only — the orchestrator routes here for structured node-and-edge visuals.
 
 ## Overview
 
-Natural-language-to-SVG diagram generator for flowcharts, architecture diagrams, and system illustrations. Produces one self-contained `.svg` file composed from standard primitives (`<rect>`, `<circle>`, `<path>`, `<marker>`, etc.) with a 0–1000 viewBox, flat colors, and optional SMIL animation. Mandatory render-verify loop via `bin/amw-svg-render.py` before delivery.
+Natural-language-to-SVG diagram generator for flowcharts, architecture diagrams, and system illustrations. Produces one self-contained `.svg` file composed from standard primitives (`<rect>`, `<circle>`, `<path>`, `<marker>`, etc.) with a 0–1000 viewBox, flat colors, and optional SMIL animation. Mandatory render-verify loop via [amw-svg-render](bin/amw-svg-render.py) before delivery.
 
 ## Activation
 
 Callable directly via the `/amw-create-or-modify-svg-diagram` command (user shortcut — fast path for SVG diagram creation/modification), or invoked by the `design-principles` orchestrator as a Phase B renderer after Phase A approval in Main-agent mode. In Main-agent mode the orchestrator may apply SVG primitive composition and layout techniques from this skill beyond what the command's `--kind` flag exposes.
 
-
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
 ## Position in flow
 
-**OUTPUT (Phase B).** Mechanical SVG generator: turns a natural-language diagram brief into clean SVG composed of primitives (`<rect>`, `<circle>`, `<ellipse>`, `<polygon>`, `<line>`, `<path>`, `<text>`, `<marker>`). Downstream receiver of `../amw-ascii-to-svg/SKILL.md` when the upstream input is an ASCII freeform diagram. Output: one self-contained `.svg` file in the working directory.
+**OUTPUT (Phase B).** Mechanical SVG generator: turns a natural-language diagram brief into clean SVG composed of primitives (`<rect>`, `<circle>`, `<ellipse>`, `<polygon>`, `<line>`, `<path>`, `<text>`, `<marker>`). Downstream receiver of [SKILL](../amw-ascii-to-svg/SKILL.md) when the upstream input is an ASCII freeform diagram. Output: one self-contained `.svg` file in the working directory.
 
 ## Trigger conditions
 
@@ -32,14 +61,14 @@ This skill is **autonomous and self-contained** — any agent (the main-agent, a
 - "draw the architecture as SVG", "system illustration"
 - "make a node-and-arrow diagram", "render this graph as SVG"
 
-Do **not** activate on "design a page", "UI", "landing page", "mockup", "prototype" — `design-principles` owns those. For layered software-architecture diagrams (tiered boxes, labelled zones) route to `../amw-diagram-architecture/SKILL.md` instead.
+Do **not** activate on "design a page", "UI", "landing page", "mockup", "prototype" — `design-principles` owns those. For layered software-architecture diagrams (tiered boxes, labelled zones) route to [SKILL](../amw-diagram-architecture/SKILL.md) instead.
 
 ## Prerequisites
 
 - **runtime_binaries:** none (pure LLM → SVG markup)
-- **python_packages:** none (optional `cairosvg` used by `../../bin/amw-svg-render.py`)
+- **python_packages:** none (optional `cairosvg` used by [amw-svg-render](../../bin/amw-svg-render.py))
 - **npm_packages / mcp_servers:** none
-- **Strongly recommended:** `../../bin/amw-svg-render.py` for the render → view → fix loop — the source skill treats this as mandatory.
+- **Strongly recommended:** [amw-svg-render](../../bin/amw-svg-render.py) for the render → view → fix loop — the source skill treats this as mandatory.
 
 ## Usage
 
@@ -191,11 +220,11 @@ After writing the `.svg`, run `python3 ../../bin/amw-svg-render.py <path>` to ra
 
 ## Resources
 
-- `../amw-design-principles/color-system.md` — design-principles prefers `oklch`. Source slate palette (`#0f172a` / `#f1f5f9` / `#334155` / `#38bdf8`) is the mechanical default; substitute user tokens when supplied. Never emit raw `#000` / `#fff`.
-- `../amw-design-principles/typography-system.md` — keep in-node font sizes in the `18`–`28` band.
-- `../../bin/amw-svg-render.py` — render → view → fix loop.
-- `../amw-ascii-to-svg/SKILL.md` — upstream, routes here when input is ASCII.
-- `../amw-diagram-architecture/SKILL.md` — route there for layered architecture instead.
+- [color-system](../amw-design-principles/color-system.md) — design-principles prefers `oklch`. Source slate palette (`#0f172a` / `#f1f5f9` / `#334155` / `#38bdf8`) is the mechanical default; substitute user tokens when supplied. Never emit raw `#000` / `#fff`.
+- [typography-system](../amw-design-principles/typography-system.md) — keep in-node font sizes in the `18`–`28` band.
+- [amw-svg-render](../../bin/amw-svg-render.py) — render → view → fix loop.
+- [SKILL](../amw-ascii-to-svg/SKILL.md) — upstream, routes here when input is ASCII.
+- [SKILL](../amw-diagram-architecture/SKILL.md) — route there for layered architecture instead.
 - Slash command: `/amw-ascii-to-svg`.
 
 ## Instructions
@@ -204,7 +233,7 @@ After writing the `.svg`, run `python3 ../../bin/amw-svg-render.py <path>` to ra
 2. Author the SVG inside a `1000×1000 viewBox` using the four logical group structure (`background`, `nodes`, `connections`, `labels`); substitute the user's oklch tokens when supplied.
 3. Use the node-shape vocabulary (rect for services, cylinder for databases, diamond for decisions, parallelogram for I/O) and the stroke-width-4-palette from the technique reference.
 4. Define arrow markers in `<defs>`; draw connections before nodes so arrow heads are not occluded.
-5. Validate the SVG with `bin/amw-validate-diagram.sh`; fix any well-formedness or layout issues before delivery.
+5. Validate the SVG with [amw-validate-diagram](bin/amw-validate-diagram.sh); fix any well-formedness or layout issues before delivery.
 6. Save to a `.svg` file with a descriptive English name and return the file path.
 
 ## Technique selection
@@ -305,18 +334,18 @@ See the worked examples in the per-mode sub-sections above and in references/.
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-diagram-svg/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-diagram-svg/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. standalone `.svg` diagrams). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. standalone `.svg` diagrams). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -326,7 +355,7 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context
@@ -348,7 +377,7 @@ Resolve `$MAIN_ROOT` via `git worktree list | head -n1 | awk '{print $1}'` (main
 - **Only SVG primitives.** `<rect>`, `<circle>`, `<ellipse>`, `<polygon>`, `<line>`, `<path>`, `<text>`, `<tspan>`, `<g>`, `<defs>`, `<marker>`, `<animate>`, `<animateMotion>`. No raster embeds, no AI-drawn illustrations — icons and technical geometry only.
 - **Valid XML; all tags closed.** The file parses without fixups.
 - **Use plugin tokens when supplied;** otherwise the slate palette above. Never raw `#000` / `#fff`.
-- **Always run `bin/amw-svg-render.py` before delivery.** Source skill rules make render-verify mandatory.
+- **Always run [amw-svg-render](bin/amw-svg-render.py) before delivery.** Source skill rules make render-verify mandatory.
 - **Do not claim broad design vocabulary.** `design-principles` owns "design", "UI", "landing page" — execute only when the orchestrator routes here or the request is unambiguously an SVG diagram.
 
 ## Error Handling
@@ -362,4 +391,4 @@ Resolve `$MAIN_ROOT` via `git worktree list | head -n1 | awk '{print $1}'` (main
 | Decision branches unclear | Diamond outputs unlabelled | Label edges `yes` / `no` or domain-specific. |
 | Animation saturates diagram | Too many concurrent animations | Keep to one or two subtle pulses; prefer static when ambiguous. |
 | Render script shows blank | `cairosvg` missing, or content outside `0–1000` viewBox | Install via `/amw-init`; reposition inside canvas. |
-| User wanted a layered architecture | Wrong skill | Hand off to `../amw-diagram-architecture/SKILL.md`. |
+| User wanted a layered architecture | Wrong skill | Hand off to [SKILL](../amw-diagram-architecture/SKILL.md). |

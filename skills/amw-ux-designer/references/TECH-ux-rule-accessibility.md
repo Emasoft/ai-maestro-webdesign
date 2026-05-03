@@ -7,6 +7,19 @@ also-in: SKILLS-TO-INTEGRATE/web-design/ux-designer/SKILL.md
 
 # TECH: Rule — Accessibility & Inclusive Design (WCAG AA)
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+  - [WCAG AA (minimum floor) — four POUR pillars](#wcag-aa-minimum-floor-four-pour-pillars)
+  - [Inclusive design patterns (beyond compliance)](#inclusive-design-patterns-beyond-compliance)
+  - [Testing checklist](#testing-checklist)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 The CRITICAL-priority rule covering WCAG 2.1 AA compliance plus inclusive-design patterns (motor / visual / cognitive / situational accommodations). Accessibility is legally required in many jurisdictions (ADA in the US, EN 301 549 in the EU, AODA in Ontario) and is a moral imperative everywhere else.
@@ -78,7 +91,7 @@ Button inaccessible → compliant:
 </style>
 ```
 
-*Attributed to the ux-designer rule file — `SKILLS-TO-INTEGRATE/web-design/ux-designer/rules/accessibility.md`.*
+*Attributed to the ux-designer rule file — [accessibility](SKILLS-TO-INTEGRATE/web-design/ux-designer/rules/accessibility.md).*
 
 ## Gotchas
 
@@ -90,5 +103,5 @@ Button inaccessible → compliant:
 ## Cross-references
 
 - [TECH-ux-rule-research](TECH-ux-rule-research.md), [TECH-ux-rule-ia](TECH-ux-rule-ia.md), [TECH-ux-rule-interaction](TECH-ux-rule-interaction.md), [TECH-ux-rule-visual](TECH-ux-rule-visual.md)
-- `../../amw-ui-ux-reasoning/references/TECH-uiux-pre-delivery-checklist.md` — shared a11y checklist
-- `../SKILL.md`
+- [TECH-uiux-pre-delivery-checklist](../../amw-ui-ux-reasoning/references/TECH-uiux-pre-delivery-checklist.md) — shared a11y checklist
+- [SKILL](../SKILL.md)

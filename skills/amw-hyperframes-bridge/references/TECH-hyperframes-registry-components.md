@@ -16,12 +16,11 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Wiring registry components into host compositions
 
 ## What it does
 
-Components are effect snippets — no own dimensions, no own timeline, they live inside an existing composition. They install to `compositions/components/<name>.html` and are **pasted into** the host composition's HTML, CSS, and JS sections.
+Components are effect snippets — no own dimensions, no own timeline, they live inside an existing composition. They install to [<name>](compositions/components/<name>.html) and are **pasted into** the host composition's HTML, CSS, and JS sections.
 
 ## When to use
 
@@ -31,7 +30,7 @@ When a composition needs a pre-built visual effect (grain overlay, shimmer sweep
 
 ### Wiring process
 
-1. **Read the installed file** (e.g. `compositions/components/grain-overlay.html`)
+1. **Read the installed file** (e.g. [grain-overlay](compositions/components/grain-overlay.html))
 2. **Copy the HTML elements** into the host composition's `<div data-composition-id="...">`
 3. **Copy the `<style>` block** into the host's style block
 4. **Copy any `<script>` content** into the host's script, BEFORE the timeline code
@@ -39,7 +38,7 @@ When a composition needs a pre-built visual effect (grain overlay, shimmer sweep
 
 ### Example component file
 
-`compositions/components/grain-overlay.html`:
+[grain-overlay](compositions/components/grain-overlay.html):
 
 ```html
 <!-- HTML: grain overlay element -->
@@ -99,7 +98,7 @@ hyperframes add grain-overlay
 # Paste the snippet into host composition's HTML + CSS + JS sections
 ```
 
-*Attributed to the hyperframes-registry skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes-registry/SKILL.md`.*
+*Attributed to the hyperframes-registry skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes-registry/SKILL.md).*
 
 ## Gotchas
 
@@ -112,4 +111,4 @@ hyperframes add grain-overlay
 
 - [TECH-hyperframes-registry-add](TECH-hyperframes-registry-add.md), [TECH-hyperframes-registry-blocks](TECH-hyperframes-registry-blocks.md)
 - [TECH-hyperframes-composition-core](TECH-hyperframes-composition-core.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

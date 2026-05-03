@@ -9,7 +9,7 @@ also-in:
 - [What it does](#what-it-does)
 - [When to use](#when-to-use)
 - [The flow](#the-flow)
-- [State file — `.infographic/{project}.json`](#state-file-infographicprojectjson)
+- [State file — [{project}](.infographic/{project}.json)](#state-file-infographicprojectjson)
 - [Preview server](#preview-server)
 - [The approval gate (A4)](#the-approval-gate-a4)
 - [State schema per component](#state-schema-per-component)
@@ -18,13 +18,12 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Interactive Builder (Mode A) — component-by-component iteration
 
 ## What it does
 
 A session mode where Claude writes each component as a full self-
-contained HTML file to `.infographic/.preview.html`, a preview server
+contained HTML file to [.preview](.infographic/.preview.html), a preview server
 auto-refreshes the user's browser tab, and the user approves each
 component before it's written to state.
 
@@ -46,7 +45,7 @@ A5. State persistence — locked components saved as verbatim HTML
 A6. Assembly — combine approved components into final HTML
 ```
 
-## State file — `.infographic/{project}.json`
+## State file — [{project}](.infographic/{project}.json)
 
 ```json
 {
@@ -90,7 +89,7 @@ Open it. Auto-refreshes on every render."*
 | User says | Action |
 |-----------|--------|
 | approve / looks good / next / ✓ / yes | Save HTML to state, move on |
-| Any correction | Re-write `.preview.html` only — don't touch state |
+| Any correction | Re-write [preview](.preview.html) only — don't touch state |
 | skip | Mark `status: "skipped"` |
 | start over | Mark `status: "rejected"`, redo from scratch |
 | assemble / finalize / done | Trigger assembly (A6) |
@@ -128,7 +127,7 @@ When returning to an existing project:
 
 - Don't write to state during revision — only on explicit approval.
 - Preview server runs on port 7783 — make sure it's free.
-- State file lives at `{cwd}/.infographic/{project_name}.json` —
+- State file lives at [{project_name}]({cwd}/.infographic/{project_name}.json) —
   gitignored per project convention.
 
 ## Cross-references
@@ -138,5 +137,5 @@ When returning to an existing project:
 - [TECH-guided-creative-mode](TECH-guided-creative-mode.md) — a middle ground (two-option UX).
 - [TECH-template-registry](TECH-template-registry.md) — the assembled HTML starting points.
 - [TECH-preview-server](TECH-preview-server.md) — the server implementation.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

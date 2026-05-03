@@ -8,6 +8,23 @@ status: stable
 
 # TECH: Token references — `{path.to.token}` syntax
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [Hard rules](#hard-rules)
+  - [Syntax](#syntax)
+  - [Where references are valid](#where-references-are-valid)
+  - [Resolution model](#resolution-model)
+  - [Scalar groups must point to primitives](#scalar-groups-must-point-to-primitives)
+  - [Composite references allowed inside `components`](#composite-references-allowed-inside-components)
+  - [Self-references and cycles](#self-references-and-cycles)
+  - [What a resolved DESIGN.md looks like](#what-a-resolved-designmd-looks-like)
+- [When NOT to use references](#when-not-to-use-references)
+- [Common errors](#common-errors)
+- [Validation](#validation)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Documents the canonical reference syntax used in DESIGN.md frontmatter to point one token at another. Covers syntax rules, scope (where references are allowed), what they resolve to, and common errors.
@@ -93,7 +110,7 @@ The linter detects cycles and rejects the file.
 
 ### What a resolved DESIGN.md looks like
 
-After resolution, the file is conceptually flattened. Tools that consume DESIGN.md (like `bin/amw-design-md-emit-companions.py`) typically resolve all references to produce the companion `tokens.json`:
+After resolution, the file is conceptually flattened. Tools that consume DESIGN.md (like [amw-design-md-emit-companions](bin/amw-design-md-emit-companions.py)) typically resolve all references to produce the companion [tokens](tokens.json):
 
 ```yaml
 # Source
@@ -161,4 +178,4 @@ python3 <plugin-root>/bin/amw-design-md-validate.py DESIGN.md --check-references
 - [TECH-04-component-tokens](./TECH-04-component-tokens.md) — composite references inside `components`
 - [TECH-11-validation-and-lint](./TECH-11-validation-and-lint.md) — running the resolver
 - [TECH-12-companion-files](./TECH-12-companion-files.md) — what the resolver outputs in `<tokens.json>`
-- `canonical-spec-google-alpha.md`
+- [canonical-spec-google-alpha](canonical-spec-google-alpha.md)

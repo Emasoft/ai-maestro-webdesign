@@ -1,22 +1,49 @@
 ---
 name: amw-box-diagram
-description: Author clean Unicode rounded-corner box diagrams (╭╮╰╯│─) for pipeline diagrams, workflow charts, microservices topologies, and incident-response flows. Triggers on narrow technical intents only — "box diagram of", "Unicode pipeline diagram", "fan-out diagram", "fan-in diagram", "pipeline box diagram", "rounded-corner box diagram", "microservices box topology", "incident-response flow diagram", "workflow box chart". Does NOT trigger on broad design vocabulary ("design", "UI", "landing page", "mockup", "wireframe") — those belong to the `design-principles` orchestrator, which routes here when the user needs a rectangular-box flow with clean rounded corners. All output MUST pass `../../bin/amw-validate-ascii.py` before emission. Use when creating a Unicode rounded-corner box diagram for pipelines or topology charts. Trigger with /amw-create-or-modify-ascii-diagram.
+description: Author clean Unicode rounded-corner box diagrams (╭╮╰╯│─) for pipeline diagrams, workflow charts, microservices topologies, and incident-response flows. Triggers on narrow technical intents only — "box diagram of", "Unicode pipeline diagram", "fan-out diagram", "fan-in diagram", "pipeline box diagram", "rounded-corner box diagram", "microservices box topology", "incident-response flow diagram", "workflow box chart". Does NOT trigger on broad design vocabulary ("design", "UI", "landing page", "mockup", "wireframe") — those belong to the `design-principles` orchestrator, which routes here when the user needs a rectangular-box flow with clean rounded corners. All output MUST pass [amw-validate-ascii](../../bin/amw-validate-ascii.py) before emission. Use when creating a Unicode rounded-corner box diagram for pipelines or topology charts. Trigger with /amw-create-or-modify-ascii-diagram.
 version: 0.1.0
 ---
 
 # Box Diagram
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Why rounded Unicode over ASCII `+--+`](#why-rounded-unicode-over-ascii)
+- [Non-negotiables](#non-negotiables)
+- [Character set](#character-set)
+- [Extended connection-type vocabulary](#extended-connection-type-vocabulary)
+- [Semantic node shapes (optional authoring conventions)](#semantic-node-shapes-optional-authoring-conventions)
+- [Construction method](#construction-method)
+  - [Python helper pattern](#python-helper-pattern)
+- [Example A — Simple pipeline (3 sequential boxes)](#example-a-simple-pipeline-3-sequential-boxes)
+- [Example B — Fan-out / fan-in (pipeline with parallel stages)](#example-b-fan-out-fan-in-pipeline-with-parallel-stages)
+- [Example C — Multi-line rich-content boxes](#example-c-multi-line-rich-content-boxes)
+- [Canonical example files](#canonical-example-files)
+- [Instructions](#instructions)
+- [Technique selection](#technique-selection)
+- [References](#references)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+- [Prerequisites](#prerequisites)
+- [Examples](#examples)
+- [Resources](#resources)
+- [Error Handling](#error-handling)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 > Executor. Narrow technical triggers only — the orchestrator routes here for clean rectangular Unicode box diagrams (pipelines, fan-out/fan-in, layered service topologies).
 
 ## Overview
 
-Authors clean Unicode rounded-corner box diagrams (`╭╮╰╯│─`) for pipelines, workflow charts, microservices topologies, and incident-response flows. All output must pass `bin/amw-validate-ascii.py` before emission.
+Authors clean Unicode rounded-corner box diagrams (`╭╮╰╯│─`) for pipelines, workflow charts, microservices topologies, and incident-response flows. All output must pass [amw-validate-ascii](bin/amw-validate-ascii.py) before emission.
 
 ## Activation
 
 No dedicated slash command — this skill has no matching `/amw-*` shortcut. Invoked by the `design-principles` orchestrator during Phase A (as a low-fi ASCII medium for pipeline/topology sketches) or Phase B (when the approved design requires a validated box diagram artifact). The orchestrator may apply any box-drawing and layout technique from this skill without command-layer restriction.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -49,7 +76,7 @@ If the target context cannot render UTF-8 (old terminals, ancient CI log viewers
 
 ## Non-negotiables
 
-Every diagram this skill emits **MUST** pass `../../bin/amw-validate-ascii.py` before presentation to the user. See `../amw-ascii-validator/SKILL.md` for the validator contract — same gate `../amw-ascii-sketch/` uses.
+Every diagram this skill emits **MUST** pass [amw-validate-ascii](../../bin/amw-validate-ascii.py) before presentation to the user. See [SKILL](../amw-ascii-validator/SKILL.md) for the validator contract — same gate `../amw-ascii-sketch/` uses.
 
 ```bash
 python3 bin/amw-validate-ascii.py /tmp/box-diagram-<slug>.txt
@@ -92,7 +119,7 @@ Additional non-negotiables beyond the validator:
 
 ## Extended connection-type vocabulary
 
-The base unidirectional arrows above (`▸ ▾ ▴ ◂`) are sufficient for simple flows. For richer relationships (sequence-style returns, class/interface associations, async hand-offs) draw on this extended set — all survive `validate-ascii.py` because none introduce variable-width glyphs:
+The base unidirectional arrows above (`▸ ▾ ▴ ◂`) are sufficient for simple flows. For richer relationships (sequence-style returns, class/interface associations, async hand-offs) draw on this extended set — all survive [validate-ascii](validate-ascii.py) because none introduce variable-width glyphs:
 
 | Connection type | Unicode form | Classic-ASCII form | When to use |
 |---|---|---|---|
@@ -107,7 +134,7 @@ The connector body is always the same horizontal (`─` or `-`); only the head c
 
 ## Semantic node shapes (optional authoring conventions)
 
-The default box in this skill is a rounded Unicode rectangle. For diagrams that need to distinguish **what kind of thing** each node is (database vs queue vs external dependency vs decision point), the following glyph conventions help the reader scan the diagram faster. These are **authoring conventions, not validator rules** — `validate-ascii.py` does not require them, but readers familiar with the style will decode the diagram faster.
+The default box in this skill is a rounded Unicode rectangle. For diagrams that need to distinguish **what kind of thing** each node is (database vs queue vs external dependency vs decision point), the following glyph conventions help the reader scan the diagram faster. These are **authoring conventions, not validator rules** — [validate-ascii](validate-ascii.py) does not require them, but readers familiar with the style will decode the diagram faster.
 
 - **Database** — rounded-corner "cylinder" using the same outer rounded corners as a normal box. The top/bottom separator rules are the same `─`. Width rules identical.
 
@@ -144,7 +171,7 @@ When mixing shapes in one diagram, keep them in the same column grid so the conn
 3. **Draw row by row.** Pad each content line to the border width: `│` + space + text + `' ' * (inner_width - len(text))` + space + `│`.
 4. **Connectors.** Vertical `│` must sit under the center of the box above; horizontal `─` counts = gap between box edges; fan-out uses `┌ ─ ┬ ─ ┐` across the top of the child row; fan-in uses `└ ─ ┴ ─ ┘` across the bottom.
 5. **Assert text fits BEFORE generating.** `assert len(text) <= inner_width` — one char overflow breaks everything.
-6. **Validate.** Run `python3 bin/amw-validate-ascii.py` on the file. Fix any `FIX:` hint, re-validate.
+6. **Validate.** Run [amw-validate-ascii](python3 bin/amw-validate-ascii.py) on the file. Fix any `FIX:` hint, re-validate.
 7. **Output from the file, never from memory.** Read the validated file, paste verbatim into the reply.
 
 ### Python helper pattern
@@ -250,7 +277,7 @@ Trigger phrasing: *"detailed incident-response flow"*, *"rich-content box diagra
 
 ## Canonical example files
 
-The `examples/` subdirectory contains the three gold-standard reference artifacts this skill was adapted from. Each one passes `../../bin/amw-validate-ascii.py` verbatim. Use them as shape templates when building a new diagram — the column grid, fixed box widths, and junction spacing in each are non-trivial to reproduce by eye.
+The `examples/` subdirectory contains the three gold-standard reference artifacts this skill was adapted from. Each one passes [amw-validate-ascii](../../bin/amw-validate-ascii.py) verbatim. Use them as shape templates when building a new diagram — the column grid, fixed box widths, and junction spacing in each are non-trivial to reproduce by eye.
 
 | File | Shape | Use as template for |
 |---|---|---|
@@ -265,7 +292,7 @@ Before authoring a new diagram, open the closest example and match its column of
 1. Open the closest canonical example from `examples/` (incident-response, ci-cd-pipeline, or microservices) and use it as the alignment baseline.
 2. Author or edit boxes using the Unicode rounded-corner set (`╭╮╰╯│─`) with consistent `inner_width` across all boxes in a row.
 3. Construct fan-out/fan-in junctions using `┌┬┐` / `└┴┘` patterns; use `▸ ▾` for arrow heads (not the banned `▶ ▼`).
-4. Validate with `bin/amw-validate-ascii.py`; all box corners must share exact column offsets.
+4. Validate with [amw-validate-ascii](bin/amw-validate-ascii.py); all box corners must share exact column offsets.
 5. Iterate on FIX hints until PASS; never present an unvalidated diagram.
 6. Save the artifact with a descriptive English filename and write the job-completion report to `reports/webdesigner/`.
 
@@ -364,18 +391,18 @@ Every technique in this skill is documented as a single reference file under `./
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-box-diagram/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-box-diagram/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. Unicode rounded-corner box-diagram `.txt` files). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. Unicode rounded-corner box-diagram `.txt` files). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -385,7 +412,7 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context
@@ -403,7 +430,7 @@ Resolve `$MAIN_ROOT` via `git worktree list | head -n1 | awk '{print $1}'` (main
 
 ## Prerequisites
 
-- **runtime_binaries:** `perl >= 5.10` (pre-installed on macOS and most Linux distros — `/amw-doctor` checks) **OR** `python3 >= 3.8` (Windows-friendly fallback — `bin/amw-validate-ascii.py` has identical behavior)
+- **runtime_binaries:** `perl >= 5.10` (pre-installed on macOS and most Linux distros — `/amw-doctor` checks) **OR** `python3 >= 3.8` (Windows-friendly fallback — [amw-validate-ascii](bin/amw-validate-ascii.py) has identical behavior)
 - **python_packages:** none (pure stdlib)
 - **cpan / npm:** none
 
@@ -413,13 +440,13 @@ See the worked examples in the per-mode sub-sections above and in references/.
 
 ## Resources
 
-- `../amw-ascii-validator/SKILL.md` — MANDATORY validation gate; defines the rule set
-- `../../bin/amw-validate-ascii.py` — the validator (pure-Python, exits non-zero on failure, emits `FIX:` hints; Windows-compatible, group-aware width detection for multi-structure diagrams)
-- `../amw-ascii-sketch/SKILL.md` — upstream peer for wireframe layouts; this skill handles the flow-diagram side of the same output medium
-- `../amw-ascii-to-svg/SKILL.md` — downstream: convert an approved box diagram to SVG for editorial/print use
-- `../amw-ascii-diagrams-reference/SKILL.md` — classic-ASCII (`+--+`) counterpart for legacy contexts that cannot render UTF-8
-- `../amw-diagram-svg/SKILL.md` — when the caller wants an SVG output directly (skip the ASCII round trip)
-- `../amw-design-principles/ai-slop-avoid.md` — misaligned boxes are a form of AI-slop
+- [SKILL](../amw-ascii-validator/SKILL.md) — MANDATORY validation gate; defines the rule set
+- [amw-validate-ascii](../../bin/amw-validate-ascii.py) — the validator (pure-Python, exits non-zero on failure, emits `FIX:` hints; Windows-compatible, group-aware width detection for multi-structure diagrams)
+- [SKILL](../amw-ascii-sketch/SKILL.md) — upstream peer for wireframe layouts; this skill handles the flow-diagram side of the same output medium
+- [SKILL](../amw-ascii-to-svg/SKILL.md) — downstream: convert an approved box diagram to SVG for editorial/print use
+- [SKILL](../amw-ascii-diagrams-reference/SKILL.md) — classic-ASCII (`+--+`) counterpart for legacy contexts that cannot render UTF-8
+- [SKILL](../amw-diagram-svg/SKILL.md) — when the caller wants an SVG output directly (skip the ASCII round trip)
+- [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) — misaligned boxes are a form of AI-slop
 
 ## Error Handling
 

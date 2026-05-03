@@ -7,18 +7,38 @@ version: 0.2.0
 
 # ASCII → HTML converter
 
-> Orchestrated by `../amw-design-principles/SKILL.md`. Terminal step of the `/amw-sketch` plan-phase loop. Do not run without explicit user approval of the ASCII (see Satisfaction Gate).
+## Table of Contents
+
+- [Overview](#overview)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Preconditions (all three must hold)](#preconditions-all-three-must-hold)
+- [Component detection table (synthesis evidence)](#component-detection-table-synthesis-evidence)
+- [Instructions](#instructions)
+- [Conversion pipeline](#conversion-pipeline)
+- [AI-slop avoidance gate (checklist, in order)](#ai-slop-avoidance-gate-checklist-in-order)
+- [Starter-component cross-reference](#starter-component-cross-reference)
+- [Output](#output)
+- [Examples](#examples)
+- [Prerequisites](#prerequisites)
+- [Non-negotiables](#non-negotiables)
+- [Error Handling](#error-handling)
+- [Resources](#resources)
+  - [Technique catalog](#technique-catalog)
+
+
+> Orchestrated by [SKILL](../amw-design-principles/SKILL.md). Terminal step of the `/amw-sketch` plan-phase loop. Do not run without explicit user approval of the ASCII (see Satisfaction Gate).
 
 ## Overview
 
 Converts a validated ASCII wireframe into a single-file responsive, accessible, Tweaks-compatible HTML page. Terminal step of the plan phase — runs only after the user has explicitly approved an ASCII sketch.
 
-This skill is a SYNTHESIS — it composes techniques from 9 sources (starter-components, AI-slop rules, ui-ux-pro-max, ux-designer+a11y, create-infographics, diagram-design-editorial, ascii-creator catalog, CHI'24 ASCII classics, and the in-repo `ascii-parse.py`). Every design decision below cites a `TECH-NN` from [techniques](references/techniques.md).
+This skill is a SYNTHESIS — it composes techniques from 9 sources (starter-components, AI-slop rules, ui-ux-pro-max, ux-designer+a11y, create-infographics, diagram-design-editorial, ascii-creator catalog, CHI'24 ASCII classics, and the in-repo [ascii-parse](ascii-parse.py)). Every design decision below cites a `TECH-NN` from [techniques](references/techniques.md).
 
 ## Activation
 
 Callable directly via the `/amw-ascii-to-html` command (user shortcut — fast path for users who already have an approved ASCII), or invoked by the `design-principles` orchestrator as the Phase B terminal step after Phase A approval in Main-agent mode. In Main-agent mode the orchestrator may apply rendering and token-application techniques from this skill beyond what the `/amw-ascii-to-html` command parameters expose.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -26,11 +46,11 @@ This skill is **autonomous and self-contained** — any agent (the main-agent, a
 
 OUTPUT (terminal — Phase B). Converts an already-validated, already-approved ASCII wireframe into a single-file responsive HTML page. Upstream sources of acceptable input:
 
-- `../amw-ascii-sketch/SKILL.md` — the plan-phase loop — approved variant at `/tmp/amw-sketch-<slug>-final.txt`.
-- `../amw-ascii-creator/SKILL.md` — Mode B freeform wireframe, validator-PASS.
+- [SKILL](../amw-ascii-sketch/SKILL.md) — the plan-phase loop — approved variant at `/tmp/amw-sketch-<slug>-final.txt`.
+- [SKILL](../amw-ascii-creator/SKILL.md) — Mode B freeform wireframe, validator-PASS.
 - User-supplied ASCII pasted into `$ARGUMENTS` (direct mode — flag to the user that the iteration loop was skipped).
 
-All three producers guarantee the ASCII has already passed `bin/amw-validate-ascii.py`. This skill does NOT re-validate by default; it gates on validator-PASS (TECH-99).
+All three producers guarantee the ASCII has already passed [amw-validate-ascii](bin/amw-validate-ascii.py). This skill does NOT re-validate by default; it gates on validator-PASS (TECH-99).
 
 ## Trigger conditions
 
@@ -42,22 +62,22 @@ Narrow. This skill does NOT own generic design vocabulary.
 - "build the HTML from the approved sketch"
 - "/amw-ascii-to-html <path>"
 
-Anything matching "design a landing page" / "make a mockup" / "build a dashboard" routes to `../amw-design-principles/SKILL.md` first — that skill decides whether this one gets invoked.
+Anything matching "design a landing page" / "make a mockup" / "build a dashboard" routes to [SKILL](../amw-design-principles/SKILL.md) first — that skill decides whether this one gets invoked.
 
 ## Preconditions (all three must hold)
 
-1. **Validator-PASS.** Input ASCII passed `bin/amw-validate-ascii.py`. If the upstream producer skipped validation, re-run it; hard-stop on FAIL (TECH-99).
+1. **Validator-PASS.** Input ASCII passed [amw-validate-ascii](bin/amw-validate-ascii.py). If the upstream producer skipped validation, re-run it; hard-stop on FAIL (TECH-99).
 2. **Explicit approval.** User said exactly one of `yes`, `ship it`, `convert it`, `that's the one`, `perfect`, `done`. Silence, "looks good", "sure", "ok", "fine" do NOT count — STOP and ask once: *"To confirm — convert this ASCII to HTML now?"*
 3. **Tokens on file.** Design tokens exist from a prior `/amw-extract-style` run OR the user supplied an inline palette OR the user explicitly opted into starter-components defaults. NEVER invent tokens (TECH-63, TECH-24).
 
 ## Component detection table (synthesis evidence)
 
-Every row maps an ASCII pattern → HTML element → which starter-component is the canonical source → which CSS tokens drive it. Parser functions from `bin/amw-ascii-parse.py` are named in parens.
+Every row maps an ASCII pattern → HTML element → which starter-component is the canonical source → which CSS tokens drive it. Parser functions from [amw-ascii-parse](bin/amw-ascii-parse.py) are named in parens.
 
 | ASCII pattern | HTML element | Starter-component source | Key CSS tokens | Tech |
 |---|---|---|---|---|
-| Outer `╭─╮ / │..│ / ╰─╯` frame | `<div class="frame">` with `max-width` + `margin: 0 auto` | `browser-window.html` `.browser` | `--radius`, `--bg` | TECH-69, TECH-08 |
-| 3-line rounded button `╭──╮ / │ L │ / ╰──╯` | `<button type="button">L</button>` min-h 44px | `animations.html` primary-btn | `--primary`, `--radius` | TECH-70, TECH-16, TECH-37 |
+| Outer `╭─╮ / │..│ / ╰─╯` frame | `<div class="frame">` with `max-width` + `margin: 0 auto` | [browser-window](browser-window.html) `.browser` | `--radius`, `--bg` | TECH-69, TECH-08 |
+| 3-line rounded button `╭──╮ / │ L │ / ╰──╯` | `<button type="button">L</button>` min-h 44px | [animations](animations.html) primary-btn | `--primary`, `--radius` | TECH-70, TECH-16, TECH-37 |
 | Box with `▾` inside | `<button aria-haspopup="listbox" aria-expanded="false">L <span aria-hidden="true">▾</span></button>` | — | `--primary`, `--text` | TECH-74 |
 | Titled card `│ Title │ / │ ──── │ / │ body │` | `<article class="card"><header class="card-title">` + bottom-border | — | `--bg`, `--text`, `--radius` | TECH-71, TECH-57 |
 | 3 peer cards side-by-side | `<div class="row-3"><div class="card">...</div>×3</div>` CSS `grid-cols-3` | — | `--space-*`, gap | TECH-73, TECH-72 |
@@ -67,9 +87,9 @@ Every row maps an ASCII pattern → HTML element → which starter-component is 
 | `→ action` inline route line | `<ul class="route-list"><li>` with `::before { content:"→ "; }` | — | `--text`, `--primary` | TECH-80 |
 | `[ Text ]` / `[__ placeholder __]` | `<button>` / `<input>` with `<label for>` | form patterns | `--primary`, `--bg` | TECH-95, TECH-50 |
 | `[x] Text` / `[ ] Text` / `(o)` `( )` | `<input type="checkbox">` / `<input type="radio">` | form patterns | focus-ring | TECH-95, TECH-44 |
-| Sidebar + main `+---+------+` | CSS `grid-template-columns: 260px 1fr` | `macos-window.html` | layout | TECH-81, TECH-11 |
+| Sidebar + main `+---+------+` | CSS `grid-template-columns: 260px 1fr` | [macos-window](macos-window.html) | layout | TECH-81, TECH-11 |
 | T-junction `┬ / ┴` multi-col | CSS `grid-template-columns: repeat(N, 1fr)` | — | gap | TECH-72 |
-| Nav tabs bar (3-line buttons in a row) | `<nav role="tablist"><button role="tab" aria-selected="true">` | `browser-window.html` tab chrome | `--primary`, `--radius` | TECH-08, TECH-43 |
+| Nav tabs bar (3-line buttons in a row) | `<nav role="tablist"><button role="tab" aria-selected="true">` | [browser-window](browser-window.html) tab chrome | `--primary`, `--radius` | TECH-08, TECH-43 |
 | Numbered `1. STAGE` / `2. STAGE` | `<ol class="stages">` | — | `--text` | TECH-79 |
 | Sparkline axis row `│────────│` inside a KPI card | inline `<svg viewBox>`+`<polyline>` placeholder | diagram-design-editorial | `--primary` | TECH-66, TECH-78 |
 | `+---+|   |+---+` classic mode (detect_format = ascii) | `<pre class="classic-ascii">` preserving chars | — | mono font | TECH-88, TECH-94 |
@@ -77,17 +97,17 @@ Every row maps an ASCII pattern → HTML element → which starter-component is 
 
 ## Instructions
 
-1. Validate the ASCII input with `bin/amw-validate-ascii.py`; stop and surface errors if FAIL.
+1. Validate the ASCII input with [amw-validate-ascii](bin/amw-validate-ascii.py); stop and surface errors if FAIL.
 2. Parse with `bin/amw-ascii-parse.py --mode wireframe` to produce a layout JSON; pattern-match each box/line against the component detection table.
 3. Emit semantic HTML using `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<table>`, and `<footer>` mapped from the ASCII structure.
 4. Apply design tokens from `/amw-extract-style` or a user-supplied palette to `:root { --primary; --text; --bg; --radius; ... }`.
 5. Insert the optional Tweaks block (if requested), React/Babel pins (if React is needed), and run the AI-slop gate checklist.
-6. Optionally smoke-test in `dev-browser`, then save to `<cwd>/<Descriptive Filename>.html` and return the file path.
+6. Optionally smoke-test in `dev-browser`, then save to [<Descriptive Filename>](<cwd>/<Descriptive Filename>.html) and return the file path.
 
 ## Conversion pipeline
 
 1. **Validate** with `bin/amw-validate-ascii.py --in <source>`. FAIL → stop and return the validator report verbatim. (TECH-99)
-2. **Parse** with `bin/amw-ascii-parse.py --in <source> --mode wireframe --out /tmp/amw-ascii-html-<slug>-layout.json`. This runs `detect_format`, `to_grid`, `find_boxes`, `find_arrows`, `find_wireframe_components`. (TECH-91..TECH-97)
+2. **Parse** with [amw-ascii-html-<slug>-layout](bin/amw-ascii-parse.py --in <source> --mode wireframe --out /tmp/amw-ascii-html-<slug>-layout.json). This runs `detect_format`, `to_grid`, `find_boxes`, `find_arrows`, `find_wireframe_components`. (TECH-91..TECH-97)
 3. **Pattern-match** each box/line against the component detection table above. Unknown shapes become literal text inside a `<div>` with a comment listing the glyphs that did not match — so the user can extend the parser if needed.
 4. **Emit** semantic HTML:
    - `<header>` for the outer title row (if the wireframe has one — breadcrumbs, app name, date chip).
@@ -102,14 +122,14 @@ Every row maps an ASCII pattern → HTML element → which starter-component is 
    - Listener registered BEFORE `__edit_mode_available` is posted (TECH-05).
    - `__edit_mode_set_keys` carries partial updates only (TECH-06).
    - `/*EDITMODE-BEGIN*/.../*EDITMODE-END*/` stays valid JSON with double-quoted keys AND values (TECH-04).
-7. **React/Babel pins** — if and ONLY if the wireframe requires React (live state, interactive charts). Use the exact CDN URLs + integrity hashes in `../amw-design-principles/starter-components/react-babel-pins.md` (TECH-01). Name every styles object with a component prefix (TECH-02).
-8. **AI-slop gate** — mentally walk `ai-slop-avoid.md` top to bottom. Self-check every rule 1..26 and the density principle. Any FAIL → revise the section and re-check. Record PASS per rule in the file header comment. (TECH-19..TECH-30)
+7. **React/Babel pins** — if and ONLY if the wireframe requires React (live state, interactive charts). Use the exact CDN URLs + integrity hashes in [react-babel-pins](../amw-design-principles/starter-components/react-babel-pins.md) (TECH-01). Name every styles object with a component prefix (TECH-02).
+8. **AI-slop gate** — mentally walk [ai-slop-avoid](ai-slop-avoid.md) top to bottom. Self-check every rule 1..26 and the density principle. Any FAIL → revise the section and re-check. Record PASS per rule in the file header comment. (TECH-19..TECH-30)
 9. **Smoke test** — optionally load in `dev-browser` and check console for zero errors. Do NOT run this inside the plan phase if the user just asked for a static file.
-10. **Save** to `<cwd>/<Descriptive Filename>.html` (Title-Case, no `v2`/`v3`). Return the file path + AI-slop checklist + a one-line summary.
+10. **Save** to [<Descriptive Filename>](<cwd>/<Descriptive Filename>.html) (Title-Case, no `v2`/`v3`). Return the file path + AI-slop checklist + a one-line summary.
 
 ## AI-slop avoidance gate (checklist, in order)
 
-Run these before saving. Each is pulled from `ai-slop-avoid.md`:
+Run these before saving. Each is pulled from [ai-slop-avoid](ai-slop-avoid.md):
 
 - (1) No `linear-gradient(135deg, #667eea, #764ba2)` or similar purple-blue gradient. (TECH-19)
 - (2) No `border-left: 4px solid <color>` on cards. (TECH-20)
@@ -126,15 +146,15 @@ Run these before saving. Each is pulled from `ai-slop-avoid.md`:
 
 ## Starter-component cross-reference
 
-- `../amw-design-principles/starter-components/browser-window.html` — default desktop chrome (TECH-08).
-- `../amw-design-principles/starter-components/ios-frame.html` — mobile-forced viewport (TECH-09).
-- `../amw-design-principles/starter-components/macos-window.html` — sidebar + main desktop app shell (TECH-11).
-- `../amw-design-principles/starter-components/deck-stage.html` — multi-screen deck with `data-screen-label` (TECH-10).
-- `../amw-design-principles/starter-components/android-frame.html` — mobile Android device frame.
-- `../amw-design-principles/starter-components/design-canvas.html` — free-standing canvas wrapper.
-- `../amw-design-principles/starter-components/animations.html` — timeline core (~50 LOC) — use FIRST before Popmotion (TECH-12).
-- `../amw-design-principles/starter-components/tweaks-block.html` — live-edit protocol (TECH-04, TECH-05, TECH-06, TECH-13).
-- `../amw-design-principles/starter-components/react-babel-pins.md` — version lock spec (TECH-01, TECH-02, TECH-03).
+- [browser-window](../amw-design-principles/starter-components/browser-window.html) — default desktop chrome (TECH-08).
+- [ios-frame](../amw-design-principles/starter-components/ios-frame.html) — mobile-forced viewport (TECH-09).
+- [macos-window](../amw-design-principles/starter-components/macos-window.html) — sidebar + main desktop app shell (TECH-11).
+- [deck-stage](../amw-design-principles/starter-components/deck-stage.html) — multi-screen deck with `data-screen-label` (TECH-10).
+- [android-frame](../amw-design-principles/starter-components/android-frame.html) — mobile Android device frame.
+- [design-canvas](../amw-design-principles/starter-components/design-canvas.html) — free-standing canvas wrapper.
+- [animations](../amw-design-principles/starter-components/animations.html) — timeline core (~50 LOC) — use FIRST before Popmotion (TECH-12).
+- [tweaks-block](../amw-design-principles/starter-components/tweaks-block.html) — live-edit protocol (TECH-04, TECH-05, TECH-06, TECH-13).
+- [react-babel-pins](../amw-design-principles/starter-components/react-babel-pins.md) — version lock spec (TECH-01, TECH-02, TECH-03).
 
 ## Output
 
@@ -167,7 +187,7 @@ external_services:
 - Three Tweaks protocol invariants preserved verbatim when Tweaks block is included. (TECH-04, TECH-05, TECH-06)
 - `scrollIntoView` is banned everywhere. (TECH-29)
 - No Framer Motion, no GSAP. Timeline core first, Popmotion as physics fallback. (TECH-12)
-- Inherits the three hard rules from `../amw-design-principles/SKILL.md` — context gathered, variants offered upstream, AI-slop refused.
+- Inherits the three hard rules from [SKILL](../amw-design-principles/SKILL.md) — context gathered, variants offered upstream, AI-slop refused.
 
 ## Error Handling
 
@@ -179,22 +199,22 @@ external_services:
 | No prior `/amw-sketch` run but user pasted ASCII | Direct mode | Flag it: *"Skipping iteration loop. If you want to iterate in ASCII first, run /amw-sketch."* Proceed only on explicit confirm. |
 | User approval is ambiguous ("looks good", "sure") | Not a satisfaction token | STOP. Ask once: *"To confirm — convert this ASCII to HTML now?"* |
 | Slop-gate FAIL (rule 1..26) | Default tokens leaked, emoji in header, purple gradient, etc. | Revise the affected section once and re-check. Record the rule that triggered. |
-| React pin mismatch | User upgraded `react@18` → UMD integrity hash mismatch | Re-pin to `react@18.3.1` exactly; restore the three CDN lines from `react-babel-pins.md`. |
+| React pin mismatch | User upgraded `react@18` → UMD integrity hash mismatch | Re-pin to `react@18.3.1` exactly; restore the three CDN lines from [react-babel-pins](react-babel-pins.md). |
 
 ## Resources
 
-- `../amw-design-principles/SKILL.md` — orchestrator (ALWAYS activate this first when user says "design").
-- `../amw-ascii-sketch/SKILL.md` — upstream producer of the approved ASCII.
-- `../amw-ascii-creator/SKILL.md` — upstream single-artifact authoring skill.
-- `../amw-ascii-validator/SKILL.md` — the mandatory validation gate (wraps `bin/amw-validate-ascii.py` + `bin/amw-ascii-render.py`).
+- [SKILL](../amw-design-principles/SKILL.md) — orchestrator (ALWAYS activate this first when user says "design").
+- [SKILL](../amw-ascii-sketch/SKILL.md) — upstream producer of the approved ASCII.
+- [SKILL](../amw-ascii-creator/SKILL.md) — upstream single-artifact authoring skill.
+- [SKILL](../amw-ascii-validator/SKILL.md) — the mandatory validation gate (wraps [amw-validate-ascii](bin/amw-validate-ascii.py) + [amw-ascii-render](bin/amw-ascii-render.py)).
 - `../amw-design-principles/starter-components/` — canonical chrome + tweaks protocol.
-- `../amw-design-principles/ai-slop-avoid.md` — output-ban list (final gate).
-- `../amw-design-principles/color-system.md` — oklch tokens.
-- `../amw-design-principles/typography-system.md` — type scale + fallback stacks.
-- `../amw-design-principles/spacing-rhythm.md` — 8pt grid + radius + shadow tokens.
-- `../../bin/amw-ascii-parse.py` — parser.
-- `../../bin/amw-validate-ascii.py` — validator.
-- `../amw-dev-browser/SKILL.md` — preview pipeline (optional).
+- [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) — output-ban list (final gate).
+- [color-system](../amw-design-principles/color-system.md) — oklch tokens.
+- [typography-system](../amw-design-principles/typography-system.md) — type scale + fallback stacks.
+- [spacing-rhythm](../amw-design-principles/spacing-rhythm.md) — 8pt grid + radius + shadow tokens.
+- [amw-ascii-parse](../../bin/amw-ascii-parse.py) — parser.
+- [amw-validate-ascii](../../bin/amw-validate-ascii.py) — validator.
+- [SKILL](../amw-dev-browser/SKILL.md) — preview pipeline (optional).
 - `/amw-ascii-to-html` — user-facing slash command.
 - `/amw-preview` — automatic next step when requested.
 

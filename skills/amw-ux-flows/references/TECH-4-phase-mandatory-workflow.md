@@ -17,7 +17,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-4-phase-mandatory-workflow
 
 ## What it does
@@ -40,8 +39,8 @@ distinguishing feature of this skill.
 
 ### Phase 1 — Use case extraction (Phase-1 gate)
 
-Input: PRD (`docs/product/prd.md`) or user-supplied feature list.
-Output: `docs/ux-flows/use-cases.md` with 5-12 structured use cases.
+Input: PRD ([prd](docs/product/prd.md)) or user-supplied feature list.
+Output: [use-cases](docs/ux-flows/use-cases.md) with 5-12 structured use cases.
 Gate: user approves the list before Phase 2 starts.
 
 See [TECH-prd-to-usecases](TECH-prd-to-usecases.md).
@@ -50,11 +49,11 @@ See [TECH-prd-to-usecases](TECH-prd-to-usecases.md).
 
 Input: approved use-case list.
 Output: `docs/ux-flows/diagrams/` with:
-- `screen-map.md` — master `graph TD` showing every screen + navigation
-- `{uc-id}/flow.md` — per-UC `graph TD` flowchart
-- `{uc-id}/states.md` — per-UC `stateDiagram-v2`
-- `{uc-id}/sequence.md` — per-UC `sequenceDiagram` with HTTP methods
-- `INDEX.md` — catalog with cross-links
+- [screen-map](screen-map.md) — master `graph TD` showing every screen + navigation
+- [flow]({uc-id}/flow.md) — per-UC `graph TD` flowchart
+- [states]({uc-id}/states.md) — per-UC `stateDiagram-v2`
+- [sequence]({uc-id}/sequence.md) — per-UC `sequenceDiagram` with HTTP methods
+- [INDEX](INDEX.md) — catalog with cross-links
 
 See [TECH-mermaid-flowchart-screen-map](TECH-mermaid-flowchart-screen-map.md),
 [TECH-mermaid-state-diagram-screen](TECH-mermaid-state-diagram-screen.md),
@@ -66,7 +65,7 @@ Input: screens identified in Phase 2 flowcharts.
 Output: `docs/ux-flows/wireframes/` with:
 - One `.html` file per unique screen (mobile-first, 375px, self-contained)
 - Inter-screen `<a href="target.html" class="wf-link">` navigation
-- `INDEX.md` screen inventory
+- [INDEX](INDEX.md) screen inventory
 
 The skill does NOT ask the user whether to continue to Phase 3 — it
 just runs. Skipping Phase 3 breaks the "clickable prototype" deliverable
@@ -78,7 +77,7 @@ See [TECH-wireframe-html-mobile-first](TECH-wireframe-html-mobile-first.md),
 ### Phase 4 — Consolidation handoff
 
 Input: all artifacts from Phases 1-3.
-Output: `docs/ux-flows/UX-FLOWS.md` — master handoff document with:
+Output: [UX-FLOWS](docs/ux-flows/UX-FLOWS.md) — master handoff document with:
 - Screen map link
 - Screen inventory
 - Per-UC diagram links
@@ -98,7 +97,7 @@ Invocation:
 User: "Design the user flows from the PRD"
 ```
 
-Agent runs Phase 1: parses `docs/product/prd.md`, emits 5 use cases,
+Agent runs Phase 1: parses [prd](docs/product/prd.md), emits 5 use cases,
 asks for approval.
 
 ```
@@ -137,7 +136,7 @@ step.
 
 ## Cross-references
 
-- `../SKILL.md` — the workflow section
+- [SKILL](../SKILL.md) — the workflow section
 - [TECH-prd-to-usecases](TECH-prd-to-usecases.md) — Phase 1 details
 - [TECH-mermaid-flowchart-screen-map](TECH-mermaid-flowchart-screen-map.md) — Phase 2 screen map
 - [TECH-wireframe-html-mobile-first](TECH-wireframe-html-mobile-first.md) — Phase 3 wireframe template

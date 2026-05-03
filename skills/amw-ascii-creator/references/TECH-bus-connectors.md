@@ -13,7 +13,6 @@ also-in: box-diagram-master/README.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-bus-connectors — auto fan-out / fan-in between tiers
 
 ## What it does
@@ -71,6 +70,6 @@ the entry to each lower-row box.
 ## Cross-references
 
 - [TECH-render-mode-layers](./TECH-render-mode-layers.md)
-- `../../amw-box-diagram/SKILL.md` (manual fan-out/fan-in with `┌┬┐`/`└┴┘`)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [SKILL](../../amw-box-diagram/SKILL.md) (manual fan-out/fan-in with `┌┬┐`/`└┴┘`)
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

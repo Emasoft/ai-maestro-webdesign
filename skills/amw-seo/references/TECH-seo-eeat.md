@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: E-E-A-T — Quality Evaluation Framework
 
 ## What it does
@@ -50,7 +49,7 @@ Auditing an "intermittent fasting for weight loss" page:
 
 Recommendations: add author bio with qualifications, medical-review byline, link to primary sources (PubMed IDs, not blog citations), date + last-updated.
 
-*Attributed to the seo-fundamentals skill — `SKILLS-TO-INTEGRATE/web-design/seo-fundamentals/SKILL.md`.*
+*Attributed to the seo-fundamentals skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/seo-fundamentals/SKILL.md).*
 
 ## Gotchas
 
@@ -63,4 +62,4 @@ Recommendations: add author bio with qualifications, medical-review byline, link
 
 - [TECH-seo-cwv](TECH-seo-cwv.md) — page experience signals (CWV)
 - [TECH-seo-content-quality](TECH-seo-content-quality.md), [TECH-seo-technical](TECH-seo-technical.md), [TECH-seo-structured-data](TECH-seo-structured-data.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

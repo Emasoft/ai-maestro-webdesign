@@ -11,8 +11,7 @@
 - [9. Visual mode (optional, future)](#9-visual-mode-optional-future)
 - [10. Related references](#10-related-references)
 
-
-# IR Diff Algorithm — `bin/amw-diagram-ir.py diff` and `bin/diagram-ir-diff.py`
+# IR Diff Algorithm — `bin/amw-diagram-ir.py diff` and [diagram-ir-diff](bin/diagram-ir-diff.py)
 
 **Authoritative spec for structural diagram comparison.** Consumed by `/amw-compare-diagrams` (via the `diagram-compare/` skill) and by any workflow that needs to answer *"what semantic changes happened between these two versions?"*.
 
@@ -20,7 +19,7 @@
 
 ## 1. Inputs
 
-Two IR JSON documents, both conforming to `../schema.json` (version `diagram-ir/1.0`). Source formats MAY differ — comparing an ASCII diagram against its HTML rendering is explicitly supported, as long as both were parsed to IR via the standard pipeline.
+Two IR JSON documents, both conforming to [schema](../schema.json) (version `diagram-ir/1.0`). Source formats MAY differ — comparing an ASCII diagram against its HTML rendering is explicitly supported, as long as both were parsed to IR via the standard pipeline.
 
 Both inputs MUST be validated before diff:
 
@@ -65,7 +64,7 @@ Ops are emitted in this order: `change-kind`, `change-layout`, then node ops sor
 
 Matching is **strictly by `id`**. Two nodes with the same `id` are "the same node" — any differences in other fields become a `change-node` op. Two nodes with different `id`s are distinct, regardless of label similarity.
 
-Rationale: `id` is declared in `../schema.json` with `pattern: "^[A-Za-z0-9_\\-]+$"` and is the intended stable match key. Callers that want "fuzzy" matching (by label similarity) need to normalize ids first — see §6.
+Rationale: `id` is declared in [schema](../schema.json) with `pattern: "^[A-Za-z0-9_\\-]+$"` and is the intended stable match key. Callers that want "fuzzy" matching (by label similarity) need to normalize ids first — see §6.
 
 Edges match the same way — by `edge.id`. Two edges with the same endpoints but different ids are treated as `remove + add`, not `change`.
 
@@ -146,7 +145,7 @@ This is OUT OF SCOPE for the core algorithm — the core is deterministic and id
 
 ## 7. Exit codes (CLI)
 
-`bin/amw-diagram-ir.py diff --a a.json --b b.json`:
+[amw-diagram-ir.py diff --a a.json --b b](bin/amw-diagram-ir.py diff --a a.json --b b.json):
 
 - Exit `0` — IRs are identical (empty patch list).
 - Exit `1` — structural differences present (non-empty patch list).
@@ -168,11 +167,11 @@ This is OUT OF SCOPE for the core algorithm — the core is deterministic and id
 
 ## 9. Visual mode (optional, future)
 
-`/amw-compare-diagrams --mode visual` is specced as a future option: render both IRs via `bin/amw-mermaid-render.sh` / `bin/amw-svg-render.py`, produce side-by-side PNGs, then run a perceptual-diff tool. Out of scope for Phase 0. Structural mode (this document) is the default and the MVP.
+`/amw-compare-diagrams --mode visual` is specced as a future option: render both IRs via [amw-mermaid-render](bin/amw-mermaid-render.sh) / [amw-svg-render](bin/amw-svg-render.py), produce side-by-side PNGs, then run a perceptual-diff tool. Out of scope for Phase 0. Structural mode (this document) is the default and the MVP.
 
 ## 10. Related references
 
 - [ir-schema](./ir-schema.md) — shape of the inputs.
 - [modify-flow](./modify-flow.md) — the modify pipeline; diff is a "read-only" sibling that shares steps 1+2.
 - [conversion-matrix](./conversion-matrix.md) — when comparing cross-format, both inputs go through this matrix to IR first.
-- `../../amw-diagram-compare/SKILL.md` — the thin consumer skill that wraps this algorithm.
+- [SKILL](../../amw-diagram-compare/SKILL.md) — the thin consumer skill that wraps this algorithm.

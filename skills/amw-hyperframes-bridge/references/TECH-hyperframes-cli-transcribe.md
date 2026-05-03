@@ -15,12 +15,11 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: `hyperframes transcribe` — audio → word-level timestamps
 
 ## What it does
 
-Transcribes an audio or video file into word-level timestamps using Whisper. Also imports existing `.srt` / `.vtt` subtitles or OpenAI-format JSON. The output is `transcript.json` with per-word `start` / `end` in seconds — consumed by the capture pipeline's Step 5 to map narration to STORYBOARD beats.
+Transcribes an audio or video file into word-level timestamps using Whisper. Also imports existing `.srt` / `.vtt` subtitles or OpenAI-format JSON. The output is [transcript](transcript.json) with per-word `start` / `end` in seconds — consumed by the capture pipeline's Step 5 to map narration to STORYBOARD beats.
 
 ## When to use
 
@@ -55,7 +54,7 @@ Whisper model tiers, accuracy vs speed:
 | `medium.en` | Very good | Slow | ~1.5 GB |
 | `large-v3` | Best | Very slow | ~3 GB |
 
-Default model is `small.en` (per `whisper/manager.ts` `DEFAULT_MODEL = 'small.en'`). `medium.en` is the next tier up — use it when accuracy on brand names, acronyms, or accented speech is unsatisfactory. `large-v3` is worth using for heavy accents, mixed languages, or critical deliverables.
+Default model is `small.en` (per [manager](whisper/manager.ts) `DEFAULT_MODEL = 'small.en'`). `medium.en` is the next tier up — use it when accuracy on brand names, acronyms, or accented speech is unsatisfactory. `large-v3` is worth using for heavy accents, mixed languages, or critical deliverables.
 
 ### Output schema
 
@@ -94,7 +93,7 @@ npx hyperframes transcribe narration.wav --model medium.en --language en
 #   ...
 ```
 
-*Attributed to the hyperframes-cli skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes-cli/SKILL.md`.*
+*Attributed to the hyperframes-cli skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes-cli/SKILL.md).*
 
 ## Gotchas
 
@@ -106,4 +105,4 @@ npx hyperframes transcribe narration.wav --model medium.en --language en
 ## Cross-references
 
 - [TECH-hyperframes-cli-tts](TECH-hyperframes-cli-tts.md), [TECH-hyperframes-capture-step-5-vo](TECH-hyperframes-capture-step-5-vo.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

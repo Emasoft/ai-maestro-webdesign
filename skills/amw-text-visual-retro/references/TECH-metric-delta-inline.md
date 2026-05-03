@@ -7,6 +7,16 @@ also-in: cc-plugin-text-visualizations-main/README.md
 
 # TECH-metric-delta-inline — `+12% DAU` / `-180ms p99` signed deltas
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Embeds quantitative deltas inline in retro bullets using signed percent
@@ -64,6 +74,6 @@ p99 latency -180ms               ← absolute improvement
 
 - [TECH-owner-action-items](./TECH-owner-action-items.md)
 - [TECH-milestone-timeline](./TECH-milestone-timeline.md)
-- `../../amw-text-visual-state/references/TECH-metrics-per-transition.md`
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [TECH-metrics-per-transition](../../amw-text-visual-state/references/TECH-metrics-per-transition.md)
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

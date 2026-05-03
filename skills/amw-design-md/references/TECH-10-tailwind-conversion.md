@@ -8,9 +8,27 @@ status: stable
 
 # TECH: Tailwind config + globals.css → DESIGN.md
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [When NOT to use](#when-not-to-use)
+- [Inputs](#inputs)
+- [How it works (4-step pipeline)](#how-it-works-4-step-pipeline)
+  - [Step 1 — Loader (loader.ts equivalent)](#step-1-loader-loaderts-equivalent)
+  - [Step 2 — CSS-parser (css-parser.ts equivalent)](#step-2-css-parser-css-parserts-equivalent)
+  - [Step 3 — Mapper (mapper.ts equivalent)](#step-3-mapper-mapperts-equivalent)
+  - [Step 4 — Generator (generator.ts equivalent)](#step-4-generator-generatorts-equivalent)
+- [Component derivation](#component-derivation)
+- [Worked example](#worked-example)
+- [Limitations](#limitations)
+- [Validation](#validation)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
-Documents the high-fidelity mechanical conversion path from a Tailwind project (`tailwind.config.{ts,js,mjs,cjs}` + `globals.css` with `:root` CSS variables) to a Variant 1 DESIGN.md. Unlike [TECH-08-codebase-extraction](TECH-08-codebase-extraction.md) which is regex-based, this path uses `jiti` to actually evaluate the Tailwind config — so it handles dynamic values, computed configs, and shadcn-style HSL+CSS-variable patterns correctly.
+Documents the high-fidelity mechanical conversion path from a Tailwind project (`tailwind.config.{ts,js,mjs,cjs}` + [globals](globals.css) with `:root` CSS variables) to a Variant 1 DESIGN.md. Unlike [TECH-08-codebase-extraction](TECH-08-codebase-extraction.md) which is regex-based, this path uses `jiti` to actually evaluate the Tailwind config — so it handles dynamic values, computed configs, and shadcn-style HSL+CSS-variable patterns correctly.
 
 The bin script is `bin/amw-design-md-from-tailwind.mjs`. Pure-local Node.js, runtime deps `jiti` (TypeScript-config evaluator) and `picocolors` (CLI output). Both are zero-API-key, npm-installable.
 
@@ -39,7 +57,7 @@ node bin/amw-design-md-from-tailwind.mjs \
   [--desc <one-line-description>]
 ```
 
-Required: `--config`, `--css`. Default output: `./DESIGN.md`.
+Required: `--config`, `--css`. Default output: [DESIGN](./DESIGN.md).
 
 ## How it works (4-step pipeline)
 
@@ -65,7 +83,7 @@ The loader returns the structure as-is. Resolution happens in step 3.
 
 ### Step 2 — CSS-parser (css-parser.ts equivalent)
 
-`parseCssVariables(cssPath)` reads `globals.css` and extracts:
+`parseCssVariables(cssPath)` reads [globals](globals.css) and extracts:
 
 - The `:root { ... }` block → light-mode CSS variables.
 - The `.dark { ... }` block → dark-mode CSS variables (if present).
@@ -123,7 +141,7 @@ Components are emitted only when the underlying tokens exist. For non-shadcn pro
 
 ## Worked example
 
-Input `tailwind.config.ts`:
+Input [tailwind.config](tailwind.config.ts):
 ```typescript
 export default {
   theme: {
@@ -144,7 +162,7 @@ export default {
 };
 ```
 
-Input `globals.css`:
+Input [globals](globals.css):
 ```css
 :root {
   --primary: 220 8% 11%;
@@ -183,9 +201,9 @@ components:
 ## Limitations
 
 - **Variable spacing scale**: Tailwind's default spacing uses `0.25rem * N` for N from 0 to 96. The port slices the first 12 entries by default to keep the DESIGN.md spacing scale compact (`spacing.0`, `spacing.1`, `spacing.2`, ...). Configurable via `--spacing-cap N`.
-- **Calc expressions**: `rounded.md = "calc(0.5rem - 2px)"` is preserved literally — the linter accepts this since it's a string. Some downstream consumers may not resolve it; `tokens.css` companion emits the literal `calc()`.
+- **Calc expressions**: `rounded.md = "calc(0.5rem - 2px)"` is preserved literally — the linter accepts this since it's a string. Some downstream consumers may not resolve it; [tokens](tokens.css) companion emits the literal `calc()`.
 - **Custom plugin-extended values**: Tailwind plugins that inject theme values (e.g., `@tailwindcss/typography`) are evaluated by jiti and included if present in the resolved theme.
-- **Pre-Tailwind-v4**: Targets Tailwind v3 syntax (`tailwind.config.ts`). For Tailwind v4 (`@theme inline { ... }` in CSS), use the codebase-extraction path which has v4 awareness.
+- **Pre-Tailwind-v4**: Targets Tailwind v3 syntax ([tailwind.config](tailwind.config.ts)). For Tailwind v4 (`@theme inline { ... }` in CSS), use the codebase-extraction path which has v4 awareness.
 
 ## Validation
 

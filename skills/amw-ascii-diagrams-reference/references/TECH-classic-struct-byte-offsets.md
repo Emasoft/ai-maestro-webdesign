@@ -13,7 +13,6 @@ also-in: ascii-diagrams-skill-main/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-classic-struct-byte-offsets — packet/struct layout with byte scale
 
 ## What it does
@@ -64,5 +63,5 @@ The classic "Offset 0 / 4 / 8 / 12" header strip anchors every diagram.
 - [TECH-classic-bit-field-annotation](./TECH-classic-bit-field-annotation.md)
 - [TECH-classic-linked-list](./TECH-classic-linked-list.md)
 - [data-structures](./data-structures.md) (legacy pattern file)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

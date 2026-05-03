@@ -36,4 +36,4 @@ Nothing — this optimization is documented here for a future pass that has its 
 
 - [agent-authoring-philosophy](agent-authoring-philosophy.md) — canonical 14-section template
 - [sub-agent-return-contract](sub-agent-return-contract.md) — YAML schema definition
-- `~/.claude/rules/agent-token-budget.md` — global token-budget rules (different scope: orchestrator → agent prompts, not agent self-spec size)
+- [agent-token-budget](~/.claude/rules/agent-token-budget.md) — global token-budget rules (different scope: orchestrator → agent prompts, not agent self-spec size)

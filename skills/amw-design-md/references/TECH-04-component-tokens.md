@@ -8,6 +8,23 @@ status: stable
 
 # TECH: Component tokens authoring
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [Hard rules](#hard-rules)
+  - [Property whitelist (per spec.md L312-L319)](#property-whitelist-per-specmd-l312-l319)
+  - [Variant naming convention](#variant-naming-convention)
+  - [Composite token references allowed inside `components.*`](#composite-token-references-allowed-inside-components)
+- [Common component patterns](#common-component-patterns)
+  - [Button (primary/secondary/ghost)](#button-primarysecondaryghost)
+  - [Input](#input)
+  - [Card](#card)
+  - [Chip / Badge](#chip-badge)
+- [Hover-state derivation strategies](#hover-state-derivation-strategies)
+- [Anti-patterns](#anti-patterns)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Documents the `components:` frontmatter map. Covers naming, variants, properties, and the special permission for composite token references inside component values.
@@ -206,4 +223,4 @@ This is accepted; the AI agent reads the prose and applies the derivation to the
 - [TECH-01-yaml-frontmatter](./TECH-01-yaml-frontmatter.md) — YAML rules
 - [TECH-05-token-references](./TECH-05-token-references.md) — `{path.to.token}` syntax
 - [TECH-15-design-md-as-input](./TECH-15-design-md-as-input.md) — how wireframe-builder consumes these tokens
-- `canonical-spec-google-alpha.md` — full Components spec
+- [canonical-spec-google-alpha](canonical-spec-google-alpha.md) — full Components spec

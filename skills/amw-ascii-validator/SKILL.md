@@ -6,17 +6,42 @@ version: 0.1.0
 
 # ASCII Validator + Renderer
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Tools](#tools)
+  - [[amw-ascii-render](../../bin/amw-ascii-render.py) (perfect-ascii)](#amw-ascii-renderbinamw-ascii-renderpy-perfect-ascii)
+- [Lane-labeled diagrams (git graphs, CI pipelines)](#lane-labeled-diagrams-git-graphs-ci-pipelines)
+  - [Sequence-mode inline notes](#sequence-mode-inline-notes)
+  - [[amw-validate-ascii](../../bin/amw-validate-ascii.py) — ASCII diagram validator](#amw-validate-asciibinamw-validate-asciipy-ascii-diagram-validator)
+- [Mandatory integration with `ascii-sketch`](#mandatory-integration-with-ascii-sketch)
+- [Ban list (enforced by the validator)](#ban-list-enforced-by-the-validator)
+- [Instructions](#instructions)
+- [Technique selection](#technique-selection)
+- [References](#references)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+- [Prerequisites](#prerequisites)
+- [Examples](#examples)
+- [Resources](#resources)
+- [Non-negotiables](#non-negotiables)
+- [Multi-format mode (shared)](#multi-format-mode-shared)
+- [Error Handling](#error-handling)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 > **Mandatory validation gate.** Every ASCII variant emitted by `ascii-sketch` / `/amw-sketch` MUST pass the validator before being shown to the user. LLMs cannot count characters — this skill is how the plugin compensates.
 
 ## Overview
 
-Mandatory validation gate that every ASCII variant must pass before being shown to the user. Provides two tools: `bin/amw-validate-ascii.py` (alignment checker with FIX hints) and `bin/amw-ascii-render.py` (JSON→ASCII renderer). LLMs cannot count characters; this skill compensates.
+Mandatory validation gate that every ASCII variant must pass before being shown to the user. Provides two tools: [amw-validate-ascii](bin/amw-validate-ascii.py) (alignment checker with FIX hints) and [amw-ascii-render](bin/amw-ascii-render.py) (JSON→ASCII renderer). LLMs cannot count characters; this skill compensates.
 
 ## Activation
 
 No dedicated slash command — this skill has no matching `/amw-*` shortcut. Invoked automatically by the orchestrator as a **mandatory gate** inside `ascii-sketch` / Phase A: every ASCII variant must pass this validator before being shown to the user. Also callable directly when the user explicitly asks to validate or render ASCII (`"validate this ASCII"`, `"render from JSON"`).
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -45,7 +70,7 @@ Do NOT activate on generic design / wireframe / UI intent — those belong to `.
 
 ## Tools
 
-### `../../bin/amw-ascii-render.py` (perfect-ascii)
+### [amw-ascii-render](../../bin/amw-ascii-render.py) (perfect-ascii)
 
 Pure-Python stdin→stdout. Reads JSON from stdin, writes ASCII to stdout. Exits non-zero on invalid input or a width-overflow.
 
@@ -63,7 +88,7 @@ Four top-level JSON modes (exactly one required):
 | `layers`   | Layered architecture diagrams with bus connectors |
 | `sequence` | Sequence diagrams with lifelines and message arrows |
 
-Constraints: 78-col max, rectangular boxes only, labels under ~15 chars. Full JSON schema reference is embedded in the `render_ascii` docstring at the top of `bin/amw-ascii-render.py`.
+Constraints: 78-col max, rectangular boxes only, labels under ~15 chars. Full JSON schema reference is embedded in the `render_ascii` docstring at the top of [amw-ascii-render](bin/amw-ascii-render.py).
 
 ## Lane-labeled diagrams (git graphs, CI pipelines)
 
@@ -123,7 +148,7 @@ Concrete example — a timeout annotation between a request and its response:
 
 The note appears as a small boxed block between the Frontend and API lifelines right after message 1 (`POST /checkout`), reading `Timeout after 30s`. Keep note text under ~30 chars per line to respect the 78-col overall width cap; the renderer errors out if a note overflows.
 
-### `../../bin/amw-validate-ascii.py` — ASCII diagram validator
+### [amw-validate-ascii](../../bin/amw-validate-ascii.py) — ASCII diagram validator
 
 Pure-Python 3.8+ stdlib validator. Checks framed ASCII wireframes for:
 
@@ -169,8 +194,8 @@ Wireframes that must include emoji (e.g. user-content mockups) should escape the
 
 ## Instructions
 
-1. Understand the two validator tools: `bin/amw-ascii-render.py` (JSON → ASCII renderer) and `bin/amw-validate-ascii.py` (ASCII → PASS/FAIL validator with FIX hints).
-2. For rendering, pass a JSON spec to `amw-ascii-render.py`; it guarantees alignment by construction for structured diagram types.
+1. Understand the two validator tools: [amw-ascii-render](bin/amw-ascii-render.py) (JSON → ASCII renderer) and [amw-validate-ascii](bin/amw-validate-ascii.py) (ASCII → PASS/FAIL validator with FIX hints).
+2. For rendering, pass a JSON spec to [amw-ascii-render](amw-ascii-render.py); it guarantees alignment by construction for structured diagram types.
 3. For validation, run `bin/amw-validate-ascii.py <file>` against any hand-authored ASCII; PASS means the artifact is alignment-safe.
 4. When the output is FAIL, read each `FIX:` hint (they are exact column-level instructions); apply every hint, then re-validate.
 5. Iterate until PASS; never deliver or commit a FAIL artifact.
@@ -293,18 +318,18 @@ Every technique in this skill is documented as a single reference file under `./
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-ascii-validator/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-ascii-validator/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. validated ASCII `.txt` output + a `validate-ascii.py` PASS log). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. validated ASCII `.txt` output + a [validate-ascii](validate-ascii.py) PASS log). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -314,7 +339,7 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context
@@ -342,30 +367,30 @@ See the worked examples in the per-mode sub-sections above and in references/.
 
 ## Resources
 
-- `../amw-ascii-sketch/SKILL.md` — upstream consumer: calls this validator before emitting variants
-- `../amw-ascii-to-html/SKILL.md` — upstream consumer: validates the approved ASCII one last time before HTML conversion
-- `../amw-ascii-to-svg/SKILL.md` — upstream consumer: validates the ASCII input before parse
-- `../../bin/amw-ascii-render.py` — perfect-ascii renderer (pure Python, 78-col max, 4 modes)
-- `../../bin/amw-validate-ascii.py` — alignment validator (Python; group-aware width detection, FIX hints)
-- `../amw-design-principles/ai-slop-avoid.md` — misaligned ASCII is a form of AI-slop visible in tokens
+- [SKILL](../amw-ascii-sketch/SKILL.md) — upstream consumer: calls this validator before emitting variants
+- [SKILL](../amw-ascii-to-html/SKILL.md) — upstream consumer: validates the approved ASCII one last time before HTML conversion
+- [SKILL](../amw-ascii-to-svg/SKILL.md) — upstream consumer: validates the ASCII input before parse
+- [amw-ascii-render](../../bin/amw-ascii-render.py) — perfect-ascii renderer (pure Python, 78-col max, 4 modes)
+- [amw-validate-ascii](../../bin/amw-validate-ascii.py) — alignment validator (Python; group-aware width detection, FIX hints)
+- [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) — misaligned ASCII is a form of AI-slop visible in tokens
 
 ## Non-negotiables
 
-- Every variant `ascii-sketch` emits MUST pass `validate-ascii.py` before presentation
+- Every variant `ascii-sketch` emits MUST pass [validate-ascii](validate-ascii.py) before presentation
 - Forbidden characters (`▼ ▲ ▶ ◀ ⟶ ⇒`) must be substituted BEFORE emission, not after
 - CJK / emoji inclusion requires explicit double-width accounting in the frame
 - `perfect-ascii` output is trimmed-line (no fixed width per line); the frame validator does NOT apply to its output — route to one or the other depending on shape
 
 ## Multi-format mode (shared)
 
-This skill is also the entry point for **ALL diagram formats** when routed through `bin/amw-validate-diagram.sh`. The dispatcher sniffs the format first (`bin/amw-diagram-detect-format.sh`) and routes accordingly:
+This skill is also the entry point for **ALL diagram formats** when routed through [amw-validate-diagram](bin/amw-validate-diagram.sh). The dispatcher sniffs the format first ([amw-diagram-detect-format](bin/amw-diagram-detect-format.sh)) and routes accordingly:
 
 | Format | Backend |
 |---|---|
-| ASCII | `bin/amw-validate-ascii.py` |
-| SVG | `bin/amw-validate-svg-diagram.sh` (wraps `xmllint --noout` + namespace check) |
-| HTML | `bin/amw-validate-html-diagram.sh` (wraps `xmllint --html` + optional `tidy -e -q`) |
-| Mermaid | `bin/amw-mermaid-lint.sh` (wraps `mmdc` dry-run, parses stderr for errors) |
+| ASCII | [amw-validate-ascii](bin/amw-validate-ascii.py) |
+| SVG | [amw-validate-svg-diagram](bin/amw-validate-svg-diagram.sh) (wraps `xmllint --noout` + namespace check) |
+| HTML | [amw-validate-html-diagram](bin/amw-validate-html-diagram.sh) (wraps `xmllint --html` + optional `tidy -e -q`) |
+| Mermaid | [amw-mermaid-lint](bin/amw-mermaid-lint.sh) (wraps `mmdc` dry-run, parses stderr for errors) |
 | **PNG** | **Hardcoded refusal — exit 2** |
 
 PNG-as-input is unconditionally refused:
@@ -375,9 +400,9 @@ REFUSE: PNG is output-only by plugin directive; validate the source artifact ins
         Provide the ASCII / HTML / SVG / Mermaid source that produced this PNG.
 ```
 
-All per-format validators conform to the same unified output contract — `PASS: <path>` on success or `FAIL: <line>: <message> [FIX: <hint>]` per finding — making `bin/amw-validate-diagram.sh` the single surface callers invoke regardless of format.
+All per-format validators conform to the same unified output contract — `PASS: <path>` on success or `FAIL: <line>: <message> [FIX: <hint>]` per finding — making [amw-validate-diagram](bin/amw-validate-diagram.sh) the single surface callers invoke regardless of format.
 
-Full routing rules and per-format validator specs: `../amw-diagram-formats/references/validation-dispatcher.md`.
+Full routing rules and per-format validator specs: [validation-dispatcher](../amw-diagram-formats/references/validation-dispatcher.md).
 
 ## Error Handling
 
@@ -387,5 +412,5 @@ Full routing rules and per-format validator specs: `../amw-diagram-formats/refer
 | Validator reports WIDE_CHAR on a working emoji | Terminal shows emoji as 2-col, author assumed 1 | Replace emoji with ASCII state marker (`[!]`, `(*)`, etc.) |
 | `perfect-ascii` errors "width exceeds 78" | Labels too long for horizontal stacking | Shorten labels, split into multiple sub-diagrams, or switch to `layers` mode |
 | `ascii-sketch` variants fail validation every iteration | Variant produced by raw LLM without the validator loop | The skill MUST NOT skip Step 3 of the loop — validation is non-skippable |
-| `bin/amw-validate-diagram.sh` returns exit 2 for a non-PNG file | Format sniffer returned `unknown` | Ensure the file has a recognized extension or content signature (see `../amw-diagram-formats/references/detect-format.md`) |
-| `bin/amw-validate-diagram.sh` returns exit 3 | `xmllint`, `tidy`, or `mmdc` not installed | Run `/amw-init` or `/amw-doctor` to install missing tools |
+| [amw-validate-diagram](bin/amw-validate-diagram.sh) returns exit 2 for a non-PNG file | Format sniffer returned `unknown` | Ensure the file has a recognized extension or content signature (see [detect-format](../amw-diagram-formats/references/detect-format.md)) |
+| [amw-validate-diagram](bin/amw-validate-diagram.sh) returns exit 3 | `xmllint`, `tidy`, or `mmdc` not installed | Run `/amw-init` or `/amw-doctor` to install missing tools |

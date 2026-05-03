@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-png-export-bridge
 
 ## What it does
@@ -91,7 +90,7 @@ To save as PNG:
   complexity; the source SVG is 8-15 KB. For Slack / GitHub issues,
   the PNG is unavoidable; for READMEs, prefer SVG.
 - **The `/amw-init` flow** optionally installs `cairosvg` — if present,
-  the plugin's `bin/amw-svg-render.py` can rasterise the SVG automatically
+  the plugin's [amw-svg-render](bin/amw-svg-render.py) can rasterise the SVG automatically
   without the caller lifting a finger. The instructions block above is
   the universal fallback when that isn't installed.
 
@@ -99,8 +98,8 @@ To save as PNG:
 
 - [formats](formats.md) — the full transform spec for all 4 formats
 - [TECH-svg-layered-layout](TECH-svg-layered-layout.md) — the transform that produces the SVG
-- `../../../bin/amw-svg-render.py` — optional local rasteriser (Python +
+- [amw-svg-render](../../../bin/amw-svg-render.py) — optional local rasteriser (Python +
   cairosvg)
 - [validation](validation.md) — Stage 2 PNG checks (instructions after SVG, etc.)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

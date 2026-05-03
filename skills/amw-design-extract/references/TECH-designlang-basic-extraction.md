@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Basic URL extraction (`designlang <url>`)
 
 ## What it does
@@ -47,20 +46,20 @@ npx designlang https://stripe.com
 bin/amw-designlang-wrapper.sh tokens https://stripe.com
 ```
 
-Output directory contains: `stripe-com-design-language.md`, `stripe-com-preview.html`, `stripe-com-design-tokens.json`, `stripe-com-tailwind.config.js`, `stripe-com-variables.css`, `stripe-com-figma-variables.json`, `stripe-com-theme.js`, `stripe-com-shadcn-theme.css`.
+Output directory contains: [stripe-com-design-language](stripe-com-design-language.md), [stripe-com-preview](stripe-com-preview.html), [stripe-com-design-tokens](stripe-com-design-tokens.json), [stripe-com-tailwind.config](stripe-com-tailwind.config.js), [stripe-com-variables](stripe-com-variables.css), [stripe-com-figma-variables](stripe-com-figma-variables.json), [stripe-com-theme](stripe-com-theme.js), [stripe-com-shadcn-theme](stripe-com-shadcn-theme.css).
 
-*Attributed to designlang by ara.so — `designlang-design-extract/SKILL.md`.*
+*Attributed to designlang by ara.so — [SKILL](designlang-design-extract/SKILL.md).*
 
 ## Gotchas
 
 - First invocation downloads `designlang` + a Playwright browser — 30-90 s one-off stall. Subsequent calls are cached.
 - Utility-CSS sites (Tailwind marketing pages) can produce 500+ colors because every spacing/color utility is in the wild DOM. See TECH-designlang-score and TECH-designlang-flags if this happens — `--depth 0` or the `colors` wrapper subcommand keep it bounded.
-- Never run the raw `npx designlang` form from inside the plugin — pin through `bin/amw-designlang-wrapper.sh` so downstream skills can locate the files.
+- Never run the raw `npx designlang` form from inside the plugin — pin through [amw-designlang-wrapper](bin/amw-designlang-wrapper.sh) so downstream skills can locate the files.
 
 ## Cross-references
 
-- `../SKILL.md` — design-extract entry point
-- `../../../bin/amw-designlang-wrapper.sh` — wrapper that normalises the output path
+- [SKILL](../SKILL.md) — design-extract entry point
+- [amw-designlang-wrapper](../../../bin/amw-designlang-wrapper.sh) — wrapper that normalises the output path
 - [TECH-designlang-full-mode](TECH-designlang-full-mode.md) — everything-at-once (`--full`) variant
 - [TECH-designlang-dark-mode](TECH-designlang-dark-mode.md), [TECH-designlang-responsive](TECH-designlang-responsive.md), [TECH-designlang-interactions](TECH-designlang-interactions.md), [TECH-designlang-screenshots](TECH-designlang-screenshots.md) — individual capture flags
 - [TECH-designlang-score](TECH-designlang-score.md), [TECH-designlang-diff](TECH-designlang-diff.md), [TECH-designlang-brands](TECH-designlang-brands.md) — evaluation subcommands

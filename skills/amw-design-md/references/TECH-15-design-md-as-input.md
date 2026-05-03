@@ -8,6 +8,23 @@ status: stable
 
 # TECH: How DESIGN.md is consumed downstream (Phase B)
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When this TECH applies](#when-this-tech-applies)
+- [The wireframe-builder's flow when DESIGN.md is the input](#the-wireframe-builders-flow-when-designmd-is-the-input)
+- [Token mapping — DESIGN.md to wireframe-builder's `brand_tokens` shape](#token-mapping-designmd-to-wireframe-builders-brand_tokens-shape)
+- [Component tokens — direct passthrough](#component-tokens-direct-passthrough)
+- [Failure paths](#failure-paths)
+  - [DESIGN.md fails lint](#designmd-fails-lint)
+  - [DESIGN.md is Variant 2](#designmd-is-variant-2)
+  - [DESIGN.md missing required fields](#designmd-missing-required-fields)
+- [CLAUDE.md-coupled projects](#claudemd-coupled-projects)
+- [Companion-file consumption](#companion-file-consumption)
+- [Symmetry with non-DESIGN.md inputs](#symmetry-with-non-designmd-inputs)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Documents how the plugin's downstream Phase B agents — chiefly `amw-wireframe-builder-agent` — consume a DESIGN.md as their canonical token source. This is the LAST step in the DESIGN.md lifecycle: after authoring / extraction / validation, the DESIGN.md drives actual UI generation.
@@ -121,7 +138,7 @@ When the source is a DESIGN.md, the agent maps:
 | `fonts.display` | `typography.headline-display.fontFamily` OR largest typography level |
 | `fonts.body` | `typography.body-md.fontFamily` |
 | `spacing_unit` | derived from `spacing.base` (or median of `spacing.*` differences) |
-| `radius` | `rounded.md` (most-common interactive radius) |
+| `radius` | [rounded](rounded.md) (most-common interactive radius) |
 | `source` | `"design-md"` |
 
 If a mapping is ambiguous (e.g., DESIGN.md has `secondary` and `tertiary` but the wireframe-builder needs one `accent`), the agent picks the one most commonly used as the brand-identity color (heuristic: the one referenced by `button-primary.backgroundColor` or `button-primary-hover`).
@@ -161,7 +178,7 @@ next_action: escalate_to_user
 
 ### DESIGN.md is Variant 2
 
-The wireframe-builder converts to Variant 1 internally (via `bin/amw-design-md-convert-v2-to-v1.py`), then proceeds. The conversion warning is noted:
+The wireframe-builder converts to Variant 1 internally (via [amw-design-md-convert-v2-to-v1](bin/amw-design-md-convert-v2-to-v1.py)), then proceeds. The conversion warning is noted:
 
 ```yaml
 warnings:
@@ -182,7 +199,7 @@ The user accepts the fallback or provides a corrected DESIGN.md.
 
 ## CLAUDE.md-coupled projects
 
-When a project uses DESIGN.md AND has `CLAUDE.md` snippet from [claude-md-snippet](claude-md-snippet.md), the wireframe-builder reads BOTH:
+When a project uses DESIGN.md AND has [CLAUDE](CLAUDE.md) snippet from [claude-md-snippet](claude-md-snippet.md), the wireframe-builder reads BOTH:
 
 - DESIGN.md as the token source.
 - CLAUDE.md as additional do/don't rules layered on top.
@@ -191,7 +208,7 @@ If CLAUDE.md states "always use the primary color sparingly", that becomes a ren
 
 ## Companion-file consumption
 
-If `tokens.css` and `tokens.json` companion files exist alongside DESIGN.md (in the same directory), the wireframe-builder MAY use `tokens.css` directly via a `<style>` import in the rendered HTML. This is preferred for projects with a strict design-system vs ad-hoc inline styles. The agent's choice is documented in `warnings`.
+If [tokens](tokens.css) and [tokens](tokens.json) companion files exist alongside DESIGN.md (in the same directory), the wireframe-builder MAY use [tokens](tokens.css) directly via a `<style>` import in the rendered HTML. This is preferred for projects with a strict design-system vs ad-hoc inline styles. The agent's choice is documented in `warnings`.
 
 ## Symmetry with non-DESIGN.md inputs
 
@@ -202,7 +219,7 @@ The wireframe-builder's behavior with the other 5 input formats is symmetric:
 | ASCII wireframe + brand-researcher tokens | `brand_tokens` from `amw-brand-researcher-agent` output |
 | Mockup image | `brand_tokens` derived from image color clustering OR design-principles defaults |
 | Slideshow | Tokens from the slideshow's metadata frontmatter or design-principles defaults |
-| URL "copy this style" | `brand_tokens` from `amw-design-extract` skill or `bin/amw-design-md-from-url.sh` |
+| URL "copy this style" | `brand_tokens` from `amw-design-extract` skill or [amw-design-md-from-url](bin/amw-design-md-from-url.sh) |
 | Prose only | `brand_tokens` synthesized from `amw-brand-researcher-agent` interview OR design-principles defaults |
 | **DESIGN.md** | `brand_tokens` mapped from the DESIGN.md frontmatter |
 
@@ -210,7 +227,7 @@ In all 6 cases, the wireframe-builder's `brand_tokens` input contract is the sam
 
 ## Cross-references
 
-- `../../../agents/amw-wireframe-builder-agent.md` — the agent that consumes
+- [amw-wireframe-builder-agent](../../../agents/amw-wireframe-builder-agent.md) — the agent that consumes
 - [TECH-12-companion-files](./TECH-12-companion-files.md) — alternative consumption via tokens.css
 - [TECH-11-validation-and-lint](./TECH-11-validation-and-lint.md) — the lint gate
 - [TECH-13-converting-variant2-to-1](./TECH-13-converting-variant2-to-1.md) — V2 input handling

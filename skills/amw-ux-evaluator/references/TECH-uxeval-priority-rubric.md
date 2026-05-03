@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Priority rubric (P1 / P2 / P3)
 
 ## What it does
@@ -64,7 +63,7 @@ Pricing-page CTA evaluation:
 | P3       | Align CTA baseline to 8-pt grid              | computed baseline 172 px             | 8-pt grid consistency                        |
 ```
 
-*Attributed to the ux-evaluator skill — `SKILLS-TO-INTEGRATE/web-design/ux-evaluator/SKILL.md`.*
+*Attributed to the ux-evaluator skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/ux-evaluator/SKILL.md).*
 
 ## Gotchas
 
@@ -77,4 +76,4 @@ Pricing-page CTA evaluation:
 
 - [TECH-uxeval-3-dimension-framework](TECH-uxeval-3-dimension-framework.md) — where Fail / Warn come from
 - [TECH-uxeval-output-format](TECH-uxeval-output-format.md) — full report template
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

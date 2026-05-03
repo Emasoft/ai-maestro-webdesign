@@ -17,7 +17,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # SVG pie chart — token allocation (the #1 chart)
 
 ## What it does
@@ -129,5 +128,5 @@ large-arc-flag = segment_degrees > 180 ? 1 : 0
 - [TECH-waffle-chart](TECH-waffle-chart.md) — alternative for single-percentage stories.
 - [TECH-annotation-first](TECH-annotation-first.md) — labels go on the chart, not in a
   separate legend when <5 series.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

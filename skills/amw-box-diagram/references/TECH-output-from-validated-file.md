@@ -13,7 +13,6 @@ also-in: box-diagram-master/README.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-output-from-validated-file — read back, never re-type
 
 ## What it does
@@ -73,7 +72,7 @@ cat /tmp/diagram.txt                       # ← read back
 
 ## Cross-references
 
-- `../../amw-ascii-validator/references/TECH-validate-before-emit.md`
-- `../../amw-ascii-validator/references/TECH-fix-hint-actionable-format.md`
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [TECH-validate-before-emit](../../amw-ascii-validator/references/TECH-validate-before-emit.md)
+- [TECH-fix-hint-actionable-format](../../amw-ascii-validator/references/TECH-fix-hint-actionable-format.md)
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

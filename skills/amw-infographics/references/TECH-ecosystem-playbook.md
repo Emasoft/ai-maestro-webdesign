@@ -21,7 +21,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Ecosystem playbook — 13% (22/175)
 
 ## What it does
@@ -159,7 +158,7 @@ The section pill with neon glow is THE ecosystem signature.
 
 ## Reference template
 
-`templates/ecosystem.html`
+[ecosystem](templates/ecosystem.html)
 
 ## Target density
 
@@ -180,5 +179,5 @@ partners into 3-col grids, don't leave whitespace between logos.
 - [TECH-hub-spoke-archetype](TECH-hub-spoke-archetype.md) — alternative for platform-centric layouts.
 - [TECH-section-header-pill](TECH-section-header-pill.md) — the section pill component.
 - [TECH-glow-system](TECH-glow-system.md) — the neon glow patterns.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

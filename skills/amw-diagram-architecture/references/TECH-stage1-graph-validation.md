@@ -20,7 +20,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-stage1-graph-validation
 
 ## What it does
@@ -149,5 +148,5 @@ Apply fixes:
 - [TECH-edge-budget-rule](TECH-edge-budget-rule.md) — the `floor(n × 0.8)` cap
 - [TECH-graph-json-schema](TECH-graph-json-schema.md) — the schema being validated
 - [TECH-json-repair-recipe](TECH-json-repair-recipe.md) — upstream repair before validation runs
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

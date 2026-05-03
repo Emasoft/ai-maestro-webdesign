@@ -5,6 +5,18 @@ description: "Scan a project tree for Tailwind / shadcn / Chakra / vanilla-CSS /
 
 # /amw-design-md-from-codebase
 
+## Table of Contents
+
+- [Arguments](#arguments)
+- [Action](#action)
+  - [1. Prerequisite check](#1-prerequisite-check)
+  - [2. Spawn `amw-design-md-extractor-agent`](#2-spawn-amw-design-md-extractor-agent)
+  - [3. Surface the result](#3-surface-the-result)
+- [Non-negotiables](#non-negotiables)
+- [Failure modes](#failure-modes)
+- [Cross-references](#cross-references)
+
+
 Walk a codebase, detect its primary style system, and emit a Variant 1 DESIGN.md whose frontmatter mirrors the actual tokens in use. Pure-local Python scanner.
 
 ## Arguments
@@ -12,7 +24,7 @@ Walk a codebase, detect its primary style system, and emit a Variant 1 DESIGN.md
 `$ARGUMENTS` may contain:
 
 - A directory path: `./` or `~/projects/foo` (default: current working directory)
-- `--out <path>` — output DESIGN.md path (default: `./DESIGN.md`)
+- `--out <path>` — output DESIGN.md path (default: [DESIGN](./DESIGN.md))
 - `--companions css,json,inventory,prompt` — emit companion files
 - `--no-contrast` — skip the WCAG contrast check
 - `--prefer-stack {tailwind,shadcn,chakra,vanilla,styled-components}` — when the scanner sees multiple stacks, force this one as primary
@@ -23,7 +35,7 @@ If no path is provided, default to the current working directory.
 
 ### 1. Prerequisite check
 
-Confirm `python3` ≥3.8 is on PATH. The scanner uses `bin/amw-design-md-from-codebase.py`.
+Confirm `python3` ≥3.8 is on PATH. The scanner uses [amw-design-md-from-codebase](bin/amw-design-md-from-codebase.py).
 
 ### 2. Spawn `amw-design-md-extractor-agent`
 
@@ -39,13 +51,13 @@ strict_lint: true
 prefer_stack: "<value or null>"
 ```
 
-The agent runs `bin/amw-design-md-from-codebase.py`, then the lint gate and contrast check.
+The agent runs [amw-design-md-from-codebase](bin/amw-design-md-from-codebase.py), then the lint gate and contrast check.
 
 ### 3. Surface the result
 
 After the agent returns:
 
-- DESIGN.md path + sidecar `<DESIGN.md>.extraction-notes.md` (primary-stack detection, class-frequency table, Tailwind config evaluation log)
+- DESIGN.md path + sidecar [<DESIGN.md>.extraction-notes](<DESIGN.md>.extraction-notes.md) (primary-stack detection, class-frequency table, Tailwind config evaluation log)
 - Detected primary stack and any secondary stacks ignored
 - Lint status
 - Contrast warnings, if any
@@ -69,6 +81,6 @@ If extraction-notes flags multiple competing stacks, recommend re-running with `
 
 - [amw-design-md-extractor-agent](agents/amw-design-md-extractor-agent.md)
 - [TECH-08-codebase-extraction](skills/amw-design-md/references/TECH-08-codebase-extraction.md)
-- `bin/amw-design-md-from-codebase.py`
-- `bin/amw-design-md-lint.sh`
-- `bin/amw-design-md-contrast.py`
+- [amw-design-md-from-codebase](bin/amw-design-md-from-codebase.py)
+- [amw-design-md-lint](bin/amw-design-md-lint.sh)
+- [amw-design-md-contrast](bin/amw-design-md-contrast.py)

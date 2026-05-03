@@ -13,7 +13,6 @@ also-in: ascii-diagrams-skill-main/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-classic-compact-table — pipe-separated table with dash underline
 
 ## What it does
@@ -69,8 +68,8 @@ and status-code tables where visual ceremony is overhead.
 
 ## Cross-references
 
-- `../../amw-ascii-creator/references/TECH-render-mode-table.md` (JSON-driven,
+- [TECH-render-mode-table](../../amw-ascii-creator/references/TECH-render-mode-table.md) (JSON-driven,
   supports cell-spans, multi-row headers)
 - [sequences-tables](./sequences-tables.md) (legacy pattern file)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

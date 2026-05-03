@@ -8,7 +8,6 @@
 - [4px grid still applies](#4px-grid-still-applies)
 - [Source citation](#source-citation)
 
-
 # Primitive — Editorial annotation callout
 
 > **Cross-type primitive.** Applies to any of the 13 editorial diagram types
@@ -94,5 +93,5 @@ do not need to.
 
 ## Source citation
 
-Ported from `diagram-design-editorial/SKILL.md` lines 417-436 (source SKILL.md
+Ported from [SKILL](diagram-design-editorial/SKILL.md) lines 417-436 (source SKILL.md
 on disk at `SKILLS-TO-INTEGRATE/diagrams-skills/diagram-design-editorial/`).

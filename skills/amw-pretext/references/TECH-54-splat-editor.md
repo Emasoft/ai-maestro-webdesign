@@ -26,7 +26,7 @@ Concept mirror of TECH-53 (silhouette → per-line widths → `layoutNextLine`) 
 
 ## Minimal example
 
-Not in the source material. See SKILL-11 `references/opentype-integration.md` and the community showcase.
+Not in the source material. See SKILL-11 [opentype-integration](references/opentype-integration.md) and the community showcase.
 
 ## Gotchas
 

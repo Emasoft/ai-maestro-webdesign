@@ -14,7 +14,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: `hyperframes preview` — live studio preview
 
 ## What it does
@@ -59,15 +58,15 @@ Typical workflow:
 5. `npx hyperframes lint` to confirm structure
 6. `npx hyperframes render` for final output
 
-*Attributed to the hyperframes-cli skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes-cli/SKILL.md`.*
+*Attributed to the hyperframes-cli skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes-cli/SKILL.md).*
 
 ## Gotchas
 
-- Preview opens in your **system browser** via the `open` package (`commands/preview.ts` lines 185, 282, 369, 388). The rendering path is NOT the same as `render` — `render` uses Puppeteer headless. Use `inspect` and `snapshot` for pre-render layout verification that matches the actual render path.
-- Hot reload works for HTML / CSS / JS. Changing `hyperframes.json` or swapping large media files needs a manual reload.
+- Preview opens in your **system browser** via the `open` package ([preview](commands/preview.ts) lines 185, 282, 369, 388). The rendering path is NOT the same as `render` — `render` uses Puppeteer headless. Use `inspect` and `snapshot` for pre-render layout verification that matches the actual render path.
+- Hot reload works for HTML / CSS / JS. Changing [hyperframes](hyperframes.json) or swapping large media files needs a manual reload.
 - Multiple `preview` instances fight over the default port; always pass `--port` on the second one.
 
 ## Cross-references
 
 - [TECH-hyperframes-cli-init](TECH-hyperframes-cli-init.md), [TECH-hyperframes-cli-lint](TECH-hyperframes-cli-lint.md), [TECH-hyperframes-cli-render](TECH-hyperframes-cli-render.md), [TECH-hyperframes-cli-validate](TECH-hyperframes-cli-validate.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

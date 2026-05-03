@@ -18,7 +18,6 @@ also-in: image-generation/create-infographics/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Inline token coloring — `$TOKEN` names always colored
 
 ## What it does
@@ -130,5 +129,5 @@ with body text.
 - [TECH-copy-guide-bullets](TECH-copy-guide-bullets.md) — Rule 4 mandates this pattern.
 - [TECH-signature-palette](TECH-signature-palette.md) — where `var(--primary)` comes from.
 - [TECH-dense-table-component](TECH-dense-table-component.md) — the `.accent` table-cell variant.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

@@ -13,7 +13,6 @@ also-in: perfect-ascii-main/README.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-cell-spanning — `{text, span: N}` for multi-column cells
 
 ## What it does
@@ -66,5 +65,5 @@ i.e. a row with one `span: 2` cell contains one fewer entry than a plain row.
 ## Cross-references
 
 - [TECH-render-mode-table](./TECH-render-mode-table.md)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

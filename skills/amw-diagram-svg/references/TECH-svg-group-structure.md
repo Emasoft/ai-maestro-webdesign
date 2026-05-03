@@ -14,7 +14,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-svg-group-structure
 
 ## What it does
@@ -146,7 +145,7 @@ Three connected nodes with labels:
 
 ## Cross-references
 
-- `../SKILL.md` — structure is mentioned in the Canvas section
+- [SKILL](../SKILL.md) — structure is mentioned in the Canvas section
 - [TECH-canvas-1000x1000](TECH-canvas-1000x1000.md) — the container for this structure
 - [TECH-arrow-marker-def](TECH-arrow-marker-def.md) — markers that go in `<defs>`
 - [TECH-node-shape-vocabulary](TECH-node-shape-vocabulary.md) — the shapes inside `#nodes`

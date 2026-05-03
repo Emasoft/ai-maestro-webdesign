@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Color-palette catalog (161 industry-matched palettes)
 
 ## What it does
@@ -26,7 +25,7 @@ Ships 161 curated color palettes, each labeled by industry fit and emotional moo
 
 ## When to use
 
-Fallback flow only. When `ui-ux-reasoning` is routed to and must return three palette candidates, this catalog is the source. Each candidate must be re-expressed in oklch (via `../../amw-design-principles/color-system.md`) before it reaches downstream output. Palettes that cannot be cleanly oklch-ified are dropped.
+Fallback flow only. When `ui-ux-reasoning` is routed to and must return three palette candidates, this catalog is the source. Each candidate must be re-expressed in oklch (via [color-system](../../amw-design-principles/color-system.md)) before it reaches downstream output. Palettes that cannot be cleanly oklch-ified are dropped.
 
 Do NOT use in the happy-path flow — there the brand tokens are already defined via `design-extract` or user input.
 
@@ -73,11 +72,11 @@ print(ds.css_variables)
 # }
 ```
 
-*Attributed to ui-ux-pro-max-skill — `SKILLS-TO-INTEGRATE/web-design/ui-ux-pro-max-skill/SKILL.md`.*
+*Attributed to ui-ux-pro-max-skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/ui-ux-pro-max-skill/SKILL.md).*
 
 ## Gotchas
 
-- Hex values in the raw catalog are sRGB — they must be converted to oklch (`../../amw-design-principles/color-system.md`) before entering the plugin's token pipeline.
+- Hex values in the raw catalog are sRGB — they must be converted to oklch ([color-system](../../amw-design-principles/color-system.md)) before entering the plugin's token pipeline.
 - Some palettes include purple-pink gradients or neon accents that are on the ai-slop list. Filter before emission.
 - Industry fit is a hint, not a constraint — a "clinical trust" palette can work for a B2B SaaS onboarding flow even though the catalog tags it for healthcare.
 - Contrast is not guaranteed across all pairings. Always check `--background / --text` and `--cta / --background` against WCAG 4.5:1 before finalizing.
@@ -86,6 +85,6 @@ print(ds.css_variables)
 
 - [TECH-uiux-rules-catalog](TECH-uiux-rules-catalog.md) — rules that reference palette moods
 - [TECH-uiux-styles-catalog](TECH-uiux-styles-catalog.md) — styles that pair with palettes
-- `../../amw-design-principles/color-system.md` — oklch structure all palettes conform to
-- `../../amw-design-principles/ai-slop-avoid.md`
-- `../SKILL.md`
+- [color-system](../../amw-design-principles/color-system.md) — oklch structure all palettes conform to
+- [ai-slop-avoid](../../amw-design-principles/ai-slop-avoid.md)
+- [SKILL](../SKILL.md)

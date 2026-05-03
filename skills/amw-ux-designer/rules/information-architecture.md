@@ -1,5 +1,20 @@
 # Rule: Information Architecture
 
+## Table of Contents
+
+- [Description](#description)
+- [Navigation Structure](#navigation-structure)
+  - [Core Principles](#core-principles)
+  - [Navigation Patterns](#navigation-patterns)
+  - [Mobile Considerations](#mobile-considerations)
+- [Content Organization](#content-organization)
+  - [Organizational Principles](#organizational-principles)
+  - [Content Hierarchy](#content-hierarchy)
+  - [Information Scent](#information-scent)
+  - [Search as Navigation](#search-as-navigation)
+- [Common Mistakes](#common-mistakes)
+
+
 **Priority:** HIGH
 **Category:** Information Architecture
 

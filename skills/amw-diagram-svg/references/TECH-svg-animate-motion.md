@@ -17,7 +17,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-svg-animate-motion
 
 ## What it does
@@ -154,9 +153,9 @@ Data pipeline with a packet animation:
 
 ## Cross-references
 
-- `../SKILL.md` — Optional Animation section
+- [SKILL](../SKILL.md) — Optional Animation section
 - [TECH-arrow-marker-def](TECH-arrow-marker-def.md) — arrow markers that pair with animations
 - [TECH-svg-group-structure](TECH-svg-group-structure.md) — animations live inside the
   `#connections` group usually
-- `../../amw-design-principles/ai-slop-avoid.md` — don't overanimate; one
+- [ai-slop-avoid](../../amw-design-principles/ai-slop-avoid.md) — don't overanimate; one
   moving dot is plenty

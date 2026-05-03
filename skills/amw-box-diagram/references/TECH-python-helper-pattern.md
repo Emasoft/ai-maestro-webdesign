@@ -13,7 +13,6 @@ also-in: box-diagram-master/README.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-python-helper-pattern — `border_top` / `border_bot` / `box_line`
 
 ## What it does
@@ -79,6 +78,6 @@ print(border_bot(10))
 
 - [TECH-unicode-rounded-corner-set](./TECH-unicode-rounded-corner-set.md)
 - [TECH-fan-out-fan-in-junctions](./TECH-fan-out-fan-in-junctions.md)
-- `../../amw-ascii-validator/references/TECH-wide-character-detection.md`
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [TECH-wide-character-detection](../../amw-ascii-validator/references/TECH-wide-character-detection.md)
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

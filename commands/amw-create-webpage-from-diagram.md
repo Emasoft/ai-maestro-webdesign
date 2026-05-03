@@ -5,7 +5,17 @@ description: "Shortcut for users who have an existing diagram (ASCII/SVG/Mermaid
 
 # /amw-create-webpage-from-diagram
 
-Thin wrapper — no new backing skill. Chains `bin/amw-diagram-detect-format.sh` + (optionally) `bin/amw-diagram-ir.py parse|emit` + `/amw-ascii-to-html` to turn any diagram source into a responsive single-file HTML page.
+## Table of Contents
+
+- [Arguments](#arguments)
+- [Dispatch](#dispatch)
+- [Known lossiness (diagram → IR → ASCII → HTML chain)](#known-lossiness-diagram-ir-ascii-html-chain)
+- [Satisfaction gate inheritance](#satisfaction-gate-inheritance)
+- [Exit codes](#exit-codes)
+- [Cross-references](#cross-references)
+
+
+Thin wrapper — no new backing skill. Chains [amw-diagram-detect-format](bin/amw-diagram-detect-format.sh) + (optionally) `bin/amw-diagram-ir.py parse|emit` + `/amw-ascii-to-html` to turn any diagram source into a responsive single-file HTML page.
 
 ## Arguments
 
@@ -14,7 +24,7 @@ Thin wrapper — no new backing skill. Chains `bin/amw-diagram-detect-format.sh`
 ```
 
 - `<diagram-path>` — **required.** Path to a diagram file in ASCII / SVG / Mermaid format. PNG is refused (see below).
-- `--out <path>` — output `.html` path. Default: `<diagram-stem>.html` in the same directory.
+- `--out <path>` — output `.html` path. Default: [<diagram-stem>](<diagram-stem>.html) in the same directory.
 
 ## Dispatch
 
@@ -40,7 +50,7 @@ Per [ir-schema](skills/amw-diagram-formats/references/ir-schema.md) §5 lossy-co
 |---|---|
 | **SVG** | `<filter>` chains, multi-stop gradients beyond the primary palette, embedded fonts, clip-paths, masks, patterns. The ASCII intermediate is monochrome and text-only, so any visual styling is regenerated from the user's design tokens at the `/amw-ascii-to-html` step. |
 | **Mermaid** | Config directives (`%%{init: ...}%%`), theme variables, interaction `click`/`linkStyle` rules, `classDef` styles. These are reconstructed via the `/amw-ascii-to-html` token application step. |
-| **ASCII** | No IR round-trip — passthrough. The only loss is the one documented in `modify-flow.md` §5.1 (hand-authored ASCII that doesn't parse cleanly falls through to raw-source stub). |
+| **ASCII** | No IR round-trip — passthrough. The only loss is the one documented in [modify-flow](modify-flow.md) §5.1 (hand-authored ASCII that doesn't parse cleanly falls through to raw-source stub). |
 
 For pixel-perfect retention of SVG/Mermaid styling, **do not use this chain** — instead use `/amw-convert-any-diagram-format --to html` (which wraps the SVG in a minimal HTML stub rather than rebuilding it from ASCII).
 
@@ -64,7 +74,7 @@ When running non-interactively (batch mode), pass `--ascii-approved` to `/amw-as
 - [SKILL](skills/amw-ascii-to-html/SKILL.md) — final HTML emission step.
 - [ir-schema](skills/amw-diagram-formats/references/ir-schema.md) — lossy-conversion table.
 - [conversion-matrix](skills/amw-diagram-formats/references/conversion-matrix.md) — canonical N×N routing rules.
-- `bin/amw-diagram-detect-format.sh`, `bin/amw-diagram-ir.py`, `bin/amw-validate-ascii.py` — backing tools.
+- [amw-diagram-detect-format](bin/amw-diagram-detect-format.sh), [amw-diagram-ir](bin/amw-diagram-ir.py), [amw-validate-ascii](bin/amw-validate-ascii.py) — backing tools.
 - `/amw-ascii-to-html` — terminal step.
 - `/amw-convert-any-diagram-format` — alternative when SVG→HTML direct-wrap is desired (no re-ASCII round-trip).
 - `/amw-modify-webpage-from-diagram` — pair command for editing an existing webpage from a new diagram.

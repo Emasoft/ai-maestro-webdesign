@@ -7,6 +7,16 @@ also-in: SKILL-15.md (dynamic-layout.ts demo), pretext-main-2 demos
 
 # Dynamic layout — fixed-height editorial spread with routed text
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 **Category:** motion
 **Status:** stable
 
@@ -39,7 +49,7 @@ for (const band of lineBands) {
 
 ## Minimal example
 
-See SKILL-15 `demos/dynamic-layout.ts` and `wrap-geometry.ts` for working code.
+See SKILL-15 [dynamic-layout](demos/dynamic-layout.ts) and [wrap-geometry](wrap-geometry.ts) for working code.
 
 ## Gotchas
 

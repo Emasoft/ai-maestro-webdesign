@@ -16,7 +16,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Layout Before Animation
 
 ## What it does
@@ -90,7 +89,7 @@ tl.to(".subtitle", { y: -30, opacity: 0, duration: 0.3, ease: "power2.in" }, 3.1
 - **Unintentional overlap** (two headlines land on top of each other due to a timing bug, content bleeds off-frame) — the layout step catches these.
 - **Shared space across time** — if A exits before B enters in the same area, both have correct CSS positions for their hero frames; timeline ordering keeps them visually separated.
 
-*Attributed to the hyperframes skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes/SKILL.md`.*
+*Attributed to the hyperframes skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes/SKILL.md).*
 
 ## Gotchas
 
@@ -103,4 +102,4 @@ tl.to(".subtitle", { y: -30, opacity: 0, duration: 0.3, ease: "power2.in" }, 3.1
 - [TECH-hyperframes-composition-core](TECH-hyperframes-composition-core.md)
 - [TECH-hyperframes-timeline-contract](TECH-hyperframes-timeline-contract.md)
 - [TECH-hyperframes-scene-transitions](TECH-hyperframes-scene-transitions.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

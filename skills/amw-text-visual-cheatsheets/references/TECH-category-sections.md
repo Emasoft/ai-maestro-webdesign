@@ -7,6 +7,16 @@ also-in: cc-plugin-text-visualizations-main/README.md
 
 # TECH-category-sections — split by workflow stage with section headers
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Splits a large CLI cheat-sheet into small per-category panels, each
@@ -73,5 +83,5 @@ small panel:
 
 - [TECH-side-by-side-platforms](./TECH-side-by-side-platforms.md)
 - [TECH-destructive-command-marker](./TECH-destructive-command-marker.md)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

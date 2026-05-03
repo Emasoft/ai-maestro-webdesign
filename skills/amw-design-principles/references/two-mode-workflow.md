@@ -34,7 +34,6 @@
   - [Treating commands as the only path to a skill](#treating-commands-as-the-only-path-to-a-skill)
   - [Omitting scenario tests from Phase B](#omitting-scenario-tests-from-phase-b)
 
-
 # Two Operating Modes — Formal Spec
 
 This document is the authoritative spec for how `design-principles` and every
@@ -42,7 +41,7 @@ sub-skill in this plugin pick between **Command mode** and **Main-agent mode** a
 execute accordingly. All orchestrator and sub-skill behavior described here
 overrides informal descriptions elsewhere.
 
-> **Main-agent mode is EXECUTED BY `agents/ai-maestro-webdesign-main-agent.md`** (or by any upstream orchestrator that follows the same Phase A/B contract defined in this document). The main-agent is the primary agent that runs the interactive discovery loop (Phase A) and delegates implementation (Phase B) to specialized `amw-*` sub-agents. See `../../agents/ai-maestro-webdesign-main-agent.md` for the full agent definition.
+> **Main-agent mode is EXECUTED BY [ai-maestro-webdesign-main-agent](agents/ai-maestro-webdesign-main-agent.md)** (or by any upstream orchestrator that follows the same Phase A/B contract defined in this document). The main-agent is the primary agent that runs the interactive discovery loop (Phase A) and delegates implementation (Phase B) to specialized `amw-*` sub-agents. See [ai-maestro-webdesign-main-agent](../../agents/ai-maestro-webdesign-main-agent.md) for the full agent definition.
 
 ---
 
@@ -111,7 +110,7 @@ Sub-agents return structured findings to the main-agent. The main-agent integrat
 
 Tier 4 specialists have **no veto power**. They produce specs/exports that Tier 3 producers (typically `amw-wireframe-builder-agent`) consume for final HTML rendering. `amw-email-designer-agent` is the exception — it is its own render path because email is not a webpage.
 
-The plugin ships 20 agents total (1 main-agent + 7 Tier-2 + 8 Tier-3 + 4 Tier-4 amw-* specialists). Full specifications live at `../../agents/<name>.md`; the canonical agent-authoring philosophy is at [agent-authoring-philosophy](./agent-authoring-philosophy.md).
+The plugin ships 20 agents total (1 main-agent + 7 Tier-2 + 8 Tier-3 + 4 Tier-4 amw-* specialists). Full specifications live at [<name>](../../agents/<name>.md); the canonical agent-authoring philosophy is at [agent-authoring-philosophy](./agent-authoring-philosophy.md).
 
 ### Cross-references
 
@@ -161,7 +160,7 @@ Activate Main-agent mode when the message:
 - Is ambiguous about format, tool, or fidelity.
 
 Main-agent mode means: **the user has requirements but has not committed to any
-specific format or sub-skill.** Enter Phase A via `agents/ai-maestro-webdesign-main-agent.md`.
+specific format or sub-skill.** Enter Phase A via [ai-maestro-webdesign-main-agent](agents/ai-maestro-webdesign-main-agent.md).
 
 ### Tie-breaking rule
 
@@ -184,7 +183,7 @@ re-run of every sub-agent.
 
 - The user's requirements message (free text, PRD, sketches, reference URLs).
 - Any brand context already gathered (Rule 1 of `design-principles`).
-- The question checklist from `question-templates.md` (run ≥ 10 questions if
+- The question checklist from [question-templates](question-templates.md) (run ≥ 10 questions if
   context is thin).
 
 ### Low-fi artifact types (pick the cheapest that fits)
@@ -200,7 +199,7 @@ re-run of every sub-agent.
 | Mermaid diagram | Plain-text Mermaid source draft, NOT rendered |
 
 **The canonical example of Phase A is the `ascii-sketch` loop** (defined in
-`skills/amw-ascii-sketch/SKILL.md`). All other Phase A artifacts follow the same
+[SKILL](skills/amw-ascii-sketch/SKILL.md)). All other Phase A artifacts follow the same
 principles: propose multiple options, iterate in chat, emit no files, keep
 token cost near zero.
 
@@ -303,7 +302,7 @@ arbitration, and the final job-completion report.
 |---|---|---|
 | Render approved ASCII → HTML with brand tokens + copy + legal fragments | `amw-wireframe-builder-agent` | `../amw-ascii-to-html/`, `../amw-shadcn-ui/`, `../amw-tailwind-4/` |
 | Produce embedded diagrams (architecture, flowcharts, sequences) | `amw-diagram-producer-agent` | `../amw-diagram-editorial/`, `../amw-diagram-architecture/`, `../amw-mermaid-diagram/`, `../amw-mermaid-render/`, `../amw-svg-diagram/`, `../amw-box-diagram/`, `../text-visual-*/`, `../amw-diagram-convert/` |
-| Produce standalone infographic pages | `amw-infographic-builder-agent` | `../amw-infographics/`, `bin/amw-html-export.py` |
+| Produce standalone infographic pages | `amw-infographic-builder-agent` | `../amw-infographics/`, [amw-html-export](bin/amw-html-export.py) |
 | Produce icons, logos, patterns, typography experiments | `amw-asset-generator-agent` | `../amw-svg-creator/`, `../amw-pretext/`, gated `../amw-excalidraw-illustrations/` |
 | Produce video from HTML scenes | `amw-video-producer-agent` | `../amw-hyperframes-bridge/` |
 | WCAG 2.1 AA accessibility audit | `amw-accessibility-auditor-agent` (B mode) | `../amw-dev-browser/`, `../amw-ux-evaluator/` |
@@ -393,10 +392,10 @@ At minimum, every test must verify:
 
 Do not use Playwright MCP, Chrome DevTools MCP, Puppeteer, or Selenium for
 scenario testing. Every browser interaction in Phase B runs through
-`skills/amw-dev-browser/SKILL.md` (which wraps the `dev-browser` CLI).
+[SKILL](skills/amw-dev-browser/SKILL.md) (which wraps the `dev-browser` CLI).
 
 The distinction between dev-browser and the rendering pipelines in
-`bin/amw-html-export.py` / `hyperframes-bridge` / `infographics` is:
+[amw-html-export](bin/amw-html-export.py) / `hyperframes-bridge` / `infographics` is:
 - **dev-browser** = input capture (read the live browser state, screenshot,
   DOM dump, interaction).
 - **Rendering pipelines** = output emission (HTML → PNG / PDF / MP4).
@@ -433,7 +432,7 @@ and visual direction. The first HTML output is wrong. The user requests changes.
 The agent re-generates HTML — at 100x the token cost of ASCII iteration. Three
 rounds of HTML re-generation = the same cost as 300 rounds of ASCII iteration.
 
-Correct behavior: detect Main-agent mode, enter Phase A via `agents/ai-maestro-webdesign-main-agent.md`, propose 3 ASCII variants,
+Correct behavior: detect Main-agent mode, enter Phase A via [ai-maestro-webdesign-main-agent](agents/ai-maestro-webdesign-main-agent.md), propose 3 ASCII variants,
 iterate until the satisfaction gate is passed.
 
 ### Starting Phase B before explicit approval

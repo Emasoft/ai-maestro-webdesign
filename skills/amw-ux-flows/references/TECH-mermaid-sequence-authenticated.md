@@ -16,7 +16,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-mermaid-sequence-authenticated
 
 ## What it does
@@ -25,7 +24,7 @@ Generates a **per-UC sequence diagram** showing frontend-backend
 interaction with HTTP methods, auth tokens, and branching error
 handling. Uses Mermaid's `sequenceDiagram` syntax with `alt` / `else`
 blocks for branches. Lives at
-`docs/ux-flows/diagrams/{uc-id}/sequence.md`.
+[sequence](docs/ux-flows/diagrams/{uc-id}/sequence.md).
 
 ## When to use
 
@@ -163,9 +162,9 @@ sequenceDiagram
 
 ## Cross-references
 
-- `../SKILL.md` — Phase 2 of the workflow
+- [SKILL](../SKILL.md) — Phase 2 of the workflow
 - [mermaid-patterns](mermaid-patterns.md) — the full reference bundled in the skill
 - [TECH-mermaid-flowchart-screen-map](TECH-mermaid-flowchart-screen-map.md) — sibling flowchart diagram
 - [TECH-mermaid-state-diagram-screen](TECH-mermaid-state-diagram-screen.md) — sibling state diagram
-- `../../amw-diagram-editorial/references/TECH-type-sequence.md` — editorial
+- [TECH-type-sequence](../../amw-diagram-editorial/references/TECH-type-sequence.md) — editorial
   HTML+SVG cousin for blog-ready sequence diagrams

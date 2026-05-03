@@ -13,7 +13,6 @@ also-in: perfect-ascii-main/README.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-render-mode-layers — layered architecture with bus connectors
 
 ## What it does
@@ -73,5 +72,5 @@ pair of rows.
 
 - [TECH-json-render-four-modes](./TECH-json-render-four-modes.md)
 - [TECH-bus-connectors](./TECH-bus-connectors.md)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

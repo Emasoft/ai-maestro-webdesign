@@ -13,12 +13,11 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-use-case-document-schema
 
 ## What it does
 
-Defines the canonical Markdown shape of `docs/ux-flows/use-cases.md` —
+Defines the canonical Markdown shape of [use-cases](docs/ux-flows/use-cases.md) —
 the use-case list file that Phase 1 writes and every downstream phase
 reads. The file is a sequence of per-UC sections, each with the same
 7-field structure, so Phase 2 and Phase 3 can parse it reliably.
@@ -153,7 +152,7 @@ Two-UC file for a simple auth flow:
 
 ## Cross-references
 
-- `../SKILL.md` — Phase 1 of the workflow
+- [SKILL](../SKILL.md) — Phase 1 of the workflow
 - [TECH-prd-to-usecases](TECH-prd-to-usecases.md) — how each UC section is filled in
 - [TECH-4-phase-mandatory-workflow](TECH-4-phase-mandatory-workflow.md) — pipeline that consumes this file
 - [TECH-mermaid-flowchart-screen-map](TECH-mermaid-flowchart-screen-map.md) — Phase 2 parser reads this

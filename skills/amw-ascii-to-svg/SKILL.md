@@ -6,11 +6,27 @@ version: 0.2.0
 
 # ASCII to SVG (DEPRECATED — see amw-diagram-convert)
 
-> **DEPRECATED:** This skill is superseded by `../amw-diagram-convert/SKILL.md`, which uses the IR-pivot to handle the full N×N format-conversion matrix (ASCII / HTML / SVG / Mermaid / PNG) without N² special cases. New code should route through `amw-diagram-convert` whenever multiple format conversions are needed. This skill remains as a low-level primitive for the direct ASCII→SVG path and for the `/amw-ascii-to-svg` slash command (backward compatibility).
+## Table of Contents
+
+- [Overview](#overview)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Input formats accepted](#input-formats-accepted)
+- [Instructions](#instructions)
+- [Output](#output)
+- [Examples](#examples)
+- [Prerequisites](#prerequisites)
+- [Resources](#resources)
+- [Routing table](#routing-table)
+- [Non-negotiables](#non-negotiables)
+- [Error Handling](#error-handling)
+
+
+> **DEPRECATED:** This skill is superseded by [SKILL](../amw-diagram-convert/SKILL.md), which uses the IR-pivot to handle the full N×N format-conversion matrix (ASCII / HTML / SVG / Mermaid / PNG) without N² special cases. New code should route through `amw-diagram-convert` whenever multiple format conversions are needed. This skill remains as a low-level primitive for the direct ASCII→SVG path and for the `/amw-ascii-to-svg` slash command (backward compatibility).
 >
-> The `amw-diagram-convert` skill internally calls this skill's `bin/amw-ascii-parse.py` for the ASCII parsing step, so the IR-pivot path subsumes everything documented below.
+> The `amw-diagram-convert` skill internally calls this skill's [amw-ascii-parse](bin/amw-ascii-parse.py) for the ASCII parsing step, so the IR-pivot path subsumes everything documented below.
 >
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 
 ## Overview
 
@@ -19,7 +35,6 @@ Deprecated direct ASCII→SVG parser and router. Parses ASCII box-drawing input,
 ## Activation
 
 Callable directly via the `/amw-ascii-to-svg` command (user shortcut — fast path for users with a ready ASCII diagram), or invoked by the `design-principles` orchestrator as a Phase B renderer after Phase A approval in Main-agent mode. In Main-agent mode the orchestrator may apply parser-routing and format-detection techniques from this skill beyond what the `/amw-ascii-to-svg` command parameters expose.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -42,12 +57,12 @@ Input can be passed as:
 ## Instructions
 
 1. Detect format (unicode / ASCII / mermaid). Ask user if ambiguous.
-2. Invoke `../../bin/amw-ascii-parse.py --in <source> --mode diagram --out /tmp/amw-ascii-<slug>-graph.json` to tokenize into a node/edge graph.
+2. Invoke [amw-ascii-<slug>-graph](../../bin/amw-ascii-parse.py --in <source> --mode diagram --out /tmp/amw-ascii-<slug>-graph.json) to tokenize into a node/edge graph.
 3. Classify the content:
-   - Layered system with 3-6 buckets → route to `../amw-diagram-architecture/SKILL.md`
-   - Decision tree / flowchart → route to `../amw-diagram-svg/SKILL.md`
-   - Sequence (user → frontend → backend) → route to `../amw-diagram-editorial/SKILL.md` in sequence mode
-   - Freeform cluster → route to `../amw-diagram-svg/SKILL.md`
+   - Layered system with 3-6 buckets → route to [SKILL](../amw-diagram-architecture/SKILL.md)
+   - Decision tree / flowchart → route to [SKILL](../amw-diagram-svg/SKILL.md)
+   - Sequence (user → frontend → backend) → route to [SKILL](../amw-diagram-editorial/SKILL.md) in sequence mode
+   - Freeform cluster → route to [SKILL](../amw-diagram-svg/SKILL.md)
 4. Hand the chosen renderer a concise instruction: preserve every node and edge label verbatim; use oklch colors per `design-principles`; output SVG only, no wrapper prose.
 5. Save SVG to `/tmp/amw-ascii-<slug>-out.svg`.
 6. Run `../../bin/amw-svg-render.py render /tmp/amw-ascii-<slug>-out.svg` to generate PNG preview.
@@ -64,18 +79,18 @@ See the worked examples in the per-mode sub-sections above and in references/.
 
 ## Prerequisites
 
-- `python3` — runs `bin/amw-ascii-parse.py` and `bin/amw-svg-render.py`
-- `cairosvg` — auto-installed by `bin/amw-svg-render.py` on first run
+- `python3` — runs [amw-ascii-parse](bin/amw-ascii-parse.py) and [amw-svg-render](bin/amw-svg-render.py)
+- `cairosvg` — auto-installed by [amw-svg-render](bin/amw-svg-render.py) on first run
 
 ## Resources
 
-- `../../bin/amw-ascii-parse.py` — tokenizer
-- `../../bin/amw-svg-render.py` — render-verify-finish loop
-- `../amw-diagram-architecture/SKILL.md` — layered-system route
-- `../amw-diagram-svg/SKILL.md` — freeform route
-- `../amw-diagram-editorial/SKILL.md` — sequence route
-- `../amw-design-principles/color-system.md` — oklch palette
-- `../amw-design-principles/typography-system.md` — node-label type sizes
+- [amw-ascii-parse](../../bin/amw-ascii-parse.py) — tokenizer
+- [amw-svg-render](../../bin/amw-svg-render.py) — render-verify-finish loop
+- [SKILL](../amw-diagram-architecture/SKILL.md) — layered-system route
+- [SKILL](../amw-diagram-svg/SKILL.md) — freeform route
+- [SKILL](../amw-diagram-editorial/SKILL.md) — sequence route
+- [color-system](../amw-design-principles/color-system.md) — oklch palette
+- [typography-system](../amw-design-principles/typography-system.md) — node-label type sizes
 - `/amw-ascii-to-svg` — user-facing command that invokes this skill
 
 ## Routing table
@@ -91,7 +106,7 @@ See the worked examples in the per-mode sub-sections above and in references/.
 
 - Preserve EVERY text label verbatim — no auto-paraphrasing. If a label is too long for its node, flag and ask the user whether to truncate or enlarge the node.
 - oklch colors from `design-principles` — no bare `#000` or `#fff`.
-- Every SVG goes through `bin/amw-svg-render.py` visual-verify loop before delivery.
+- Every SVG goes through [amw-svg-render](bin/amw-svg-render.py) visual-verify loop before delivery.
 - No AI-drawn illustration — nodes stay geometric.
 - No Framer Motion or GSAP.
 

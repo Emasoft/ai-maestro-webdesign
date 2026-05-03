@@ -13,7 +13,6 @@ also-in: ascii-diagrams-skill-main/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-classic-linked-list — head → node → node → NULL chain
 
 ## What it does
@@ -69,5 +68,5 @@ Stack/queue variant (source: lines 27-35):
 
 - [TECH-classic-struct-byte-offsets](./TECH-classic-struct-byte-offsets.md)
 - [data-structures](./data-structures.md) (legacy pattern file)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

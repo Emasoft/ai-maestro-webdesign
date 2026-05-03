@@ -16,7 +16,6 @@ also-in: image-generation/create-infographics/resources/style-details.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Outer canvas border — thin accent-colored frame
 
 ## What it does
@@ -101,5 +100,5 @@ Useful when you want the border to persist above all content
   posters that use this frame.
 - [TECH-bordered-section-component](TECH-bordered-section-component.md) — complementary interior
   borders.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

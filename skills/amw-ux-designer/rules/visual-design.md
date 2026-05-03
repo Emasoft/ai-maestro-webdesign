@@ -1,5 +1,20 @@
 # Rule: Visual Design
 
+## Table of Contents
+
+- [Description](#description)
+- [Visual Hierarchy Principles](#visual-hierarchy-principles)
+  - [Establishing Hierarchy](#establishing-hierarchy)
+  - [Typography Scale](#typography-scale)
+  - [Color Usage](#color-usage)
+  - [Layout Principles](#layout-principles)
+- [Design System Foundations](#design-system-foundations)
+  - [Core Elements](#core-elements)
+  - [Component Documentation](#component-documentation)
+  - [Essential Components](#essential-components)
+- [Common Mistakes](#common-mistakes)
+
+
 **Priority:** MEDIUM
 **Category:** Visual Design
 

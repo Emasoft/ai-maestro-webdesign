@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Composition authoring — core model
 
 ## What it does
@@ -79,21 +78,21 @@ For small edits (fix a color, adjust timing), skip straight to the rules.
 Every composition reads, in order:
 
 1. **DESIGN.md** in the project root (if present)
-2. **visual-style.md** (project-specific file — NOTE: distinct from `visual-styles.md`, the library with 8 named presets)
-3. **User-named style** (e.g. "Swiss Pulse", "dark and techy") → read `visual-styles.md` for the preset, generate a minimal DESIGN.md from it
+2. **visual-style.md** (project-specific file — NOTE: distinct from [visual-styles](visual-styles.md), the library with 8 named presets)
+3. **User-named style** (e.g. "Swiss Pulse", "dark and techy") → read [visual-styles](visual-styles.md) for the preset, generate a minimal DESIGN.md from it
 4. **None of the above** → ask 3 questions (mood / light-or-dark / brand colors/fonts) before writing any HTML
 
 No composition uses `#333`, `#3b82f6`, or `Roboto` — those indicate the gate was skipped.
 
-*Attributed to the hyperframes skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes/SKILL.md`.*
+*Attributed to the hyperframes skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes/SKILL.md).*
 
 ## Gotchas
 
 - Writing HTML before reading DESIGN.md produces brand-drifted output every time. The gate is non-negotiable.
-- Standalone compositions (root `index.html`) DO NOT use `<template>` — they put `data-composition-id` directly in `<body>`. Sub-compositions loaded via `data-composition-src` DO use `<template>`.
+- Standalone compositions (root [index](index.html)) DO NOT use `<template>` — they put `data-composition-id` directly in `<body>`. Sub-compositions loaded via `data-composition-src` DO use `<template>`.
 - Inline nested compositions (defined directly in the parent, no external file) put `data-composition-id` directly on a nested `<div>` inside the parent — they do NOT use `<template>` or `data-composition-src`.
 - Mixing the two patterns (template on a standalone file, or data-composition-src on an inline sub-composition) hides all content from the browser and breaks rendering.
-- House style (`house-style.md` in the hyperframes repo) provides motion / sizing / palette defaults when DESIGN.md is minimal. Read on demand.
+- House style ([house-style](house-style.md) in the hyperframes repo) provides motion / sizing / palette defaults when DESIGN.md is minimal. Read on demand.
 
 ## Cross-references
 
@@ -103,4 +102,4 @@ No composition uses `#333`, `#3b82f6`, or `Roboto` — those indicate the gate w
 - [TECH-hyperframes-timeline-contract](TECH-hyperframes-timeline-contract.md) — GSAP timeline rules
 - [TECH-hyperframes-scene-transitions](TECH-hyperframes-scene-transitions.md) — inter-scene rules
 - [TECH-hyperframes-non-negotiables](TECH-hyperframes-non-negotiables.md) — banned patterns
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

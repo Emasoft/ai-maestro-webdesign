@@ -18,7 +18,6 @@ also-in: image-generation/svg-creator/references/advanced-techniques.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # `feTurbulence` — noise texture that breaks digital perfection
 
 ## What it does
@@ -109,5 +108,5 @@ multiply blend, "salt" brightens via overlay blend. See
 - [TECH-salt-pepper-texture](TECH-salt-pepper-texture.md) — the advanced two-layer grain filter.
 - [TECH-paper-texture-filter](TECH-paper-texture-filter.md) — subtle paper for editorial looks.
 - [TECH-glassmorphism-filter](TECH-glassmorphism-filter.md) — noise + displacement combined.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

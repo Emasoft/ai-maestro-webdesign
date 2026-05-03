@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-aspect-ratio-selection
 
 ## What it does
@@ -126,7 +125,7 @@ python3 scripts/generate.py \
 
 ## Cross-references
 
-- `../SKILL.md` — aspect ratio section
+- [SKILL](../SKILL.md) — aspect ratio section
 - [TECH-gemini-pro-vs-flash-model-choice](TECH-gemini-pro-vs-flash-model-choice.md) — model choice interacts
   with ratio (some ratios perform differently per model)
 - [TECH-prompt-template-structure](TECH-prompt-template-structure.md) — FORMAT section declares ratio

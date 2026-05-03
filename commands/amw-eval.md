@@ -5,6 +5,20 @@ description: "Shortcut for users who want a systematic UX and SEO evaluation aga
 
 # /amw-eval
 
+## Table of Contents
+
+- [Arguments](#arguments)
+- [Action](#action)
+  - [1. Render](#1-render)
+  - [2. Three-dimension analysis (ux-evaluator)](#2-three-dimension-analysis-ux-evaluator)
+  - [3. SEO + performance snapshot](#3-seo-performance-snapshot)
+  - [4. AI-slop compliance](#4-ai-slop-compliance)
+  - [5. Scoring](#5-scoring)
+- [Non-negotiables](#non-negotiables)
+- [When to use `/amw-eval` vs `/amw-preview`](#when-to-use-amw-eval-vs-amw-preview)
+- [Failure modes](#failure-modes)
+
+
 Evaluate a rendered HTML page against the `ux-evaluator` framework (Position / Visual Weight / Spacing — from Balsamiq + Nielsen heuristics) and the `seo` skill (Core Web Vitals hints). Produces a scored markdown report.
 
 This command is read-only and **never rewrites the HTML**. It tells the user what to change, not makes the changes.
@@ -19,7 +33,7 @@ This command is read-only and **never rewrites the HTML**. It tells the user wha
 
 ### 1. Render
 
-Open the page in `dev-browser` at desktop 1440×900. If it's a URL, wait for network idle. If it's a local file, serve via `bin/amw-preview-server.py` when there are relative assets.
+Open the page in `dev-browser` at desktop 1440×900. If it's a URL, wait for network idle. If it's a local file, serve via [amw-preview-server](bin/amw-preview-server.py) when there are relative assets.
 
 ### 2. Three-dimension analysis (ux-evaluator)
 
@@ -107,7 +121,7 @@ Overall grade: B   (pass thresholds met; two warn items, zero fail)
 4. Set width/height attributes on /hero.webp to stabilize LCP.
 ```
 
-Write the full report to `/tmp/amw-eval-<slug>-report.md` and return only the grade line + report path to the user.
+Write the full report to [amw-eval-<slug>-report](/tmp/amw-eval-<slug>-report.md) and return only the grade line + report path to the user.
 
 ## Non-negotiables
 

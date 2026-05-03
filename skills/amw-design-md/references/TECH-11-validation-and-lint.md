@@ -8,13 +8,27 @@ status: stable
 
 # TECH: Validation and lint
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [The three validators](#the-three-validators)
+  - [1. Official linter ([amw-design-md-lint](bin/amw-design-md-lint.sh))](#1-official-linter-amw-design-md-lintbinamw-design-md-lintsh)
+  - [2. Pure-Python offline validator ([amw-design-md-validate](bin/amw-design-md-validate.py))](#2-pure-python-offline-validator-amw-design-md-validatebinamw-design-md-validatepy)
+  - [3. Contrast checker ([amw-design-md-contrast](bin/amw-design-md-contrast.py))](#3-contrast-checker-amw-design-md-contrastbinamw-design-md-contrastpy)
+- [Standard validation chain](#standard-validation-chain)
+- [Lint failure → recovery](#lint-failure-recovery)
+- [Diff between two DESIGN.md files](#diff-between-two-designmd-files)
+- [CI integration suggestion (out-of-scope but documented)](#ci-integration-suggestion-out-of-scope-but-documented)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Documents the three validation tools the plugin runs on every authored or extracted DESIGN.md before delivery. All three must pass cleanly (or have failures explicitly accepted in the agent's `warnings`) before the file is considered final.
 
 ## The three validators
 
-### 1. Official linter (`bin/amw-design-md-lint.sh`)
+### 1. Official linter ([amw-design-md-lint](bin/amw-design-md-lint.sh))
 
 Wrapper around `npx @google/design.md lint <file>`. Pure-Node, no API key, no remote calls. The official linter implements the rules from [canonical-spec-google-alpha](canonical-spec-google-alpha.md):
 
@@ -39,7 +53,7 @@ Output is JSON when `--json` flag passed, plain text otherwise.
 
 **Variant 1 only.** The official linter does NOT understand Variant 2 (community 9-section format).
 
-### 2. Pure-Python offline validator (`bin/amw-design-md-validate.py`)
+### 2. Pure-Python offline validator ([amw-design-md-validate](bin/amw-design-md-validate.py))
 
 For environments without `npx` / `node`, or for Variant 2 files. Implements a subset of the official linter's checks plus Variant 2 rules.
 
@@ -57,7 +71,7 @@ Args:
 
 The pure-Python validator is intentionally **strict**: it accepts only the canonical formats. Custom extensions (top-level frontmatter keys not in the spec, custom sections beyond the canonical 8 / 9) are reported as warnings.
 
-### 3. Contrast checker (`bin/amw-design-md-contrast.py`)
+### 3. Contrast checker ([amw-design-md-contrast](bin/amw-design-md-contrast.py))
 
 Computes WCAG-AA contrast ratios on every plausible color pair declared in the file. Pure-Python, no external deps.
 
@@ -150,7 +164,7 @@ This catches drift introduced by hand-edits before merge.
 - [TECH-01-yaml-frontmatter](./TECH-01-yaml-frontmatter.md) — frontmatter rules
 - [TECH-05-token-references](./TECH-05-token-references.md) — reference resolution
 - [TECH-14-validation-failure-recovery](./TECH-14-validation-failure-recovery.md) — what to do when validation fails
-- `../../../bin/amw-design-md-lint.sh`
-- `../../../bin/amw-design-md-validate.py`
-- `../../../bin/amw-design-md-contrast.py`
-- `../../../bin/amw-design-md-diff.sh`
+- [amw-design-md-lint](../../../bin/amw-design-md-lint.sh)
+- [amw-design-md-validate](../../../bin/amw-design-md-validate.py)
+- [amw-design-md-contrast](../../../bin/amw-design-md-contrast.py)
+- [amw-design-md-diff](../../../bin/amw-design-md-diff.sh)

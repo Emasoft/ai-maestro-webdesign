@@ -17,7 +17,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Form conventions (labels / submit / errors / spacing)
 
 ## What it does
@@ -84,7 +83,7 @@ Email signup form done right:
 </style>
 ```
 
-*Attributed to the ux-evaluator skill — `SKILLS-TO-INTEGRATE/web-design/ux-evaluator/SKILL.md`.*
+*Attributed to the ux-evaluator skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/ux-evaluator/SKILL.md).*
 
 ## Gotchas
 
@@ -97,6 +96,6 @@ Email signup form done right:
 ## Cross-references
 
 - [TECH-uxeval-button-conventions](TECH-uxeval-button-conventions.md), [TECH-uxeval-navigation-conventions](TECH-uxeval-navigation-conventions.md)
-- `../../amw-ux-designer/references/TECH-ux-rule-accessibility.md`
-- `../../amw-ux-designer/references/TECH-ux-rule-interaction.md` — microcopy for errors
-- `../SKILL.md`
+- [TECH-ux-rule-accessibility](../../amw-ux-designer/references/TECH-ux-rule-accessibility.md)
+- [TECH-ux-rule-interaction](../../amw-ux-designer/references/TECH-ux-rule-interaction.md) — microcopy for errors
+- [SKILL](../SKILL.md)

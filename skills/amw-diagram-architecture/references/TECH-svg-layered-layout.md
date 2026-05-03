@@ -18,7 +18,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-svg-layered-layout
 
 ## What it does
@@ -169,5 +168,5 @@ total_svg_h = PAD + total_content_h + PAD + 32   // +32 for title row
 - [TECH-graph-json-schema](TECH-graph-json-schema.md) — source schema
 - [TECH-layer-palette-5-colors](TECH-layer-palette-5-colors.md) — palette for band + accent bar + dot
 - [TECH-mermaid-subgraph-transform](TECH-mermaid-subgraph-transform.md) — sibling transform for Mermaid
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

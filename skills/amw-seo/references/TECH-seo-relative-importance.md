@@ -16,7 +16,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Relative importance of SEO factors
 
 ## What it does
@@ -67,7 +66,7 @@ Triage for a 500-page site scoring poorly on all axes:
 
 This sequence ensures each tier's work is visible to Google before the next tier begins.
 
-*Attributed to the seo-fundamentals skill — `SKILLS-TO-INTEGRATE/web-design/seo-fundamentals/SKILL.md`.*
+*Attributed to the seo-fundamentals skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/seo-fundamentals/SKILL.md).*
 
 ## Gotchas
 
@@ -80,4 +79,4 @@ This sequence ensures each tier's work is visible to Google before the next tier
 
 - [TECH-seo-eeat](TECH-seo-eeat.md), [TECH-seo-cwv](TECH-seo-cwv.md), [TECH-seo-technical](TECH-seo-technical.md), [TECH-seo-content-quality](TECH-seo-content-quality.md)
 - [TECH-seo-measurement](TECH-seo-measurement.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

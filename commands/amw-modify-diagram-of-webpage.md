@@ -5,6 +5,17 @@ description: "Shortcut for users who want to extract, edit, and re-emit a diagra
 
 # /amw-modify-diagram-of-webpage
 
+## Table of Contents
+
+- [Arguments](#arguments)
+- [MVP limits (explicit, per plugin directive 2026-04-22)](#mvp-limits-explicit-per-plugin-directive-2026-04-22)
+- [Pipeline](#pipeline)
+  - [Phase 1 — Extract](#phase-1-extract)
+  - [Phase 2 — Apply](#phase-2-apply)
+- [Exit codes](#exit-codes)
+- [Cross-references](#cross-references)
+
+
 **Two-phase command.** Phase 1: extract the diagram from the webpage and save it in the target format. Phase 2: on user `apply`, re-run the modify-webpage-from-diagram command with the edited diagram.
 
 This MVP is **read-only** on phase 1 and a **full re-emit** on phase 2. No new backing skill — the extract leg reuses `skills/amw-webpage-to-diagram/`, and the re-emit leg reuses `skills/amw-diagram-webpage-sync/` via `/amw-modify-webpage-from-diagram`.
@@ -40,7 +51,7 @@ This MVP is **read-only** on phase 1 and a **full re-emit** on phase 2. No new b
    ```
    /amw-create-diagram-from-webpage <webpage> --to <target-format> --out <out-diagram>
    ```
-   This chains [SKILL](skills/amw-webpage-to-diagram/SKILL.md): detect mime → refuse PNG → fetch HTML via `bin/amw-dev-browser-wrapper.sh` → `bin/amw-dom-to-ir.py` → `bin/amw-diagram-ir.py emit --format <target>` → `bin/amw-validate-diagram.sh`.
+   This chains [SKILL](skills/amw-webpage-to-diagram/SKILL.md): detect mime → refuse PNG → fetch HTML via [amw-dev-browser-wrapper](bin/amw-dev-browser-wrapper.sh) → [amw-dom-to-ir](bin/amw-dom-to-ir.py) → `bin/amw-diagram-ir.py emit --format <target>` → [amw-validate-diagram](bin/amw-validate-diagram.sh).
 3. **Save** to `<out-diagram>`. Announce the path and the IR summary (nodes + edges count).
 4. **PAUSE.** Surface:
    > *"Diagram saved to `<out-diagram>`. Edit it in your preferred tool (ASCII editor, Inkscape for SVG, or any Mermaid live editor). When you're done, say `apply` to re-emit the webpage from the edited diagram."*
@@ -54,7 +65,7 @@ This MVP is **read-only** on phase 1 and a **full re-emit** on phase 2. No new b
    ```
    /amw-modify-webpage-from-diagram <webpage> <out-diagram> --out <out-webpage>
    ```
-   The re-emit leg handles backup to `.bak`, IR-level diff, full re-emission via `/amw-ascii-to-html`, HTML-level diff via `bin/amw-html-diff.py`, and the final validation.
+   The re-emit leg handles backup to `.bak`, IR-level diff, full re-emission via `/amw-ascii-to-html`, HTML-level diff via [amw-html-diff](bin/amw-html-diff.py), and the final validation.
 4. **Report** both diffs (IR-level and HTML-level) + the `.bak` location.
 
 ## Exit codes
@@ -73,5 +84,5 @@ This MVP is **read-only** on phase 1 and a **full re-emit** on phase 2. No new b
 - [modify-flow](skills/amw-diagram-formats/references/modify-flow.md) — §7.2 documents this composition.
 - `/amw-create-diagram-from-webpage` — Phase 1 command.
 - `/amw-modify-webpage-from-diagram` — Phase 2 command.
-- `bin/amw-dom-to-ir.py`, `bin/amw-diagram-ir.py`, `bin/amw-html-diff.py`, `bin/amw-validate-diagram.sh` — backing tools.
+- [amw-dom-to-ir](bin/amw-dom-to-ir.py), [amw-diagram-ir](bin/amw-diagram-ir.py), [amw-html-diff](bin/amw-html-diff.py), [amw-validate-diagram](bin/amw-validate-diagram.sh) — backing tools.
 - `/amw-sketch` + `/amw-ascii-to-html` — alternative when manual styling preservation matters.

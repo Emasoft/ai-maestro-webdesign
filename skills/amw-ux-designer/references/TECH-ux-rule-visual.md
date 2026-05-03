@@ -19,7 +19,6 @@ also-in: SKILLS-TO-INTEGRATE/web-design/ux-designer/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Rule — Visual Design (hierarchy + design system)
 
 ## What it does
@@ -92,7 +91,7 @@ Typography scale at 1.25× ratio:
 }
 ```
 
-*Attributed to the ux-designer rule file — `SKILLS-TO-INTEGRATE/web-design/ux-designer/rules/visual-design.md`.*
+*Attributed to the ux-designer rule file — [visual-design](SKILLS-TO-INTEGRATE/web-design/ux-designer/rules/visual-design.md).*
 
 ## Gotchas
 
@@ -104,7 +103,7 @@ Typography scale at 1.25× ratio:
 ## Cross-references
 
 - [TECH-ux-rule-research](TECH-ux-rule-research.md), [TECH-ux-rule-accessibility](TECH-ux-rule-accessibility.md), [TECH-ux-rule-ia](TECH-ux-rule-ia.md), [TECH-ux-rule-interaction](TECH-ux-rule-interaction.md)
-- `../../amw-design-principles/typography-system.md`
-- `../../amw-design-principles/color-system.md`
-- `../../amw-design-principles/spacing-rhythm.md`
-- `../SKILL.md`
+- [typography-system](../../amw-design-principles/typography-system.md)
+- [color-system](../../amw-design-principles/color-system.md)
+- [spacing-rhythm](../../amw-design-principles/spacing-rhythm.md)
+- [SKILL](../SKILL.md)

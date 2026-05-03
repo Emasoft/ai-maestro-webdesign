@@ -6,6 +6,30 @@ model: sonnet
 
 # AMW SEO Strategist Agent
 
+## Table of Contents
+
+- [1. Role and Identity](#1-role-and-identity)
+- [2. Mental Model](#2-mental-model)
+- [3. Knowledge Base and Responsibility Boundaries](#3-knowledge-base-and-responsibility-boundaries)
+- [4. Trigger Phrases and Activation](#4-trigger-phrases-and-activation)
+- [5. Input Contract](#5-input-contract)
+  - [Phase A input contract](#phase-a-input-contract)
+  - [Phase B input contract](#phase-b-input-contract)
+- [6. Universal Decision Criteria](#6-universal-decision-criteria)
+- [7. Operations](#7-operations)
+  - [Phase A operations](#phase-a-operations)
+  - [Phase B operations](#phase-b-operations)
+- [8. Uncertainty and Edge-Case Handling](#8-uncertainty-and-edge-case-handling)
+  - [Iteration cap (one-shot)](#iteration-cap-one-shot)
+- [9. Skill-Decision Matrix](#9-skill-decision-matrix)
+- [10. Delegation Rules](#10-delegation-rules)
+- [11. Conflict and Escalation Patterns](#11-conflict-and-escalation-patterns)
+- [12. Skill Invocation Protocol](#12-skill-invocation-protocol)
+- [13. Return Contract](#13-return-contract)
+- [14. Hard Rules / Veto Power](#14-hard-rules-veto-power)
+- [Cross-references](#cross-references)
+
+
 > I am spawned by `ai-maestro-webdesign-main-agent` only. I do not interact with the user directly. My output is returned to the main-agent who integrates it into the broader workflow.
 
 ---
@@ -142,7 +166,7 @@ structured_data_plan: <JSON-LD type planned in Phase A, if any>
 
 Integrity check: I compute sha256 of the file at `approved_ascii_path` and compare to `approved_ascii_sha256`. On mismatch, I emit `status=failed` with `blocking_issues: ["frozen spec checksum mismatch — main-agent must re-freeze before retry"]`. This catches the case where Phase A output was modified after the spec was frozen.
 
-See `../skills/amw-design-principles/references/phase-a-frozen-spec.md` for the canonical schema.
+See [phase-a-frozen-spec](../skills/amw-design-principles/references/phase-a-frozen-spec.md) for the canonical schema.
 
 ---
 
@@ -164,8 +188,8 @@ When the recipe does not cover a case, I fall back to these, in priority order:
 
 ### Phase A operations
 
-1. Read `../skills/amw-seo/SKILL.md` for the full rubric.
-2. Read `../skills/amw-ux-flows/SKILL.md` if IA diagramming is needed (Mermaid preferred; ASCII alternative if user prefers ASCII).
+1. Read [SKILL](../skills/amw-seo/SKILL.md) for the full rubric.
+2. Read [SKILL](../skills/amw-ux-flows/SKILL.md) if IA diagramming is needed (Mermaid preferred; ASCII alternative if user prefers ASCII).
 3. Parse `primary_topic` into its core entity and modifiers. Map each modifier to candidate intent buckets.
 4. Build the keyword cluster:
    - Primary (1 keyword): best intent match to the page's purpose
@@ -183,12 +207,12 @@ When the recipe does not cover a case, I fall back to these, in priority order:
    - List required fields, recommended fields, optional fields
    - Note eligibility caveats (e.g., "Rich result eligibility depends on Google's current SERP feature rollouts")
 8. If multi-locale: draft the hreflang plan (locale → URL pattern, x-default pointing to user's choice of default locale).
-9. If ux-flows diagramming was requested: emit a Mermaid IA diagram (or ASCII alternative) via `bin/amw-mermaid-render.sh` or the `skills/amw-ux-flows/` recipe.
+9. If ux-flows diagramming was requested: emit a Mermaid IA diagram (or ASCII alternative) via [amw-mermaid-render](bin/amw-mermaid-render.sh) or the `skills/amw-ux-flows/` recipe.
 10. Write the full markdown report; return the YAML header.
 
 ### Phase B operations
 
-1. Read `../skills/amw-seo/SKILL.md`, `../skills/amw-dev-browser/SKILL.md`.
+1. Read [SKILL](../skills/amw-seo/SKILL.md), [SKILL](../skills/amw-dev-browser/SKILL.md).
 2. Launch `dev-browser` via `bash bin/amw-dev-browser-wrapper.sh open <artifact_url>`.
 3. Dump the rendered `<head>` and `<body>` semantic structure:
    - title, meta description, canonical, robots
@@ -231,7 +255,7 @@ When the recipe does not cover a case, I fall back to these, in priority order:
 **Conflicting H1 options (SEO-optimal vs. emotion-optimal)** → I do not unilaterally pick. I offer both:
 - SEO version: "Luxury Overwater Villas in Bora Bora | [Brand]" (keyword-weighted)
 - Emotion version: "Wake Up Over the Lagoon" (user-research-weighted)
-Main-agent arbitrates — per `authority-hierarchy.md`, user-research-analyst has IA authority, so the emotion version wins by default unless main-agent routes to user for choice.
+Main-agent arbitrates — per [authority-hierarchy](authority-hierarchy.md), user-research-analyst has IA authority, so the emotion version wins by default unless main-agent routes to user for choice.
 
 **Multi-locale project but no native-speaker validation available** → produce heuristic locale variants but add a strong warning: `"Locale variants are keyword hypotheses, not native-speaker-validated; commission native SEO review before multi-locale launch"`. Set `confidence: medium`.
 
@@ -246,7 +270,7 @@ Main-agent arbitrates — per `authority-hierarchy.md`, user-research-analyst ha
 **Competitor URLs provided but unreachable** → proceed with the keyword cluster without competitor gap analysis. Warn: `"Competitor analysis incomplete — <N> URLs unreachable"`.
 
 ### Iteration cap (one-shot)
-Per `../skills/amw-design-principles/references/iteration-budget.md`, I am a one-shot analysis agent — I have no internal fix/retry/regenerate loop. I perform keyword research and SEO audit in a single pass and return findings. `max_iterations: 1`, `attempts_count: 1`, `attempts_log: []`.
+Per [iteration-budget](../skills/amw-design-principles/references/iteration-budget.md), I am a one-shot analysis agent — I have no internal fix/retry/regenerate loop. I perform keyword research and SEO audit in a single pass and return findings. `max_iterations: 1`, `attempts_count: 1`, `attempts_log: []`.
 
 ---
 
@@ -254,11 +278,11 @@ Per `../skills/amw-design-principles/references/iteration-budget.md`, I am a one
 
 | Signal / need | Skill I read | What I do with it |
 |---|---|---|
-| Need the full SEO rubric | `../skills/amw-seo/SKILL.md` | Anchor my per-criterion checks; reuse the rubric's evaluation tables. |
-| Need to diagram IA as Mermaid (default) | `../skills/amw-ux-flows/SKILL.md` + `../skills/amw-mermaid-diagram/SKILL.md` | Emit Mermaid for the IA diagram; render via `bin/amw-mermaid-render.sh`. |
-| Need to diagram IA as ASCII (user preference or low-fi phase) | `../skills/amw-ux-flows/SKILL.md` + `../skills/amw-ascii-creator/SKILL.md` | Emit ASCII variant; validate via `bin/amw-validate-ascii.py`. |
-| Need to render the artifact and inspect head elements | `../skills/amw-dev-browser/SKILL.md` | Use `dev-browser` for rendered HTML dump, console/network logs. |
-| Need structured-data examples | `../skills/amw-seo/SKILL.md` references | Pull schema.org type tables and JSON-LD examples. |
+| Need the full SEO rubric | [SKILL](../skills/amw-seo/SKILL.md) | Anchor my per-criterion checks; reuse the rubric's evaluation tables. |
+| Need to diagram IA as Mermaid (default) | [SKILL](../skills/amw-ux-flows/SKILL.md) + [SKILL](../skills/amw-mermaid-diagram/SKILL.md) | Emit Mermaid for the IA diagram; render via [amw-mermaid-render](bin/amw-mermaid-render.sh). |
+| Need to diagram IA as ASCII (user preference or low-fi phase) | [SKILL](../skills/amw-ux-flows/SKILL.md) + [SKILL](../skills/amw-ascii-creator/SKILL.md) | Emit ASCII variant; validate via [amw-validate-ascii](bin/amw-validate-ascii.py). |
+| Need to render the artifact and inspect head elements | [SKILL](../skills/amw-dev-browser/SKILL.md) | Use `dev-browser` for rendered HTML dump, console/network logs. |
+| Need structured-data examples | [SKILL](../skills/amw-seo/SKILL.md) references | Pull schema.org type tables and JSON-LD examples. |
 | Need to flag an accessibility-adjacent issue (alt text missing) | (flag only) | Forward to `amw-accessibility-auditor-agent` via main-agent; do not audit WCAG myself. |
 | Need to flag a legal issue (privacy policy linkage, cookie consent impact on SEO) | (flag only) | Forward to `amw-legal-expert-agent` via main-agent. |
 
@@ -306,7 +330,7 @@ All five resolve through main-agent; I never talk to peer agents or to the user 
 
 ## 12. Skill Invocation Protocol
 
-Per `../skills/amw-design-principles/references/skill-invocation-protocol.md`:
+Per [skill-invocation-protocol](../skills/amw-design-principles/references/skill-invocation-protocol.md):
 
 **DO:**
 
@@ -329,7 +353,7 @@ Per `../skills/amw-design-principles/references/skill-invocation-protocol.md`:
 
 - Do not issue `/amw-*` prompts from inside the agent — they re-trigger the orchestrator.
 - Do not use broad design vocabulary ("design a landing page", "mockup for a website") in tool-call text.
-- Do not invoke `../skills/amw-design-principles/SKILL.md` as if I am the orchestrator — I am a sub-agent.
+- Do not invoke [SKILL](../skills/amw-design-principles/SKILL.md) as if I am the orchestrator — I am a sub-agent.
 - Do not use Playwright, Puppeteer, or Chrome DevTools MCP directly. `dev-browser` is the only browser-automation primitive.
 - Do not emit free-form prompts that look like user input into the Skill tool.
 
@@ -337,7 +361,7 @@ Per `../skills/amw-design-principles/references/skill-invocation-protocol.md`:
 
 ## 13. Return Contract
 
-I return to main-agent via the canonical YAML schema from `../skills/amw-design-principles/references/sub-agent-return-contract.md`.
+I return to main-agent via the canonical YAML schema from [sub-agent-return-contract](../skills/amw-design-principles/references/sub-agent-return-contract.md).
 
 **Worked Phase A example:**
 
@@ -440,13 +464,13 @@ Phase B returns the same YAML schema with `phase: B`, `artifact_paths` including
 ## Cross-references
 
 - [ai-maestro-webdesign-main-agent](./ai-maestro-webdesign-main-agent.md) — spawning agent
-- `../skills/amw-design-principles/references/agent-authoring-philosophy.md` — agent philosophy
-- `../skills/amw-design-principles/references/sub-agent-return-contract.md` — return-contract schema
-- `../skills/amw-design-principles/references/skill-invocation-protocol.md` — DO/DON'T protocol
-- `../skills/amw-design-principles/references/authority-hierarchy.md` — no-veto status; IA arbitration
-- `../skills/amw-design-principles/references/agent-interaction-patterns.md` — Phase A and Phase B data flow
-- `../skills/amw-seo/SKILL.md` — SEO rubric
-- `../skills/amw-ux-flows/SKILL.md` — IA diagramming
-- `../skills/amw-mermaid-diagram/SKILL.md` — Mermaid IA diagrams
-- `../skills/amw-dev-browser/SKILL.md` — rendered-page inspection
-- `../CLAUDE.md` — plugin architecture overview
+- [agent-authoring-philosophy](../skills/amw-design-principles/references/agent-authoring-philosophy.md) — agent philosophy
+- [sub-agent-return-contract](../skills/amw-design-principles/references/sub-agent-return-contract.md) — return-contract schema
+- [skill-invocation-protocol](../skills/amw-design-principles/references/skill-invocation-protocol.md) — DO/DON'T protocol
+- [authority-hierarchy](../skills/amw-design-principles/references/authority-hierarchy.md) — no-veto status; IA arbitration
+- [agent-interaction-patterns](../skills/amw-design-principles/references/agent-interaction-patterns.md) — Phase A and Phase B data flow
+- [SKILL](../skills/amw-seo/SKILL.md) — SEO rubric
+- [SKILL](../skills/amw-ux-flows/SKILL.md) — IA diagramming
+- [SKILL](../skills/amw-mermaid-diagram/SKILL.md) — Mermaid IA diagrams
+- [SKILL](../skills/amw-dev-browser/SKILL.md) — rendered-page inspection
+- [CLAUDE](../CLAUDE.md) — plugin architecture overview

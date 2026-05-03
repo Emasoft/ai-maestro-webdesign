@@ -31,7 +31,7 @@ npx designlang https://stripe.com --screenshots
 
 Produces `components/button-0.png`, `components/button-1.png`, `components/card-0.png`, `components/nav-0.png`, etc.
 
-*Attributed to designlang — `designlang-design-extract/SKILL.md`.*
+*Attributed to designlang — [SKILL](designlang-design-extract/SKILL.md).*
 
 ## Gotchas
 
@@ -43,4 +43,4 @@ Produces `components/button-0.png`, `components/button-1.png`, `components/card-
 
 - [TECH-designlang-full-mode](TECH-designlang-full-mode.md)
 - [TECH-designlang-brands](TECH-designlang-brands.md) — pairs well when comparing brand component galleries
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

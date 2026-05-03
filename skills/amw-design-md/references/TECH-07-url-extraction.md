@@ -8,9 +8,28 @@ status: stable
 
 # TECH: URL → DESIGN.md extraction (delegating to dev-browser)
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [Architecture](#architecture)
+- [Inputs](#inputs)
+- [What `dev-browser eval` returns](#what-dev-browser-eval-returns)
+- [Heuristics for token extraction](#heuristics-for-token-extraction)
+  - [Colors](#colors)
+  - [Typography](#typography)
+  - [Spacing](#spacing)
+  - [Radius](#radius)
+  - [Components](#components)
+- [Output structure](#output-structure)
+- [Failure modes and recovery](#failure-modes-and-recovery)
+- [Validation gate](#validation-gate)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
-Documents how to extract a Variant 1 DESIGN.md from a live URL. The plugin's URL-extraction path goes through `amw-dev-browser` (the only browser-automation primitive in this plugin). The bin script is `bin/amw-design-md-from-url.sh`. The agent that owns this flow is `amw-design-md-extractor-agent`.
+Documents how to extract a Variant 1 DESIGN.md from a live URL. The plugin's URL-extraction path goes through `amw-dev-browser` (the only browser-automation primitive in this plugin). The bin script is [amw-design-md-from-url](bin/amw-design-md-from-url.sh). The agent that owns this flow is `amw-design-md-extractor-agent`.
 
 ## When to use
 
@@ -71,7 +90,7 @@ Do NOT trigger on:
 `bin/amw-design-md-from-url.sh <URL> [-o <out-path>] [-n <name>]`
 
 - `<URL>`: the page to extract from. Must be reachable via the user's network.
-- `-o <out-path>`: output file path. Default: `./DESIGN.md`.
+- `-o <out-path>`: output file path. Default: [DESIGN](./DESIGN.md).
 - `-n <name>`: design system name. Default: derived from `<title>` or domain name.
 
 ## What `dev-browser eval` returns
@@ -160,7 +179,7 @@ A draft that fails contrast (extracted colors fail WCAG-AA) is marked `partial` 
 - [TECH-08-codebase-extraction](./TECH-08-codebase-extraction.md) — extracting from a local codebase instead of URL
 - [TECH-09-multipage-extraction](./TECH-09-multipage-extraction.md) — multi-page sessions including login
 - [TECH-10-tailwind-conversion](./TECH-10-tailwind-conversion.md) — extracting from tailwind config (different path)
-- `../../../bin/amw-design-md-from-url.sh` — the bin script
-- `../../../bin/amw-dev-browser-wrapper.sh` — browser primitive used internally
-- `../../amw-dev-browser/SKILL.md` — dev-browser skill spec
-- `../../../agents/amw-design-md-extractor-agent.md` — the agent
+- [amw-design-md-from-url](../../../bin/amw-design-md-from-url.sh) — the bin script
+- [amw-dev-browser-wrapper](../../../bin/amw-dev-browser-wrapper.sh) — browser primitive used internally
+- [SKILL](../../amw-dev-browser/SKILL.md) — dev-browser skill spec
+- [amw-design-md-extractor-agent](../../../agents/amw-design-md-extractor-agent.md) — the agent

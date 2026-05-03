@@ -6,7 +6,25 @@ version: 0.1.0
 
 # Pretext
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`. Do not activate for generic "make the type nice" requests — those stay in the base typography system. Activate only on the narrow triggers above.
+## Table of Contents
+
+- [Overview](#overview)
+- [Instructions](#instructions)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Technique selection](#technique-selection)
+- [References](#references)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+- [How to use this skill](#how-to-use-this-skill)
+- [Prerequisites](#prerequisites)
+- [Examples](#examples)
+- [Error Handling](#error-handling)
+- [Resources](#resources)
+- [Non-negotiables](#non-negotiables)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md). Do not activate for generic "make the type nice" requests — those stay in the base typography system. Activate only on the narrow triggers above.
 
 ## Overview
 
@@ -15,18 +33,17 @@ Precision text-layout engine for when CSS flow is insufficient. Wraps `@chenglou
 ## Instructions
 
 1. Walk the `## Technique selection` tree top-down to identify the matching technique category (API function, measurement prerequisite, layout pattern, obstacle routing, kinetic typography, virtualized tables, 3D/motion, integration, workflow assembly).
-2. Open only the relevant `references/TECH-NN-<slug>.md` file — do not load the whole catalog.
+2. Open only the relevant [TECH-NN-<slug>](references/TECH-NN-<slug>.md) file — do not load the whole catalog.
 3. Follow the TECH file's "How it works" section; call `prepare()` (or the appropriate pretext API function) exactly once before calling any layout function.
 4. Reuse the project's existing typography tokens — do not introduce new fonts or motion systems; pretext exposes per-line metrics but does not own typographic decisions.
 5. Handle the resize path explicitly: call `clearCache()` on font-change or after every `ResizeObserver` tick when measurement validity has changed.
-6. Validate the font-string parity constraint (same CSS font string in both pretext and the renderer) before shipping; see `TECH-18-font-string-parity.md`.
+6. Validate the font-string parity constraint (same CSS font string in both pretext and the renderer) before shipping; see [TECH-18-font-string-parity](TECH-18-font-string-parity.md).
 
 See the `## How to use this skill` section below for the authoritative step-by-step decision workflow, and the `## Technique selection` tree to pick the relevant TECH reference file.
 
 ## Activation
 
 No dedicated slash command — this skill has no matching `/amw-*` shortcut. Invoked by the `design-principles` orchestrator during **Phase B** when the approved design requires precision text layout beyond what CSS flow provides (virtualization, shrink-wrap, obstacle-aware flow, kinetic typography). Also callable directly when the user explicitly names `pretext` or its API.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -910,18 +927,18 @@ Every technique in this skill is documented as a single reference file under `./
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-pretext/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-pretext/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. HTML pages (and/or JS modules) that use `@chenglou/pretext` for precise text layout). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. HTML pages (and/or JS modules) that use `@chenglou/pretext` for precise text layout). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -931,7 +948,7 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context
@@ -964,7 +981,7 @@ Resolve `$MAIN_ROOT` via `git worktree list | head -n1 | awk '{print $1}'` (main
 
 ## Examples
 
-Each TECH file under `./references/` contains a "Minimal example" section with near-runnable code. Start with `TECH-72-use-pretext-decision-guide.md` to determine if pretext is needed, then read the matching TECH file for the specific technique.
+Each TECH file under `./references/` contains a "Minimal example" section with near-runnable code. Start with [TECH-72-use-pretext-decision-guide](TECH-72-use-pretext-decision-guide.md) to determine if pretext is needed, then read the matching TECH file for the specific technique.
 
 ## Error Handling
 
@@ -978,15 +995,15 @@ Each TECH file under `./references/` contains a "Minimal example" section with n
 
 ## Resources
 
-- [`../amw-design-principles/SKILL.md`](../amw-design-principles/SKILL.md) — orchestrator; pretext must reuse the design-principles typography tokens, not introduce new fonts.
-- [`../amw-design-principles/typography-system.md`](../amw-design-principles/typography-system.md) — type scale + families pretext extends (never replaces).
-- [`../amw-design-principles/ai-slop-avoid.md`](../amw-design-principles/ai-slop-avoid.md) — review every kinetic / calligram output against item 9 (over-cute effects).
-- [`../amw-design-principles/starter-components/animations.html`](../amw-design-principles/starter-components/animations.html) — Stage + Sprite timeline; pretext kinetic work composes with this, not with Framer Motion / GSAP (banned plugin-wide).
-- [`../amw-mermaid-render/SKILL.md`](../amw-mermaid-render/SKILL.md) — pretext is NOT a diagram skill. For diagrams, the plugin has dedicated ASCII / Mermaid / SVG paths.
+- [[SKILL](../amw-design-principles/SKILL.md)](../amw-design-principles/SKILL.md) — orchestrator; pretext must reuse the design-principles typography tokens, not introduce new fonts.
+- [[typography-system](../amw-design-principles/typography-system.md)](../amw-design-principles/typography-system.md) — type scale + families pretext extends (never replaces).
+- [[ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md)](../amw-design-principles/ai-slop-avoid.md) — review every kinetic / calligram output against item 9 (over-cute effects).
+- [[animations](../amw-design-principles/starter-components/animations.html)](../amw-design-principles/starter-components/animations.html) — Stage + Sprite timeline; pretext kinetic work composes with this, not with Framer Motion / GSAP (banned plugin-wide).
+- [[SKILL](../amw-mermaid-render/SKILL.md)](../amw-mermaid-render/SKILL.md) — pretext is NOT a diagram skill. For diagrams, the plugin has dedicated ASCII / Mermaid / SVG paths.
 
 ## Non-negotiables
 
-- Never activate on "make the type nice" / "pick a font" — those belong to `../amw-design-principles/typography-system.md`.
+- Never activate on "make the type nice" / "pick a font" — those belong to [typography-system](../amw-design-principles/typography-system.md).
 - No Framer Motion, no GSAP — plugin-wide ban. Pretext's frame-by-frame Canvas / SVG approach IS the approved kinetic-text alternative.
 - The font string passed to `prepare()` MUST be loaded and byte-identical to what the renderer uses.
 - `prepare()` MUST live outside animation / render loops. `layout()` is the hot path.

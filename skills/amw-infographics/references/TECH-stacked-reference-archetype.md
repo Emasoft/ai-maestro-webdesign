@@ -7,6 +7,17 @@ also-in: image-generation/create-infographics/resources/layout-patterns.md
 
 # Archetype 1: Stacked Reference (DEFAULT, 70%+ of work)
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [The shape](#the-shape)
+- [CSS implementation](#css-implementation)
+- [The section-variety rule still applies](#the-section-variety-rule-still-applies)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Dense top-to-bottom sections, each structurally different from the
@@ -100,5 +111,5 @@ at least 3 different component types across 4+ sections.
 - [TECH-hub-spoke-archetype](TECH-hub-spoke-archetype.md) — alternative for ecosystems.
 - [TECH-cheat-sheet-archetype](TECH-cheat-sheet-archetype.md) — the densest, mixed-layout cousin.
 - [TECH-section-variety-rule](TECH-section-variety-rule.md) — mandatory variety.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

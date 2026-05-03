@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Step 4 — Write STORYBOARD.md
 
 ## What it does
@@ -44,7 +43,7 @@ The storyboard ends with a table listing every asset referenced across all beats
 
 ## Gate
 
-`STORYBOARD.md` exists with beat-by-beat direction AND an asset audit table showing every asset is either ready or has a plan to get ready.
+[STORYBOARD](STORYBOARD.md) exists with beat-by-beat direction AND an asset audit table showing every asset is either ready or has a plan to get ready.
 
 ## Minimal example
 
@@ -78,7 +77,7 @@ The storyboard ends with a table listing every asset referenced across all beats
 | narration.wav           | Step 5 TTS                  | pending   |
 ```
 
-*Attributed to the website-to-hyperframes skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/website-to-hyperframes/SKILL.md`.*
+*Attributed to the website-to-hyperframes skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/website-to-hyperframes/SKILL.md).*
 
 ## Gotchas
 
@@ -92,4 +91,4 @@ The storyboard ends with a table listing every asset referenced across all beats
 - [TECH-hyperframes-capture-step-3-script](TECH-hyperframes-capture-step-3-script.md), [TECH-hyperframes-capture-step-5-vo](TECH-hyperframes-capture-step-5-vo.md), [TECH-hyperframes-capture-step-6-build](TECH-hyperframes-capture-step-6-build.md)
 - [TECH-hyperframes-composition-core](TECH-hyperframes-composition-core.md)
 - [TECH-hyperframes-scene-transitions](TECH-hyperframes-scene-transitions.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

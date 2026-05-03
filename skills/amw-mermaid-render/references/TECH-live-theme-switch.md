@@ -13,7 +13,6 @@ also-in: diagrams-skills/beautiful-mermaid-main/references/themes.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Live theme switching — CSS custom properties
 
 ## What it does
@@ -79,5 +78,5 @@ svgElement.style.setProperty('--fg', '#27272a')
 - [TECH-mono-mode](TECH-mono-mode.md) — the derivation rules the CSS custom properties implement.
 - [TECH-enriched-mode](TECH-enriched-mode.md) — which tokens exist to override.
 - [TECH-svg-render-api](TECH-svg-render-api.md) — the function that emits these properties.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

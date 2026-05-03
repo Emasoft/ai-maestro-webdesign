@@ -1,5 +1,14 @@
 # Pivot formats — the three modular intermediates
 
+## Table of Contents
+
+- [1. ASCII (chat-native plan-phase pivot)](#1-ascii-chat-native-plan-phase-pivot)
+- [2. DESIGN.md (design-system pivot)](#2-designmd-design-system-pivot)
+- [3. Diagram IR (`diagram-ir/1.0`) (cross-format diagram pivot)](#3-diagram-ir-diagram-ir10-cross-format-diagram-pivot)
+- [How agents pick the right pivot](#how-agents-pick-the-right-pivot)
+- [Adding a fourth pivot](#adding-a-fourth-pivot)
+
+
 The plugin's modularity (any agent can pick up an artifact at any pipeline stage) rests on **three standardized pivot formats**. Every other skill is a parser, emitter, or transformer that reads or writes one of these three. This is what lets agents recombine recipes freely instead of getting locked into a single skill chain.
 
 This document is the canonical inventory. When adding a fourth pivot, register it here.
@@ -8,7 +17,7 @@ This document is the canonical inventory. When adding a fourth pivot, register i
 
 ## 1. ASCII (chat-native plan-phase pivot)
 
-**Schema:** plain text, validated by `bin/amw-validate-ascii.py` (Python). Maximum 78 columns, ASCII-7 (no wide characters, no emojis), aligned box edges (`│ ─ ┌ ┐ └ ┘ ├ ┤ ┬ ┴ ┼` for unicode-rounded variant; `+ - |` for classic). The renderer companion is `bin/amw-ascii-render.py` (JSON → ASCII, four modes: diagram / table / layers / sequence).
+**Schema:** plain text, validated by [amw-validate-ascii](bin/amw-validate-ascii.py) (Python). Maximum 78 columns, ASCII-7 (no wide characters, no emojis), aligned box edges (`│ ─ ┌ ┐ └ ┘ ├ ┤ ┬ ┴ ┼` for unicode-rounded variant; `+ - |` for classic). The renderer companion is [amw-ascii-render](bin/amw-ascii-render.py) (JSON → ASCII, four modes: diagram / table / layers / sequence).
 
 **Producers:**
 - `amw-ascii-sketch` (3-variant plan-phase loop)
@@ -28,23 +37,23 @@ This document is the canonical inventory. When adding a fourth pivot, register i
 - Synchronous — chat-only during the loop, no file writes, no `amw-dev-browser` round-trips
 - Lossless — the validator's pixel-perfect alignment guarantee means downstream HTML conversion never reinterprets the structure
 
-**Mandatory gate:** every ASCII emitted by any skill MUST pass `bin/amw-validate-ascii.py` before being shown to the user. The validator catches what LLMs cannot count: column drift, nested-box corner misalignment, vertical pipe drift, wide-char leak, forbidden chars (`▼ ▲ ⟶ ⇒`).
+**Mandatory gate:** every ASCII emitted by any skill MUST pass [amw-validate-ascii](bin/amw-validate-ascii.py) before being shown to the user. The validator catches what LLMs cannot count: column drift, nested-box corner misalignment, vertical pipe drift, wide-char leak, forbidden chars (`▼ ▲ ⟶ ⇒`).
 
 ---
 
 ## 2. DESIGN.md (design-system pivot)
 
-**Schema:** Variant 1 (canonical, `@google/design.md`) — YAML frontmatter + 8 mandatory sections. Validated by `bin/amw-design-md-lint.sh` (lint gate) and `bin/amw-design-md-contrast.py` (WCAG-AA pair-level contrast on every color pair).
+**Schema:** Variant 1 (canonical, `@google/design.md`) — YAML frontmatter + 8 mandatory sections. Validated by [amw-design-md-lint](bin/amw-design-md-lint.sh) (lint gate) and [amw-design-md-contrast](bin/amw-design-md-contrast.py) (WCAG-AA pair-level contrast on every color pair).
 
 **Producers:**
 - `amw-design-md-author-agent` (interactive 5-Q author from a brief)
-- `amw-design-md-extractor-agent` (URL → DESIGN.md via `bin/amw-design-md-from-url.sh`; Tailwind config → DESIGN.md via `bin/amw-design-md-from-tailwind.mjs`; codebase scan → DESIGN.md via `bin/amw-design-md-from-codebase.py`)
+- `amw-design-md-extractor-agent` (URL → DESIGN.md via [amw-design-md-from-url](bin/amw-design-md-from-url.sh); Tailwind config → DESIGN.md via `bin/amw-design-md-from-tailwind.mjs`; codebase scan → DESIGN.md via [amw-design-md-from-codebase](bin/amw-design-md-from-codebase.py))
 - `amw-component-library-architect-agent` (token authoring + variant matrix)
 - `amw-design-extract` (looser-format URL → token JSON; can be promoted to DESIGN.md by the extractor agent)
 
 **Consumers:**
 - `amw-wireframe-builder-agent` (consumes tokens for HTML rendering)
-- `amw-design-md-emit-companions.py` (derives `tokens.css` / `tokens.json` / `component-inventory.md` / `usage-prompt.md` from DESIGN.md)
+- [amw-design-md-emit-companions](amw-design-md-emit-companions.py) (derives [tokens](tokens.css) / [tokens](tokens.json) / [component-inventory](component-inventory.md) / [usage-prompt](usage-prompt.md) from DESIGN.md)
 - `amw-component-library-architect-agent` (round-trip: also a producer)
 - Style Dictionary / Figma-tokens export pipelines (downstream of `emit-companions`)
 
@@ -57,22 +66,22 @@ This document is the canonical inventory. When adding a fourth pivot, register i
 
 ## 3. Diagram IR (`diagram-ir/1.0`) (cross-format diagram pivot)
 
-**Schema:** JSON schema documented in `skills/amw-diagram-formats/references/ir-schema.md`. Common-denominator graph representation: nodes (with layout hints, style), edges (with labels, arrowheads), and clusters (for layered architecture). Validated by `bin/amw-diagram-ir.py --validate`.
+**Schema:** JSON schema documented in [ir-schema](skills/amw-diagram-formats/references/ir-schema.md). Common-denominator graph representation: nodes (with layout hints, style), edges (with labels, arrowheads), and clusters (for layered architecture). Validated by `bin/amw-diagram-ir.py --validate`.
 
 **Producers (parsers — emit IR):**
-- `bin/amw-parse-html-diagram.py` (HTML diagram → IR)
-- `bin/amw-parse-svg-diagram.py` (SVG diagram → IR)
-- `bin/amw-parse-mermaid-diagram.py` (Mermaid → IR)
-- `bin/amw-dom-to-ir.py` (HTML DOM landmarks → IR; for `amw-webpage-to-diagram`)
-- `bin/amw-diagram-ir.py` (ASCII → IR via the renderer)
+- [amw-parse-html-diagram](bin/amw-parse-html-diagram.py) (HTML diagram → IR)
+- [amw-parse-svg-diagram](bin/amw-parse-svg-diagram.py) (SVG diagram → IR)
+- [amw-parse-mermaid-diagram](bin/amw-parse-mermaid-diagram.py) (Mermaid → IR)
+- [amw-dom-to-ir](bin/amw-dom-to-ir.py) (HTML DOM landmarks → IR; for `amw-webpage-to-diagram`)
+- [amw-diagram-ir](bin/amw-diagram-ir.py) (ASCII → IR via the renderer)
 
 **Consumers (emitters — consume IR):**
-- ASCII emitter (within `amw-diagram-ir.py`)
+- ASCII emitter (within [amw-diagram-ir](amw-diagram-ir.py))
 - HTML emitter (consumed by `amw-html-diagram`)
 - SVG emitter (consumed by `amw-svg-diagram`, `amw-diagram-svg`, `amw-diagram-architecture`)
 - Mermaid emitter (consumed by `amw-mermaid-diagram`, then rendered via `amw-mermaid-render`)
 
-**PNG is output-only** — there is no `bin/amw-parse-png-diagram.py`. Any skill that would need to read a PNG refuses the request and explains why.
+**PNG is output-only** — there is no [amw-parse-png-diagram](bin/amw-parse-png-diagram.py). Any skill that would need to read a PNG refuses the request and explains why.
 
 **Why IR as a pivot:**
 - Decouples N parsers from N emitters: `N + N` implementations instead of `N²` cross-format converters
@@ -104,7 +113,7 @@ When writing a new skill, ask: which pivot does it produce or consume? If neithe
 A pivot earns its place only if it would otherwise force `N²` integrations. Before adding a fourth:
 
 1. **Count the integrations** — list every producer and every consumer of the candidate format. If the cardinality is `M producers × N consumers ≤ M + N`, you don't need a pivot; just write the direct integrations.
-2. **Standardize the schema** — write a `references/<format>-schema.md` and a `bin/amw-<format>-validate.py` (or equivalent). Without a schema, the pivot is just "another format."
+2. **Standardize the schema** — write a [<format>-schema](references/<format>-schema.md) and a [amw-<format>-validate](bin/amw-<format>-validate.py) (or equivalent). Without a schema, the pivot is just "another format."
 3. **Provide both directions** — write at least one producer AND one consumer. A producer-only pivot is a dead end; a consumer-only pivot is unreachable.
 4. **Update this document** — add the pivot to the table above with its schema, producers, consumers, and "why it's a pivot."
 5. **Update the orchestrator's SKILL.md** to mention the new pivot in the modular-architecture section.

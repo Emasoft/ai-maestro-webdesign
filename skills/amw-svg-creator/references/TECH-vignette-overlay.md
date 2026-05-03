@@ -16,7 +16,6 @@ also-in: image-generation/svg-creator/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Vignette overlay — edge darkening
 
 ## What it does
@@ -90,5 +89,5 @@ Move `cx` / `cy` to emphasize a specific area:
 - [TECH-atmospheric-effects](TECH-atmospheric-effects.md) — often combined with fog/mist.
 - [TECH-mesh-gradient-workaround](TECH-mesh-gradient-workaround.md) — radial gradients from a
   different angle.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

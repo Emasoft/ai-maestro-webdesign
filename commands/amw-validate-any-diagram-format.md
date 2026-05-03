@@ -5,6 +5,16 @@ description: "Shortcut for users who want to validate a specific diagram file ag
 
 # /amw-validate-any-diagram-format
 
+## Table of Contents
+
+- [Arguments](#arguments)
+- [What it does](#what-it-does)
+- [PNG hard rule](#png-hard-rule)
+- [Output format](#output-format)
+- [Exit codes](#exit-codes)
+- [Typical usage](#typical-usage)
+
+
 Validate any supported diagram file. Auto-sniffs format and routes to the appropriate per-format validator. Never rewrites the file — read-only diagnostic tool.
 
 ## Arguments
@@ -19,10 +29,10 @@ Validate any supported diagram file. Auto-sniffs format and routes to the approp
 
 1. Detects format via `bin/amw-diagram-detect-format.sh <path>` → one of `ascii|html|svg|mermaid|png|unknown`.
 2. Dispatches to `bin/amw-validate-diagram.sh <path>`, which routes internally:
-   - **ascii** → `bin/amw-validate-ascii.py` (Python)
-   - **svg** → `bin/amw-validate-svg-diagram.sh` (xmllint + namespace check)
-   - **html** → `bin/amw-validate-html-diagram.sh` (xmllint --html + tidy if available)
-   - **mermaid** → `bin/amw-mermaid-lint.sh` (mmdc dry-run)
+   - **ascii** → [amw-validate-ascii](bin/amw-validate-ascii.py) (Python)
+   - **svg** → [amw-validate-svg-diagram](bin/amw-validate-svg-diagram.sh) (xmllint + namespace check)
+   - **html** → [amw-validate-html-diagram](bin/amw-validate-html-diagram.sh) (xmllint --html + tidy if available)
+   - **mermaid** → [amw-mermaid-lint](bin/amw-mermaid-lint.sh) (mmdc dry-run)
    - **png** → immediate refusal (exit 2)
    - **unknown** → exit 2 with `UNKNOWN:` message
 3. Reports the unified output: PASS count and/or FAIL lines with line numbers and `FIX:` hints.

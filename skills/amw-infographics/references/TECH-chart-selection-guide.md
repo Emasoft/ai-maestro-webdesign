@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Chart selection — decision tree for chart type
 
 ## What it does
@@ -93,5 +92,5 @@ Chart.js needs an explicit container height or it'll render at 0px.
 - [TECH-line-chart](TECH-line-chart.md) — when to use Chart.js line.
 - [TECH-bar-chart-css](TECH-bar-chart-css.md) — the CSS horizontal bar.
 - [TECH-radar-chart](TECH-radar-chart.md) — Chart.js radar for game stats.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

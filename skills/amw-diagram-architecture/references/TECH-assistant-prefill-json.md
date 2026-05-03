@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-assistant-prefill-json
 
 ## What it does
@@ -113,5 +112,5 @@ JSON.parse(raw);   // works
   fails
 - [TECH-stage1-graph-validation](TECH-stage1-graph-validation.md) — structural validation after parse
 - [TECH-graph-json-schema](TECH-graph-json-schema.md) — the target schema
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

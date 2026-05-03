@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-type-selection-rule
 
 ## What it does
@@ -116,11 +115,11 @@ Agent: A single-shape diagram is a sentence. Instead:
 
 ## Cross-references
 
-- `../SKILL.md` — the orchestrator; this rule runs at the top of every
+- [SKILL](../SKILL.md) — the orchestrator; this rule runs at the top of every
   request
 - Each of the 13 `<TECH-type-*.md>` files in this same directory carries its own "when to use"
   stricture that narrows further
 - [TECH-density-4-of-10](TECH-density-4-of-10.md) — density rule; a subject that needs 15+
   nodes should split, not pick a denser type
-- `../../amw-design-principles/ai-slop-avoid.md` — Default-to-deletion is
+- [ai-slop-avoid](../../amw-design-principles/ai-slop-avoid.md) — Default-to-deletion is
   codified there

@@ -6,11 +6,29 @@ version: 0.1.0
 
 # HTML Diagram — thin authoring + modify dispatcher
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
-> **Format spec (authoritative):** `../amw-diagram-formats/references/html.md`.
-> **Modify pipeline (authoritative):** `../amw-diagram-formats/references/modify-flow.md`.
+## Table of Contents
 
-This skill does not redefine HTML / SVG / a11y / Tweaks / React-pins / AI-slop-avoid rules — every one of those lives once in `../amw-diagram-formats/references/html.md`. The skill's job is to DISPATCH to the right backing producer (editorial vs infographic) and to run the shared modify-flow when the input is an existing `.html`.
+- [Overview](#overview)
+- [Instructions](#instructions)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Component detection table (excerpt)](#component-detection-table-excerpt)
+- [Pipeline (5 steps — matches shared modify-flow)](#pipeline-5-steps-matches-shared-modify-flow)
+- [Final gate (every emitted `.html`)](#final-gate-every-emitted-html)
+- [Output](#output)
+- [Prerequisites](#prerequisites)
+- [Examples](#examples)
+- [Resources](#resources)
+- [Non-negotiables](#non-negotiables)
+- [Error Handling](#error-handling)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
+> **Format spec (authoritative):** [html](../amw-diagram-formats/references/html.md).
+> **Modify pipeline (authoritative):** [modify-flow](../amw-diagram-formats/references/modify-flow.md).
+
+This skill does not redefine HTML / SVG / a11y / Tweaks / React-pins / AI-slop-avoid rules — every one of those lives once in [html](../amw-diagram-formats/references/html.md). The skill's job is to DISPATCH to the right backing producer (editorial vs infographic) and to run the shared modify-flow when the input is an existing `.html`.
 
 ## Overview
 
@@ -20,8 +38,8 @@ Thin dispatcher for HTML-rendered diagrams and infographic-style pages. Accepts 
 
 1. Detect whether the input is a brief (create path) or an existing `.html` file (modify path).
 2. For create path: dispatch to `../amw-diagram-editorial/` (editorial diagrams, default) or `../amw-infographics/` (dense infographics) based on `--style editorial|infographic` or brief cues.
-3. For modify path: parse the existing file to IR with `bin/amw-parse-html-diagram.py`, apply the requested edit to the IR, and re-render via `bin/amw-diagram-ir.py emit --format html`.
-4. Validate the output with `bin/amw-validate-html-diagram.sh`; a FAIL aborts and leaves the original file untouched (retry budget = 3).
+3. For modify path: parse the existing file to IR with [amw-parse-html-diagram](bin/amw-parse-html-diagram.py), apply the requested edit to the IR, and re-render via `bin/amw-diagram-ir.py emit --format html`.
+4. Validate the output with [amw-validate-html-diagram](bin/amw-validate-html-diagram.sh); a FAIL aborts and leaves the original file untouched (retry budget = 3).
 5. See the `## Pipeline (5 steps — matches shared modify-flow)` section below for the authoritative execution sequence.
 
 See the `## Pipeline (5 steps — matches shared modify-flow)` section below for the authoritative execution sequence.
@@ -29,7 +47,6 @@ See the `## Pipeline (5 steps — matches shared modify-flow)` section below for
 ## Activation
 
 Callable directly via the `/amw-create-or-modify-html-diagram` command (user shortcut for users who already know they want an HTML diagram and have either a brief or an existing `.html` file to modify), or invoked by the `design-principles` orchestrator during **Phase B** when the approved deliverable is an HTML-rendered diagram. An agent in Main-agent mode may also invoke this skill directly via the orchestrator without going through the command.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -42,7 +59,7 @@ OUTPUT (terminal). Emits exactly one self-contained `.html` file (inline CSS + i
 - "create an HTML diagram" / "build an HTML diagram of <subject>"
 - "render this structure as HTML"
 - "HTML architecture diagram / flowchart / sequence / ER / swimlane / timeline / tree / venn / funnel / pyramid of <subject>"
-- "modify this HTML diagram" / "edit the HTML at `<path>`" / "update `<something>.html`"
+- "modify this HTML diagram" / "edit the HTML at `<path>`" / "update [<something>](<something>.html)"
 - "/amw-create-or-modify-html-diagram <brief-or-path>"
 
 Do NOT activate on:
@@ -52,11 +69,11 @@ Do NOT activate on:
 
 ## Component detection table (excerpt)
 
-Full table + technique-level citations live in `../amw-diagram-formats/references/html.md` §2 + §9 (100 techniques). The 8 rows below are the most common dispatch cues — consult the ref for the rest.
+Full table + technique-level citations live in [html](../amw-diagram-formats/references/html.md) §2 + §9 (100 techniques). The 8 rows below are the most common dispatch cues — consult the ref for the rest.
 
 | HTML construct | IR node/edge kind | Ref |
 |---|---|---|
-| `<article class="card">` with heading + body | `node{shape:rect, kind:card}` | `../amw-diagram-formats/references/html.md` TECH-71 |
+| `<article class="card">` with heading + body | `node{shape:rect, kind:card}` | [html](../amw-diagram-formats/references/html.md) TECH-71 |
 | `<button type="button">` (min-h 44px) | `node{kind:cta}` | ref TECH-70 + TECH-16 |
 | `<nav role="tablist"><button role="tab">` | `node{kind:tab-group}` + edges to panels | ref TECH-08 + TECH-43 |
 | Inline `<svg>` with `<rect>` + `<line marker-end>` | structural IR (`nodes[]`, `edges[]`) | ref §1.1 + `<./svg.md>` TECH-SV-20 |
@@ -68,16 +85,16 @@ Full table + technique-level citations live in `../amw-diagram-formats/reference
 ## Pipeline (5 steps — matches shared modify-flow)
 
 1. **Detect** source shape. If `$ARGUMENTS` is a path to an existing `.html` → **modify path**. If it's a brief → **create path** (further dispatch by `--style editorial|infographic` or by brief cues; editorial is default).
-2. **Parse** (modify path only) via `bin/amw-parse-html-diagram.py` → IR (schema: `../amw-diagram-formats/references/ir-schema.md`). Create path skips this step.
+2. **Parse** (modify path only) via [amw-parse-html-diagram](bin/amw-parse-html-diagram.py) → IR (schema: [ir-schema](../amw-diagram-formats/references/ir-schema.md)). Create path skips this step.
 3. **IR operation:**
-   - Create path → generate IR from the brief, route to `../amw-diagram-editorial/SKILL.md` (13-archetype path) or `../amw-infographics/SKILL.md` (dense editorial path) based on `--style` / brief cues, let the producer emit.
-   - Modify path → apply the user's requested edit to the IR (text substitution on `nodes[*].label` for MVP; structural operations once Phase 1 lands — see `../amw-diagram-formats/references/modify-flow.md` §5.2).
+   - Create path → generate IR from the brief, route to [SKILL](../amw-diagram-editorial/SKILL.md) (13-archetype path) or [SKILL](../amw-infographics/SKILL.md) (dense editorial path) based on `--style` / brief cues, let the producer emit.
+   - Modify path → apply the user's requested edit to the IR (text substitution on `nodes[*].label` for MVP; structural operations once Phase 1 lands — see [modify-flow](../amw-diagram-formats/references/modify-flow.md) §5.2).
 4. **Re-render** via `bin/amw-diagram-ir.py emit --format html` (wraps the chosen producer for create path; emits the patched IR back to HTML for modify path).
-5. **Re-validate** via `bin/amw-validate-html-diagram.sh` (wraps `xmllint --html --noout` + `tidy -e -q -errors`; unified PASS/FAIL contract per `../amw-diagram-formats/references/validation-dispatcher.md`). A FAIL aborts and leaves the original file untouched. Retry budget = 3 (per shared modify-flow).
+5. **Re-validate** via [amw-validate-html-diagram](bin/amw-validate-html-diagram.sh) (wraps `xmllint --html --noout` + `tidy -e -q -errors`; unified PASS/FAIL contract per [validation-dispatcher](../amw-diagram-formats/references/validation-dispatcher.md)). A FAIL aborts and leaves the original file untouched. Retry budget = 3 (per shared modify-flow).
 
 ## Final gate (every emitted `.html`)
 
-Before save, the AI-slop-avoid 12-item checklist runs — see `../amw-diagram-formats/references/html.md` §5 for the full list and the final grep command. Any FAIL → revise the affected region and re-check; record the rule that triggered in the file-header comment.
+Before save, the AI-slop-avoid 12-item checklist runs — see [html](../amw-diagram-formats/references/html.md) §5 for the full list and the final grep command. Any FAIL → revise the affected region and re-check; record the rule that triggered in the file-header comment.
 
 ## Output
 
@@ -85,42 +102,42 @@ Produces one self-contained `.html` file (inline CSS + inline SVG, no external b
 
 ## Prerequisites
 
-- **runtime_binaries:** `python3 >= 3.8` (for `bin/amw-parse-html-diagram.py`, `bin/amw-diagram-ir.py`), `xmllint` (libxml2), `tidy` (HTML Tidy) — installed by `/amw-init`; checked by `/amw-doctor`.
-- **python_packages:** `lxml` (HTML parsing in `bin/amw-parse-html-diagram.py`).
-- **npm:** none. Emitted HTML uses pinned React/Babel UMD CDN ONLY if the artifact is interactive (see `../amw-diagram-formats/references/html.md` §4).
-- **Shared scripts:** `bin/amw-parse-html-diagram.py`, `bin/amw-diagram-ir.py`, `bin/amw-validate-html-diagram.sh`, `bin/amw-html-export.py` (optional PNG export).
+- **runtime_binaries:** `python3 >= 3.8` (for [amw-parse-html-diagram](bin/amw-parse-html-diagram.py), [amw-diagram-ir](bin/amw-diagram-ir.py)), `xmllint` (libxml2), `tidy` (HTML Tidy) — installed by `/amw-init`; checked by `/amw-doctor`.
+- **python_packages:** `lxml` (HTML parsing in [amw-parse-html-diagram](bin/amw-parse-html-diagram.py)).
+- **npm:** none. Emitted HTML uses pinned React/Babel UMD CDN ONLY if the artifact is interactive (see [html](../amw-diagram-formats/references/html.md) §4).
+- **Shared scripts:** [amw-parse-html-diagram](bin/amw-parse-html-diagram.py), [amw-diagram-ir](bin/amw-diagram-ir.py), [amw-validate-html-diagram](bin/amw-validate-html-diagram.sh), [amw-html-export](bin/amw-html-export.py) (optional PNG export).
 
 ## Examples
 
-See the worked examples in `../amw-diagram-editorial/SKILL.md` (editorial path) and `../amw-infographics/SKILL.md` (infographic path), and the technique catalog at `../amw-diagram-formats/references/html.md`.
+See the worked examples in [SKILL](../amw-diagram-editorial/SKILL.md) (editorial path) and [SKILL](../amw-infographics/SKILL.md) (infographic path), and the technique catalog at [html](../amw-diagram-formats/references/html.md).
 
 ## Resources
 
-- `../amw-diagram-formats/references/html.md` — authoritative HTML format spec + 100-technique catalog.
-- `../amw-diagram-formats/references/modify-flow.md` — authoritative 6-step modify pipeline.
-- `../amw-diagram-formats/references/ir-schema.md` — IR schema consumed by `bin/amw-diagram-ir.py`.
-- `../amw-diagram-formats/references/validation-dispatcher.md` — unified validator output contract.
-- `../amw-design-principles/ai-slop-avoid.md` — final output-ban gate (12 items).
+- [html](../amw-diagram-formats/references/html.md) — authoritative HTML format spec + 100-technique catalog.
+- [modify-flow](../amw-diagram-formats/references/modify-flow.md) — authoritative 6-step modify pipeline.
+- [ir-schema](../amw-diagram-formats/references/ir-schema.md) — IR schema consumed by [amw-diagram-ir](bin/amw-diagram-ir.py).
+- [validation-dispatcher](../amw-diagram-formats/references/validation-dispatcher.md) — unified validator output contract.
+- [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) — final output-ban gate (12 items).
 - `../amw-design-principles/starter-components/` — canonical chrome + tweaks protocol + React/Babel pins.
-- `../amw-ascii-to-html/SKILL.md` — upstream when input is ASCII (ASCII → HTML path).
-- `../amw-diagram-editorial/SKILL.md` — create-path backend for `--style editorial` (13-archetype).
-- `../amw-infographics/SKILL.md` — create-path backend for `--style infographic` (dense editorial).
-- `../amw-design-principles/SKILL.md` — orchestrator.
+- [SKILL](../amw-ascii-to-html/SKILL.md) — upstream when input is ASCII (ASCII → HTML path).
+- [SKILL](../amw-diagram-editorial/SKILL.md) — create-path backend for `--style editorial` (13-archetype).
+- [SKILL](../amw-infographics/SKILL.md) — create-path backend for `--style infographic` (dense editorial).
+- [SKILL](../amw-design-principles/SKILL.md) — orchestrator.
 
 ## Non-negotiables
 
-- Exactly one self-contained `.html` per invocation. Inline CSS + inline SVG. No external `<link>` to CDN CSS, no npm install, no bundler. (`../amw-diagram-formats/references/html.md` TECH-61)
-- Every emitted `.html` passes `bin/amw-validate-html-diagram.sh` AND the AI-slop-avoid 12-item checklist. A FAIL aborts; the original file is untouched.
-- Tweaks block (when included) preserves the three invariants verbatim — listener-before-announce, partial-keys only, valid JSON EDITMODE block. (`../amw-diagram-formats/references/html.md` §3)
-- React/Babel pins are exact — `react@18.3.1`, `react-dom@18.3.1`, `<@babel/standalone@7.29.0>` — with integrity hashes. No `react@18` shorthand, no `type="module"`. (`../amw-diagram-formats/references/html.md` §4)
-- `scrollIntoView` is banned everywhere. Use `window.scrollTo({top, behavior:'smooth'})` with manual offset. (`../amw-diagram-formats/references/html.md` TECH-29)
-- Do NOT re-author the HTML spec inside this skill — reference `../amw-diagram-formats/references/html.md`. If a rule is wrong, fix it there.
+- Exactly one self-contained `.html` per invocation. Inline CSS + inline SVG. No external `<link>` to CDN CSS, no npm install, no bundler. ([html](../amw-diagram-formats/references/html.md) TECH-61)
+- Every emitted `.html` passes [amw-validate-html-diagram](bin/amw-validate-html-diagram.sh) AND the AI-slop-avoid 12-item checklist. A FAIL aborts; the original file is untouched.
+- Tweaks block (when included) preserves the three invariants verbatim — listener-before-announce, partial-keys only, valid JSON EDITMODE block. ([html](../amw-diagram-formats/references/html.md) §3)
+- React/Babel pins are exact — `react@18.3.1`, `react-dom@18.3.1`, `<@babel/standalone@7.29.0>` — with integrity hashes. No `react@18` shorthand, no `type="module"`. ([html](../amw-diagram-formats/references/html.md) §4)
+- `scrollIntoView` is banned everywhere. Use `window.scrollTo({top, behavior:'smooth'})` with manual offset. ([html](../amw-diagram-formats/references/html.md) TECH-29)
+- Do NOT re-author the HTML spec inside this skill — reference [html](../amw-diagram-formats/references/html.md). If a rule is wrong, fix it there.
 
 ## Error Handling
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `bin/amw-validate-html-diagram.sh` FAIL | Unclosed tag, stray `&`, invalid nesting | Return the validator report verbatim; do not guess-repair. |
+| [amw-validate-html-diagram](bin/amw-validate-html-diagram.sh) FAIL | Unclosed tag, stray `&`, invalid nesting | Return the validator report verbatim; do not guess-repair. |
 | AI-slop-avoid FAIL on rule 1-12 | Default tokens leaked, emoji in header, purple gradient, etc. | Revise the affected region once and re-check. Record the rule in the file-header comment. |
 | Modify path hits retry budget 3 FAILs | Patch conflicts with another part of the HTML | Surface the validator findings; ask the user to refine the edit. |
-| Parser returns empty IR (modify path) | HTML has no detectable diagram structure | Treat the whole body as `nodes[0].label` (raw-source stub per `modify-flow.md` §5.2); warn the user that structural patching is unavailable until Phase 1 parsers land. |
+| Parser returns empty IR (modify path) | HTML has no detectable diagram structure | Treat the whole body as `nodes[0].label` (raw-source stub per [modify-flow](modify-flow.md) §5.2); warn the user that structural patching is unavailable until Phase 1 parsers land. |

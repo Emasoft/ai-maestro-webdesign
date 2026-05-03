@@ -16,7 +16,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-framed-text-no-floating
 
 ## What it does
@@ -118,7 +117,7 @@ No text floats without a container.
 
 ## Cross-references
 
-- `../SKILL.md` — key principles #1 and #6
+- [SKILL](../SKILL.md) — key principles #1 and #6
 - [TECH-prompt-template-structure](TECH-prompt-template-structure.md) — this rule is wired into every
   panel description
 - [TECH-reference-image-priming](TECH-reference-image-priming.md) — the reference images demonstrate

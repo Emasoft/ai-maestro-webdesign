@@ -22,7 +22,6 @@ also-in: image-generation/create-infographics/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Font system — the 5-font display hierarchy
 
 ## What it does
@@ -156,5 +155,5 @@ Use: meme tokens, community airdrop guides, arcade energy.
 - [TECH-typography-scale](TECH-typography-scale.md) — type scale and sizing rules.
 - [TECH-copy-guide-numbers](TECH-copy-guide-numbers.md) — number formatting in headlines.
 - [TECH-per-type-signature-palettes](TECH-per-type-signature-palettes.md) — type-specific font choices.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

@@ -5,7 +5,19 @@ description: "Convert a Tailwind config + globals.css pair into a Variant 1 DESI
 
 # /amw-design-md-from-tailwind
 
-Read a Tailwind v3 or v4 config plus its companion `globals.css` (with `@theme` block or `:root` overrides) and emit a Variant 1 DESIGN.md whose frontmatter mirrors the resolved theme exactly. Pure-local — no API key, no remote calls.
+## Table of Contents
+
+- [Arguments](#arguments)
+- [Action](#action)
+  - [1. Prerequisite check](#1-prerequisite-check)
+  - [2. Spawn `amw-design-md-extractor-agent`](#2-spawn-amw-design-md-extractor-agent)
+  - [3. Surface the result](#3-surface-the-result)
+- [Non-negotiables](#non-negotiables)
+- [Failure modes](#failure-modes)
+- [Cross-references](#cross-references)
+
+
+Read a Tailwind v3 or v4 config plus its companion [globals](globals.css) (with `@theme` block or `:root` overrides) and emit a Variant 1 DESIGN.md whose frontmatter mirrors the resolved theme exactly. Pure-local — no API key, no remote calls.
 
 ## Arguments
 
@@ -17,7 +29,7 @@ If both paths are not provided, ask: *"Pass the Tailwind config and globals.css 
 
 Optional flags:
 
-- `--out <path>` — output DESIGN.md path (default: `./DESIGN.md`)
+- `--out <path>` — output DESIGN.md path (default: [DESIGN](./DESIGN.md))
 - `--companions css,json,inventory,prompt` — emit companion files
 - `--no-contrast` — skip the WCAG contrast check
 
@@ -65,7 +77,7 @@ If the config uses dynamic features the static evaluator cannot resolve (Zod sch
 ## Failure modes
 
 - Config cannot be statically evaluated → agent returns `status=partial`; surface request for static config.
-- `globals.css` references a CSS var the config does not define → emit `# TODO: resolve <var>` in DESIGN.md and add a warning.
+- [globals](globals.css) references a CSS var the config does not define → emit `# TODO: resolve <var>` in DESIGN.md and add a warning.
 - Tailwind config + CSS file disagree on a token → CSS override wins; conflict is logged in `warnings`.
 
 ## Cross-references
@@ -73,5 +85,5 @@ If the config uses dynamic features the static evaluator cannot resolve (Zod sch
 - [amw-design-md-extractor-agent](agents/amw-design-md-extractor-agent.md)
 - [TECH-10-tailwind-conversion](skills/amw-design-md/references/TECH-10-tailwind-conversion.md)
 - `bin/amw-design-md-from-tailwind.mjs` (Node port — the live implementation)
-- `bin/amw-design-md-lint.sh`
-- `bin/amw-design-md-contrast.py`
+- [amw-design-md-lint](bin/amw-design-md-lint.sh)
+- [amw-design-md-contrast](bin/amw-design-md-contrast.py)

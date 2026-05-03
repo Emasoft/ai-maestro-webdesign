@@ -7,6 +7,16 @@ also-in: use-pretext/SKILL.md, SKILL-21.md, pretext-frontend-motion-main/referen
 
 # React hook integration (useMemo prepared handles)
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 **Category:** integrate
 **Status:** stable
 

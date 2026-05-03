@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # `tier_comparison` — tier badge table
 
 ## What it does
@@ -114,5 +113,5 @@ Match the badge color to the tier meaning:
 - [TECH-dense-table-component](TECH-dense-table-component.md) — the base table pattern.
 - [TECH-game-overview-playbook](TECH-game-overview-playbook.md) — rarity tiers in game content.
 - [TECH-signature-palette](TECH-signature-palette.md) — how tiers relate to brand colors.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

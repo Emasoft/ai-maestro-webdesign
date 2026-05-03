@@ -7,6 +7,18 @@ also-in: image-generation/create-infographics/resources/style-details.md
 
 # Swim-lane architecture diagram
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [CSS](#css)
+- [HTML](#html)
+- [The vertical label trick](#the-vertical-label-trick)
+- [When NOT to use](#when-not-to-use)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Two-tier (or multi-tier) horizontal labeled bands showing protocol
@@ -122,5 +134,5 @@ nodes.
   pattern fits.
 - [TECH-hub-spoke-archetype](TECH-hub-spoke-archetype.md) — alternative for hub-centric
   architectures.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

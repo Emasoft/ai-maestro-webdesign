@@ -15,7 +15,6 @@ also-in: SKILLS-TO-INTEGRATE/web-design/ux-designer/rules/research.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Persona template + good vs bad examples
 
 ## What it does
@@ -73,7 +72,7 @@ Goals: Wants a good experience. Likes easy-to-use apps.
 [Too vague to inform any design decision]
 ```
 
-*Attributed to the ux-designer skill + rules/research.md — `SKILLS-TO-INTEGRATE/web-design/ux-designer/rules/research.md`.*
+*Attributed to the ux-designer skill + rules/research.md — [research](SKILLS-TO-INTEGRATE/web-design/ux-designer/rules/research.md).*
 
 ## Gotchas
 
@@ -86,4 +85,4 @@ Goals: Wants a good experience. Likes easy-to-use apps.
 
 - [TECH-ux-rule-research](TECH-ux-rule-research.md)
 - [TECH-ux-process-define](TECH-ux-process-define.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

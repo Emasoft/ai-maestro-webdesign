@@ -33,7 +33,7 @@ The most complex demo family — a full-page multi-column editorial layout where
 
 ## Minimal example
 
-See SKILL-15 `demos/editorial-engine.ts` — the full working demo is too long to quote inline (~300 LOC).
+See SKILL-15 [editorial-engine](demos/editorial-engine.ts) — the full working demo is too long to quote inline (~300 LOC).
 
 ## Gotchas
 

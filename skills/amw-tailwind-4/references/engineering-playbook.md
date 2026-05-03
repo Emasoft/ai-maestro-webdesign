@@ -19,7 +19,6 @@
 - [Review checklist](#review-checklist)
 - [Practical defaults](#practical-defaults)
 
-
 # Tailwind Engineering Playbook
 
 Use this reference for implementation, refactor, and review tasks where you need practical engineering judgment in addition to the official Tailwind docs. Its purpose is to help you make good architectural decisions quickly when you are writing, reviewing or refactoring Tailwind code.
@@ -278,12 +277,12 @@ Do not blindly use every default breakpoint if the project intentionally removed
 
 For a CSS-first Tailwind v4 setup, this structure is usually sensible:
 
-- entrypoint CSS (`app.css` or `site.css`)
-- `theme.css` for tokens
-- `base.css` for minimal element defaults
-- `utilities.css` for low-level project utilities and variants
-- `components.css` for a small stable component API
-  - Bigger components, e.g. `rich-text.css` for scoped uncontrolled HTML
+- entrypoint CSS ([app](app.css) or [site](site.css))
+- [theme](theme.css) for tokens
+- [base](base.css) for minimal element defaults
+- [utilities](utilities.css) for low-level project utilities and variants
+- [components](components.css) for a small stable component API
+  - Bigger components, e.g. [rich-text](rich-text.css) for scoped uncontrolled HTML
 
 ## Refactor heuristics
 

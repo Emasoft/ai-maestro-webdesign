@@ -5,13 +5,25 @@ description: "Extract a Variant 1 DESIGN.md from a live URL by capturing the pag
 
 # /amw-design-md-from-url
 
-Pipe a live URL through the plugin's `amw-dev-browser` primitive and `bin/amw-design-md-from-url.sh` so a Variant 1 DESIGN.md captures the actual computed styles and meta-content of the page. This is the URL-based extraction path (peer to `/amw-design-md-from-tailwind` and `/amw-design-md-from-codebase`).
+## Table of Contents
+
+- [Arguments](#arguments)
+- [Action](#action)
+  - [1. Prerequisite check](#1-prerequisite-check)
+  - [2. Spawn `amw-design-md-extractor-agent`](#2-spawn-amw-design-md-extractor-agent)
+  - [3. Surface the result](#3-surface-the-result)
+- [Non-negotiables](#non-negotiables)
+- [Failure modes](#failure-modes)
+- [Cross-references](#cross-references)
+
+
+Pipe a live URL through the plugin's `amw-dev-browser` primitive and [amw-design-md-from-url](bin/amw-design-md-from-url.sh) so a Variant 1 DESIGN.md captures the actual computed styles and meta-content of the page. This is the URL-based extraction path (peer to `/amw-design-md-from-tailwind` and `/amw-design-md-from-codebase`).
 
 ## Arguments
 
 `$ARGUMENTS` should contain at minimum a URL. Optional flags:
 
-- `--out <path>` — output DESIGN.md path (default: `./DESIGN.md`)
+- `--out <path>` — output DESIGN.md path (default: [DESIGN](./DESIGN.md))
 - `--wait-for-selector <css>` — instruct dev-browser to wait until the selector resolves (use for SPAs)
 - `--companions css,json,inventory,prompt` — emit companion files alongside DESIGN.md
 - `--no-contrast` — skip the WCAG contrast check (default: run it)
@@ -37,7 +49,7 @@ contrast_check: true | false
 strict_lint: true
 ```
 
-The agent runs `bin/amw-design-md-from-url.sh`, then the lint gate and contrast check, then optionally companion generation.
+The agent runs [amw-design-md-from-url](bin/amw-design-md-from-url.sh), then the lint gate and contrast check, then optionally companion generation.
 
 ### 3. Surface the result
 
@@ -47,7 +59,7 @@ After the agent returns:
 - Lint status (PASS / PARTIAL)
 - Contrast warnings, if any
 - Companion file paths
-- Sidecar `<DESIGN.md>.extraction-notes.md` path if produced
+- Sidecar [<DESIGN.md>.extraction-notes](<DESIGN.md>.extraction-notes.md) path if produced
 
 If `status=partial` because of an SPA-loading-skeleton extraction, present the suggested fix (re-run with `--wait-for-selector`) and stop.
 
@@ -71,6 +83,6 @@ If `status=partial` because of an SPA-loading-skeleton extraction, present the s
 - [TECH-07-url-extraction](skills/amw-design-md/references/TECH-07-url-extraction.md)
 - [TECH-09-multipage-extraction](skills/amw-design-md/references/TECH-09-multipage-extraction.md)
 - [SKILL](skills/amw-dev-browser/SKILL.md)
-- `bin/amw-design-md-from-url.sh`
-- `bin/amw-design-md-lint.sh`
-- `bin/amw-design-md-contrast.py`
+- [amw-design-md-from-url](bin/amw-design-md-from-url.sh)
+- [amw-design-md-lint](bin/amw-design-md-lint.sh)
+- [amw-design-md-contrast](bin/amw-design-md-contrast.py)

@@ -17,7 +17,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Button conventions (position + visual weight + spacing + labels)
 
 ## What it does
@@ -83,7 +82,7 @@ Modal action row done right:
 <!-- Label names the specific consequence -->
 ```
 
-*Attributed to the ux-evaluator skill + balsamiq-button-principles — `SKILLS-TO-INTEGRATE/web-design/ux-evaluator/SKILL.md`.*
+*Attributed to the ux-evaluator skill + balsamiq-button-principles — [SKILL](SKILLS-TO-INTEGRATE/web-design/ux-evaluator/SKILL.md).*
 
 ## Gotchas
 
@@ -97,5 +96,5 @@ Modal action row done right:
 - [TECH-uxeval-3-dimension-framework](TECH-uxeval-3-dimension-framework.md)
 - [TECH-uxeval-navigation-conventions](TECH-uxeval-navigation-conventions.md), [TECH-uxeval-form-conventions](TECH-uxeval-form-conventions.md)
 - [balsamiq-button-principles](balsamiq-button-principles.md)
-- `../SKILL.md`
-- `../../amw-ux-designer/references/TECH-ux-rule-interaction.md` — microcopy rule
+- [SKILL](../SKILL.md)
+- [TECH-ux-rule-interaction](../../amw-ux-designer/references/TECH-ux-rule-interaction.md) — microcopy rule

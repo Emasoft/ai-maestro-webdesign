@@ -7,6 +7,18 @@ also-in: skills/amw-excalidraw-illustrations/scripts/generate.py
 
 # TECH-two-phase-visual-then-overlay
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+  - [Phase 1 — visual-only generation](#phase-1-visual-only-generation)
+  - [Phase 2 — local text overlay via Pillow](#phase-2-local-text-overlay-via-pillow)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Fallback workflow for when Gemini stubbornly misspells a key word in the
@@ -60,7 +72,7 @@ weakness doesn't matter when there IS no text.
 
 ### Phase 2 — local text overlay via Pillow
 
-Use `scripts/generate.py`'s `overlay_text()` function. Each label is a
+Use [generate](scripts/generate.py)'s `overlay_text()` function. Each label is a
 dict:
 
 ```python
@@ -133,8 +145,8 @@ Internally:
 
 ## Cross-references
 
-- `../SKILL.md` — iteration / fallback section
-- `../scripts/generate.py` — the implementation
+- [SKILL](../SKILL.md) — iteration / fallback section
+- [generate](../scripts/generate.py) — the implementation
 - [TECH-reference-image-priming](TECH-reference-image-priming.md) — Phase 1 still uses the references
 - [TECH-letter-by-letter-spelling-block](TECH-letter-by-letter-spelling-block.md) — the primary anti-error
   technique that this technique falls back from

@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # `fromShikiTheme()` — import any VS Code theme
 
 ## What it does
@@ -69,5 +68,5 @@ const svg = await renderMermaid(diagram, colors)
 - [TECH-built-in-themes](TECH-built-in-themes.md) — pre-baked alternatives when Shiki is overkill.
 - [TECH-enriched-mode](TECH-enriched-mode.md) — the option shape Shiki's output conforms to.
 - [TECH-live-theme-switch](TECH-live-theme-switch.md) — runtime theme changes without re-rendering.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

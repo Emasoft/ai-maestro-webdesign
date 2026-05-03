@@ -8,9 +8,38 @@ status: stable
 
 # TECH: Validation failure recovery
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [Recovery flowchart](#recovery-flowchart)
+- [Failure categories](#failure-categories)
+  - [Structural failures (S* — P0, must fix before delivery)](#structural-failures-s-p0-must-fix-before-delivery)
+    - [S.frontmatter-not-at-line-1](#sfrontmatter-not-at-line-1)
+    - [S.yaml-parse-error](#syaml-parse-error)
+    - [S.duplicate-section](#sduplicate-section)
+    - [S.section-out-of-order](#ssection-out-of-order)
+  - [Token-quality failures (T* — P1, must fix before final delivery)](#token-quality-failures-t-p1-must-fix-before-final-delivery)
+    - [T.invalid-color](#tinvalid-color)
+    - [T.fontWeight-not-numeric](#tfontweight-not-numeric)
+    - [T.dimension-no-unit](#tdimension-no-unit)
+    - [T.fontSize-out-of-range](#tfontsize-out-of-range)
+  - [Reference failures (R* — P0)](#reference-failures-r-p0)
+    - [R.unresolved-reference](#runresolved-reference)
+    - [R.cycle](#rcycle)
+    - [R.scope-violation](#rscope-violation)
+  - [Accessibility failures (A* — P0 for body text, P1 for others)](#accessibility-failures-a-p0-for-body-text-p1-for-others)
+    - [A.contrast-below-AA](#acontrast-below-aa)
+    - [A.no-focus-ring](#ano-focus-ring)
+  - [Content-integrity failures (C* — P2, warn only)](#content-integrity-failures-c-p2-warn-only)
+- [Iteration cap](#iteration-cap)
+- [What recovery does NOT do](#what-recovery-does-not-do)
+- [Manual recovery flow for users](#manual-recovery-flow-for-users)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
-Documents the recovery flow when `bin/amw-design-md-lint.sh`, `bin/amw-design-md-validate.py`, or `bin/amw-design-md-contrast.py` reports an error. Lists every common failure category, its diagnostic signal, the corrective action, and the slash command (if any) that automates the fix.
+Documents the recovery flow when [amw-design-md-lint](bin/amw-design-md-lint.sh), [amw-design-md-validate](bin/amw-design-md-validate.py), or [amw-design-md-contrast](bin/amw-design-md-contrast.py) reports an error. Lists every common failure category, its diagnostic signal, the corrective action, and the slash command (if any) that automates the fix.
 
 The flow applies to both author-agent self-revision (after generating a draft) and to user-driven revision (after running a manual lint).
 
@@ -199,6 +228,6 @@ When a user is editing a DESIGN.md by hand and a validator fails:
 - [TECH-04-component-tokens](./TECH-04-component-tokens.md) — component property whitelist
 - [TECH-05-token-references](./TECH-05-token-references.md) — reference resolution rules
 - [review-rubric](./review-rubric.md) — the rubric checks (S*, T*, R*, A*, C*)
-- `../../../bin/amw-design-md-lint.sh`
-- `../../../bin/amw-design-md-validate.py`
-- `../../../bin/amw-design-md-contrast.py`
+- [amw-design-md-lint](../../../bin/amw-design-md-lint.sh)
+- [amw-design-md-validate](../../../bin/amw-design-md-validate.py)
+- [amw-design-md-contrast](../../../bin/amw-design-md-contrast.py)

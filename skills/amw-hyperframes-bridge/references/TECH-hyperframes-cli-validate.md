@@ -7,6 +7,18 @@ also-in: SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes-cli/SKILL
 
 # TECH: `hyperframes validate` — WCAG contrast audit
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+  - [Output](#output)
+  - [When warnings appear](#when-warnings-appear)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 > For visual layout overflow checks (text overflow, container clipping), see [TECH-hyperframes-cli-inspect](TECH-hyperframes-cli-inspect.md). `validate` is strictly a WCAG color-contrast pass.
 
 ## What it does
@@ -61,7 +73,7 @@ $ npx hyperframes validate
 ✓ All checks passed
 ```
 
-*Attributed to the hyperframes skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes/SKILL.md`.*
+*Attributed to the hyperframes skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes/SKILL.md).*
 
 ## Gotchas
 
@@ -74,4 +86,4 @@ $ npx hyperframes validate
 - [TECH-hyperframes-cli-lint](TECH-hyperframes-cli-lint.md), [TECH-hyperframes-cli-preview](TECH-hyperframes-cli-preview.md), [TECH-hyperframes-cli-render](TECH-hyperframes-cli-render.md)
 - [TECH-hyperframes-cli-inspect](TECH-hyperframes-cli-inspect.md) — next gate after `validate` in the pre-render sequence; catches layout overflow
 - [TECH-hyperframes-capture-step-7-validate](TECH-hyperframes-capture-step-7-validate.md) — use in the capture pipeline
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

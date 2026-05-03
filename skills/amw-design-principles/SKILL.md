@@ -7,6 +7,44 @@ author: ai-maestro-webdesign
 
 # Design Principles — the orchestrator
 
+## Table of Contents
+
+- [Overview](#overview)
+- [🚦 When to trigger (read first)](#when-to-trigger-read-first)
+- [Two operating modes](#two-operating-modes)
+  - [Command mode (fast path)](#command-mode-fast-path)
+  - [Main-agent mode (requirements path)](#main-agent-mode-requirements-path)
+  - [Approval gate invariant](#approval-gate-invariant)
+- [⛔ The three hard rules (violating any one of these is a failure)](#the-three-hard-rules-violating-any-one-of-these-is-a-failure)
+  - [Rule 1: Gather design context before designing](#rule-1-gather-design-context-before-designing)
+  - [🆘 Last-resort path (when context is genuinely unavailable)](#last-resort-path-when-context-is-genuinely-unavailable)
+  - [Rule 2: Deliver at least three variants, baseline → advanced → experimental](#rule-2-deliver-at-least-three-variants-baseline-advanced-experimental)
+  - [Rule 3: Reject every AI-slop pattern](#rule-3-reject-every-ai-slop-pattern)
+- [Prerequisites](#prerequisites)
+- [Instructions](#instructions)
+- [🧭 ASCII-first plan phase (the default workflow)](#ascii-first-plan-phase-the-default-workflow)
+- [📐 7-step execution flow](#7-step-execution-flow)
+- [🕐 Workflow rhythm](#workflow-rhythm)
+- [🎛️ Tweaks live-tuning mode (recommended)](#tweaks-live-tuning-mode-recommended)
+  - [Tweaks protocol — three non-negotiable rules](#tweaks-protocol-three-non-negotiable-rules)
+- [📊 Dimensional hard limits (no discussion)](#dimensional-hard-limits-no-discussion)
+- [🎬 Animation stack order](#animation-stack-order)
+- [🧭 Decision tree — which file to load when](#decision-tree-which-file-to-load-when)
+- [🔧 Downstream executor sub-skills (the plugin's routing table)](#downstream-executor-sub-skills-the-plugins-routing-table)
+  - [Input — gather context for Rule 1](#input-gather-context-for-rule-1)
+  - [Plan phase — satisfy Rule 2 in ASCII](#plan-phase-satisfy-rule-2-in-ascii)
+  - [Output — render the approved direction](#output-render-the-approved-direction)
+  - [Text visualization — ASCII artifacts for PRs, ADRs, terminals, and chat](#text-visualization-ascii-artifacts-for-prs-adrs-terminals-and-chat)
+  - [Validation + reference](#validation-reference)
+  - [Tier-4 specialists (on-demand, Phase B only)](#tier-4-specialists-on-demand-phase-b-only)
+- [Output](#output)
+- [Error Handling](#error-handling)
+- [Examples](#examples)
+- [Resources](#resources)
+- [📁 File-management rules](#file-management-rules)
+- [💬 Closing note](#closing-note)
+
+
 > **Core insight:** good design is not guessed from scratch; it grows out of existing context. This skill compresses the Claude Design judgment set into an executable checklist and routes technical execution to the sub-skills in this plugin.
 
 ## Overview
@@ -46,7 +84,7 @@ Full spec: [two-mode-workflow](./references/two-mode-workflow.md). Summary here 
 
 ### Main-agent mode (requirements path)
 
-> **Executed by `../../agents/ai-maestro-webdesign-main-agent.md`** (or any upstream orchestrator following the same Phase A/B contract). See that agent for the full interactive discovery flow, resource-gathering checklist, sub-agent delegation rules, and Phase B spawning roster.
+> **Executed by [ai-maestro-webdesign-main-agent](../../agents/ai-maestro-webdesign-main-agent.md)** (or any upstream orchestrator following the same Phase A/B contract). See that agent for the full interactive discovery flow, resource-gathering checklist, sub-agent delegation rules, and Phase B spawning roster.
 >
 > The `agents/` folder ships 1 main-agent + 19 amw-* sub-agents across 4 tiers (discovery, production, specialists, QA). All sub-agents follow the canonical 14-section template documented at [agent-authoring-philosophy](./references/agent-authoring-philosophy.md). Cross-agent data hand-offs and the one-way tree topology are in [agent-interaction-patterns](./references/agent-interaction-patterns.md). Veto power (legal-expert, accessibility-auditor) and conflict-resolution rules are in [authority-hierarchy](./references/authority-hierarchy.md). The YAML return-contract schema every sub-agent emits is at [sub-agent-return-contract](./references/sub-agent-return-contract.md). The DO/DON'T rules agents follow when invoking skills are at [skill-invocation-protocol](./references/skill-invocation-protocol.md).
 
@@ -197,7 +235,7 @@ Skip the loop only when the user has already committed to a layout (e.g. they pa
 - **Show your reasoning and assumptions early — in chat, not on disk.** State the assumptions you're working from in your dialog with the user during Phase A. Write them out in plain text inside the chat so the user can correct them before any artifact is committed. Once approved in Phase B, write the HTML to disk with assumption notes alongside (in code comments or a sibling .notes.md file).
 - **Accumulate, don't restart.** After writing React components into the HTML, show once more, followed by a "next steps" list.
 - **One main file + Tweaks > multiple files.** When the user wants a new version, append as a Tweak to the existing main file. Do not stack v2 / v3 / v4 files.
-- **Only duplicate when the user asks for side-by-side comparison** (`My Design.html` → `My Design v2.html`).
+- **Only duplicate when the user asks for side-by-side comparison** ([My Design](My Design.html) → [My Design v2](My Design v2.html)).
 
 ---
 
@@ -216,7 +254,7 @@ const TWEAKS = /*EDITMODE-BEGIN*/{
 </script>
 ```
 
-Full template: `starter-components/tweaks-block.html`.
+Full template: [tweaks-block](starter-components/tweaks-block.html).
 
 ### Tweaks protocol — three non-negotiable rules
 
@@ -244,7 +282,7 @@ Full template: `starter-components/tweaks-block.html`.
 
 When animation is needed:
 
-1. **First choice:** `starter-components/animations.html` (Stage + Sprite + timeline + Easing — ~50 LOC core, covers 90% of use cases).
+1. **First choice:** [animations](starter-components/animations.html) (Stage + Sprite + timeline + Easing — ~50 LOC core, covers 90% of use cases).
 2. **Fallback:** Popmotion (`https://unpkg.com/popmotion@11.0.5/dist/popmotion.min.js`) for physics, spring, drag.
 3. **Banned:** Framer Motion, GSAP. Too heavy; the scaffolds above are sufficient.
 
@@ -318,7 +356,7 @@ Slash command: `/amw-sketch <intent>`.
 | `../amw-diagram-architecture/` | Free-text system description → graph JSON / Mermaid / SVG / PNG. |
 | `../amw-svg-creator/` | **Gated.** Icons, logos, technical SVG, patterns, animations. NOT characters or scenes. |
 | `../amw-infographics/` | Data + brief → dense editorial HTML + PNG + PDF (175-design library). |
-| `../amw-pretext/` | Pretext-driven typography, measurement, layout, obstacle routing, shrink-wrap, virtualized tables, kinetic text, calligrams, ASCII-on-canvas, and 3D text — ~78 techniques catalogued in `references/TECH-NN-*.md`. NOT a general typography system — orchestrator keeps "make the type nice" here. |
+| `../amw-pretext/` | Pretext-driven typography, measurement, layout, obstacle routing, shrink-wrap, virtualized tables, kinetic text, calligrams, ASCII-on-canvas, and 3D text — ~78 techniques catalogued in [TECH-NN-*](references/TECH-NN-*.md). NOT a general typography system — orchestrator keeps "make the type nice" here. |
 | `../amw-hyperframes-bridge/` | HTML composition → MP4 video. |
 | `../amw-mermaid-render/` | Mermaid text → SVG or Unicode ASCII. Themed output, 15+ themes. Consumes structured Mermaid syntax; emits a self-contained SVG or a validator-passing ASCII block. |
 | `../amw-box-diagram/` | Clean Unicode rounded-corner box diagrams (`╭╮╰╯│─`) for pipelines, fan-out/fan-in, workflow charts, layered stacks. Richer typography than plain ASCII; always validator-passing. |
@@ -335,7 +373,7 @@ Slash commands: `/amw-ascii-to-html`, `/amw-ascii-to-svg`, `/amw-create-or-modif
 
 ### Text visualization — ASCII artifacts for PRs, ADRs, terminals, and chat
 
-These executors are distinct from the `diagram-*` skills above: they produce **monospaced ASCII only**, designed to paste unmodified into GitHub PRs, issue comments, Slack, Notion, READMEs, ADRs, and terminal output. They are not renderers to SVG or HTML — if the user wants pixels, run one of these first to approve the ASCII, then hand off to `../amw-ascii-to-svg/` or `../amw-ascii-to-html/`. Every artifact these skills emit passes `../../bin/amw-validate-ascii.py` before delivery (LLMs cannot count monospace columns reliably — the validator is how the plugin compensates).
+These executors are distinct from the `diagram-*` skills above: they produce **monospaced ASCII only**, designed to paste unmodified into GitHub PRs, issue comments, Slack, Notion, READMEs, ADRs, and terminal output. They are not renderers to SVG or HTML — if the user wants pixels, run one of these first to approve the ASCII, then hand off to `../amw-ascii-to-svg/` or `../amw-ascii-to-html/`. Every artifact these skills emit passes [amw-validate-ascii](../../bin/amw-validate-ascii.py) before delivery (LLMs cannot count monospace columns reliably — the validator is how the plugin compensates).
 
 | Sub-skill | Use when |
 |---|---|
@@ -357,14 +395,14 @@ These skills do NOT ship dedicated slash commands (text-visual output overlaps h
 | `../amw-tailwind-4/` | Tailwind v4 config / migration questions. |
 | `../amw-ascii-diagrams-reference/` | Reference library of validated ASCII archetypes (flowcharts, state-machines, trees, data-structures, network-topology, sequences-tables, graphs-annotations) distilled from the CHI'24 paper on 2,156 real diagrams in Linux/Chromium/LLVM/TensorFlow. Consulted by ascii-sketch / ascii-creator / text-visual-* when selecting a canonical pattern. |
 | `../amw-diagram-formats/` | **Meta-skill (cross-reference, not executor).** Authoritative specs for every diagram-format concern: format specs (ASCII/HTML/SVG/Mermaid), the IR schema (diagram-ir version 1.0), the N×N conversion matrix, the format-detection contract, the validate-dispatcher, the modify-flow pipeline, and the IR-level diff algorithm. All diagram-authoring and diagram-conversion skills import their rules from here — do NOT re-author these specs in the consumer skills. Never triggers independently; consulted implicitly whenever a diagram skill needs a spec. |
-| [project-output-routing](./references/project-output-routing.md) | Detection rules for project-inferred artifact output paths. Every sub-skill references this before writing artifacts instead of hardcoding `/tmp/amw-<skill>/`. Consult when the user has not specified an output path — the doc determines the right folder based on `package.json`, existing design folders, Claude design markers, and framework conventions. |
+| [project-output-routing](./references/project-output-routing.md) | Detection rules for project-inferred artifact output paths. Every sub-skill references this before writing artifacts instead of hardcoding `/tmp/amw-<skill>/`. Consult when the user has not specified an output path — the doc determines the right folder based on [package](package.json), existing design folders, Claude design markers, and framework conventions. |
 | [pivot-formats](./references/pivot-formats.md) | The plugin's three modular pivot formats (ASCII / DESIGN.md / Diagram-IR), the producers and consumers of each, and how agents pick the right pivot for each pipeline stage. Read before adding a new skill that produces or consumes structured intermediate output — confirms whether the candidate format is already covered by an existing pivot. |
 
 Slash commands: `/amw-eval`, `/amw-preview`, `/amw-doctor`, `/amw-init`.
 
 ### Tier-4 specialists (on-demand, Phase B only)
 
-`amw-form-designer-agent`, `amw-email-designer-agent`, `amw-motion-designer-agent`, and `amw-component-library-architect-agent` are spawned by `ai-maestro-webdesign-main-agent` when the brief surfaces form / email / motion / token-system intent. They have no veto power and produce specs or exports consumed by Tier-3 producers. They are agents, not skills — invoke them via Task delegation, not skill activation. Full roster and delegation rules: `../../agents/ai-maestro-webdesign-main-agent.md` and [two-mode-workflow](./references/two-mode-workflow.md).
+`amw-form-designer-agent`, `amw-email-designer-agent`, `amw-motion-designer-agent`, and `amw-component-library-architect-agent` are spawned by `ai-maestro-webdesign-main-agent` when the brief surfaces form / email / motion / token-system intent. They have no veto power and produce specs or exports consumed by Tier-3 producers. They are agents, not skills — invoke them via Task delegation, not skill activation. Full roster and delegation rules: [ai-maestro-webdesign-main-agent](../../agents/ai-maestro-webdesign-main-agent.md) and [two-mode-workflow](./references/two-mode-workflow.md).
 
 ---
 
@@ -386,7 +424,7 @@ See the referenced files in this skill's `references/` directory and the cross-s
 
 ## 📁 File-management rules
 
-- **Descriptive English filenames** for generated artifacts: `Landing Page.html`, `Dashboard Variants.html`, `iPhone App Prototype.html`. Never `design.html` / `test.html` / `output.html`.
+- **Descriptive English filenames** for generated artifacts: [Landing Page](Landing Page.html), [Dashboard Variants](Dashboard Variants.html), [iPhone App Prototype](iPhone App Prototype.html). Never [design](design.html) / [test](test.html) / [output](output.html).
 - **Do NOT stack `v2` / `v3` files by default.** New variants become Tweaks in the existing main file. Only duplicate when the user explicitly requests a side-by-side comparison.
 - **Split any file > ~1000 lines.** For React, split JSX components into sub-files and have the main file compose.
 

@@ -11,11 +11,10 @@
 - [Anti-patterns (DO NOT DO)](#anti-patterns-do-not-do)
 - [Verification checklist](#verification-checklist)
 
-
 # Agent Report Location
 
 **Rule:** Every agent, skill, or tool that writes a report MUST save it under
-`<main-repo-root>/reports/<component>/<timestamp>-<name>.md`.
+[<timestamp>-<name>](<main-repo-root>/reports/<component>/<timestamp>-<name>.md).
 
 This is a hard invariant. It applies to all agents (built-in, user-defined,
 plugin-provided), all skills, all hooks, every slash command, every script,

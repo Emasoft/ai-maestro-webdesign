@@ -17,7 +17,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Preview entrance animations — browser only
 
 ## What it does
@@ -142,5 +141,5 @@ state — static final frame.
 - [TECH-interactive-builder-mode](TECH-interactive-builder-mode.md) — the mode these are used in.
 - [TECH-preview-server](TECH-preview-server.md) — where these animations play.
 - [TECH-export-pipeline](TECH-export-pipeline.md) — how the post-animation state is captured.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

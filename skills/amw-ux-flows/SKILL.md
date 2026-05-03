@@ -7,20 +7,43 @@ author: ai-maestro-webdesign
 
 # UX Flows
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Instructions](#instructions)
+- [Examples](#examples)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Prerequisites](#prerequisites)
+- [Usage](#usage)
+  - [Phase 1 — Use Case Extraction](#phase-1-use-case-extraction)
+  - [Phase 2 — Mermaid Diagrams](#phase-2-mermaid-diagrams)
+  - [Phase 3 — HTML Wireframes (Clickable Prototype)](#phase-3-html-wireframes-clickable-prototype)
+  - [Phase 4 — Consolidation and Handoff](#phase-4-consolidation-and-handoff)
+- [Resources](#resources)
+- [Technique selection](#technique-selection)
+- [References](#references)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+- [Non-negotiables](#non-negotiables)
+- [Error Handling](#error-handling)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 > This skill is an executor. Triggers are PRD-to-wireframe-specific only — generic design vocabulary stays with the orchestrator.
 
 ## Overview
 
-PRD (or feature list) → use cases → Mermaid diagrams (flowchart + state + sequence) → mobile-first 375px clickable HTML wireframes with inter-screen navigation → consolidated handoff document (`UX-FLOWS.md`). Bridges Product and Visual Design. Four mandatory phases in order — none skippable. Wireframes are prototype-grade only (dashed-border greyscale, no brand tokens); production HTML routes downstream to `amw-ascii-to-html`. Optional Figma Dev Mode MCP export on explicit user request.
+PRD (or feature list) → use cases → Mermaid diagrams (flowchart + state + sequence) → mobile-first 375px clickable HTML wireframes with inter-screen navigation → consolidated handoff document ([UX-FLOWS](UX-FLOWS.md)). Bridges Product and Visual Design. Four mandatory phases in order — none skippable. Wireframes are prototype-grade only (dashed-border greyscale, no brand tokens); production HTML routes downstream to `amw-ascii-to-html`. Optional Figma Dev Mode MCP export on explicit user request.
 
 ## Instructions
 
 1. Read or request the PRD (or feature list) — if `<docs/product/prd.md>` exists, read it; otherwise ask the user; do not synthesize use cases from nothing.
 2. **Phase 1 — Use Case Extraction**: document each use case with ID, actors, preconditions, main flow, alternative flows, postconditions; save to `<docs/ux-flows/use-cases.md>`; present to user and wait for explicit confirmation before Phase 2.
 3. **Phase 2 — Mermaid Diagrams**: read [mermaid-patterns](references/mermaid-patterns.md) first; generate a master screen-map flowchart plus per-use-case flow/state/sequence diagrams under `docs/ux-flows/diagrams/`; max 15-20 nodes per diagram.
-4. **Phase 3 — HTML Wireframes**: for each screen, copy `assets/wireframe-template.html` and fill it in (self-contained, mobile-first 375px, dashed-border greyscale, inline CSS only); add inter-screen navigation links.
-5. **Phase 4 — Handoff**: compile `UX-FLOWS.md` linking all artifacts; route to `../amw-ascii-sketch/` for ASCII iteration, `../amw-ascii-to-html/` for production HTML lift, or `../amw-diagram-editorial/` if Mermaid diagrams need editorial upgrade.
+4. **Phase 3 — HTML Wireframes**: for each screen, copy [wireframe-template](assets/wireframe-template.html) and fill it in (self-contained, mobile-first 375px, dashed-border greyscale, inline CSS only); add inter-screen navigation links.
+5. **Phase 4 — Handoff**: compile [UX-FLOWS](UX-FLOWS.md) linking all artifacts; route to `../amw-ascii-sketch/` for ASCII iteration, `../amw-ascii-to-html/` for production HTML lift, or `../amw-diagram-editorial/` if Mermaid diagrams need editorial upgrade.
 
 See the four-phase workflow in `## Usage` below.
 
@@ -31,7 +54,6 @@ See [TECH-4-phase-mandatory-workflow](references/TECH-4-phase-mandatory-workflow
 ## Activation
 
 No dedicated slash command — this skill has no matching `/amw-*` shortcut. Invoked by the `design-principles` orchestrator during Phase A (when a PRD is present and wireframe flows need to be validated before Phase B) or as part of Phase B when clickable wireframes are an implementation deliverable. The orchestrator may apply the full PRD-to-wireframe pipeline from this skill without command-layer restriction.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -65,7 +87,7 @@ Do NOT fire on: "design a landing page", "make a nice dashboard", "build the UI"
 ## Prerequisites
 
 - **runtime_binaries (system):** none — Mermaid is text-only and Claude renders the blocks; HTML wireframes are self-contained.
-- **runtime_binaries (bundled):** `../../bin/amw-dev-browser-wrapper.sh` — the plugin-standard browser wrapper; used for optional wireframe preview in Phase 3.
+- **runtime_binaries (bundled):** [amw-dev-browser-wrapper](../../bin/amw-dev-browser-wrapper.sh) — the plugin-standard browser wrapper; used for optional wireframe preview in Phase 3.
 - **runtime_binaries (via /amw-init):** `dev-browser` CLI — required only when the user wants an in-browser preview of the clickable prototype.
 - **mcp_servers (optional, on explicit request):** Figma Dev Mode MCP Server — for the Code-to-Canvas export path documented in [figma-integration](references/figma-integration.md). Never activated silently.
 
@@ -97,9 +119,9 @@ Read [mermaid-patterns](references/mermaid-patterns.md) for syntax patterns befo
 
 1. **Master screen map** — one `graph TD` flowchart at `<docs/ux-flows/diagrams/screen-map.md>` showing every screen + general navigation paths of the entire app.
 2. **Per-use-case diagrams** — for each approved use case, generate three diagrams under `docs/ux-flows/diagrams/{use-case-id}/`:
-   - `flow.md` — `graph TD` flowchart with screen-to-screen navigation + decision nodes.
-   - `states.md` — `stateDiagram-v2` with app states (loading, error, success, idle, ...).
-   - `sequence.md` — `sequenceDiagram` with frontend-backend interaction + HTTP methods.
+   - [flow](flow.md) — `graph TD` flowchart with screen-to-screen navigation + decision nodes.
+   - [states](states.md) — `stateDiagram-v2` with app states (loading, error, success, idle, ...).
+   - [sequence](sequence.md) — `sequenceDiagram` with frontend-backend interaction + HTTP methods.
 3. **Index** — `<docs/ux-flows/diagrams/INDEX.md>` listing all diagrams with cross-links.
 
 Constraints:
@@ -110,7 +132,7 @@ Constraints:
 
 > **MANDATORY.** Every invocation that reaches Phase 2 MUST continue to Phase 3. Do not ask the user whether to proceed — just do it.
 
-1. **Generate HTML files.** For each unique screen identified in the flowcharts, copy `assets/wireframe-template.html` and fill it in. Requirements:
+1. **Generate HTML files.** For each unique screen identified in the flowcharts, copy [wireframe-template](assets/wireframe-template.html) and fill it in. Requirements:
    - Self-contained — inline CSS only, no external dependencies, no JS.
    - Mobile-first — 375px viewport width.
    - Wireframe aesthetic — greys (`#f5f5f5` background, dashed `#ccc` borders, `#666` placeholder text). Wireframes are low-fidelity prototype HTML and are intentionally exempt from the plugin's oklch discipline; the raw greyscale hex is load-bearing to signal "prototype grade, not production". Production output (handed off to `../amw-ascii-to-html/` or direct design-principles work) must tokenize.
@@ -124,13 +146,13 @@ Constraints:
    - **No dead ends** — every screen has at least one outgoing link (back button, tab bar, or action).
    - **No JavaScript** — pure HTML `<a>` navigation only. No onclick, no form submits.
 3. **Save and index.** Save wireframes to `docs/ux-flows/wireframes/`. Generate `<docs/ux-flows/wireframes/INDEX.md>` with screen name, file link, related use cases, key elements, outgoing links.
-4. **Offer browser preview.** After generation, proactively propose opening the entry screen via `bin/amw-dev-browser-wrapper.sh mobile file://$(pwd)/docs/ux-flows/wireframes/<entry>.html` (375px mobile viewport matches the wireframe target). Do not wait to be asked.
+4. **Offer browser preview.** After generation, proactively propose opening the entry screen via [<entry>](bin/amw-dev-browser-wrapper.sh mobile file://$(pwd)/docs/ux-flows/wireframes/<entry>.html) (375px mobile viewport matches the wireframe target). Do not wait to be asked.
 
 ### Phase 4 — Consolidation and Handoff
 
 Generate `<docs/ux-flows/UX-FLOWS.md>` with:
 
-- Master screen map (link to `screen-map.md`).
+- Master screen map (link to [screen-map](screen-map.md)).
 - Screen inventory table (screen, purpose, wireframe, use cases).
 - Use case diagrams (per UC: flow, states, sequence links).
 - Clickable prototype links (from-screen, element, to-screen).
@@ -144,17 +166,17 @@ After the handoff document is written, inform the user:
 
 ## Resources
 
-- `../amw-design-principles/SKILL.md` — orchestrator
-- `../amw-dev-browser/SKILL.md` — wireframe preview primitive (replaces the upstream skill's Chrome-DevTools-MCP dependency)
-- `../../bin/amw-dev-browser-wrapper.sh` — plugin-standard browser wrapper
-- `../amw-ascii-sketch/SKILL.md` — downstream option when the user wants to iterate on the generated wireframes in plan-phase ASCII
-- `../amw-ascii-to-html/SKILL.md` — downstream lift from wireframe prototype to responsive HTML
-- `../amw-ux-designer/SKILL.md` — broader UX methodology the wireframes slot into
-- `../amw-ux-evaluator/SKILL.md` — consumes the clickable prototype for heuristic scoring
+- [SKILL](../amw-design-principles/SKILL.md) — orchestrator
+- [SKILL](../amw-dev-browser/SKILL.md) — wireframe preview primitive (replaces the upstream skill's Chrome-DevTools-MCP dependency)
+- [amw-dev-browser-wrapper](../../bin/amw-dev-browser-wrapper.sh) — plugin-standard browser wrapper
+- [SKILL](../amw-ascii-sketch/SKILL.md) — downstream option when the user wants to iterate on the generated wireframes in plan-phase ASCII
+- [SKILL](../amw-ascii-to-html/SKILL.md) — downstream lift from wireframe prototype to responsive HTML
+- [SKILL](../amw-ux-designer/SKILL.md) — broader UX methodology the wireframes slot into
+- [SKILL](../amw-ux-evaluator/SKILL.md) — consumes the clickable prototype for heuristic scoring
 - [mermaid-patterns](references/mermaid-patterns.md) — Mermaid syntax cookbook (node shapes, subgraphs, sequence patterns, styling)
 - [figma-integration](references/figma-integration.md) — Figma Dev Mode MCP workflow (on explicit request only)
 - [install-commands](references/install-commands.md) — auxiliary skill + dev-browser install references
-- `assets/wireframe-template.html` — mobile-first 375px wireframe base template
+- [wireframe-template](assets/wireframe-template.html) — mobile-first 375px wireframe base template
 
 ## Technique selection
 
@@ -309,18 +331,18 @@ Every technique in this skill is documented as a single reference file under `./
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-ux-flows/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-ux-flows/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. PRD-derived Mermaid flows + HTML wireframes + use-case `.md` files). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. PRD-derived Mermaid flows + HTML wireframes + use-case `.md` files). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -330,7 +352,7 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context
@@ -348,7 +370,7 @@ Resolve `$MAIN_ROOT` via `git worktree list | head -n1 | awk '{print $1}'` (main
 
 ## Non-negotiables
 
-- **`dev-browser` is the only authorized browser-automation primitive.** Any wireframe preview, inter-screen click-through, or live inspection routes through `bin/amw-dev-browser-wrapper.sh`. Chrome DevTools MCP is not used by this plugin — the upstream references in the original skill have been rewritten.
+- **`dev-browser` is the only authorized browser-automation primitive.** Any wireframe preview, inter-screen click-through, or live inspection routes through [amw-dev-browser-wrapper](bin/amw-dev-browser-wrapper.sh). Chrome DevTools MCP is not used by this plugin — the upstream references in the original skill have been rewritten.
 - **Figma Dev Mode MCP stays intact.** It is Figma-specific, opt-in, and only activated when the user explicitly says "export to figma". Never probe for it automatically.
 - **Phase 3 is mandatory.** Reaching Phase 2 and then stopping (diagrams only, no clickable prototype) is a failure mode — the whole value of this skill is the wireframe handoff.
 - **Pure-HTML prototypes.** Wireframes use `<a href>` navigation only; no JS, no form submits, no onclick. This guarantees the prototype works in any browser, preserves the back button, and makes Figma Code-to-Canvas export deterministic.

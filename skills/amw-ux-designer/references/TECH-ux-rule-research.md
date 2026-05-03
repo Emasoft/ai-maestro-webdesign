@@ -17,7 +17,6 @@ also-in: SKILLS-TO-INTEGRATE/web-design/ux-designer/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Rule — User Research (interviews + personas + synthesis)
 
 ## What it does
@@ -74,7 +73,7 @@ Research plan for a new fintech signup flow:
 - 6 sessions, 50 min each
 - Synthesis within 24 h: drop-off root cause was "I didn't know what a workspace was and I didn't want to guess wrong"
 
-*Attributed to the ux-designer rule file — `SKILLS-TO-INTEGRATE/web-design/ux-designer/rules/research.md`.*
+*Attributed to the ux-designer rule file — [research](SKILLS-TO-INTEGRATE/web-design/ux-designer/rules/research.md).*
 
 ## Gotchas
 
@@ -88,4 +87,4 @@ Research plan for a new fintech signup flow:
 - [TECH-ux-persona-template](TECH-ux-persona-template.md) — concrete persona output format
 - [TECH-ux-process-discover](TECH-ux-process-discover.md) — Phase 1 in the process
 - [TECH-ux-rule-accessibility](TECH-ux-rule-accessibility.md), [TECH-ux-rule-ia](TECH-ux-rule-ia.md), [TECH-ux-rule-interaction](TECH-ux-rule-interaction.md), [TECH-ux-rule-visual](TECH-ux-rule-visual.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

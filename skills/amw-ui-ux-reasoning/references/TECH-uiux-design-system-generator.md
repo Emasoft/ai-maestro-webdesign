@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Design System Generator (end-to-end composition)
 
 ## What it does
@@ -70,16 +69,16 @@ ds.css_variables   # Ready-to-paste :root block
 ds.tailwind_config # Ready-to-merge theme extension
 ```
 
-*Attributed to ui-ux-pro-max-skill — `SKILLS-TO-INTEGRATE/web-design/ui-ux-pro-max-skill/SKILL.md`.*
+*Attributed to ui-ux-pro-max-skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/ui-ux-pro-max-skill/SKILL.md).*
 
 ## Gotchas
 
 - The generator is a single-pick composition by default — for the plugin's fallback flow, wrap it with three invocations (three different product angles or three different style-priority biases) so the output satisfies design-principles Rule 2 (three variants).
-- Outputs from the upstream API include ai-slop candidates. The plugin wraps the generator with a post-filter against `../../amw-design-principles/ai-slop-avoid.md`.
+- Outputs from the upstream API include ai-slop candidates. The plugin wraps the generator with a post-filter against [ai-slop-avoid](../../amw-design-principles/ai-slop-avoid.md).
 - The generator works best with specific descriptions. `"a website"` returns generic; `"a SaaS landing page for a B2B project management tool targeting remote engineering teams"` returns a targeted, useful design system.
 
 ## Cross-references
 
 - [TECH-uiux-rules-catalog](TECH-uiux-rules-catalog.md), [TECH-uiux-styles-catalog](TECH-uiux-styles-catalog.md), [TECH-uiux-palettes-catalog](TECH-uiux-palettes-catalog.md), [TECH-uiux-font-pairings-catalog](TECH-uiux-font-pairings-catalog.md), [TECH-uiux-lp-patterns-catalog](TECH-uiux-lp-patterns-catalog.md)
 - [TECH-uiux-pre-delivery-checklist](TECH-uiux-pre-delivery-checklist.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

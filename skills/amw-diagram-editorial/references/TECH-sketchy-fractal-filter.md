@@ -14,7 +14,6 @@ also-in:
 - [Browser-support caveat](#browser-support-caveat)
 - [Cross-references](#cross-references)
 
-
 # TECH-sketchy-fractal-filter
 
 ## What it does
@@ -60,7 +59,7 @@ Parameters (from [primitive-sketchy](primitive-sketchy.md)):
 
 ## Minimal example
 
-Attributed to `diagram-design-editorial/SKILL.md` lines 441-455:
+Attributed to [SKILL](diagram-design-editorial/SKILL.md) lines 441-455:
 
 ```html
 <defs>
@@ -105,10 +104,10 @@ graceful degradation, not a failure.
 
 ## Cross-references
 
-- `../SKILL.md` — Primitives section
+- [SKILL](../SKILL.md) — Primitives section
 - [primitive-sketchy](primitive-sketchy.md) — full primitive spec with browser-support notes
 - [TECH-four-px-grid-snap](TECH-four-px-grid-snap.md) — grid rule that still applies
 - [design-system](design-system.md) — standard 1px stroke convention (this primitive
   overrides to 1.5px locally)
-- `../../amw-ascii-diagrams-reference/SKILL.md` — ASCII alternative for
+- [SKILL](../../amw-ascii-diagrams-reference/SKILL.md) — ASCII alternative for
   contexts that need to look even more casual

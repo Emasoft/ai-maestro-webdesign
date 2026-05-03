@@ -25,23 +25,22 @@
   - [S9 — ascii-parse.py (in-repo tokenizer hooks)](#s9-ascii-parsepy-in-repo-tokenizer-hooks)
 - [10. Migration note (2026-04-22)](#10-migration-note-2026-04-22)
 
-
 # HTML — canonical format reference
 
 This file is the single authoritative spec for HTML diagrams and HTML pages emitted by the `ai-maestro-webdesign` plugin. Every skill that creates, modifies, validates, or converts HTML pulls from this file. Semantic HTML patterns, starter-components mapping, AI-slop-avoid gate, Tweaks invariants, React/Babel pins, ARIA/a11y rules, CSS custom properties, and the full technique catalog (100 techniques, migrated from `ascii-to-html/` into this canonical home) are all below.
 
 **Consumers (cross-references):**
-- `../../amw-design-principles/ai-slop-avoid.md` — the output-ban gate run as final check
+- [ai-slop-avoid](../../amw-design-principles/ai-slop-avoid.md) — the output-ban gate run as final check
 - `../../amw-design-principles/starter-components/*` — all 9 canonical chrome components
-- `../../amw-design-principles/color-system.md` — oklch palette
-- `../../amw-design-principles/typography-system.md` — type scale
-- `../../amw-ascii-to-html/SKILL.md` — ASCII → HTML parse/map/emit pipeline
-- `../../amw-diagram-editorial/SKILL.md` — 13-archetype editorial HTML+SVG producer
-- `../../amw-infographics/SKILL.md` — dense HTML/PNG/PDF producer
-- `../../amw-shadcn-ui/SKILL.md` — component reference
-- `../../amw-tailwind-4/SKILL.md` — utility reference
-- `../../bin/amw-html-export.py` — HTML → PNG/PDF rasterizer (Playwright)
-- `../../bin/amw-ascii-parse.py` — ASCII → layout JSON consumed by HTML emitter
+- [color-system](../../amw-design-principles/color-system.md) — oklch palette
+- [typography-system](../../amw-design-principles/typography-system.md) — type scale
+- [SKILL](../../amw-ascii-to-html/SKILL.md) — ASCII → HTML parse/map/emit pipeline
+- [SKILL](../../amw-diagram-editorial/SKILL.md) — 13-archetype editorial HTML+SVG producer
+- [SKILL](../../amw-infographics/SKILL.md) — dense HTML/PNG/PDF producer
+- [SKILL](../../amw-shadcn-ui/SKILL.md) — component reference
+- [SKILL](../../amw-tailwind-4/SKILL.md) — utility reference
+- [amw-html-export](../../bin/amw-html-export.py) — HTML → PNG/PDF rasterizer (Playwright)
+- [amw-ascii-parse](../../bin/amw-ascii-parse.py) — ASCII → layout JSON consumed by HTML emitter
 - [ir-schema](./ir-schema.md) — when HTML is a source of the diagram IR
 - [conversion-matrix](./conversion-matrix.md) — HTML → {ASCII, SVG, Mermaid, PNG} cells
 - [modify-flow](./modify-flow.md) — edit flow for existing `.html` artifacts
@@ -102,21 +101,21 @@ The plugin ships 9 canonical chrome components under `skills/amw-design-principl
 
 | Component | Path | Used for | Key technique(s) |
 |---|---|---|---|
-| `browser-window.html` | starter-components/browser-window.html | Desktop laptop mockup | TECH-08 (chrome), TECH-14 (3-layer shadow), TECH-15 (inline SVG), TECH-16 (hit targets) |
-| `ios-frame.html` | starter-components/ios-frame.html | Mobile mockup (390×844) | TECH-09 (mobile-force) |
-| `android-frame.html` | starter-components/android-frame.html | Android mockup | Same family as iOS |
-| `macos-window.html` | starter-components/macos-window.html | Desktop app with sidebar | TECH-11 (grid 260px 1fr) |
-| `deck-stage.html` | starter-components/deck-stage.html | Multi-screen slide deck | TECH-10 (`data-screen-label`) |
-| `design-canvas.html` | starter-components/design-canvas.html | Freeform canvas for poster / editorial | TECH-82 (small caps), TECH-83 (3-col editorial) |
-| `animations.html` | starter-components/animations.html | ~50-LOC timeline core | TECH-12 (animations) |
-| `tweaks-block.html` | starter-components/tweaks-block.html | Runtime-editable JSON config | TECH-04, TECH-05, TECH-06, TECH-13 |
-| `react-babel-pins.md` | starter-components/react-babel-pins.md | Exact React/Babel UMD pins | TECH-01, TECH-02, TECH-03 |
+| [browser-window](browser-window.html) | starter-components/browser-window.html | Desktop laptop mockup | TECH-08 (chrome), TECH-14 (3-layer shadow), TECH-15 (inline SVG), TECH-16 (hit targets) |
+| [ios-frame](ios-frame.html) | starter-components/ios-frame.html | Mobile mockup (390×844) | TECH-09 (mobile-force) |
+| [android-frame](android-frame.html) | starter-components/android-frame.html | Android mockup | Same family as iOS |
+| [macos-window](macos-window.html) | starter-components/macos-window.html | Desktop app with sidebar | TECH-11 (grid 260px 1fr) |
+| [deck-stage](deck-stage.html) | starter-components/deck-stage.html | Multi-screen slide deck | TECH-10 (`data-screen-label`) |
+| [design-canvas](design-canvas.html) | starter-components/design-canvas.html | Freeform canvas for poster / editorial | TECH-82 (small caps), TECH-83 (3-col editorial) |
+| [animations](animations.html) | starter-components/animations.html | ~50-LOC timeline core | TECH-12 (animations) |
+| [tweaks-block](tweaks-block.html) | starter-components/tweaks-block.html | Runtime-editable JSON config | TECH-04, TECH-05, TECH-06, TECH-13 |
+| [react-babel-pins](react-babel-pins.md) | starter-components/react-babel-pins.md | Exact React/Babel UMD pins | TECH-01, TECH-02, TECH-03 |
 
 ---
 
 ## 3. Tweaks protocol invariants (HARD RULES)
 
-The `tweaks-block.html` component implements a two-way postMessage protocol with a host page. Three invariants a future Claude MUST NOT break:
+The [tweaks-block](tweaks-block.html) component implements a two-way postMessage protocol with a host page. Three invariants a future Claude MUST NOT break:
 
 ### 3.1 Listener-before-announce
 
@@ -185,7 +184,7 @@ Exact versions, exact integrity hashes, NEVER `react@18` shorthand, NEVER `type=
 
 ## 5. AI-slop-avoid gate (12-item checklist)
 
-Every HTML emission passes this gate BEFORE save. Full list in `../../amw-design-principles/ai-slop-avoid.md` — this is the short version run as a grep:
+Every HTML emission passes this gate BEFORE save. Full list in [ai-slop-avoid](../../amw-design-principles/ai-slop-avoid.md) — this is the short version run as a grep:
 
 1. **No purple-blue gradient** on hero bg (TECH-19)
 2. **No `border-left: 4px solid`** card accents (TECH-20)
@@ -250,14 +249,14 @@ Tweaks edits: `document.documentElement.style.setProperty('--foo', value)` — n
 | Src | Source material | TECH range | Focus |
 |---|---|---|---|
 | S1 | `skills/amw-design-principles/starter-components/*` (9 components, in-repo) | TECH-01 .. TECH-18 | Canonical chrome, Tweaks protocol, React pins, tokens, animations |
-| S2 | `skills/amw-design-principles/ai-slop-avoid.md` (26 rules + density principle) | TECH-19 .. TECH-30 | Output-ban checklist (executed as final gate) |
+| S2 | [ai-slop-avoid](skills/amw-design-principles/ai-slop-avoid.md) (26 rules + density principle) | TECH-19 .. TECH-30 | Output-ban checklist (executed as final gate) |
 | S3 | `SKILLS-TO-INTEGRATE/web-design/ui-ux-pro-max-skill/` | TECH-31 .. TECH-40 | Component patterns, industry-specific layouts, conversion-optimized structures |
-| S4 | `SKILLS-TO-INTEGRATE/web-design/ux-designer/` + `rules/accessibility.md` | TECH-41 .. TECH-50 | A11y, WCAG, semantic HTML, focus order, ARIA |
-| S5 | `SKILLS-TO-INTEGRATE/image-generation/create-infographics/SKILL.md` | TECH-51 .. TECH-60 | Dense editorial HTML, bold borders, section separators, table primacy |
-| S6 | `SKILLS-TO-INTEGRATE/diagrams-skills/diagram-design-editorial/SKILL.md` | TECH-61 .. TECH-68 | Self-contained HTML+SVG, 13 diagram archetypes, no-build layout |
-| S7 | `skills/amw-ascii-creator/references/techniques.md` (ASCII-parse source) | TECH-69 .. TECH-80 | ASCII-pattern recognition primitives (mirrors of ascii-creator authoring catalog) |
+| S4 | `SKILLS-TO-INTEGRATE/web-design/ux-designer/` + [accessibility](rules/accessibility.md) | TECH-41 .. TECH-50 | A11y, WCAG, semantic HTML, focus order, ARIA |
+| S5 | [SKILL](SKILLS-TO-INTEGRATE/image-generation/create-infographics/SKILL.md) | TECH-51 .. TECH-60 | Dense editorial HTML, bold borders, section separators, table primacy |
+| S6 | [SKILL](SKILLS-TO-INTEGRATE/diagrams-skills/diagram-design-editorial/SKILL.md) | TECH-61 .. TECH-68 | Self-contained HTML+SVG, 13 diagram archetypes, no-build layout |
+| S7 | [techniques](skills/amw-ascii-creator/references/techniques.md) (ASCII-parse source) | TECH-69 .. TECH-80 | ASCII-pattern recognition primitives (mirrors of ascii-creator authoring catalog) |
 | S8 | `SKILLS-TO-INTEGRATE/diagrams-skills/ascii-diagrams-skill-main/references/` (CHI'24 classics) | TECH-81 .. TECH-90 | Classic `+-|` HTML-table equivalents, UI-mockup sidebar grid → CSS grid |
-| S9 | `bin/amw-ascii-parse.py` (in-repo tokenizer) | TECH-91 .. TECH-100 | find_boxes / find_arrows / classify → HTML-emission hooks |
+| S9 | [amw-ascii-parse](bin/amw-ascii-parse.py) (in-repo tokenizer) | TECH-91 .. TECH-100 | find_boxes / find_arrows / classify → HTML-emission hooks |
 
 Total: **100 techniques**, 9 sources.
 
@@ -280,7 +279,7 @@ TECH-08 browser-window-chrome: pre-built traffic-lights + addr-bar + tab-bar; `.
 TECH-09 ios-frame-mobile-force: ios-frame.html forces 390×844 viewport — emit mobile-first layout inside | source: starter-components/ios-frame.html (referenced) | applies-to: mobile wireframe → HTML conversion
 TECH-10 deck-stage-screen-label: `<section data-screen-label="01 Title">` 1-indexed label persists to localStorage; multi-screen deck navigator reads it | source: starter-components/deck-stage.html (referenced) | applies-to: multi-screen wireframes (sequence of frames in one file)
 TECH-11 macos-window-two-col: sidebar + main-content split; use CSS grid `grid-template-columns: 260px 1fr` | source: starter-components/macos-window.html (referenced) | applies-to: desktop app wireframes with sidebar
-TECH-12 animations-timeline-core: use `starter-components/animations.html` ~50-LOC timeline first; fall back to Popmotion for physics; NEVER Framer/GSAP | source: starter-components/animations.html (referenced) | applies-to: any scroll reveal / stagger / CTA pulse
+TECH-12 animations-timeline-core: use [animations](starter-components/animations.html) ~50-LOC timeline first; fall back to Popmotion for physics; NEVER Framer/GSAP | source: starter-components/animations.html (referenced) | applies-to: any scroll reveal / stagger / CTA pulse
 TECH-13 keyboard-t-toggle-tweaks: `keydown 't'` toggles tweaks-panel for standalone preview | source: starter-components/tweaks-block.html:127-131 | applies-to: every tweaks-enabled page (user can preview without a host)
 TECH-14 box-shadow-token-stack: layered `0 0 0 1px rgba + 0 30px 60px -20px rgba + 0 20px 40px -15px rgba` for depth (3-layer realistic shadow) | source: starter-components/browser-window.html:26-31 | applies-to: cards, hero, chrome elements
 TECH-15 inline-svg-nav-button: 14×14 `viewBox="0 0 24 24"` stroke-width 2, `fill:none; stroke: currentColor` — inline per button, no icon library | source: starter-components/browser-window.html:127-140 | applies-to: back/forward/reload/share/menu, every glyph button
@@ -389,9 +388,9 @@ TECH-93 classify-to-role: `classify()` returns token class per char (box-corner,
 TECH-94 detect_format-choose-mode: `unicode` vs `ascii` vs `mixed` → Unicode mode emits CSS-grid HTML; ASCII-only mode emits `<pre>`-preserved classic ASCII inside a light shell | source: bin/amw-ascii-parse.py:87 (detect_format) | applies-to: pipeline step 2 format branch
 TECH-95 find_wireframe_components-to-fields: `find_wireframe_components()` extracts `[ Text ]` / `[ ]` / `[x]` / `[__ placeholder __]` / `(o)` / `( )` / `▾` / image-tokens | source: bin/amw-ascii-parse.py:257 (find_wireframe_components) | applies-to: form / button / radio / checkbox emission
 TECH-96 MAX_GRID_DIM-guard: `to_grid()` caps at `MAX_GRID_DIM` — oversized wireframes get truncated with a warning; never silently fail | source: bin/amw-ascii-parse.py:106 (to_grid) | applies-to: oversize-input failure mode
-TECH-97 layout-json-intermediate: pipeline emits `/tmp/amw-ascii-html-<slug>-layout.json` from parser — HTML templater reads this, never the raw ASCII | source: ascii-to-html/SKILL.md:47 (existing) | applies-to: stage separation (parse vs render)
+TECH-97 layout-json-intermediate: pipeline emits [amw-ascii-html-<slug>-layout](/tmp/amw-ascii-html-<slug>-layout.json) from parser — HTML templater reads this, never the raw ASCII | source: ascii-to-html/SKILL.md:47 (existing) | applies-to: stage separation (parse vs render)
 TECH-98 safe-arrowhead-glyph-preserve: `▾ ▴ ▸ ◂` (1-col) preserved in emitted HTML text nodes (do NOT replace with `▼ ▲`) | source: ascii-creator/references/techniques.md:TECH-07 + ascii-parse.py:find_arrows | applies-to: dropdown glyph / arrow-in-text rendering
-TECH-99 validate-alignment-pre-parse: run `bin/amw-validate-ascii.py` BEFORE parse; hard-stop on FAIL (misaligned ASCII → broken HTML grid) | source: ascii-validator/SKILL.md + bin/amw-validate-ascii.py | applies-to: pipeline step 1 gate
+TECH-99 validate-alignment-pre-parse: run [amw-validate-ascii](bin/amw-validate-ascii.py) BEFORE parse; hard-stop on FAIL (misaligned ASCII → broken HTML grid) | source: ascii-validator/SKILL.md + bin/amw-validate-ascii.py | applies-to: pipeline step 1 gate
 TECH-100 empty-line-in-box-to-padding: `│                 │` all-space row → extra `padding-top` on the next block, not `<br>`, not empty `<p>` | source: ascii-creator/references/techniques.md:TECH-13 | applies-to: breathing-room rows inside cards
 
 ---
@@ -399,6 +398,6 @@ TECH-100 empty-line-in-box-to-padding: `│                 │` all-space row �
 ## 10. Migration note (2026-04-22)
 
 This file is the **canonical home** for the HTML technique catalog. It supersedes:
-- `skills/amw-ascii-to-html/references/techniques.md` (100 techniques, moved here in full)
+- [techniques](skills/amw-ascii-to-html/references/techniques.md) (100 techniques, moved here in full)
 
 The original file is preserved at `docs_dev/backups/<timestamp>-phase0-refs/` and now carries a 3-line pointer referencing this file. Future edits to HTML techniques go here, not in per-skill references.

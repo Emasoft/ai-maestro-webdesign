@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Illuminated manuscript (medieval page with living ornaments)
 
 **Category:** art
@@ -43,7 +42,7 @@ The composition uses every pretext primitive plus opentype.js:
 
 ## Minimal example
 
-Not runnable in a few lines — full demo is in SKILL-11 `references/opentype-integration.md`.
+Not runnable in a few lines — full demo is in SKILL-11 [opentype-integration](references/opentype-integration.md).
 
 ## Gotchas
 

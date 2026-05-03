@@ -5,6 +5,19 @@ description: "Author a fresh Variant 1 DESIGN.md from a brief, codebase, URL, or
 
 # /amw-design-md-create
 
+## Table of Contents
+
+- [Arguments](#arguments)
+- [Action](#action)
+  - [1. Detect input type](#1-detect-input-type)
+  - [2. Spawn `amw-design-md-author-agent`](#2-spawn-amw-design-md-author-agent)
+  - [3. If `input_type=interview`, conduct the 5-question interview](#3-if-input_typeinterview-conduct-the-5-question-interview)
+  - [4. Surface the result](#4-surface-the-result)
+- [Non-negotiables](#non-negotiables)
+- [Failure modes](#failure-modes)
+- [Cross-references](#cross-references)
+
+
 Create a new Variant 1 DESIGN.md (the canonical `@google/design.md` format) from a brief, an existing codebase, a reference URL, or a structured 5-question interview.
 
 ## Arguments
@@ -12,10 +25,10 @@ Create a new Variant 1 DESIGN.md (the canonical `@google/design.md` format) from
 `$ARGUMENTS` may contain any combination of:
 
 - A free-form brief in quotes: `"luxury Bora Bora resort, French + English, sand + ocean palette"`
-- A path: `./` (treated as `input_type=codebase`) or `./tailwind.config.ts ./app/globals.css` (treated as `input_type=tailwind`)
+- A path: `./` (treated as `input_type=codebase`) or [globals](./tailwind.config.ts ./app/globals.css) (treated as `input_type=tailwind`)
 - A URL: `https://example.com` (treated as `input_type=url` — but the dedicated `/amw-design-md-from-url` is preferred)
 - An explicit `--input-type {brief|codebase|tailwind|url|interview}` flag
-- An explicit `--out <path>` flag (default: `./DESIGN.md`)
+- An explicit `--out <path>` flag (default: [DESIGN](./DESIGN.md))
 - Companion targets: `--companions css,json,inventory,prompt`
 
 If no `$ARGUMENTS` is provided, the command runs the **5-question interview** path (Path D).
@@ -76,7 +89,7 @@ After the agent returns, show:
 - [amw-design-md-author-agent](agents/amw-design-md-author-agent.md)
 - [SKILL](skills/amw-design-md/SKILL.md)
 - [canonical-spec-google-alpha](skills/amw-design-md/references/canonical-spec-google-alpha.md)
-- `skills/amw-design-md/references/templates/canonical-template.md`
-- `bin/amw-design-md-lint.sh` (lint gate)
-- `bin/amw-design-md-contrast.py` (WCAG check)
-- `bin/amw-design-md-emit-companions.py` (companions)
+- [canonical-template](skills/amw-design-md/references/templates/canonical-template.md)
+- [amw-design-md-lint](bin/amw-design-md-lint.sh) (lint gate)
+- [amw-design-md-contrast](bin/amw-design-md-contrast.py) (WCAG check)
+- [amw-design-md-emit-companions](bin/amw-design-md-emit-companions.py) (companions)

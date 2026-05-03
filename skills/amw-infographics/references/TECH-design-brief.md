@@ -19,14 +19,13 @@ also-in: image-generation/create-infographics/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Design Brief — 3 (or 5) intake questions
 
 ## What it does
 
 Before mode detection or design work, collect the design brief.
 Minimum 3 questions (SKILL.md); richer 5-question version in
-`resources/design-brief.md` maps answers to concrete design
+[design-brief](resources/design-brief.md) maps answers to concrete design
 decisions.
 
 ## The 3 minimum questions
@@ -142,5 +141,5 @@ If no clear thesis: present two candidates and ask which direction.
 - [TECH-one-shot-mode](TECH-one-shot-mode.md) — brief runs before Step 1.
 - [TECH-signature-palette](TECH-signature-palette.md) — the Bold/Cyber default palette.
 - [TECH-platform-sizing](TECH-platform-sizing.md) — Question 3 mapping.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

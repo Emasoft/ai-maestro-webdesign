@@ -6,11 +6,34 @@ version: 0.1.0
 
 # Diagram Compare — IR-level structural diff
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
-> **Diff algorithm (authoritative):** `../amw-diagram-formats/references/diff-algorithm.md`.
-> **IR schema (authoritative):** `../amw-diagram-formats/references/ir-schema.md`.
-> **Conversion matrix (authoritative):** `../amw-diagram-formats/references/conversion-matrix.md`.
-> **Format detection (authoritative):** `../amw-diagram-formats/references/detect-format.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [PNG hard rule](#png-hard-rule)
+- [Instructions](#instructions)
+- [Comparison pipeline (6 steps)](#comparison-pipeline-6-steps)
+  - [Step 1 — Detect format of each input](#step-1-detect-format-of-each-input)
+  - [Step 2 — Parse both to IR](#step-2-parse-both-to-ir)
+  - [Step 3 — Validate both IRs](#step-3-validate-both-irs)
+  - [Step 4 — Compute structural diff](#step-4-compute-structural-diff)
+  - [Step 5 — Render markdown report](#step-5-render-markdown-report)
+  - [Step 6 — Write report to output path](#step-6-write-report-to-output-path)
+- [Cross-format comparison: lossy-conversion impact](#cross-format-comparison-lossy-conversion-impact)
+- [Error Handling](#error-handling)
+- [Output](#output)
+- [Examples](#examples)
+- [Prerequisites](#prerequisites)
+- [Resources](#resources)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
+> **Diff algorithm (authoritative):** [diff-algorithm](../amw-diagram-formats/references/diff-algorithm.md).
+> **IR schema (authoritative):** [ir-schema](../amw-diagram-formats/references/ir-schema.md).
+> **Conversion matrix (authoritative):** [conversion-matrix](../amw-diagram-formats/references/conversion-matrix.md).
+> **Format detection (authoritative):** [detect-format](../amw-diagram-formats/references/detect-format.md).
 
 This skill does not redefine IR or diff semantics — those live once in the shared reference library. The skill's job is to execute the parse → diff → report pipeline and surface findings to the user in a clear markdown report.
 
@@ -21,7 +44,6 @@ Structural comparison of two diagrams via IR-level diff. Accepts any two source-
 ## Activation
 
 Callable directly via the `/amw-compare-diagrams` command (user shortcut for users who already have two diagram paths and want a structural diff), or invoked by the `design-principles` orchestrator during **Phase B** when a compare task is part of a broader design workflow. An agent in Main-agent mode may also invoke this skill directly via the orchestrator without going through the command.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -55,7 +77,7 @@ Exit 2. Both inputs must be source-format diagrams for comparison to proceed.
 
 ## Instructions
 
-1. Detect the format of each input with `bin/amw-diagram-detect-format.sh`; refuse immediately if either input is PNG.
+1. Detect the format of each input with [amw-diagram-detect-format](bin/amw-diagram-detect-format.sh); refuse immediately if either input is PNG.
 2. Parse both inputs to IR using `bin/amw-diagram-ir.py parse`; cross-format comparison is fully supported via IR normalization.
 3. Validate both IR documents with `bin/amw-diagram-ir.py validate`; abort on dangling edges or schema errors.
 4. Compute the structural diff with `bin/amw-diagram-ir.py diff`; the diff focuses on semantic changes (nodes, edges, labels), not cosmetic styling.
@@ -88,12 +110,12 @@ Both parsers must succeed. Per-format parsers:
 
 | Format | Backend |
 |---|---|
-| ASCII | `bin/amw-ascii-parse.py` (internal to `bin/amw-diagram-ir.py`) |
-| HTML | `bin/amw-parse-html-diagram.py` (Phase 1 Task 1a) |
-| SVG | `bin/amw-parse-svg-diagram.py` (Phase 1 Task 1b) |
-| Mermaid | `bin/amw-parse-mermaid-diagram.py` (Phase 1 Task 1c) |
+| ASCII | [amw-ascii-parse](bin/amw-ascii-parse.py) (internal to [amw-diagram-ir](bin/amw-diagram-ir.py)) |
+| HTML | [amw-parse-html-diagram](bin/amw-parse-html-diagram.py) (Phase 1 Task 1a) |
+| SVG | [amw-parse-svg-diagram](bin/amw-parse-svg-diagram.py) (Phase 1 Task 1b) |
+| Mermaid | [amw-parse-mermaid-diagram](bin/amw-parse-mermaid-diagram.py) (Phase 1 Task 1c) |
 
-**Cross-format comparison and IR fidelity:** when comparing across formats, the IR normalizes structural content (nodes, edges, kinds, labels) but drops format-specific styling (CSS classes, SVG filters, ASCII box decoration). This is intentional — the diff focuses on **semantic changes**, not cosmetic ones. See `../amw-diagram-formats/references/ir-schema.md` §5 for the per-format lossy-conversion table.
+**Cross-format comparison and IR fidelity:** when comparing across formats, the IR normalizes structural content (nodes, edges, kinds, labels) but drops format-specific styling (CSS classes, SVG filters, ASCII box decoration). This is intentional — the diff focuses on **semantic changes**, not cosmetic ones. See [ir-schema](../amw-diagram-formats/references/ir-schema.md) §5 for the per-format lossy-conversion table.
 
 ### Step 3 — Validate both IRs
 
@@ -111,14 +133,14 @@ bin/amw-diagram-ir.py diff --a "/tmp/${HASH}-a.ir.json" --b "/tmp/${HASH}-b.ir.j
   --out "/tmp/${HASH}-patch.json"
 ```
 
-The diff algorithm is **id-based**: nodes and edges match by their `id` field. See `../amw-diagram-formats/references/diff-algorithm.md` §3 for matching semantics, §6 for id normalization if the two inputs use different id schemes.
+The diff algorithm is **id-based**: nodes and edges match by their `id` field. See [diff-algorithm](../amw-diagram-formats/references/diff-algorithm.md) §3 for matching semantics, §6 for id normalization if the two inputs use different id schemes.
 
 Patch op types (JSON list in `--out`):
 `change-kind`, `change-layout`, `add-node`, `remove-node`, `change-node`, `add-edge`, `remove-edge`, `change-edge`.
 
 ### Step 5 — Render markdown report
 
-Convert the JSON patch to the canonical markdown layout from `../amw-diagram-formats/references/diff-algorithm.md` §5:
+Convert the JSON patch to the canonical markdown layout from [diff-algorithm](../amw-diagram-formats/references/diff-algorithm.md) §5:
 
 ```markdown
 # Diagram comparison
@@ -152,17 +174,17 @@ If the patch is empty → single line: `No structural differences between A and 
 
 ### Step 6 — Write report to output path
 
-Default output path: `<cwd>/diagram-compare-<timestamp>.md` (or `--out <path>` override). Timestamp format: `$(date +%Y%m%d_%H%M%S%z)`.
+Default output path: [diagram-compare-<timestamp>](<cwd>/diagram-compare-<timestamp>.md) (or `--out <path>` override). Timestamp format: `$(date +%Y%m%d_%H%M%S%z)`.
 
 Report includes:
 1. The two input paths and their detected formats.
 2. The summary table (added / removed / changed counts per category).
 3. Sections for each op type with full node/edge details.
-4. A note on cross-format lossy comparison if formats differ (with a link to `../amw-diagram-formats/references/ir-schema.md` §5).
+4. A note on cross-format lossy comparison if formats differ (with a link to [ir-schema](../amw-diagram-formats/references/ir-schema.md) §5).
 
 ## Cross-format comparison: lossy-conversion impact
 
-When A and B are in different formats, both are parsed to the same IR — but the IR is lossy. Example: comparing an ASCII diagram (`a.txt`) against its HTML rendering (`a.html`). The HTML version drops ASCII box characters; the ASCII version drops CSS styling. The diff will report changes in `style.*` fields that are actually just format-conversion artefacts, not semantic edits. The skill warns the user when formats differ:
+When A and B are in different formats, both are parsed to the same IR — but the IR is lossy. Example: comparing an ASCII diagram (`a.txt`) against its HTML rendering ([a](a.html)). The HTML version drops ASCII box characters; the ASCII version drops CSS styling. The diff will report changes in `style.*` fields that are actually just format-conversion artefacts, not semantic edits. The skill warns the user when formats differ:
 
 > "Note: A (`ascii`) and B (`html`) use different source formats. Styling differences may reflect format-conversion artefacts rather than intentional edits. Structure (nodes, edges, labels) is format-agnostic."
 
@@ -173,12 +195,12 @@ When A and B are in different formats, both are parsed to the same IR — but th
 | Either input is PNG | User supplied PNG instead of source artifact | Emit refusal message; ask for the source diagram |
 | `bin/amw-diagram-ir.py parse` fails for one input | Unsupported or empty diagram structure | Surface the error; recommend `/amw-validate-any-diagram-format` on the failing input first |
 | Both IRs parse but diff exits 2 | IR validation failure (dangling edge, bad version) | Surface `bin/amw-diagram-ir.py validate` output; the source diagram may need repair |
-| Patch reports many spurious `change-node` ops | Different id schemes across formats (e.g. ASCII → `n1/n2` vs Mermaid → user names) | Apply label-based id normalization per `../amw-diagram-formats/references/diff-algorithm.md` §6; re-diff |
+| Patch reports many spurious `change-node` ops | Different id schemes across formats (e.g. ASCII → `n1/n2` vs Mermaid → user names) | Apply label-based id normalization per [diff-algorithm](../amw-diagram-formats/references/diff-algorithm.md) §6; re-diff |
 | Report file already exists at `--out` path | Prior compare run | Overwrite with new timestamp in filename; the old file is preserved in `/tmp/` |
 
 ## Output
 
-Produces a markdown diff report at the output path (default: `<cwd>/diagram-compare-<timestamp>.md`). The report lists the two input paths and their detected formats, a summary table (added/removed/changed counts), and sections for each op type. Written by Step 6 of the comparison pipeline.
+Produces a markdown diff report at the output path (default: [diagram-compare-<timestamp>](<cwd>/diagram-compare-<timestamp>.md)). The report lists the two input paths and their detected formats, a summary table (added/removed/changed counts), and sections for each op type. Written by Step 6 of the comparison pipeline.
 
 ## Examples
 
@@ -202,11 +224,11 @@ No new bin scripts needed — `bin/amw-diagram-ir.py diff` is the implementation
 
 ## Resources
 
-- `../amw-diagram-formats/references/diff-algorithm.md` — authoritative IR diff spec, patch op format, markdown report layout.
-- `../amw-diagram-formats/references/ir-schema.md` — IR shape and lossy-conversion table.
-- `../amw-diagram-formats/references/detect-format.md` — format sniffer spec.
-- `../amw-diagram-formats/references/conversion-matrix.md` — cross-format parse paths (Steps 2–3 use this).
-- `../amw-diagram-formats/references/modify-flow.md` — diff is a read-only sibling of the modify pipeline (shares Steps 1+2).
-- `../amw-diagram-convert/SKILL.md` — when comparing cross-format, both inputs go through IR parse (same pipeline entry).
-- `../amw-design-principles/SKILL.md` — orchestrator.
+- [diff-algorithm](../amw-diagram-formats/references/diff-algorithm.md) — authoritative IR diff spec, patch op format, markdown report layout.
+- [ir-schema](../amw-diagram-formats/references/ir-schema.md) — IR shape and lossy-conversion table.
+- [detect-format](../amw-diagram-formats/references/detect-format.md) — format sniffer spec.
+- [conversion-matrix](../amw-diagram-formats/references/conversion-matrix.md) — cross-format parse paths (Steps 2–3 use this).
+- [modify-flow](../amw-diagram-formats/references/modify-flow.md) — diff is a read-only sibling of the modify pipeline (shares Steps 1+2).
+- [SKILL](../amw-diagram-convert/SKILL.md) — when comparing cross-format, both inputs go through IR parse (same pipeline entry).
+- [SKILL](../amw-design-principles/SKILL.md) — orchestrator.
 - `/amw-compare-diagrams` — user-facing slash command.

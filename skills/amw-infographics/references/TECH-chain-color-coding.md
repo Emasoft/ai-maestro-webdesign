@@ -15,7 +15,6 @@ also-in: image-generation/create-infographics/resources/style-details.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Blockchain chain color-coding
 
 ## What it does
@@ -123,5 +122,5 @@ HTML:
   heavily.
 - [TECH-signature-palette](TECH-signature-palette.md) — brand colors (which don't override
   chain colors).
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

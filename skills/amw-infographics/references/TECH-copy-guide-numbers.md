@@ -20,7 +20,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Number formatting rules
 
 ## What it does
@@ -143,5 +142,5 @@ article. Cut it.
 - [TECH-typography-scale](TECH-typography-scale.md) — size rules for hero numbers.
 - [TECH-copy-guide-bullets](TECH-copy-guide-bullets.md) — bullet list rules.
 - [TECH-inline-token-coloring](TECH-inline-token-coloring.md) — `$TOKEN` span styling.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

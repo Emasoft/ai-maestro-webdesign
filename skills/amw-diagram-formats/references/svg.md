@@ -34,19 +34,18 @@
   - [S6 — advanced cookbook (materials / icons / logos / data-vis / patterns / power)](#s6-advanced-cookbook-materials-icons-logos-data-vis-patterns-power)
 - [9. Failure modes](#9-failure-modes)
 
-
 # SVG — canonical format reference
 
 This file is the single authoritative spec for SVG within the `ai-maestro-webdesign` plugin. Every skill that creates, modifies, validates, or converts SVG pulls from this file. Format definition, structural primitives, viewport rules, text rendering, rasterization path, validation, and the technique catalog are all below.
 
 **Consumers (cross-references):**
-- `../../amw-svg-creator/SKILL.md` — GATED single-SVG producer (icons / logos / patterns / animations)
-- `../../amw-diagram-svg/SKILL.md` — freeform node-and-edge SVG
-- `../../amw-diagram-architecture/SKILL.md` — layered architecture → JSON / SVG / PNG / Mermaid
-- `../../amw-diagram-editorial/SKILL.md` — editorial HTML+SVG producer (13 archetypes)
-- `../../amw-ascii-to-svg/SKILL.md` — ASCII → SVG parse/classify/route
-- `../../amw-svg-creator/references/advanced-techniques.md` — filter / gradient / animation cookbook
-- `../../bin/amw-svg-render.py` — render-verify-finish loop (`render` / `finish` / `status` / `reset`)
+- [SKILL](../../amw-svg-creator/SKILL.md) — GATED single-SVG producer (icons / logos / patterns / animations)
+- [SKILL](../../amw-diagram-svg/SKILL.md) — freeform node-and-edge SVG
+- [SKILL](../../amw-diagram-architecture/SKILL.md) — layered architecture → JSON / SVG / PNG / Mermaid
+- [SKILL](../../amw-diagram-editorial/SKILL.md) — editorial HTML+SVG producer (13 archetypes)
+- [SKILL](../../amw-ascii-to-svg/SKILL.md) — ASCII → SVG parse/classify/route
+- [advanced-techniques](../../amw-svg-creator/references/advanced-techniques.md) — filter / gradient / animation cookbook
+- [amw-svg-render](../../bin/amw-svg-render.py) — render-verify-finish loop (`render` / `finish` / `status` / `reset`)
 - [ir-schema](./ir-schema.md) — when SVG is a source of the diagram IR
 - [conversion-matrix](./conversion-matrix.md) — SVG → {ASCII, HTML, Mermaid, PNG} cells
 - [png](./png.md) — SVG → PNG via cairosvg
@@ -78,7 +77,7 @@ SVG in this plugin is **XML markup, one root `<svg>` element, self-contained, va
 - `xmlns="http://www.w3.org/2000/svg"` on the root element — always
 - All tags closed, all `&` escaped as `&amp;`
 - **No remote resources**: no `<script>`, no external CSS `<link>`, no `<image href="http...">` to remote URLs, no `@import url(...)` to external stylesheets
-- Exception: `mermaid-render` output emits exactly one `@import url('https://fonts.googleapis.com/...Inter...')` for font rendering, documented and strippable for CSP-locked deployment (see `../../skills/amw-mermaid-render/SKILL.md`)
+- Exception: `mermaid-render` output emits exactly one `@import url('https://fonts.googleapis.com/...Inter...')` for font rendering, documented and strippable for CSP-locked deployment (see [SKILL](../../skills/amw-mermaid-render/SKILL.md))
 
 ### 1.2 Allowed primitives
 
@@ -203,7 +202,7 @@ cairosvg.svg2png(url="diagram.svg", write_to="diagram.png",
                  output_width=1920, dpi=96)
 ```
 
-`../../bin/amw-svg-render.py` wraps cairosvg with:
+[amw-svg-render](../../bin/amw-svg-render.py) wraps cairosvg with:
 - `render <file>` — emit PNG preview, increment iteration counter
 - `finish <file> [name]` — finalize; REFUSES if `render` was never called (render-verify-finish guard)
 - `status` — show current iteration count
@@ -222,7 +221,7 @@ cairosvg supports most filter primitives but with caveats:
 
 ### 5.3 SMIL in rasterized output
 
-cairosvg rasterizes the first frame. SMIL animations (`<animate>` / `<animateMotion>` / `<animateTransform>`) resolve to their initial state. For animated PNG output, use browser-based renderer (Playwright) via `../../bin/amw-html-export.py` after wrapping the SVG in `<html><body>`.
+cairosvg rasterizes the first frame. SMIL animations (`<animate>` / `<animateMotion>` / `<animateTransform>`) resolve to their initial state. For animated PNG output, use browser-based renderer (Playwright) via [amw-html-export](../../bin/amw-html-export.py) after wrapping the SVG in `<html><body>`.
 
 ---
 
@@ -256,12 +255,12 @@ PASS
 
 | Src | Source material | TECH range | Focus |
 |---|---|---|---|
-| S1 | `skills/amw-svg-creator/references/advanced-techniques.md` | TECH-SV-01 .. TECH-SV-14 | Filter chains (drop / inner / glow / specular / glassmorphism / noise / vignette / emboss) |
-| S2 | `skills/amw-diagram-svg/SKILL.md` + `SKILLS-TO-INTEGRATE/diagrams-skills/baybee-diagram/SKILL.md` | TECH-SV-15 .. TECH-SV-22 | Node shapes, arrow markers, viewBox, spacing, labels |
-| S3 | `skills/amw-diagram-svg/SKILL.md` animations + `advanced-techniques.md` §9 | TECH-SV-23 .. TECH-SV-29 | Animation primitives, SMIL, CSS, reduced motion |
-| S4 | `SKILLS-TO-INTEGRATE/diagrams-skills/diagram-design-editorial/SKILL.md` | TECH-SV-30 .. TECH-SV-36 | Editorial SVG: 13 archetypes, self-contained, brand tokens |
+| S1 | [advanced-techniques](skills/amw-svg-creator/references/advanced-techniques.md) | TECH-SV-01 .. TECH-SV-14 | Filter chains (drop / inner / glow / specular / glassmorphism / noise / vignette / emboss) |
+| S2 | [SKILL](skills/amw-diagram-svg/SKILL.md) + [SKILL](SKILLS-TO-INTEGRATE/diagrams-skills/baybee-diagram/SKILL.md) | TECH-SV-15 .. TECH-SV-22 | Node shapes, arrow markers, viewBox, spacing, labels |
+| S3 | [SKILL](skills/amw-diagram-svg/SKILL.md) animations + [advanced-techniques](advanced-techniques.md) §9 | TECH-SV-23 .. TECH-SV-29 | Animation primitives, SMIL, CSS, reduced motion |
+| S4 | [SKILL](SKILLS-TO-INTEGRATE/diagrams-skills/diagram-design-editorial/SKILL.md) | TECH-SV-30 .. TECH-SV-36 | Editorial SVG: 13 archetypes, self-contained, brand tokens |
 | S5 | `SKILLS-TO-INTEGRATE/diagrams-skills/architecture-canvas/` | TECH-SV-37 .. TECH-SV-41 | Layered arch on canvas, zone labels, component stacks |
-| S6 | `advanced-techniques.md` §4 Material + §7 Icons + §8 Logos + §10 Data-vis + §11 Patterns + §12 Power features | TECH-SV-42 .. TECH-SV-54 | Materials, icons-with-depth, logos, bar/donut charts, patterns, paint-order, `pathLength` |
+| S6 | [advanced-techniques](advanced-techniques.md) §4 Material + §7 Icons + §8 Logos + §10 Data-vis + §11 Patterns + §12 Power features | TECH-SV-42 .. TECH-SV-54 | Materials, icons-with-depth, logos, bar/donut charts, patterns, paint-order, `pathLength` |
 
 Total: **54 techniques**, 6 sources.
 

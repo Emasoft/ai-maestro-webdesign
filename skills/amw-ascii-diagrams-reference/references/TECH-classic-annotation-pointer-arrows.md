@@ -13,7 +13,6 @@ also-in: ascii-diagrams-skill-main/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-classic-annotation-pointer-arrows — label-to-element connectors
 
 ## What it does
@@ -78,5 +77,5 @@ File-format annotation variant (from Chromium):
 
 - [TECH-classic-bit-field-annotation](./TECH-classic-bit-field-annotation.md)
 - [graphs-annotations](./graphs-annotations.md) (legacy pattern file)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

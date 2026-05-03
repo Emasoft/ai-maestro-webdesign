@@ -13,7 +13,6 @@ also-in: ascii-diagrams-skill-main/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-classic-before-after-comparison — N-scenario side-by-side ASCII
 
 ## What it does
@@ -69,7 +68,7 @@ optimization examples.
 
 ## Cross-references
 
-- `../../amw-text-visual-retro/references/TECH-grid-side-by-side.md`
+- [TECH-grid-side-by-side](../../amw-text-visual-retro/references/TECH-grid-side-by-side.md)
 - [graphs-annotations](./graphs-annotations.md) (legacy pattern file)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

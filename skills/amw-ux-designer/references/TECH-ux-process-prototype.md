@@ -32,7 +32,7 @@ Prototype for Sarah's "basics rail":
 - Task: "You realize on your commute you're out of milk and diapers — reorder them"
 - Metrics: 5/6 completed in <90 sec. One participant didn't notice the "reorder all" button — relocated from bottom-right to top-right in the next iteration.
 
-*Attributed to the ux-designer skill — `SKILLS-TO-INTEGRATE/web-design/ux-designer/SKILL.md`.*
+*Attributed to the ux-designer skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/ux-designer/SKILL.md).*
 
 ## Gotchas
 
@@ -45,4 +45,4 @@ Prototype for Sarah's "basics rail":
 
 - [TECH-ux-process-ideate](TECH-ux-process-ideate.md) — upstream (Phase 3)
 - [TECH-ux-process-handoff](TECH-ux-process-handoff.md) — downstream (Phase 5)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

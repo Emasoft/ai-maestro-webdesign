@@ -16,12 +16,11 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: `hyperframes tts` — text-to-speech via Kokoro-82M
 
 ## What it does
 
-Generates narration audio from text using the local Kokoro-82M TTS model. 12 bundled voices (Kokoro-82M ships 54 total; the CLI exposes 12 via `BUNDLED_VOICES` in `tts/manager.ts`), with tone / gender / language variants. Offline — no API calls. Output is a WAV file suitable for dropping into a hyperframes composition as the narration track.
+Generates narration audio from text using the local Kokoro-82M TTS model. 12 bundled voices (Kokoro-82M ships 54 total; the CLI exposes 12 via `BUNDLED_VOICES` in [manager](tts/manager.ts)), with tone / gender / language variants. Offline — no API calls. Output is a WAV file suitable for dropping into a hyperframes composition as the narration track.
 
 ## When to use
 
@@ -93,7 +92,7 @@ npx hyperframes tts scripts/narration.txt --voice af_nova --output narration-alt
 npx hyperframes tts scripts/narration.txt --voice am_michael --output narration-alt2.wav
 ```
 
-*Attributed to the hyperframes-cli skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes-cli/SKILL.md`.*
+*Attributed to the hyperframes-cli skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes-cli/SKILL.md).*
 
 ## Gotchas
 
@@ -106,4 +105,4 @@ npx hyperframes tts scripts/narration.txt --voice am_michael --output narration-
 
 - [TECH-hyperframes-cli-transcribe](TECH-hyperframes-cli-transcribe.md) — transcribe the TTS output for timing
 - [TECH-hyperframes-capture-step-5-vo](TECH-hyperframes-capture-step-5-vo.md) — full VO + timing step
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

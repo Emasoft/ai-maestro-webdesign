@@ -15,12 +15,11 @@
 - [6. Callers](#6-callers)
 - [7. When to extend this](#7-when-to-extend-this)
 
-
-# Format detection — `bin/amw-diagram-detect-format.sh`
+# Format detection — [amw-diagram-detect-format](bin/amw-diagram-detect-format.sh)
 
 **Authoritative spec for how the plugin sniffs diagram format.** The sniffer is the **first step** of every cross-format pipeline — conversion, validation, modify-flow, compare. Get it wrong and every downstream step misfires.
 
-The implementation is `bin/amw-diagram-detect-format.sh` (POSIX shell, ~120 LOC). Its decision tree is reproduced here verbatim so skill authors and agents can reason about its behavior without reading the script.
+The implementation is [amw-diagram-detect-format](bin/amw-diagram-detect-format.sh) (POSIX shell, ~120 LOC). Its decision tree is reproduced here verbatim so skill authors and agents can reason about its behavior without reading the script.
 
 ## 1. Contract
 
@@ -116,7 +115,7 @@ A typical editorial-HTML diagram looks like:
 </body></html>
 ```
 
-The first non-blank content is `<!DOCTYPE html>` → detected as **html** (rule 1 / 2c wins). The inline SVG is NOT detected as SVG — it's correctly classified as an HTML document containing SVG. Downstream conversion handles the inline SVG via `bin/amw-parse-html-diagram.py` (Phase 1).
+The first non-blank content is `<!DOCTYPE html>` → detected as **html** (rule 1 / 2c wins). The inline SVG is NOT detected as SVG — it's correctly classified as an HTML document containing SVG. Downstream conversion handles the inline SVG via [amw-parse-html-diagram](bin/amw-parse-html-diagram.py) (Phase 1).
 
 ### 4.3 SVG served as XHTML
 
@@ -174,11 +173,11 @@ No extension match, no content to sniff → **unknown**. Exit 1.
 1. **Mermaid-in-markdown** (§4.1) — users must save as `.mmd` for the sniffer to catch Mermaid.
 2. **Multi-format files** (e.g. `.html` with embedded `data:image/svg+xml`) classify as the outer format only. The dispatcher relies on this — inner content is handled by the per-format parsers.
 3. **Compressed / binary SVG** (`svgz`) is NOT supported. Users must decompress first.
-4. **Mixed-ASCII** (ASCII + Unicode + emoji) classifies as ASCII, but `bin/amw-validate-ascii.py` will flag the emoji / Unicode as "forbidden" at validation time (see [validation-dispatcher](./validation-dispatcher.md)).
+4. **Mixed-ASCII** (ASCII + Unicode + emoji) classifies as ASCII, but [amw-validate-ascii](bin/amw-validate-ascii.py) will flag the emoji / Unicode as "forbidden" at validation time (see [validation-dispatcher](./validation-dispatcher.md)).
 
 ## 6. Callers
 
-- `bin/amw-validate-diagram.sh` — top-level validator dispatcher (first step).
+- [amw-validate-diagram](bin/amw-validate-diagram.sh) — top-level validator dispatcher (first step).
 - `/amw-convert-any-diagram-format` — source-format resolution.
 - `/amw-validate-any-diagram-format` — dispatches to per-format validators.
 - `/amw-compare-diagrams` — classifies both inputs.
@@ -190,13 +189,13 @@ All callers trust the single-word stdout. None of them re-implement the rules.
 
 Add a new format (e.g. Graphviz DOT, PlantUML) by:
 
-1. Add a new spec file in `./<format>.md`.
-2. Extend the decision tree above and in `bin/amw-diagram-detect-format.sh` with:
+1. Add a new spec file in [<format>](./<format>.md).
+2. Extend the decision tree above and in [amw-diagram-detect-format](bin/amw-diagram-detect-format.sh) with:
    - An extension dispatch rule (`.dot`, `.puml`).
    - A content-sniff rule (first-line keyword: `graph G`, `@startuml`).
 3. Add the new format to the enum in `../schema.json::source_format` and bump the IR version per [ir-schema](./ir-schema.md) §6.
 4. Update [conversion-matrix](./conversion-matrix.md) with a new row and column.
 5. Add the per-format parser / emitter / validator in `bin/`.
-6. Update `../SKILL.md` reference index.
+6. Update [SKILL](../SKILL.md) reference index.
 
 All five steps must land in one commit. A half-landed format is worse than no format.

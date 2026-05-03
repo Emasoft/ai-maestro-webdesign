@@ -17,7 +17,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Section header pill badge (ecosystem signature)
 
 ## What it does
@@ -101,5 +100,5 @@ Use for primary section titles in hero headers.
 - [TECH-ecosystem-playbook](TECH-ecosystem-playbook.md) — where this pattern is mandatory.
 - [TECH-section-band](TECH-section-band.md) — the full-width alternative.
 - [TECH-glow-system](TECH-glow-system.md) — the glow system this uses.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

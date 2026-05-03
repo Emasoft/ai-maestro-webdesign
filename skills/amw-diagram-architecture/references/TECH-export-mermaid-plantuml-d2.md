@@ -13,7 +13,6 @@ also-in: diagram-skill-main/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-export-mermaid-plantuml-d2 — one YAML, four output formats
 
 ## What it does
@@ -117,5 +116,5 @@ edges:
 - [TECH-yaml-canonical-schema](./TECH-yaml-canonical-schema.md)
 - [TECH-arrow-vocabulary](./TECH-arrow-vocabulary.md)
 - [formats](./formats.md) (existing reference)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

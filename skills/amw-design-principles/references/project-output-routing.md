@@ -6,6 +6,23 @@ category: orchestrator-routing
 
 # Project output routing
 
+## Table of Contents
+
+- [When to consult this doc](#when-to-consult-this-doc)
+- [Detection order](#detection-order)
+  - [1. User-supplied path](#1-user-supplied-path)
+  - [2. Project-type detection (inspect project root)](#2-project-type-detection-inspect-project-root)
+  - [3. Existing design folder](#3-existing-design-folder)
+  - [4. Existing convention from Claude design skills](#4-existing-convention-from-claude-design-skills)
+  - [5. Generic fallback (no project type detected)](#5-generic-fallback-no-project-type-detected)
+  - [6. Last resort (nothing matched, no project context at all)](#6-last-resort-nothing-matched-no-project-context-at-all)
+- [Per-artifact-type default subpath](#per-artifact-type-default-subpath)
+- [Reconciliation when multiple candidates match](#reconciliation-when-multiple-candidates-match)
+- [Edge cases](#edge-cases)
+- [Quick-reference algorithm (pseudo-code)](#quick-reference-algorithm-pseudo-code)
+- [Cross-references](#cross-references)
+
+
 ## When to consult this doc
 
 Every webdesign skill that produces an artifact reads this doc before deciding
@@ -21,7 +38,7 @@ Highest priority first; stop at the first match.
 ### 1. User-supplied path
 
 If the user's prompt names a path (e.g. "write it to `./mocks/`", "save as
-`~/Documents/design.html`"), honor it verbatim. No detection needed.
+[design](~/Documents/design.html)"), honor it verbatim. No detection needed.
 
 ### 2. Project-type detection (inspect project root)
 
@@ -29,19 +46,19 @@ Look for the following marker files; use the matched convention:
 
 | Marker file | Artifact destination |
 |---|---|
-| `package.json` with `"react"` / `"next"` / `"vite"` / `"solid-js"` dep | Components → `./src/components/`; assets → `./public/` or `./assets/`; build output → `./dist/` or `./build/` or `./.next/` |
-| `package.json` with `"@astrojs/"` or `"astro"` dep | Source → `./src/pages/`; static → `./public/` |
-| `package.json` with `"@remix-run/"` or `"qwik"` dep | Follow framework convention (`app/routes/` for Remix, `src/routes/` for Qwik) |
-| `package.json` with `"eleventy"` or `"@11ty/"` dep | Source → `./src/`; output → `./_site/` |
-| `package.json` with `"gatsby"` dep | Source → `./src/pages/`; static → `./static/` |
-| `package.json` with `"svelte"` or `"@sveltejs/"` dep | Source → `./src/`; build → `./build/` |
-| `package.json` with `"nuxt"` dep | Source → `./pages/`; assets → `./assets/` |
-| `Cargo.toml` | Backend/Rust project; design artifacts → `./design/` |
-| `pyproject.toml` or `setup.py` | Python project; design artifacts → `./design/` |
+| [package](package.json) with `"react"` / `"next"` / `"vite"` / `"solid-js"` dep | Components → `./src/components/`; assets → `./public/` or `./assets/`; build output → `./dist/` or `./build/` or `./.next/` |
+| [package](package.json) with `"@astrojs/"` or `"astro"` dep | Source → `./src/pages/`; static → `./public/` |
+| [package](package.json) with `"@remix-run/"` or `"qwik"` dep | Follow framework convention (`app/routes/` for Remix, `src/routes/` for Qwik) |
+| [package](package.json) with `"eleventy"` or `"@11ty/"` dep | Source → `./src/`; output → `./_site/` |
+| [package](package.json) with `"gatsby"` dep | Source → `./src/pages/`; static → `./static/` |
+| [package](package.json) with `"svelte"` or `"@sveltejs/"` dep | Source → `./src/`; build → `./build/` |
+| [package](package.json) with `"nuxt"` dep | Source → `./pages/`; assets → `./assets/` |
+| [Cargo](Cargo.toml) | Backend/Rust project; design artifacts → `./design/` |
+| [pyproject](pyproject.toml) or [setup](setup.py) | Python project; design artifacts → `./design/` |
 | `go.mod` | Go project; design artifacts → `./design/` |
-| `pubspec.yaml` | Flutter project; source → `./lib/`; assets → `./assets/` |
-| `composer.json` | PHP project; web root → `./public/` or `./src/` |
-| `_config.yml` | Jekyll site; includes → `./_includes/`; assets → `./assets/` |
+| [pubspec](pubspec.yaml) | Flutter project; source → `./lib/`; assets → `./assets/` |
+| [composer](composer.json) | PHP project; web root → `./public/` or `./src/` |
+| [_config](_config.yml) | Jekyll site; includes → `./_includes/`; assets → `./assets/` |
 | `pom.xml` or `build.gradle` | Java/JVM project; design artifacts → `./design/` |
 
 When multiple marker files are present, prefer the most specific framework match
@@ -67,11 +84,11 @@ If detection step 2 did not match, inspect the directory tree:
 Look for these marker files that indicate a Claude design-skills workflow is
 active:
 
-- `.claude-plugin/plugin.json` with `"ai-maestro-webdesign"` → use the
+- [plugin](.claude-plugin/plugin.json) with `"ai-maestro-webdesign"` → use the
   skill's recommended subfolder under `./design/`.
 - `.claude/skills/` directory present → inspect each skill for a declared
   output dir; use it if unambiguous.
-- `DESIGN.md` at project root → project follows the design-principles Rule 1
+- [DESIGN](DESIGN.md) at project root → project follows the design-principles Rule 1
   workflow; artifacts go to `./design/<type>/`.
 
 ### 5. Generic fallback (no project type detected)
@@ -103,20 +120,20 @@ exact subpath within that root:
 |---|---|
 | ASCII wireframes | `design/wireframes/<name>.txt` |
 | ASCII diagrams (flowcharts, arch, state, cheatsheets, retro) | `design/diagrams/<name>.txt` |
-| HTML mockups | `design/mockups/<name>.html` |
+| HTML mockups | [<name>](design/mockups/<name>.html) |
 | SVG diagrams (standalone) | `design/diagrams/<name>.svg` |
 | Mermaid source (`.mmd`) | `design/diagrams/<name>.mmd` |
 | React components | `src/components/<PascalName>.tsx` |
-| CSS modules | `src/styles/<name>.module.css` |
-| Tailwind config tweaks | `tailwind.config.js` (edit in place) |
-| Design tokens JSON | `design/tokens/<name>.json` |
+| CSS modules | [<name>.module](src/styles/<name>.module.css) |
+| Tailwind config tweaks | [tailwind.config](tailwind.config.js) (edit in place) |
+| Design tokens JSON | [<name>](design/tokens/<name>.json) |
 | Infographic HTML + PNG + PDF | `design/infographics/<name>.{html,png,pdf}` |
 | Excalidraw PNG | `design/illustrations/<name>.png` |
 | Screen-recording MP4 | `design/videos/<name>.mp4` |
-| pretext HTML (kinetic typography) | `design/mockups/<name>.html` |
-| SEO / UX evaluation report | `reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title>_<hash>.md` (always; per plugin report rule) |
-| UI/UX reasoning notes | `design/references/<name>.md` |
-| Editorial report (job-completion) | `reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title>_<hash>.md` (always; per plugin report rule) |
+| pretext HTML (kinetic typography) | [<name>](design/mockups/<name>.html) |
+| SEO / UX evaluation report | [<YYYYMMDD_HHMMSS±HHMM>_<title>_<hash>](reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title>_<hash>.md) (always; per plugin report rule) |
+| UI/UX reasoning notes | [<name>](design/references/<name>.md) |
+| Editorial report (job-completion) | [<YYYYMMDD_HHMMSS±HHMM>_<title>_<hash>](reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title>_<hash>.md) (always; per plugin report rule) |
 
 ---
 
@@ -136,7 +153,7 @@ When detection yields multiple plausible paths, prefer in this order:
 
 | Situation | Action |
 |---|---|
-| Monorepo root detected (multiple `package.json` at sub-paths) | Ask the user which package the artifact belongs to before writing |
+| Monorepo root detected (multiple [package](package.json) at sub-paths) | Ask the user which package the artifact belongs to before writing |
 | Read-only working tree (e.g. CI environment) | Warn the user; fall back to `/tmp/` |
 | Path would overwrite an existing file | Prompt for confirmation, or append `-v2` / `-v3` suffix |
 | Path is outside the current project tree | Require explicit user confirmation before writing |
@@ -173,7 +190,7 @@ function resolve_output_path(skill, artifact_kind, user_hint):
 
 ## Cross-references
 
-- `../SKILL.md` — the orchestrator that routes to this doc
-- `../../amw-ascii-sketch/SKILL.md` — plan-phase artifacts (ASCII)
-- `../../amw-ascii-to-html/SKILL.md` — final-phase HTML artifacts
+- [SKILL](../SKILL.md) — the orchestrator that routes to this doc
+- [SKILL](../../amw-ascii-sketch/SKILL.md) — plan-phase artifacts (ASCII)
+- [SKILL](../../amw-ascii-to-html/SKILL.md) — final-phase HTML artifacts
 - Every skill's `## Output` section — links here instead of hardcoding a path

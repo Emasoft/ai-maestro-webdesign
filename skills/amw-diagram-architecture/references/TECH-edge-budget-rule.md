@@ -7,6 +7,16 @@ also-in: SKILLS-TO-INTEGRATE/diagrams-skills/architecture-canvas/references/vali
 
 # TECH-edge-budget-rule
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Caps the number of edges in an architecture graph at **`floor(n × 0.8)`**
@@ -98,7 +108,7 @@ tradeoff — visual clarity over exhaustive completeness.
 - [validation](validation.md) — Stage 1 edge-integrity section
 - [TECH-graph-json-schema](TECH-graph-json-schema.md) — schema constraint table includes this
 - [TECH-stage1-graph-validation](TECH-stage1-graph-validation.md) — how the rule is enforced
-- `../../amw-diagram-editorial/references/TECH-density-4-of-10.md` — the
+- [TECH-density-4-of-10](../../amw-diagram-editorial/references/TECH-density-4-of-10.md) — the
   editorial analogue (node density cap)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

@@ -5,7 +5,6 @@
 - [Grid + line rules](#grid-line-rules)
 - [Brand onboarding flow](#brand-onboarding-flow)
 
-
 # Editorial Diagrams — Brand Style Guide
 
 > **User-editable.** This file holds the semantic color tokens and font stack
@@ -20,7 +19,7 @@
 
 ## Semantic color tokens (oklch)
 
-Every editorial diagram must validate against `../amw-design-principles/color-system.md`
+Every editorial diagram must validate against [color-system](../amw-design-principles/color-system.md)
 (WCAG AA ≥ 4.5:1 for 12px body copy) after any token change.
 
 | Role | Default (stone + rust) | Purpose |
@@ -75,7 +74,7 @@ To rewrite this file from an existing brand URL:
 1. User invokes: `"onboard editorial diagrams to https://<site>"`.
 2. Skill routes through `../amw-dev-browser/` (never raw WebFetch).
 3. Dominant palette + font stack extracted, mapped to the 6 semantic roles above.
-4. WCAG AA contrast checks run against `../../amw-design-principles/color-system.md`.
+4. WCAG AA contrast checks run against [color-system](../../amw-design-principles/color-system.md).
 5. Proposed diff shown to the user; on confirmation, this file is overwritten.
 
 Never hand-edit the semantic-role names. The skill looks them up by name.

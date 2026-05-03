@@ -19,7 +19,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # CSS + SMIL animation in SVG
 
 ## What it does
@@ -152,5 +151,5 @@ the SVG is embedded as `<img src>` or CSS `background-image`.
 - [TECH-paint-order-and-spread-method](TECH-paint-order-and-spread-method.md) — `pathLength="1"` is key
   for line-draw.
 - [TECH-atmospheric-effects](TECH-atmospheric-effects.md) — stars, rain use these patterns.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

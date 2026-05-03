@@ -6,11 +6,37 @@ version: 0.1.0
 
 # Excalidraw Illustrations
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Prerequisites](#prerequisites)
+- [Cost note (non-negotiable)](#cost-note-non-negotiable)
+- [Aspect ratio (ask before generating)](#aspect-ratio-ask-before-generating)
+- [Core call pattern](#core-call-pattern)
+- [Prompt template (always use this shape)](#prompt-template-always-use-this-shape)
+- [Principles (keep these, they are load-bearing)](#principles-keep-these-they-are-load-bearing)
+- [Verification loop (MANDATORY every time)](#verification-loop-mandatory-every-time)
+- [Iteration and fallback paths](#iteration-and-fallback-paths)
+- [Dimensional and quality constraints](#dimensional-and-quality-constraints)
+- [Resources](#resources)
+- [Instructions](#instructions)
+- [Technique selection](#technique-selection)
+- [References](#references)
+- [Examples](#examples)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+- [Non-negotiables](#non-negotiables)
+- [Error Handling](#error-handling)
+
+
 > **GATED skill.** Requires `GEMINI_API_KEY` in the environment AND explicit user consent before every Gemini call — each call costs real money on Google's Gemini Pro image tier. Do not invoke silently or in a loop.
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 > This skill is an executor. Its triggers are narrow — hand-drawn / Excalidraw / whiteboard-style educational illustration only. The orchestrator routes here for conceptual, illustration-heavy slide or document material where the deliberate rough-sketch aesthetic is the point; everything else stays outside this skill.
 >
-> **Documented exception to `../amw-design-principles/ai-slop-avoid.md` item 3 ("no AI-drawn illustrations").** That rule targets AI-painted people, landscapes, and product shots rendered in photoreal or vector-illustration style — all of which have stiff lines, wrong proportions, and visibly degrade the whole piece. This skill is the carved-out exception **only** because its output is tightly constrained: white background, hand-drawn Excalidraw roughness, concept-diagram / whiteboard use case, integrated labelled text. The constraint itself is what keeps the output from looking like generic AI-illustration slop. Do not use this skill for anything that does not meet all four of those constraints.
+> **Documented exception to [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) item 3 ("no AI-drawn illustrations").** That rule targets AI-painted people, landscapes, and product shots rendered in photoreal or vector-illustration style — all of which have stiff lines, wrong proportions, and visibly degrade the whole piece. This skill is the carved-out exception **only** because its output is tightly constrained: white background, hand-drawn Excalidraw roughness, concept-diagram / whiteboard use case, integrated labelled text. The constraint itself is what keeps the output from looking like generic AI-illustration slop. Do not use this skill for anything that does not meet all four of those constraints.
 
 ## Overview
 
@@ -19,7 +45,6 @@ Generates hand-drawn Excalidraw-style conceptual illustrations via the Gemini AP
 ## Activation
 
 Callable directly via the `/amw-create-excalidraw-like-diagram-png` command (user shortcut for users who want a hand-drawn Excalidraw-style illustration and have `GEMINI_API_KEY` set), or invoked by the `design-principles` orchestrator during **Phase B** when the approved design calls for a hand-drawn / whiteboard-aesthetic conceptual illustration. **GATED:** explicit cost consent required before every invocation in both modes.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -53,9 +78,9 @@ Do NOT fire on:
 - **runtime_binaries (system):** `python3 ≥ 3.8` — used to call the Gemini REST endpoint directly and (optionally) overlay fallback text via Pillow.
 - **python_packages:**
   - **Required:** none — the primary call path uses only `urllib`, `json`, `base64`, `os` from the Python stdlib. No pip install is needed for the happy path.
-  - **Optional fallback:** `Pillow` — only needed for the two-phase "visual-only first, text-overlay second" recovery path in `scripts/generate.py` when Gemini keeps misspelling a key word and the user wants to manually pin the text. Install via `/amw-init` Section 7 when the user says they will use this skill.
+  - **Optional fallback:** `Pillow` — only needed for the two-phase "visual-only first, text-overlay second" recovery path in [generate](scripts/generate.py) when Gemini keeps misspelling a key word and the user wants to manually pin the text. Install via `/amw-init` Section 7 when the user says they will use this skill.
 - **API access:** `GEMINI_API_KEY` environment variable. Obtain from https://aistudio.google.com/ > API keys. The skill **must** abort and surface a clear error if the variable is unset — do not prompt for the key inline, do not fall back to any other image model, do not swap to a local-rendering path.
-- **Model:** `gemini-3-pro-image-preview` by default. The flash variant (`gemini-2.5-flash-image`) is disabled in this skill except for the explicit visual-only sketch path inside `scripts/generate.py`, because flash produces too many text errors for educational material where the words have to be right.
+- **Model:** `gemini-3-pro-image-preview` by default. The flash variant (`gemini-2.5-flash-image`) is disabled in this skill except for the explicit visual-only sketch path inside [generate](scripts/generate.py), because flash produces too many text errors for educational material where the words have to be right.
 - **Reference images:** `references/reference1.png` and `references/reference2.png` inside this skill folder. These are shipped with the plugin and provide the visual-style anchor for the Gemini call. Do not swap them without the user's explicit opt-in — the whole point of the reference-conditioning is style stability across invocations.
 - **Font fallback:** `fonts/Caveat-Variable.ttf` — ships with the plugin; used only by the Pillow overlay path.
 
@@ -209,8 +234,8 @@ Do not silently regenerate. Do not silently ship a broken image. Do not invent a
 ## Iteration and fallback paths
 
 - If two Pro calls in a row have the same word wrong, **simplify** that label (fewer words, more common synonym) and try once more.
-- For cheap iteration on the **composition only** (without caring about text), the script `scripts/generate.py` has a `--visual-only` mode that calls the flash variant and produces a text-free illustration. Use this for fast layout experiments only — cost per call is lower but text will not render correctly, so it cannot be shipped as-is.
-- For pinpoint text corrections (one stubborn label Gemini keeps getting wrong), the same `scripts/generate.py` supports a two-phase hybrid: phase 1 generates a visual-only image with flash, phase 2 overlays Pillow-rendered text in `fonts/Caveat-Variable.ttf` at user-specified coordinates. This path requires Pillow installed via `/amw-init` Section 7. Use only when regeneration has failed twice on the same word.
+- For cheap iteration on the **composition only** (without caring about text), the script [generate](scripts/generate.py) has a `--visual-only` mode that calls the flash variant and produces a text-free illustration. Use this for fast layout experiments only — cost per call is lower but text will not render correctly, so it cannot be shipped as-is.
+- For pinpoint text corrections (one stubborn label Gemini keeps getting wrong), the same [generate](scripts/generate.py) supports a two-phase hybrid: phase 1 generates a visual-only image with flash, phase 2 overlays Pillow-rendered text in `fonts/Caveat-Variable.ttf` at user-specified coordinates. This path requires Pillow installed via `/amw-init` Section 7. Use only when regeneration has failed twice on the same word.
 
 ## Dimensional and quality constraints
 
@@ -220,17 +245,17 @@ Do not silently regenerate. Do not silently ship a broken image. Do not invent a
 
 ## Resources
 
-- `../amw-design-principles/SKILL.md` — orchestrator. The three hard rules (context before designing, at least three variants, reject AI slop) apply here — except that the "three variants" rule in a single Gemini session is expensive, so for this skill the variants step means three different *concepts / compositions* offered to the user **before** any call is made, not three separate Gemini calls.
-- `../amw-design-principles/ai-slop-avoid.md` — this skill is a **documented exception** to item 3 (AI-drawn illustrations), **only** within the strict constraints stated at the top of this file. Do not extend to non-Excalidraw illustration requests.
-- `../amw-design-principles/color-system.md` — palette discipline: if the user has supplied design tokens (rust accent, sage accent, etc.) prefer those colors over arbitrary ones when writing the prompt. Do not emit raw `#000` / `#fff` as palette instructions — use named color roles from design-principles when available.
-- `../amw-design-principles/typography-system.md` — target font-size floors inside the generated image must respect the slide / body / mobile minimums named there.
-- `../amw-ascii-sketch/SKILL.md` — when the user has not committed to an illustration yet and just wants concept ideas, route through `ascii-sketch` first to pick a composition cheaply before paying the Gemini cost.
-- `../amw-diagram-editorial/SKILL.md`, `../amw-diagram-architecture/SKILL.md`, `../amw-diagram-svg/SKILL.md` — route to these instead when the user actually wants a structured diagram (flowchart, architecture, sequence) rather than a hand-drawn illustration. Excalidraw-style is for concept / teaching / whiteboard feel, not for structured system diagrams.
-- `../amw-svg-creator/SKILL.md` — route there for icons, logos, and purely technical SVG geometry (gated in its own way).
+- [SKILL](../amw-design-principles/SKILL.md) — orchestrator. The three hard rules (context before designing, at least three variants, reject AI slop) apply here — except that the "three variants" rule in a single Gemini session is expensive, so for this skill the variants step means three different *concepts / compositions* offered to the user **before** any call is made, not three separate Gemini calls.
+- [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) — this skill is a **documented exception** to item 3 (AI-drawn illustrations), **only** within the strict constraints stated at the top of this file. Do not extend to non-Excalidraw illustration requests.
+- [color-system](../amw-design-principles/color-system.md) — palette discipline: if the user has supplied design tokens (rust accent, sage accent, etc.) prefer those colors over arbitrary ones when writing the prompt. Do not emit raw `#000` / `#fff` as palette instructions — use named color roles from design-principles when available.
+- [typography-system](../amw-design-principles/typography-system.md) — target font-size floors inside the generated image must respect the slide / body / mobile minimums named there.
+- [SKILL](../amw-ascii-sketch/SKILL.md) — when the user has not committed to an illustration yet and just wants concept ideas, route through `ascii-sketch` first to pick a composition cheaply before paying the Gemini cost.
+- [SKILL](../amw-diagram-editorial/SKILL.md), [SKILL](../amw-diagram-architecture/SKILL.md), [SKILL](../amw-diagram-svg/SKILL.md) — route to these instead when the user actually wants a structured diagram (flowchart, architecture, sequence) rather than a hand-drawn illustration. Excalidraw-style is for concept / teaching / whiteboard feel, not for structured system diagrams.
+- [SKILL](../amw-svg-creator/SKILL.md) — route there for icons, logos, and purely technical SVG geometry (gated in its own way).
 - `/amw-doctor` — reports `GEMINI_API_KEY` presence alongside `ANTHROPIC_API_KEY`.
 - `/amw-init` Section 7 — optional Pillow install for the two-phase overlay fallback.
 - [prompt-template-en](references/prompt-template-en.md) / [prompt-template-es](references/prompt-template-es.md) — filled-in prompt examples.
-- `scripts/generate.py` — the two-phase (visual-first, text-overlay-second) fallback generator with Pillow.
+- [generate](scripts/generate.py) — the two-phase (visual-first, text-overlay-second) fallback generator with Pillow.
 - Source inspiration: [Ray Amjad](https://github.com/theramjad) — the AI-generated Excalidraw-style illustrations and the narrative-prompt approach that the original source skill was modelled on; the in-prompt "text in frames, many icons, narrative scenes" pattern comes from that work.
 
 ## Instructions
@@ -341,18 +366,18 @@ See the worked examples in the per-mode sub-sections above and in [prompt-templa
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-excalidraw-illustrations/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-excalidraw-illustrations/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. Excalidraw-style PNG/SVG illustrations from Gemini API). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. Excalidraw-style PNG/SVG illustrations from Gemini API). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -362,7 +387,7 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context
@@ -400,4 +425,4 @@ Resolve `$MAIN_ROOT` via `git worktree list | head -n1 | awk '{print $1}'` (main
 | Output has a colored background | Prompt allowed color background or didn't specify white. | Regenerate with an explicit "clean white background" line — do NOT try to mask the color in post-processing. |
 | Font too small for slide use | Concept had too many panels or too many words per label. | Simplify — fewer panels, fewer words per label — and regenerate. |
 | User wanted photorealistic / vector-flat / logo | Wrong skill. | Refuse. Cite ai-slop-avoid item 3. Route back to `design-principles` for a human-asset path or `svg-creator` for icons / logos. |
-| `Pillow` missing when using `scripts/generate.py` overlay path | User never ran `/amw-init` Section 7. | Tell the user to run the Pillow install step and re-invoke. Do not bundle Pillow into the hot path; it is only for the fallback. |
+| `Pillow` missing when using [generate](scripts/generate.py) overlay path | User never ran `/amw-init` Section 7. | Tell the user to run the Pillow install step and re-invoke. Do not bundle Pillow into the hot path; it is only for the fallback. |

@@ -7,6 +7,19 @@ also-in: SKILLS-TO-INTEGRATE/diagrams-skills/ux-flow-designer-main/assets/wirefr
 
 # TECH-wireframe-html-mobile-first
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+  - [Scaffold](#scaffold)
+  - [Aesthetic tokens](#aesthetic-tokens)
+  - [Utility classes](#utility-classes)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Produces **self-contained mobile-first HTML wireframes** — one `.html`
@@ -149,13 +162,13 @@ Login screen wireframe:
   stakeholders to say "the flow is wrong" without getting distracted
   by "the blue is wrong".
 - **Footer carries the screen name + UC-ID.** When a stakeholder opens
-  `login.html` in isolation, they need to know which use case it
+  [login](login.html) in isolation, they need to know which use case it
   belongs to. `login.html — UC-002` in the footer is the convention.
 
 ## Cross-references
 
-- `../SKILL.md` — Phase 3 of the workflow
-- `../assets/wireframe-template.html` — the shipped template
+- [SKILL](../SKILL.md) — Phase 3 of the workflow
+- [wireframe-template](../assets/wireframe-template.html) — the shipped template
 - [TECH-clickable-prototype-navigation](TECH-clickable-prototype-navigation.md) — inter-screen linking rules
 - [TECH-no-dead-end-screens](TECH-no-dead-end-screens.md) — the "every screen has an outgoing
   link" rule

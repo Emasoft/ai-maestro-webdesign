@@ -6,17 +6,40 @@ version: 0.2.0
 
 # SVG Creator (GATED)
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Instructions](#instructions)
+- [Examples](#examples)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Scope — what this skill CAN produce](#scope-what-this-skill-can-produce)
+- [Scope — what this skill CANNOT produce](#scope-what-this-skill-cannot-produce)
+- [Trigger conditions (all narrow, all technical)](#trigger-conditions-all-narrow-all-technical)
+- [Mandatory workflow](#mandatory-workflow)
+- [Prerequisites](#prerequisites)
+- [Visual-quality techniques](#visual-quality-techniques)
+- [Document structure](#document-structure)
+- [Resources](#resources)
+- [Non-negotiables](#non-negotiables)
+- [Error Handling](#error-handling)
+- [Technique selection](#technique-selection)
+- [References](#references)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 > **GATED — icons / logos / technical SVG / patterns / animations only.**
-> Characters, scenes, mascots, portraits, avatars, people, animals, and any "draw me X" illustration request are **forbidden** by `../amw-design-principles/ai-slop-avoid.md` item 3 ("AI-drawn SVG illustrations / mascots / scenes"). If the user asks for any of those, STOP and explain: "design-principles bans AI-drawn character/scene SVG; use a real asset or a placeholder box instead." Do not attempt a "quick one" or a "simplified" version — the ban is absolute.
+> Characters, scenes, mascots, portraits, avatars, people, animals, and any "draw me X" illustration request are **forbidden** by [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) item 3 ("AI-drawn SVG illustrations / mascots / scenes"). If the user asks for any of those, STOP and explain: "design-principles bans AI-drawn character/scene SVG; use a real asset or a placeholder box instead." Do not attempt a "quick one" or a "simplified" version — the ban is absolute.
 
 ## Overview
 
-Produces polished technical SVG (icons, logos, badges, patterns, data-vis primitives, SVG animations) via a mandatory render-verify-deliver loop using `bin/amw-svg-render.py`. GATED to geometric/technical SVG only — character illustrations, scenes, mascots, and any "draw me X" requests are absolutely refused. The render-verify loop (`write → render → view PNG → assess → fix → finish`) is non-negotiable: `finish` aborts if `render` was never called.
+Produces polished technical SVG (icons, logos, badges, patterns, data-vis primitives, SVG animations) via a mandatory render-verify-deliver loop using [amw-svg-render](bin/amw-svg-render.py). GATED to geometric/technical SVG only — character illustrations, scenes, mascots, and any "draw me X" requests are absolutely refused. The render-verify loop (`write → render → view PNG → assess → fix → finish`) is non-negotiable: `finish` aborts if `render` was never called.
 
 ## Instructions
 
-1. Confirm the request falls within scope (icons, logos, badges, patterns, data-vis primitives, SVG animations) — if it requests a character, scene, mascot, avatar, or "draw me X", stop immediately and cite `ai-slop-avoid.md` item 3; offer a placeholder box instead.
+1. Confirm the request falls within scope (icons, logos, badges, patterns, data-vis primitives, SVG animations) — if it requests a character, scene, mascot, avatar, or "draw me X", stop immediately and cite [ai-slop-avoid](ai-slop-avoid.md) item 3; offer a placeholder box instead.
 2. Write the SVG source (primitives only: `<rect>`, `<circle>`, `<ellipse>`, `<polygon>`, `<path>`, `<line>`, `<g>`, `<defs>`, `<filter>`, `<animate>`); for icons use 24×24 viewBox, 2px stroke, `fill="none"`, `stroke="currentColor"`.
 3. Call `bin/amw-svg-render.py render <file.svg>` to rasterize — this is non-negotiable; `finish` aborts if `render` was never called.
 4. View the output PNG (`bin/amw-svg-render.py view <file.png>`) and assess for alignment, legibility at 64px, contrast, and animation correctness.
@@ -33,12 +56,11 @@ See [README](examples/README.md) for in-scope examples (icons, logos, patterns, 
 
 No dedicated slash command — this skill has no matching `/amw-*` shortcut. Invoked by the `design-principles` orchestrator as a Phase B finisher in Main-agent mode when the approved design requires polished technical SVG (icons, logos, patterns, animations). The orchestrator may apply any technique this skill exposes — there is no command-layer restriction on access.
 
-
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
 ## Position in flow
 
-**OUTPUT (Phase B).** Technical SVG finisher: turns a narrow geometric brief into a polished self-contained `.svg` composed of SVG primitives, with a mandatory render → view → fix loop driven by `../../bin/amw-svg-render.py`. Downstream receiver of `../amw-diagram-svg/` and `../amw-ascii-to-svg/` when those need higher-fidelity finish (gradients, filters, micro-animation) on an already-structured diagram.
+**OUTPUT (Phase B).** Technical SVG finisher: turns a narrow geometric brief into a polished self-contained `.svg` composed of SVG primitives, with a mandatory render → view → fix loop driven by [amw-svg-render](../../bin/amw-svg-render.py). Downstream receiver of `../amw-diagram-svg/` and `../amw-ascii-to-svg/` when those need higher-fidelity finish (gradients, filters, micro-animation) on an already-structured diagram.
 
 ## Scope — what this skill CAN produce
 
@@ -55,13 +77,13 @@ This skill is **autonomous and self-contained** — any agent (the main-agent, a
 - **Scene illustrations** — landscapes, interiors, skies, environments, product scenes.
 - **Animal illustrations** — cats, dogs, foxes, pandas, dragons, anything with a body plan.
 - **Abstract decorative art** — "looks hand-drawn", "organic", "painterly", "mood piece".
-- **Anything whose value is "this looks like a human illustrator drew it"** — the model cannot verify those coordinates, and the output is visibly AI-slop per `../amw-design-principles/ai-slop-avoid.md` item 3.
+- **Anything whose value is "this looks like a human illustrator drew it"** — the model cannot verify those coordinates, and the output is visibly AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) item 3.
 - **Anything that substitutes for a real stock or commissioned illustration** — if the user's brief would normally be fulfilled by an Unsplash photo, a purchased SVG pack, or a hired illustrator, it is not this skill's job.
 
-If the request falls in the CANNOT list, stop. Say so explicitly, cite `ai-slop-avoid.md` item 3, and route the user to one of:
+If the request falls in the CANNOT list, stop. Say so explicitly, cite [ai-slop-avoid](ai-slop-avoid.md) item 3, and route the user to one of:
 
 1. A **placeholder box** (gray `<rect>` + size label + `alt` describing what the final asset will show) — then ask the user for real assets.
-2. `../amw-design-principles/SKILL.md` for broader design routing.
+2. [SKILL](../amw-design-principles/SKILL.md) for broader design routing.
 3. Real stock / commissioned assets outside this plugin.
 
 ## Trigger conditions (all narrow, all technical)
@@ -96,7 +118,7 @@ WRITE SVG → RENDER → VIEW PNG → ASSESS → FIX → RENDER → VIEW → ...
 ## Prerequisites
 
 - **runtime_binaries (system):** `python3` (available on all supported platforms).
-- **runtime_binaries (installed via `/amw-init`):** `cairosvg` — auto-pip-installed by `bin/amw-svg-render.py` on first call, so users on a freshly-cloned plugin do not need to pre-install.
+- **runtime_binaries (installed via `/amw-init`):** `cairosvg` — auto-pip-installed by [amw-svg-render](bin/amw-svg-render.py) on first call, so users on a freshly-cloned plugin do not need to pre-install.
 - **npm_packages / mcp_servers:** none.
 
 ## Visual-quality techniques
@@ -126,18 +148,18 @@ Apply these inside the SVG while building. Each is expanded in [advanced-techniq
 
 ## Resources
 
-- `../amw-design-principles/ai-slop-avoid.md` — item 3 is the gating rule. Re-read it if tempted to stretch scope.
-- `../amw-design-principles/color-system.md` — use `oklch` tokens when the user supplied them; never raw `#000` / `#fff`.
-- `../amw-design-principles/typography-system.md` — any SVG text follows the plugin's type scale.
-- `../../bin/amw-svg-render.py` — the render-verify-finish loop; see `render`, `finish`, `status`, `reset` subcommands.
-- `../amw-diagram-svg/SKILL.md` — upstream when the request is a freeform node-and-edge diagram.
-- `../amw-ascii-to-svg/SKILL.md` — upstream when the input is ASCII that needs SVG finish.
+- [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) — item 3 is the gating rule. Re-read it if tempted to stretch scope.
+- [color-system](../amw-design-principles/color-system.md) — use `oklch` tokens when the user supplied them; never raw `#000` / `#fff`.
+- [typography-system](../amw-design-principles/typography-system.md) — any SVG text follows the plugin's type scale.
+- [amw-svg-render](../../bin/amw-svg-render.py) — the render-verify-finish loop; see `render`, `finish`, `status`, `reset` subcommands.
+- [SKILL](../amw-diagram-svg/SKILL.md) — upstream when the request is a freeform node-and-edge diagram.
+- [SKILL](../amw-ascii-to-svg/SKILL.md) — upstream when the input is ASCII that needs SVG finish.
 - [advanced-techniques](references/advanced-techniques.md) — full cookbook: filter chains, `feTurbulence` parameter guide, `feComponentTransfer` color grading, material simulation, pattern / background recipes, animation timing. Note: the cookbook retains character-construction sections from the upstream skill — **those sections are out of scope here**; consult them only if you are debugging a diagram element that happens to share the same filter technique.
 - [README](examples/README.md) — in-scope examples (icons, logos, patterns, data-vis primitives, animations). The previously-archived character examples (`cat-astronaut.svg`, `fox-yoga-static.svg`) that shipped with the upstream skill have been moved out of `examples/` to `docs_dev/examples_archive/svg-creator-characters/` so they no longer read as templates for this GATED skill.
 
 ## Non-negotiables
 
-- **Character / scene / mascot / avatar requests: REFUSE.** Route to placeholder box or real asset. Cite `ai-slop-avoid.md` item 3.
+- **Character / scene / mascot / avatar requests: REFUSE.** Route to placeholder box or real asset. Cite [ai-slop-avoid](ai-slop-avoid.md) item 3.
 - **Render-verify before every delivery.** `finish` aborts if `render` was never called — do not work around the guard.
 - **Only SVG primitives.** `<rect>`, `<circle>`, `<ellipse>`, `<polygon>`, `<line>`, `<path>`, `<text>`, `<tspan>`, `<g>`, `<defs>`, `<filter>`, `<linearGradient>`, `<radialGradient>`, `<pattern>`, `<marker>`, `<clipPath>`, `<animate>`, `<animateTransform>`, `<animateMotion>`. No raster embeds, no `<script>`, no external CDN fonts or `<image href="http…">`.
 - **Self-contained.** No remote resources. One `<svg>` element, its `<defs>`, and its contents.
@@ -150,7 +172,7 @@ Apply these inside the SVG while building. Each is expanded in [advanced-techniq
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| User asked for a mascot / character / avatar | Scope violation | Refuse, cite `ai-slop-avoid.md` item 3, offer placeholder box + ask for real asset. |
+| User asked for a mascot / character / avatar | Scope violation | Refuse, cite [ai-slop-avoid](ai-slop-avoid.md) item 3, offer placeholder box + ask for real asset. |
 | `finish` refuses to deliver | `render` was never called | Run `../../bin/amw-svg-render.py render <file>` first, view the PNG, then `finish`. |
 | Gradient bands visible | 2-stop gradient on a large fill | Rewrite as 4–8 stops with small hue shifts; confirm `color-interpolation="linearRGB"`. |
 | Drop-shadow edges look dirty | Missing `color-interpolation-filters="linearRGB"` on `<filter>` | Add the attribute to the `<filter>` element. |
@@ -158,7 +180,7 @@ Apply these inside the SVG while building. Each is expanded in [advanced-techniq
 | Reduced-motion users see flashing | Missing `prefers-reduced-motion` guard | Wrap CSS `@keyframes` in `@media (prefers-reduced-motion: no-preference)` or disable SMIL via `begin="indefinite"`. |
 | SVG fails to parse | Unclosed tag, stray `&`, missing `xmlns` | Close all tags, escape `&` → `&amp;`, ensure `xmlns="http://www.w3.org/2000/svg"` on the root. |
 | Logo illegible at 64 px | Detail density too high for small size | Simplify to 2–3 primitives; test at target size in the render-verify loop. |
-| `cairosvg` import failure on first render | Fresh environment, first call | Re-run the command; `bin/amw-svg-render.py` auto-installs `cairosvg` on first use, but a second invocation may be needed on slow networks. |
+| `cairosvg` import failure on first render | Fresh environment, first call | Re-run the command; [amw-svg-render](bin/amw-svg-render.py) auto-installs `cairosvg` on first use, but a second invocation may be needed on slow networks. |
 
 ## Technique selection
 
@@ -483,18 +505,18 @@ Every technique in this skill is documented as a single reference file under `./
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-svg-creator/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-svg-creator/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. standalone `.svg` icons, logos, technical primitives). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. standalone `.svg` icons, logos, technical primitives). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -504,7 +526,7 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context

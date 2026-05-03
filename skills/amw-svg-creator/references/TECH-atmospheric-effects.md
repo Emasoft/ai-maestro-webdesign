@@ -16,7 +16,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Atmospheric effects — light rays, fog, stars, rain, clouds
 
 ## Scope note
@@ -26,7 +25,7 @@ decorative background elements inside a technical SVG (e.g. a star
 field behind a space-themed logo, a fog overlay on a dark diagram
 background, a rain-stripe texture). They are **out of scope** if the
 goal is building a full landscape scene or character environment —
-that territory is forbidden by `../SKILL.md` (Scope — what this skill
+that territory is forbidden by [SKILL](../SKILL.md) (Scope — what this skill
 CANNOT produce).
 
 ## What it does
@@ -127,5 +126,5 @@ Overlapping ellipses with soft blur filter.
 - [TECH-css-smil-animation](TECH-css-smil-animation.md) — CSS + SMIL animation for twinkling /
   moving effects.
 - [TECH-reduced-motion](TECH-reduced-motion.md) — accessibility override.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

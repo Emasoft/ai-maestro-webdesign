@@ -13,7 +13,6 @@ also-in: ascii-diagrams-skill-main/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-classic-flowchart-diamond — branching decision with `+--+` diamond
 
 ## What it does
@@ -64,12 +63,12 @@ from each branch.
 - Keep decision branches left/right labeled explicitly (`yes` / `no`, not
   `T` / `F` unless the audience is familiar).
 - Use `+` for every corner and junction — this is the anchor for
-  `bin/amw-validate-ascii.py`'s corner-alignment check.
+  [amw-validate-ascii](bin/amw-validate-ascii.py)'s corner-alignment check.
 
 ## Cross-references
 
 - [TECH-classic-pipeline-fanout](./TECH-classic-pipeline-fanout.md)
 - [TECH-classic-state-machine-arrows](./TECH-classic-state-machine-arrows.md)
 - [flowcharts](./flowcharts.md) (legacy pattern file)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

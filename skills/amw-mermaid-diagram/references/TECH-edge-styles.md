@@ -14,7 +14,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Edge styles — arrows, lines, labels
 
 ## What it does
@@ -88,5 +87,5 @@ flowchart LR
   syntax (`->>`, `-->>`).
 - [TECH-edge-best-practices](TECH-edge-best-practices.md) — when to use dotted vs solid, thick
   vs thin.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

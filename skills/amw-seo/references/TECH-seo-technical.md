@@ -16,7 +16,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Technical SEO principles
 
 ## What it does
@@ -73,7 +72,7 @@ curl -A "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html
 # Pre-rendering, SSR, or Static Site Generation is required.
 ```
 
-*Attributed to the seo-fundamentals skill — `SKILLS-TO-INTEGRATE/web-design/seo-fundamentals/SKILL.md`.*
+*Attributed to the seo-fundamentals skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/seo-fundamentals/SKILL.md).*
 
 ## Gotchas
 
@@ -85,4 +84,4 @@ curl -A "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html
 ## Cross-references
 
 - [TECH-seo-cwv](TECH-seo-cwv.md), [TECH-seo-structured-data](TECH-seo-structured-data.md), [TECH-seo-content-quality](TECH-seo-content-quality.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

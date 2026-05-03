@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-density-4-of-10
 
 ## What it does
@@ -103,7 +102,7 @@ Still over 8. If the article is about *storage tiering*:
 
 ## Cross-references
 
-- `../SKILL.md` — non-negotiables list
+- [SKILL](../SKILL.md) — non-negotiables list
 - [TECH-focal-accent-discipline](TECH-focal-accent-discipline.md) — the companion rule on focal
   emphasis (they work together — focal + low density = clear diagram)
 - [TECH-type-nested](TECH-type-nested.md) / [TECH-type-layers](TECH-type-layers.md) — the two escape hatches

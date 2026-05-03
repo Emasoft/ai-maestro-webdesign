@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Section Variety Rule — MANDATORY across 4+ sections
 
 ## What it does
@@ -97,5 +96,5 @@ Supporting (don't let dominate):
 - [TECH-bullet-panel-component](TECH-bullet-panel-component.md) — the default text-content primary.
 - [TECH-arrows-and-connectors](TECH-arrows-and-connectors.md) — often the missing variety.
 - [TECH-stacked-reference-archetype](TECH-stacked-reference-archetype.md) — where variety lives.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

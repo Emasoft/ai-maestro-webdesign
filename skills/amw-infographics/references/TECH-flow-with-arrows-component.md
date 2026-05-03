@@ -16,7 +16,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # `flow_with_arrows` — horizontal flow nodes with arrow connectors
 
 ## What it does
@@ -151,5 +150,5 @@ fit, use a smaller font or a shorter label.
 - [TECH-arrows-and-connectors](TECH-arrows-and-connectors.md) — broader arrow patterns.
 - [TECH-flywheel-loop-component](TECH-flywheel-loop-component.md) — circular variant.
 - [TECH-step-process-component](TECH-step-process-component.md) — numbered-steps variant.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

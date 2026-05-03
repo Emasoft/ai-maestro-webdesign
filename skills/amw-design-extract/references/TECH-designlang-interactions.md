@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: `--interactions` — hover / focus / active state capture
 
 ## What it does
@@ -49,7 +48,7 @@ Output includes:
 - active: transform scale(0.98), box-shadow reduced
 ```
 
-*Attributed to designlang — `designlang-design-extract/SKILL.md`.*
+*Attributed to designlang — [SKILL](designlang-design-extract/SKILL.md).*
 
 ## Gotchas
 
@@ -60,4 +59,4 @@ Output includes:
 ## Cross-references
 
 - [TECH-designlang-full-mode](TECH-designlang-full-mode.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

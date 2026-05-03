@@ -7,11 +7,10 @@
   - [WCAG contrast fails on brand colour](#wcag-contrast-fails-on-brand-colour)
   - [Diagram is too dense / cluttered](#diagram-is-too-dense-cluttered)
   - [Wrong type chosen](#wrong-type-chosen)
-  - [`bin/amw-svg-render.py` render check fails](#binamw-svg-renderpy-render-check-fails)
+  - [[amw-svg-render](bin/amw-svg-render.py) render check fails](#binamw-svg-renderpy-render-check-fails)
   - [Brand onboarding fetched the wrong palette](#brand-onboarding-fetched-the-wrong-palette)
   - [Diagram output opens blank](#diagram-output-opens-blank)
 - [When NOT to use this skill](#when-not-to-use-this-skill)
-
 
 # Troubleshooting — editorial diagrams
 
@@ -104,7 +103,7 @@ Fix:
 - Do not silently switch types — the user may have reasons.
 - Show the 13-type table from SKILL.md if the user doesn't know which type fits.
 
-### `bin/amw-svg-render.py` render check fails
+### [amw-svg-render](bin/amw-svg-render.py) render check fails
 
 Optional render-verify-finish loop. Usually means:
 
@@ -126,7 +125,7 @@ HTML file opened via `file://` on macOS sometimes blocks inline SVGs with CSS va
 
 Fix:
 
-- Use `/amw-preview` — it serves the file over `http://` via `bin/amw-preview-server.py` and bypasses the file-URL quirks.
+- Use `/amw-preview` — it serves the file over `http://` via [amw-preview-server](bin/amw-preview-server.py) and bypasses the file-URL quirks.
 - Or open in `../amw-dev-browser/` — the plugin's sandboxed Chromium profile handles `file://` correctly.
 
 ---
@@ -145,10 +144,10 @@ The selection rule is *"would a reader learn more from this than from a well-wri
 | Freeform system sketch, natural-language → SVG | No | `../amw-diagram-svg/` |
 | Architecture graph JSON / Mermaid / multi-format export | No | `../amw-diagram-architecture/` |
 | Infographic with charts, stats, dense data | No | `../amw-infographics/` |
-| HTML → PNG for social share | No | `../amw-infographics/` or `../../bin/amw-html-export.py` |
+| HTML → PNG for social share | No | `../amw-infographics/` or [amw-html-export](../../bin/amw-html-export.py) |
 | ASCII wireframe → HTML | No | `../amw-ascii-to-html/` |
 | ASCII box-art → SVG diagram | No | `../amw-ascii-to-svg/` |
 | PRD → wireframes + Mermaid | No | `../amw-ux-flows/` |
 | Editorial diagram for a blog post or docs page, one of 13 types | **Yes** | This skill |
 
-When in doubt, route back to `../amw-design-principles/SKILL.md` and let the orchestrator decide.
+When in doubt, route back to [SKILL](../amw-design-principles/SKILL.md) and let the orchestrator decide.

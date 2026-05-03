@@ -15,10 +15,9 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Step 7 — Validate & Deliver
 
-> **Bridge note (v0.4.30+).** The bridge's pre-render gate sequence is `lint → validate → inspect → render` (see `../SKILL.md` and [TECH-hyperframes-cli-inspect](TECH-hyperframes-cli-inspect.md)). This step file describes the upstream `website-to-hyperframes` pipeline, which predates the `inspect` command. For automated Phase B pipelines, insert `npx hyperframes inspect --json > inspect.json` between steps 2 (validate) and 3 (preview / render). `inspect` is the dedicated visual-layout-overflow audit; `validate` checks WCAG contrast + console errors during composition load only.
+> **Bridge note (v0.4.30+).** The bridge's pre-render gate sequence is `lint → validate → inspect → render` (see [SKILL](../SKILL.md) and [TECH-hyperframes-cli-inspect](TECH-hyperframes-cli-inspect.md)). This step file describes the upstream `website-to-hyperframes` pipeline, which predates the `inspect` command. For automated Phase B pipelines, insert [npx hyperframes inspect --json > inspect](npx hyperframes inspect --json > inspect.json) between steps 2 (validate) and 3 (preview / render). `inspect` is the dedicated visual-layout-overflow audit; `validate` checks WCAG contrast + console errors during composition load only.
 
 ## What it does
 
@@ -90,7 +89,7 @@ Launch teaser · 1080 × 1920 · 25 s
 - Compositions are parametric — swap narration.wav + transcript.json to re-use layout
 ```
 
-*Attributed to the website-to-hyperframes skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/website-to-hyperframes/SKILL.md`.*
+*Attributed to the website-to-hyperframes skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/website-to-hyperframes/SKILL.md).*
 
 ## Gotchas
 
@@ -103,4 +102,4 @@ Launch teaser · 1080 × 1920 · 25 s
 
 - [TECH-hyperframes-capture-step-6-build](TECH-hyperframes-capture-step-6-build.md)
 - [TECH-hyperframes-cli-lint](TECH-hyperframes-cli-lint.md), [TECH-hyperframes-cli-render](TECH-hyperframes-cli-render.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

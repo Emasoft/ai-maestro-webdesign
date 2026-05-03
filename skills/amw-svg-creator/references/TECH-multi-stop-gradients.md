@@ -14,7 +14,6 @@ also-in: image-generation/svg-creator/references/advanced-techniques.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Multi-stop gradients (4+ stops with hue shifts)
 
 ## What it does
@@ -86,5 +85,5 @@ gradients and filters.
   for metallic gradients.
 - [TECH-colored-shadows](TECH-colored-shadows.md) — shadow stops should be dark blue /
   purple / teal, not pure black.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

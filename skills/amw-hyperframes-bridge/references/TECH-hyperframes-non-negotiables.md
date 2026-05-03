@@ -17,7 +17,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Non-negotiable composition rules
 
 ## What it does
@@ -79,7 +78,7 @@ Pre-render checklist:
 [ ] Timeline duration covers full video length (tl.set({}, {}, totalSeconds) if needed)
 ```
 
-*Attributed to the hyperframes skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes/SKILL.md`.*
+*Attributed to the hyperframes skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes/SKILL.md).*
 
 ## Gotchas
 
@@ -93,4 +92,4 @@ Pre-render checklist:
 
 - [TECH-hyperframes-composition-core](TECH-hyperframes-composition-core.md), [TECH-hyperframes-timeline-contract](TECH-hyperframes-timeline-contract.md), [TECH-hyperframes-data-attributes](TECH-hyperframes-data-attributes.md), [TECH-hyperframes-scene-transitions](TECH-hyperframes-scene-transitions.md)
 - [TECH-hyperframes-cli-lint](TECH-hyperframes-cli-lint.md) — the linter that catches most of these
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

@@ -7,6 +7,18 @@ also-in: image-generation/create-infographics/resources/layout-patterns.md
 
 # Archetype 4: Stat Poster
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [The shape](#the-shape)
+- [CSS implementation](#css-implementation)
+- [The number-first rule](#the-number-first-rule)
+- [Tabular numerics mandatory](#tabular-numerics-mandatory)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Oversized numbers / stats dominate the canvas. Minimal supporting
@@ -140,5 +152,5 @@ Without this, digits jitter when animating counters.
 - [TECH-stat-strip-component](TECH-stat-strip-component.md) — the supporting stat row.
 - [TECH-typography-scale](TECH-typography-scale.md) — size rules for the hero number.
 - [TECH-stacked-reference-archetype](TECH-stacked-reference-archetype.md) — when you have multiple equal stats.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

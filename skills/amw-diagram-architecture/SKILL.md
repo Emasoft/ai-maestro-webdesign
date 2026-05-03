@@ -6,7 +6,35 @@ version: 0.2.0
 
 # Diagram Architecture
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Prerequisites](#prerequisites)
+- [Interface](#interface)
+- [Core pipeline](#core-pipeline)
+- [Versioning (optional, opt-in)](#versioning-optional-opt-in)
+  - [Opt-in triggers](#opt-in-triggers)
+  - [Storage layout (per user working directory)](#storage-layout-per-user-working-directory)
+  - [YAML shape (canonical graph + meta)](#yaml-shape-canonical-graph-meta)
+  - [Rendering saved versions to ASCII](#rendering-saved-versions-to-ascii)
+  - [Versioning operations (conversational, not slash-command)](#versioning-operations-conversational-not-slash-command)
+  - [Conversational edits (mini-DSL for editing saved diagrams)](#conversational-edits-mini-dsl-for-editing-saved-diagrams)
+  - [When NOT to use versioning](#when-not-to-use-versioning)
+- [Instructions](#instructions)
+- [Technique selection](#technique-selection)
+- [Examples](#examples)
+- [References](#references)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+- [Resources](#resources)
+- [Non-negotiables](#non-negotiables)
+- [Error Handling](#error-handling)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 > This skill is an executor. Triggers are architecture-diagram-specific only.
 
 ## Overview
@@ -17,14 +45,13 @@ Converts a free-text system description into a clean, visually-balanced, layered
 
 Callable directly via the `/amw-create-or-modify-svg-diagram` command (user shortcut — fast path for architecture diagram creation), or invoked by the `design-principles` orchestrator as a Phase B renderer after Phase A approval in Main-agent mode. In Main-agent mode the orchestrator may apply layering, node-reduction, and multi-format export techniques from this skill beyond what the command exposes.
 
-
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
 ## Position in flow
 
 OUTPUT (Phase B). Structural architecture diagrammer — transforms a free-text system description into a single layered diagram rendered in the caller's chosen format. One graph, three surfaces: canvas-renderable graph JSON, SVG, or PNG (SVG + export instructions). Visual quality is a first-class constraint: 3–5 layers, 6–12 nodes, balanced layouts, bounded edges — a clean 8-node diagram always beats a cluttered 18-node one.
 
-**Mermaid output is intentionally NOT emitted by this skill.** Per CLAUDE.md's one-renderer rule, all Mermaid generation routes through `../amw-mermaid-diagram/SKILL.md` (source authoring, 9 grammars) and `../amw-mermaid-render/SKILL.md` (rendering to SVG/ASCII). When Mermaid output is requested, this skill produces graph JSON; hand the JSON to `amw-mermaid-diagram` to emit Mermaid source.
+**Mermaid output is intentionally NOT emitted by this skill.** Per CLAUDE.md's one-renderer rule, all Mermaid generation routes through [SKILL](../amw-mermaid-diagram/SKILL.md) (source authoring, 9 grammars) and [SKILL](../amw-mermaid-render/SKILL.md) (rendering to SVG/ASCII). When Mermaid output is requested, this skill produces graph JSON; hand the JSON to `amw-mermaid-diagram` to emit Mermaid source.
 
 ## Trigger conditions
 
@@ -49,7 +76,7 @@ Do NOT fire on:
 
 - **runtime_binaries (system):** none — the pipeline is pure text-to-diagram, driven by an LLM call
 - **API access:** Claude (a capable modern Sonnet or Opus model — e.g. `claude-sonnet-4-6` or newer Opus) for the graph-generation LLM call. When running inside Claude.ai or Claude Code, the platform supplies authentication; embedded or standalone callers must supply their own `ANTHROPIC_API_KEY`.
-- **Optional downstream:** `../../bin/amw-svg-render.py` for the render-verify-finish loop when the output path is SVG or PNG — rasterises the generated SVG so the caller can eyeball layout before delivery.
+- **Optional downstream:** [amw-svg-render](../../bin/amw-svg-render.py) for the render-verify-finish loop when the output path is SVG or PNG — rasterises the generated SVG so the caller can eyeball layout before delivery.
 
 ## Interface
 
@@ -72,7 +99,7 @@ The output is the diagram. No prose wrapper, no explanation, unless the caller e
 
 ## Core pipeline
 
-1. **Graph generation** — call the LLM with the verbatim system prompt in [prompts](references/prompts.md) (assistant prefill `{` to force JSON-first output). The prompt encodes the 3–5-layer, 6–12-node, ≤ floor(n × 0.8) edge rules and the five-layer color palette. The JSON response is parsed (and repaired if needed via the recipe in `prompts.md`) to produce the internal graph — the single source of truth for all formats.
+1. **Graph generation** — call the LLM with the verbatim system prompt in [prompts](references/prompts.md) (assistant prefill `{` to force JSON-first output). The prompt encodes the 3–5-layer, 6–12-node, ≤ floor(n × 0.8) edge rules and the five-layer color palette. The JSON response is parsed (and repaired if needed via the recipe in [prompts](prompts.md)) to produce the internal graph — the single source of truth for all formats.
 2. **Stage 1 validation** — run every check in [validation](references/validation.md) § Stage 1 on the raw graph: layer count (2–6 hard, 3–5 preferred), node count (4–14 hard, 8–10 preferred), balanced layout (≤ 5 nodes per layer), label/description quality, edge integrity (no danglers, no self-loops, no reverse duplicates, edge budget enforced), ID integrity, layer-order sequence. Apply every listed fix inline. If re-generation is required (too few layers or nodes), discard and repeat step 1.
 3. **Format transformation** — run the transform matching `output_format`, per [formats](references/formats.md):
    - `graph` → return the validated JSON as-is
@@ -142,9 +169,9 @@ This is a superset of the in-memory graph — the `meta` block adds versioning m
 
 When the user asks to view a specific version (`show me v2 of the payment-flow diagram`), the flow is:
 
-1. Load `claude-diagrams/<name>/v2.yaml`.
-2. Convert the layered-graph into `bin/amw-ascii-render.py` input (the `layers` JSON mode is the structural match for architecture diagrams; the `diagram` mode is used for flowchart/ERD; `sequence` for sequence diagrams).
-3. Pipe to `bin/amw-ascii-render.py` and return the ASCII preview.
+1. Load [v2](claude-diagrams/<name>/v2.yaml).
+2. Convert the layered-graph into [amw-ascii-render](bin/amw-ascii-render.py) input (the `layers` JSON mode is the structural match for architecture diagrams; the `diagram` mode is used for flowchart/ERD; `sequence` for sequence diagrams).
+3. Pipe to [amw-ascii-render](bin/amw-ascii-render.py) and return the ASCII preview.
 
 ASCII preview is the default viewing format for a saved version because it is token-cheap and fits inline in chat. SVG / PNG are still available by re-running step 3 of the core pipeline on the loaded graph — same output formats, same validations.
 
@@ -152,12 +179,12 @@ ASCII preview is the default viewing format for a saved version because it is to
 
 | User says | Skill does |
 |---|---|
-| "save this as a new version" | Increment version number in `history.yaml`; write `vN.yaml`; update `current.yaml`. |
-| "show me v2 of <name>" | Load `vN.yaml`; render via `bin/amw-ascii-render.py` (layers/diagram/sequence mode). |
-| "rollback <name> to v2" | Copy `v2.yaml` over `current.yaml`; do NOT delete v3/v4 — rollback is a new version, not a destructive revert. Log a new entry in `history.yaml` noting the rollback source. |
+| "save this as a new version" | Increment version number in [history](history.yaml); write [vN](vN.yaml); update [current](current.yaml). |
+| "show me v2 of <name>" | Load [vN](vN.yaml); render via [amw-ascii-render](bin/amw-ascii-render.py) (layers/diagram/sequence mode). |
+| "rollback <name> to v2" | Copy [v2](v2.yaml) over [current](current.yaml); do NOT delete v3/v4 — rollback is a new version, not a destructive revert. Log a new entry in [history](history.yaml) noting the rollback source. |
 | "diff v2 and v4" | Load both YAMLs; report layer/node/edge additions, removals, and label changes as a structured list (not a textual unified diff — graphs don't diff well as text). |
-| "list versions of <name>" | Read `history.yaml`; print a one-line-per-version table (version, timestamp, description). |
-| "open <name>" | Load `claude-diagrams/<name>/current.yaml`; render via ASCII as the quick view; prompt for next action. |
+| "list versions of <name>" | Read [history](history.yaml); print a one-line-per-version table (version, timestamp, description). |
+| "open <name>" | Load [current](claude-diagrams/<name>/current.yaml); render via ASCII as the quick view; prompt for next action. |
 
 The versioning layer is a thin wrapper — it does NOT bypass Stage 1 / Stage 2 validation. Every saved version must pass validation before persistence; a graph that fails validation is never committed to disk.
 
@@ -184,7 +211,7 @@ Spanish — "Agrega un servicio de cache", etc.). Translated to English below.
 | "rename X to Z" | Update `node.label` for X (keep `node.id` stable so edges don't break); re-run Stage 1.4 (label quality). |
 | "label the edge X→Y as 'HTTPS'" | Set `edge.label` for the matching edge. |
 | "disconnect X from Y" | Remove the edge `{source: X, target: Y}` only — leaves nodes in place. |
-| "save this" / "commit this version" | Persist via the versioning flow above — increment `vN.yaml`, update `current.yaml`, append to `history.yaml`. |
+| "save this" / "commit this version" | Persist via the versioning flow above — increment [vN](vN.yaml), update [current](current.yaml), append to [history](history.yaml). |
 
 **Rules for the mini-DSL:**
 
@@ -215,7 +242,7 @@ Spanish — "Agrega un servicio de cache", etc.). Translated to English below.
 2. Run Stage 1 validation per [validation](references/validation.md): check layer count, node count, balanced layout, label quality, edge integrity, and ID integrity; apply all listed fixes inline.
 3. Select the output format (`graph`, `svg`, or `png`) and run the matching format transformation from [formats](references/formats.md).
 4. Run Stage 2 validation (format-specific checks); fix any SVG well-formedness or layout-sanity issues; if re-generation is required, discard and repeat from step 1.
-5. If versioning is enabled, write the output and update `history.yaml` with the new version entry.
+5. If versioning is enabled, write the output and update [history](history.yaml) with the new version entry.
 6. Return the output without a prose wrapper; report artifact paths.
 
 ## Technique selection
@@ -375,18 +402,18 @@ Every technique in this skill is documented as a single reference file under `./
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-diagram-architecture/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-diagram-architecture/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. graph JSON / layered SVG / PNG export). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. graph JSON / layered SVG / PNG export). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -396,7 +423,7 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context
@@ -414,15 +441,15 @@ Resolve `$MAIN_ROOT` via `git worktree list | head -n1 | awk '{print $1}'` (main
 
 ## Resources
 
-- `../amw-design-principles/color-system.md` — when emitting SVG palettes, prefer mapping the five-layer hex palette into oklch for print/contrast parity with the rest of the plugin's output surface
-- `../amw-design-principles/typography-system.md` — node label and description legibility must respect the minimum-font thresholds (desktop body ≥ 16px, slides ≥ 24px) when the SVG is scaled for presentation
-- `../../bin/amw-svg-render.py` — visual-verify loop for the SVG / PNG output paths; renders the generated SVG so the caller can confirm layout before delivery
-- `../../bin/amw-ascii-render.py` — perfect-ASCII renderer; used by the versioning layer to preview saved versions inline in chat (layers / diagram / sequence JSON modes)
-- `../amw-ascii-validator/SKILL.md` — owns the ASCII render + validate contract; the versioning layer consumes `bin/amw-ascii-render.py` via the interface documented there
-- `../amw-diagram-editorial/SKILL.md` — route here when the request is editorial-infographic-style rather than architecture-layered (timelines, comparison tables, dense narrative)
-- `../amw-diagram-svg/SKILL.md` — route here for freeform, non-layered, single-figure SVGs (icons, illustrations, custom diagrams)
-- `../amw-ascii-to-svg/SKILL.md` — receives routing when the user pastes an ASCII architecture sketch; that skill may defer here when the subject is a layered architecture rather than a freeform figure
-- `../amw-ux-flows/SKILL.md` — the sibling for user-journey / task-flow / onboarding-funnel charts (not architecture)
+- [color-system](../amw-design-principles/color-system.md) — when emitting SVG palettes, prefer mapping the five-layer hex palette into oklch for print/contrast parity with the rest of the plugin's output surface
+- [typography-system](../amw-design-principles/typography-system.md) — node label and description legibility must respect the minimum-font thresholds (desktop body ≥ 16px, slides ≥ 24px) when the SVG is scaled for presentation
+- [amw-svg-render](../../bin/amw-svg-render.py) — visual-verify loop for the SVG / PNG output paths; renders the generated SVG so the caller can confirm layout before delivery
+- [amw-ascii-render](../../bin/amw-ascii-render.py) — perfect-ASCII renderer; used by the versioning layer to preview saved versions inline in chat (layers / diagram / sequence JSON modes)
+- [SKILL](../amw-ascii-validator/SKILL.md) — owns the ASCII render + validate contract; the versioning layer consumes [amw-ascii-render](bin/amw-ascii-render.py) via the interface documented there
+- [SKILL](../amw-diagram-editorial/SKILL.md) — route here when the request is editorial-infographic-style rather than architecture-layered (timelines, comparison tables, dense narrative)
+- [SKILL](../amw-diagram-svg/SKILL.md) — route here for freeform, non-layered, single-figure SVGs (icons, illustrations, custom diagrams)
+- [SKILL](../amw-ascii-to-svg/SKILL.md) — receives routing when the user pastes an ASCII architecture sketch; that skill may defer here when the subject is a layered architecture rather than a freeform figure
+- [SKILL](../amw-ux-flows/SKILL.md) — the sibling for user-journey / task-flow / onboarding-funnel charts (not architecture)
 - `/amw-ascii-to-svg` — the user-facing slash command that routes here when the pasted ASCII is architectural in nature
 - [prompts](references/prompts.md) — verbatim LLM system prompt, API call pattern, and JSON-repair recipe
 - [validation](references/validation.md) — Stage 1 (graph) and Stage 2 (format) validation checks and fixes
@@ -442,7 +469,7 @@ Resolve `$MAIN_ROOT` via `git worktree list | head -n1 | awk '{print $1}'` (main
   - Layer 3 — logic / services / agents: `oklch(65% 0.13 190)` / hex `#4FA9A3` (teal-accent)
   - Layer 4 — tools / integrations: `oklch(78% 0.14 85)` / hex `#D9A441` (amber-accent)
   - Layer 5 — data / storage: `oklch(60% 0.09 140)` / hex `#6E9B6A` (sage-accent)
-  The previous indigo-purple defaults (`#6366F1` / `#8B5CF6`) were retired because they sit in the "purple-blue gradient" band flagged by `../amw-design-principles/ai-slop-avoid.md` item #1. Substituting tokens from `../amw-design-principles/color-system.md` is permitted only when the caller has supplied an explicit design-token override; silent recoloring breaks cross-diagram recognisability.
+  The previous indigo-purple defaults (`#6366F1` / `#8B5CF6`) were retired because they sit in the "purple-blue gradient" band flagged by [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) item #1. Substituting tokens from [color-system](../amw-design-principles/color-system.md) is permitted only when the caller has supplied an explicit design-token override; silent recoloring breaks cross-diagram recognisability.
 - **Validation is mandatory, not advisory.** Every Stage 1 and Stage 2 check must pass before return. Surfacing an error to the caller is the last resort — apply the listed fixes first, regenerate if the triggers fire.
 
 ## Error Handling

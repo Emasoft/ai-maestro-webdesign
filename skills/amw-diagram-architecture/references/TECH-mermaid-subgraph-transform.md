@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-mermaid-subgraph-transform
 
 ## What it does
@@ -57,7 +56,7 @@ Five mechanical steps:
 
 ## Minimal example
 
-Attributed to `architecture-canvas/references/examples.md`:
+Attributed to [examples](architecture-canvas/references/examples.md):
 
 ```mermaid
 %% SaaS Analytics Platform
@@ -127,5 +126,5 @@ flowchart TD
 - [TECH-graph-json-schema](TECH-graph-json-schema.md) — source schema
 - [TECH-layer-palette-5-colors](TECH-layer-palette-5-colors.md) — palette used in classDefs
 - [TECH-svg-layered-layout](TECH-svg-layered-layout.md) — sibling transform for the SVG format
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

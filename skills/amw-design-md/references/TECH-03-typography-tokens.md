@@ -8,6 +8,28 @@ status: stable
 
 # TECH: Typography tokens authoring
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [Hard rules](#hard-rules)
+  - [Required Typography sub-fields (per spec.md L64-L68)](#required-typography-sub-fields-per-specmd-l64-l68)
+  - [fontSize units](#fontsize-units)
+  - [fontWeight rules](#fontweight-rules)
+  - [lineHeight conventions](#lineheight-conventions)
+  - [letterSpacing](#letterspacing)
+  - [fontFeature / fontVariation (OpenType)](#fontfeature-fontvariation-opentype)
+- [Recommended level taxonomy](#recommended-level-taxonomy)
+  - [Variable fonts and weight axis](#variable-fonts-and-weight-axis)
+- [Font fallback chains](#font-fallback-chains)
+- [CJK considerations](#cjk-considerations)
+- [Common patterns](#common-patterns)
+  - [Display + headline + body × 3 sizes (11 levels)](#display-headline-body-3-sizes-11-levels)
+  - [Compact 7-level (developer tools)](#compact-7-level-developer-tools)
+  - [Marketing-rich 15-level (consumer brands)](#marketing-rich-15-level-consumer-brands)
+- [Worked example — full row](#worked-example-full-row)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Documents how to declare the `typography:` map in YAML frontmatter. Covers font-family selection, the level taxonomy, fontWeight rules, line-height conventions, letter-spacing best-practices, and OpenType feature settings.
@@ -138,7 +160,7 @@ The frontmatter `fontFamily` is the primary family — typically a single name. 
 - **Mono / Code**: `JetBrains Mono` — fallback: `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`
 ```
 
-Companion `tokens.css` (emitted by `bin/amw-design-md-emit-companions.py`) bakes the full fallback chain into CSS custom properties.
+Companion [tokens](tokens.css) (emitted by [amw-design-md-emit-companions](bin/amw-design-md-emit-companions.py)) bakes the full fallback chain into CSS custom properties.
 
 ## CJK considerations
 
@@ -192,4 +214,4 @@ typography:
 - [TECH-01-yaml-frontmatter](./TECH-01-yaml-frontmatter.md) — YAML rules
 - [TECH-05-token-references](./TECH-05-token-references.md) — using `{typography.X}` in components
 - [TECH-cjk-localization](./TECH-cjk-localization.md) — CJK font / size / line-height adjustments
-- `canonical-spec-google-alpha.md` — full Typography spec
+- [canonical-spec-google-alpha](canonical-spec-google-alpha.md) — full Typography spec

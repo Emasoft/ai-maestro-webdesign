@@ -7,6 +7,16 @@ also-in: pretext-text-measurement/SKILL.md, SKILL-13.md, pretext-frontend-motion
 
 # Balanced headline (widow-free multiline titles)
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 **Category:** typography
 **Status:** stable
 

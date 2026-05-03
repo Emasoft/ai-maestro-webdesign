@@ -15,7 +15,7 @@ Re-renders the target URL with `prefers-color-scheme: dark` emulated so designla
 
 - Sites that ship both light and dark themes (Vercel, Linear, GitHub, Stripe-internal). Running without `--dark` silently loses half the palette.
 - Brand-reverse engineering where the dark variant is the canonical surface (dashboards, dev tools).
-- When downstream output targets `shadcn.theme.css` or Figma Variables, both of which model light and dark as sibling token sets.
+- When downstream output targets [shadcn.theme](shadcn.theme.css) or Figma Variables, both of which model light and dark as sibling token sets.
 
 Skip `--dark` on pages that have no dark theme — the extra run adds noise without new signal.
 
@@ -31,7 +31,7 @@ npx designlang https://vercel.com --dark
 
 The generated shadcn theme CSS gains a sibling `.dark { --background: ...; --foreground: ...; }` block mirroring the light mode.
 
-*Attributed to designlang — `designlang-design-extract/SKILL.md`.*
+*Attributed to designlang — [SKILL](designlang-design-extract/SKILL.md).*
 
 ## Gotchas
 
@@ -41,4 +41,4 @@ The generated shadcn theme CSS gains a sibling `.dark { --background: ...; --for
 ## Cross-references
 
 - [TECH-designlang-full-mode](TECH-designlang-full-mode.md) — `--full` enables this plus three more modes
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

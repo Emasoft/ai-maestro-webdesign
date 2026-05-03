@@ -13,7 +13,6 @@ also-in: box-diagram-master/README.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-unicode-rounded-corner-set — `╭ ╮ ╰ ╯ │ ─` box character set
 
 ## What it does
@@ -29,7 +28,7 @@ rendering at exactly 1 column in every mainstream monospace font.
 Whenever the target surface is a modern terminal, GitHub-rendered code
 fence, VS Code Markdown preview, Notion, or Slack code block. For older
 terminals and email-client diffs (where UTF-8 may not render reliably)
-fall back to the classic set — see `TECH-classic-flowchart-diamond.md`
+fall back to the classic set — see [TECH-classic-flowchart-diamond](TECH-classic-flowchart-diamond.md)
 and its siblings.
 
 ## How it works
@@ -69,6 +68,6 @@ and its siblings.
 ## Cross-references
 
 - [TECH-python-helper-pattern](./TECH-python-helper-pattern.md)
-- `../../amw-ascii-validator/references/TECH-safe-char-palette.md`
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [TECH-safe-char-palette](../../amw-ascii-validator/references/TECH-safe-char-palette.md)
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

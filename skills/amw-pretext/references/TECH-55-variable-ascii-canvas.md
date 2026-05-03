@@ -32,7 +32,7 @@ A Canvas glyph field where character density, weight, opacity, and style vary pe
 
 ## Minimal example
 
-See SKILL-15 `demos/variable-typographic-ascii.ts`.
+See SKILL-15 [variable-typographic-ascii](demos/variable-typographic-ascii.ts).
 
 ## Gotchas
 

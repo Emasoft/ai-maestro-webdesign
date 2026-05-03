@@ -7,6 +7,17 @@ also-in: pretext-frontend-motion-main demo-family-map
 
 # Justification comparison (width probing workflow)
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+- [Minimal example](#minimal-example)
+- [Delivery shape (source: justification-comparison.md blueprint)](#delivery-shape-source-justification-comparisonmd-blueprint)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 **Category:** motion
 **Status:** stable
 
@@ -31,7 +42,7 @@ Side-by-side comparison of a paragraph at multiple widths and justification stra
 
 ## Minimal example
 
-See `pretext-frontend-motion-main/blueprints/justification-comparison.md` — conceptual blueprint.
+See [justification-comparison](pretext-frontend-motion-main/blueprints/justification-comparison.md) — conceptual blueprint.
 
 ## Delivery shape (source: justification-comparison.md blueprint)
 

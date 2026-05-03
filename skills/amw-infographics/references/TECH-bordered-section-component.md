@@ -16,7 +16,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # `bordered_section` — visible-border content panel
 
 ## What it does
@@ -105,5 +104,5 @@ richer. The visible border is the signature — ghost borders
   bullet content.
 - [TECH-annotation-first](TECH-annotation-first.md) — styled insight callout box covered there.
 - [TECH-dense-editorial-dna](TECH-dense-editorial-dna.md) — the visible-borders rule.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

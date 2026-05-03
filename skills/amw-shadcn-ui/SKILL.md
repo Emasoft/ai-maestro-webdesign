@@ -6,7 +6,24 @@ version: 0.1.0
 
 # shadcn/ui Reference
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Instructions](#instructions)
+- [Examples](#examples)
+- [Output](#output)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Prerequisites](#prerequisites)
+- [Docs structure (docs/)](#docs-structure-docs)
+- [Reading strategy](#reading-strategy)
+- [Resources](#resources)
+- [Non-negotiables](#non-negotiables)
+- [Error Handling](#error-handling)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 
 ## Overview
 
@@ -33,7 +50,6 @@ This skill produces no standalone artifacts — it provides component source sni
 
 No dedicated slash command — this skill has no matching `/amw-*` shortcut. Invoked by the `design-principles` orchestrator during **Phase B** when extracted design tokens or explicit user request indicate a shadcn/ui-based implementation target. Also callable directly when the user names a specific shadcn component, theming question, or registry workflow.
 
-
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
 ## Position in flow
@@ -44,7 +60,7 @@ Specific shadcn/ui questions. The orchestrator routes general "how do I build a 
 
 ## Prerequisites
 - runtime_binaries: none (the docs are static MDX)
-- Optional companion skill: `../amw-tailwind-4/SKILL.md` — shadcn/ui is Tailwind-native
+- Optional companion skill: [SKILL](../amw-tailwind-4/SKILL.md) — shadcn/ui is Tailwind-native
 - Runtime peers (in the user's target project, not the plugin): Radix UI primitives, Tailwind CSS, React Hook Form + Zod (for forms), Recharts (for charts)
 
 ## Docs structure (docs/)
@@ -65,10 +81,10 @@ Do NOT load the entire docs/ corpus. When invoked:
 4. If the question is cross-cutting (theming + a specific component), read the theming page plus the single component page — never the whole directory.
 
 ## Resources
-- `../amw-design-principles/SKILL.md` — orchestrator
-- `../amw-tailwind-4/SKILL.md` — Tailwind v4 reference pairs naturally with shadcn
-- `../amw-design-principles/color-system.md` — shadcn uses CSS custom properties; align with design-principles' oklch structure where possible
-- `../amw-design-extract/SKILL.md` — extracted tokens from a shadcn-based site feed here
+- [SKILL](../amw-design-principles/SKILL.md) — orchestrator
+- [SKILL](../amw-tailwind-4/SKILL.md) — Tailwind v4 reference pairs naturally with shadcn
+- [color-system](../amw-design-principles/color-system.md) — shadcn uses CSS custom properties; align with design-principles' oklch structure where possible
+- [SKILL](../amw-design-extract/SKILL.md) — extracted tokens from a shadcn-based site feed here
 - `docs/` — the full shadcn/ui documentation corpus (201 MDX)
 
 ## Non-negotiables

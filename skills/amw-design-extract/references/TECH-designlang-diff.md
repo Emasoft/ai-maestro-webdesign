@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: `designlang diff` — pairwise brand comparison
 
 ## What it does
@@ -30,7 +29,7 @@ Skip when comparing more than two sites — use `designlang brands` for N-way co
 
 ## How it works
 
-designlang extracts both sources (two live URLs, or one URL and a `design-tokens.json` baseline), then runs set diffs on:
+designlang extracts both sources (two live URLs, or one URL and a [design-tokens](design-tokens.json) baseline), then runs set diffs on:
 
 - **Color palette** — colors exclusive to A, exclusive to B, shared (with hue-proximity clustering)
 - **Typography** — font-family diffs, size-scale deltas, weight coverage
@@ -50,7 +49,7 @@ npx designlang diff https://stripe.com https://paddle.com
 npx designlang diff https://vercel.com ./baselines/vercel-2025-01.design-tokens.json
 ```
 
-*Attributed to designlang — `designlang-design-extract/SKILL.md`.*
+*Attributed to designlang — [SKILL](designlang-design-extract/SKILL.md).*
 
 ## Gotchas
 
@@ -62,4 +61,4 @@ npx designlang diff https://vercel.com ./baselines/vercel-2025-01.design-tokens.
 
 - [TECH-designlang-score](TECH-designlang-score.md) — score both sides before diffing
 - [TECH-designlang-brands](TECH-designlang-brands.md) — N-way version
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

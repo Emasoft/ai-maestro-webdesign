@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-focal-accent-discipline
 
 ## What it does
@@ -104,7 +103,7 @@ Reader sees 5 equally-important components; the diagram has no story.
 
 ## Cross-references
 
-- `../SKILL.md` — non-negotiables list (this is item 4)
+- [SKILL](../SKILL.md) — non-negotiables list (this is item 4)
 - [design-system](design-system.md) — semantic tokens (`accent`, `accent-fg`, `paper-2`)
 - [TECH-density-4-of-10](TECH-density-4-of-10.md) — the companion rule on diagram density
 - [TECH-four-px-grid-snap](TECH-four-px-grid-snap.md) — the other structural hard rule

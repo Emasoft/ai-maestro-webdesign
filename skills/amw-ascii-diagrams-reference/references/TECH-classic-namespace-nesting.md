@@ -13,7 +13,6 @@ also-in: ascii-diagrams-skill-main/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-classic-namespace-nesting — Linux netns + overlay/underlay
 
 ## What it does
@@ -63,7 +62,7 @@ via overlay, with veth pairs living on the underlay.
 
 ## Gotchas
 
-- Nested boxes need corner-alignment validation (`TECH-box-corner-alignment.md`)
+- Nested boxes need corner-alignment validation ([TECH-box-corner-alignment](TECH-box-corner-alignment.md))
   — a one-column drift at the nested box breaks the outer frame too.
 - The `|` vertical that crosses the outer box border at `+----|----+` is
   intentional and valid ASCII; modern Unicode box-drawing would need a
@@ -73,7 +72,7 @@ via overlay, with veth pairs living on the underlay.
 
 - [TECH-classic-k8s-topology](./TECH-classic-k8s-topology.md)
 - [TECH-classic-multi-service-architecture](./TECH-classic-multi-service-architecture.md)
-- `../../amw-ascii-validator/references/TECH-box-corner-alignment.md`
+- [TECH-box-corner-alignment](../../amw-ascii-validator/references/TECH-box-corner-alignment.md)
 - [network-topology](./network-topology.md) (legacy pattern file)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

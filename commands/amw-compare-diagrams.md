@@ -5,6 +5,15 @@ description: "Shortcut for users who want a structural IR-level diff between two
 
 # /amw-compare-diagrams
 
+## Table of Contents
+
+- [Arguments](#arguments)
+- [PNG hard rule](#png-hard-rule)
+- [Dispatch flow](#dispatch-flow)
+- [Report contents](#report-contents)
+- [Exit codes](#exit-codes)
+
+
 Compare two diagram files at the structural (IR) level and produce a markdown diff report. Source formats may differ — comparing an ASCII diagram against its Mermaid equivalent is fully supported.
 
 ## Arguments
@@ -15,7 +24,7 @@ Compare two diagram files at the structural (IR) level and produce a markdown di
 
 - `<a>` — path to the first diagram (baseline). Required.
 - `<b>` — path to the second diagram (modified). Required.
-- `--out <path>` — output report path. Default: `./diagram-compare-<timestamp>.md`.
+- `--out <path>` — output report path. Default: [diagram-compare-<timestamp>](./diagram-compare-<timestamp>.md).
 - `--format markdown|json` — report format. Default: `markdown`.
 
 ## PNG hard rule
@@ -31,7 +40,7 @@ Exit 2. Both inputs must be source-format diagrams.
 
 ## Dispatch flow
 
-1. Detect format of both inputs via `bin/amw-diagram-detect-format.sh`.
+1. Detect format of both inputs via [amw-diagram-detect-format](bin/amw-diagram-detect-format.sh).
 2. Refuse if either is PNG (exit 2).
 3. Parse both to IR via `bin/amw-diagram-ir.py parse`.
 4. Validate both IRs via `bin/amw-diagram-ir.py validate`.

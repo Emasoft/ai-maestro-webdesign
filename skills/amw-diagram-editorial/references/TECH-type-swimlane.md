@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-type-swimlane
 
 ## What it does
@@ -125,8 +124,8 @@ Typical width: 820–960px; lane height 88–96px (enough for the step +
 
 ## Cross-references
 
-- `../SKILL.md` — 13-type table
+- [SKILL](../SKILL.md) — 13-type table
 - [TECH-type-flowchart](TECH-type-flowchart.md) — if the process is single-actor
-- `../../amw-ux-flows/references/mermaid-patterns.md` — Mermaid has no
+- [mermaid-patterns](../../amw-ux-flows/references/mermaid-patterns.md) — Mermaid has no
   first-class swimlane; use subgraphs per actor if Mermaid is required
 - [design-system](design-system.md) — lane-band opacity and divider-line conventions

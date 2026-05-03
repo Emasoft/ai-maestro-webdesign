@@ -11,7 +11,6 @@
 - [Why this topology (instead of peer-to-peer)](#why-this-topology-instead-of-peer-to-peer)
 - [Enforcement](#enforcement)
 
-
 # Agent interaction patterns — data hand-offs across the 13-agent roster
 
 This document specifies who talks to whom, when, and what data flows between them. It exists because an agent roster without explicit data-flow documentation forces main-agent to re-pass, re-fetch, or silently drop information between sub-agent calls.
@@ -46,7 +45,7 @@ researcher research    expert    strategist  language
 
 Each discovery sub-agent returns a YAML-headed report. Main-agent aggregates the outputs and synthesizes three ASCII variants via the `ascii-sketch` skill (or equivalent low-fi artifact per the Phase A palette). User iterates; main-agent re-synthesizes. Satisfaction gate terminates Phase A.
 
-**Important: as of P1-1, Phase B data hand-offs are mediated through `phase-a-frozen-spec.json` (canonical schema at [phase-a-frozen-spec](./phase-a-frozen-spec.md)).** The tables below document which Phase A agent's output ends up in which spec field; main-agent runs `bin/amw-freeze-phase-a.sh` at Phase A.5 to aggregate them, and every Phase B sub-agent receives only the spec's path (not the individual paths). The individual-path columns below are kept for reference / future plan changes, but in production every Phase B sub-agent reads the JSON and resolves only the keys it needs.
+**Important: as of P1-1, Phase B data hand-offs are mediated through [phase-a-frozen-spec](phase-a-frozen-spec.json) (canonical schema at [phase-a-frozen-spec](./phase-a-frozen-spec.md)).** The tables below document which Phase A agent's output ends up in which spec field; main-agent runs [amw-freeze-phase-a](bin/amw-freeze-phase-a.sh) at Phase A.5 to aggregate them, and every Phase B sub-agent receives only the spec's path (not the individual paths). The individual-path columns below are kept for reference / future plan changes, but in production every Phase B sub-agent reads the JSON and resolves only the keys it needs.
 
 The "Frozen-spec key" column applies to Phase A → Phase B carries (the rows whose downstream consumer is a Phase B agent). Phase A → Phase A carries (rows where one discovery agent feeds another within Phase A) bypass the frozen spec — main-agent passes those directly because the frozen spec is not yet emitted.
 
@@ -104,7 +103,7 @@ builder    producer builder      generator producer
 
 ### Phase B data hand-offs
 
-The `Frozen-spec key` column shows which `phase-a-frozen-spec.json` field carries the data. Inputs sourced from earlier Phase B sub-agents (e.g. `wireframe-builder`'s `artifact_path`) are NOT in the frozen spec — main-agent threads those directly via the running artifact inventory because they are produced after Phase A.5.
+The `Frozen-spec key` column shows which [phase-a-frozen-spec](phase-a-frozen-spec.json) field carries the data. Inputs sourced from earlier Phase B sub-agents (e.g. `wireframe-builder`'s `artifact_path`) are NOT in the frozen spec — main-agent threads those directly via the running artifact inventory because they are produced after Phase A.5.
 
 | From agent | Output field | To agent | Input field | Frozen-spec key | Purpose |
 |---|---|---|---|---|---|
@@ -113,7 +112,7 @@ The `Frozen-spec key` column shows which `phase-a-frozen-spec.json` field carrie
 | multilanguage-copywriter (Phase B) | `copy_blocks_per_locale` | wireframe-builder | `copy_content` | `copy_blocks_path` | inject final copy into HTML slots |
 | seo-strategist (Phase A) | `H1_H2_structure` | wireframe-builder | `heading_text` | `ia_structure_path` (H1/H2 seed) + `seo_head_path` (head fragments) | locked headings |
 | legal-expert | `mandatory_elements` | wireframe-builder | `required_fragments` | `legal_mandatory_elements_path` | cookie banner, disclaimers must be present |
-| design-md author/extractor (Phase A) | `DESIGN.md` | wireframe-builder, accessibility-auditor (B), component-library-architect | `design_md_path` | `design_md_path` | canonical token + section reference |
+| design-md author/extractor (Phase A) | [DESIGN](DESIGN.md) | wireframe-builder, accessibility-auditor (B), component-library-architect | `design_md_path` | `design_md_path` | canonical token + section reference |
 | user-research-analyst (Phase A) | `personas` | wireframe-builder, copywriter, form-designer | `personas` (microcopy / empty-state tuning) | `personas_path` | persona-driven content choices |
 | (Phase A approved ASCII) | the approved variant | wireframe-builder | `approved_ascii` (layout source-of-truth) | `approved_ascii_path` + `approved_ascii_sha256` | wireframe-builder validates checksum then translates to HTML |
 | (Phase A target / locales / wcag) | run-level config | every Phase B sub-agent | `target_stack`, `locales`, `wcag_target`, `output_dir` | `target_stack`, `locales`, `wcag_target`, `output_dir` | implementation target + accessibility level + output path |
@@ -126,7 +125,7 @@ The `Frozen-spec key` column shows which `phase-a-frozen-spec.json` field carrie
 | asset-generator | `artifact_paths` (SVG icons/logos) | wireframe-builder | `asset_library` | (not in spec) | embed or link from HTML |
 | **form-designer** (Tier 4) | `form_spec` (HTML structure + validation rules + error-state copy slots) | wireframe-builder | `form_blocks` | (not in spec — produced in Phase B) | wireframe-builder renders the layout; form-designer owns the form architecture |
 | **motion-designer** (Tier 4) | `motion_spec` (CSS @keyframes / JS snippets + timing + reduced-motion guards) | wireframe-builder | `motion_blocks` | (not in spec — produced in Phase B) | wireframe-builder embeds the spec; motion-designer owns the animation semantics |
-| **component-library-architect** (Tier 4) | `tokens.json` / `tailwind.config.ts` / `design-tokens.yaml` | wireframe-builder (Phase B) | `brand_tokens` | `brand_tokens_path` (when architect's output replaces brand-researcher's) | architect produces canonical token export; consumer agents read from it |
+| **component-library-architect** (Tier 4) | [tokens](tokens.json) / [tailwind.config](tailwind.config.ts) / [design-tokens](design-tokens.yaml) | wireframe-builder (Phase B) | `brand_tokens` | `brand_tokens_path` (when architect's output replaces brand-researcher's) | architect produces canonical token export; consumer agents read from it |
 | **email-designer** (Tier 4) | `mjml_source` + `plain_text_fallback` + `dark_mode_variant` | main-agent | final report (separate render path — NOT routed to wireframe-builder) | (consumes spec; emits independent artifact) | email is a different artifact class; main-agent collects directly |
 | brand-researcher | `extracted_tokens` (Phase A) | component-library-architect (Phase B if requested) | `brand_tokens_seed` | `brand_tokens_path` | architect derives a full token system from the seed |
 | user-research-analyst | `personas + onboarding_flow` | wireframe-builder | `IA_structure` + `empty_state_specs` | `personas_path` + `ia_structure_path` | wireframe-builder embeds the empty-state guidance the analyst flagged |

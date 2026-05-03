@@ -5,6 +5,22 @@ description: "Shortcut for users who have a ready ASCII diagram and want a clean
 
 # /amw-ascii-to-svg
 
+## Table of Contents
+
+- [Arguments](#arguments)
+- [Input format expected](#input-format-expected)
+- [Action](#action)
+  - [1. Detect format and extract](#1-detect-format-and-extract)
+  - [2. Parse to graph JSON](#2-parse-to-graph-json)
+  - [3. Classify the content](#3-classify-the-content)
+  - [4. Render](#4-render)
+  - [5. Visual verify loop](#5-visual-verify-loop)
+  - [6. Deliver](#6-deliver)
+- [Non-negotiables](#non-negotiables)
+- [Routing table (quick reference)](#routing-table-quick-reference)
+- [Failure modes](#failure-modes)
+
+
 Take ASCII art using Unicode box-drawing characters (`┌─┐│└┘├┤┬┴┼→↓←↑`) and produce a clean SVG diagram. Routes through the `ascii-to-svg` skill for parsing, then through `diagram-architecture` or `diagram-svg` for the render — whichever better fits the content.
 
 ## Arguments
@@ -17,7 +33,7 @@ One of:
 
 ## Input format expected
 
-The command accepts any of the three standards the `ascii-parse.py` helper (Phase B2) recognizes:
+The command accepts any of the three standards the [ascii-parse](ascii-parse.py) helper (Phase B2) recognizes:
 
 1. **Unicode box-drawing** (recommended): `┌─┐│└┘├┤┬┴┼`. Arrows: `→↓←↑` or `-->`, `<--`.
 2. **ASCII ASCII-art boxes**: `+---+ | | +---+`. Arrows: `->`, `<-`, `|`, `v`, `^`.
@@ -35,7 +51,7 @@ Label text inside boxes is preserved verbatim. Edge labels between arrows are pr
 
 ### 2. Parse to graph JSON
 
-Invoke `bin/amw-ascii-parse.py --format <detected> --out /tmp/amw-ascii-<slug>-graph.json` (once Phase B2 lands). Until then, perform the parse in-skill following the `ascii-to-svg` SKILL.md instructions.
+Invoke [amw-ascii-<slug>-graph](bin/amw-ascii-parse.py --format <detected> --out /tmp/amw-ascii-<slug>-graph.json) (once Phase B2 lands). Until then, perform the parse in-skill following the `ascii-to-svg` SKILL.md instructions.
 
 Graph JSON schema:
 
@@ -66,7 +82,7 @@ Save the SVG to `/tmp/amw-ascii-<slug>-out.svg`. If the user asked for PNG or PD
 
 ### 5. Visual verify loop
 
-Per the mandatory loop in [SKILL](skills/amw-svg-creator/SKILL.md) (which the shared `bin/amw-svg-render.py` borrows), render PNG, visually inspect, fix the SVG if anything is mis-aligned or text overflows. Max 3 iterations; if still broken after 3, report what failed.
+Per the mandatory loop in [SKILL](skills/amw-svg-creator/SKILL.md) (which the shared [amw-svg-render](bin/amw-svg-render.py) borrows), render PNG, visually inspect, fix the SVG if anything is mis-aligned or text overflows. Max 3 iterations; if still broken after 3, report what failed.
 
 ### 6. Deliver
 

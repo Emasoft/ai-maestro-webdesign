@@ -5,6 +5,15 @@ description: "Shortcut for users who have an edited diagram and want to re-emit 
 
 # /amw-modify-webpage-from-diagram
 
+## Table of Contents
+
+- [Arguments](#arguments)
+- [Dispatch](#dispatch)
+- [MVP limit (explicit call-out)](#mvp-limit-explicit-call-out)
+- [Exit codes](#exit-codes)
+- [Cross-references](#cross-references)
+
+
 Thin dispatcher over `skills/amw-diagram-webpage-sync/`. Takes an existing webpage and a new diagram source, re-runs the ascii-to-html pipeline, and overwrites the page after backing up the original.
 
 ## Arguments
@@ -30,7 +39,7 @@ Thin dispatcher over `skills/amw-diagram-webpage-sync/`. Takes an existing webpa
    - compute IR-level diff,
    - full re-emission via `/amw-ascii-to-html` (backing up to `.bak` first),
    - run `bin/amw-html-diff.py --before <webpage>.bak --after <webpage>`,
-   - validate with `bin/amw-validate-diagram.sh`,
+   - validate with [amw-validate-diagram](bin/amw-validate-diagram.sh),
    - announce result.
 5. **Report.** On PASS: print the IR-level diff summary + the HTML-level diff summary + the `.bak` location. On FAIL: restore from `.bak` atomically, surface the validator FIX hints verbatim.
 
@@ -54,7 +63,7 @@ If you rely on manual styling outside the diagram, consider using `/amw-sketch` 
 - [SKILL](skills/amw-diagram-webpage-sync/SKILL.md) — primary backing skill.
 - [modify-flow](skills/amw-diagram-formats/references/modify-flow.md) — shared modify pipeline (§7.1 webpage-sync composition).
 - [html](skills/amw-diagram-formats/references/html.md) — HTML format spec (consumed at re-emission step).
-- `bin/amw-html-diff.py`, `bin/amw-diagram-ir.py`, `bin/amw-parse-html-diagram.py`, `bin/amw-validate-diagram.sh` — backing tools.
+- [amw-html-diff](bin/amw-html-diff.py), [amw-diagram-ir](bin/amw-diagram-ir.py), [amw-parse-html-diagram](bin/amw-parse-html-diagram.py), [amw-validate-diagram](bin/amw-validate-diagram.sh) — backing tools.
 - `/amw-ascii-to-html` — terminal step of the re-emit pipeline.
 - `/amw-modify-diagram-of-webpage` — pair command for the two-half round-trip (extract → user-edit → apply).
 - `/amw-create-webpage-from-diagram` — greenfield sibling (no existing page).

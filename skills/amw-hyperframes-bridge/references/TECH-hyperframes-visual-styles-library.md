@@ -14,14 +14,13 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
-# TECH: `visual-styles.md` — 8 named visual-style presets
+# TECH: [visual-styles](visual-styles.md) — 8 named visual-style presets
 
 ## What it does
 
 A curated library of 8 named visual styles that can be used as "quick-start" identities when the user names one (e.g. "make it Swiss Pulse") and no DESIGN.md exists. Each preset includes a hex palette, GSAP easing signatures, and shader pairings.
 
-> **Naming trap:** `visual-styles.md` (plural, in the hyperframes skill directory) is the library. `visual-style.md` (singular, project-scoped) is the per-project style file. Different files.
+> **Naming trap:** [visual-styles](visual-styles.md) (plural, in the hyperframes skill directory) is the library. [visual-style](visual-style.md) (singular, project-scoped) is the per-project style file. Different files.
 
 ## When to use
 
@@ -75,7 +74,7 @@ What NOT to Do: no bounce, no elastic, no gradients, no serifs, no warm palettes
 Step 4: Generate DESIGN.md from preset, continue to compositions.
 ```
 
-*Attributed to the hyperframes skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes/SKILL.md`.*
+*Attributed to the hyperframes skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes/SKILL.md).*
 
 ## Gotchas
 
@@ -87,4 +86,4 @@ Step 4: Generate DESIGN.md from preset, continue to compositions.
 
 - [TECH-hyperframes-identity-gate](TECH-hyperframes-identity-gate.md) — the gate that reads this library
 - [TECH-hyperframes-capture-step-2-design](TECH-hyperframes-capture-step-2-design.md) — DESIGN.md creation
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

@@ -8,11 +8,32 @@ status: stable
 
 # TECH: Multi-page extraction with session awareness
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [When NOT to use](#when-not-to-use)
+- [Architecture](#architecture)
+- [Session handling](#session-handling)
+- [Page-list strategy](#page-list-strategy)
+  - [A. User provides explicit URL list](#a-user-provides-explicit-url-list)
+  - [B. Crawl mode (limited)](#b-crawl-mode-limited)
+- [Per-page token aggregation](#per-page-token-aggregation)
+  - [Colors](#colors)
+  - [Typography](#typography)
+  - [Components](#components)
+  - [Layout](#layout)
+- [Provenance annotations](#provenance-annotations)
+- [Failure modes](#failure-modes)
+- [Privacy and credential handling](#privacy-and-credential-handling)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Documents how to extract a single DESIGN.md from a website that spans multiple pages — typically requiring authenticated browsing (login + N internal pages). Extends [TECH-07-url-extraction](TECH-07-url-extraction.md) to handle session cookies, page-by-page traversal, and per-page token aggregation.
 
-The flow uses `amw-dev-browser` for the session-aware browsing. There is no dedicated bin script; the orchestration runs through `amw-design-md-extractor-agent` directly via `Bash` calls to `bin/amw-dev-browser-wrapper.sh` followed by `bin/amw-design-md-from-url.sh` per page.
+The flow uses `amw-dev-browser` for the session-aware browsing. There is no dedicated bin script; the orchestration runs through `amw-design-md-extractor-agent` directly via `Bash` calls to [amw-dev-browser-wrapper](bin/amw-dev-browser-wrapper.sh) followed by [amw-design-md-from-url](bin/amw-design-md-from-url.sh) per page.
 
 ## When to use
 
@@ -153,6 +174,6 @@ This transparency lets the user accept or reject suspect tokens before the file 
 
 - [TECH-07-url-extraction](./TECH-07-url-extraction.md) — single-URL extraction (subset of this flow)
 - [TECH-08-codebase-extraction](./TECH-08-codebase-extraction.md) — when local source is available (preferred)
-- `../../../bin/amw-dev-browser-wrapper.sh` — browser primitive
-- `../../amw-dev-browser/SKILL.md` — dev-browser skill spec
-- `../../../agents/amw-design-md-extractor-agent.md` — the agent that owns this flow
+- [amw-dev-browser-wrapper](../../../bin/amw-dev-browser-wrapper.sh) — browser primitive
+- [SKILL](../../amw-dev-browser/SKILL.md) — dev-browser skill spec
+- [amw-design-md-extractor-agent](../../../agents/amw-design-md-extractor-agent.md) — the agent that owns this flow

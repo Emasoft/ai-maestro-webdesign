@@ -7,14 +7,55 @@ author: ai-maestro-webdesign
 
 # Mermaid Render
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Prerequisites](#prerequisites)
+- [Instructions](#instructions)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Output modes](#output-modes)
+  - [SVG — themed, high fidelity](#svg-themed-high-fidelity)
+  - [ASCII / Unicode — terminal + markdown](#ascii-unicode-terminal-markdown)
+- [Themes](#themes)
+  - [Theme-selection guide by context](#theme-selection-guide-by-context)
+  - [Mono Mode — 2-color derivation ratios](#mono-mode-2-color-derivation-ratios)
+  - [Shiki integration — pipe a VS Code theme in](#shiki-integration-pipe-a-vs-code-theme-in)
+    - [Shiki → beautiful-mermaid color mapping](#shiki-beautiful-mermaid-color-mapping)
+  - [Live theme-switching (browser)](#live-theme-switching-browser)
+- [Usage](#usage)
+  - [Full flag surface](#full-flag-surface)
+  - [stdin fallback](#stdin-fallback)
+  - [Use newlines between the header and nodes, not semicolons](#use-newlines-between-the-header-and-nodes-not-semicolons)
+  - [Render a file → SVG (themed)](#render-a-file-svg-themed)
+  - [Render stdin → ASCII (Unicode)](#render-stdin-ascii-unicode)
+  - [Render stdin → pure ASCII for README](#render-stdin-pure-ascii-for-readme)
+  - [Custom 2-color palette (no built-in theme)](#custom-2-color-palette-no-built-in-theme)
+  - [Transparent background](#transparent-background)
+  - [Batch render a directory (parallel workers)](#batch-render-a-directory-parallel-workers)
+- [Supported diagram types](#supported-diagram-types)
+- [Non-negotiables (house rules)](#non-negotiables-house-rules)
+- [Runtime dependencies](#runtime-dependencies)
+  - [Auto-install fallback (how it actually works)](#auto-install-fallback-how-it-actually-works)
+- [Resources](#resources)
+- [Error Handling](#error-handling)
+- [Troubleshooting](#troubleshooting)
+- [Examples](#examples)
+- [Technique selection](#technique-selection)
+- [References](#references)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 > This skill is an executor. `design-principles` routes here when the user
 > has committed to a Mermaid diagram and wants it as SVG (for docs/slides)
 > or ASCII (for terminal/markdown/READMEs).
 
 ## Overview
 
-Renders Mermaid diagram source text to themed SVG or Unicode/ASCII output via the vendored `beautiful-mermaid` backend (`external/mermaid-render/`). The plugin's single Mermaid renderer — all skills that produce `.mmd` source must delegate rendering here. Supports 15 built-in themes, 2-color Mono Mode derivation, 7-color enriched palette, transparent backgrounds, and batch directory rendering. ASCII output is post-processed through `bin/amw-validate-ascii.py` as a warn-only gate.
+Renders Mermaid diagram source text to themed SVG or Unicode/ASCII output via the vendored `beautiful-mermaid` backend (`external/mermaid-render/`). The plugin's single Mermaid renderer — all skills that produce `.mmd` source must delegate rendering here. Supports 15 built-in themes, 2-color Mono Mode derivation, 7-color enriched palette, transparent backgrounds, and batch directory rendering. ASCII output is post-processed through [amw-validate-ascii](bin/amw-validate-ascii.py) as a warn-only gate.
 
 ## Prerequisites
 
@@ -26,7 +67,7 @@ Standard plugin runtime — no skill-specific prerequisites beyond the global pl
 2. Select a theme from the 15 built-in options or supply `--bg` + `--fg` for Mono Mode derivation (all other tokens auto-derived); default recommendation for technical docs is `tokyo-night`.
 3. Choose output format: `--format svg` (default, themed SVG with Inter font @import) or `--format ascii` (Unicode box-drawing; add `--use-ascii` for pure-ASCII environments).
 4. Invoke `bin/amw-mermaid-render.sh --input <file.mmd> --format <svg|ascii> --theme <name>` (or `--bg #hex --fg #hex` for Mono Mode); for batch rendering pass a directory path.
-5. For ASCII output, check stderr for alignment warnings from `bin/amw-validate-ascii.py` (warn-only gate); if warnings appear, shorten node labels and re-render — do not edit the rendered text directly.
+5. For ASCII output, check stderr for alignment warnings from [amw-validate-ascii](bin/amw-validate-ascii.py) (warn-only gate); if warnings appear, shorten node labels and re-render — do not edit the rendered text directly.
 6. Return the SVG string or ASCII block to the caller; save to disk only when the user requests a file output.
 
 See the `## Usage` section below for the full flag surface and shell invocation patterns.
@@ -34,7 +75,6 @@ See the `## Usage` section below for the full flag surface and shell invocation 
 ## Activation
 
 Callable directly via the `/amw-create-or-modify-mermaid-diagram` command (user shortcut — fast path for Mermaid source authoring and rendering). Also invoked by the `design-principles` orchestrator as a Phase B renderer after Phase A approval in Main-agent mode, and internally by diagram-editorial, diagram-architecture, and ux-flows when they need Mermaid output rendered. In Main-agent mode the orchestrator may apply any of the 15+ themes and batch-render techniques from this skill beyond what the command parameters expose.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -109,7 +149,7 @@ Do NOT activate on:
 - `--use-ascii` switches to pure ASCII (`+` `-` `|` `>` only) for
   environments with no Unicode support (legacy terminals, plain-ASCII log
   pipelines, very old markdown renderers).
-- The wrapper post-processes ASCII output through `../../bin/amw-validate-ascii.py`
+- The wrapper post-processes ASCII output through [amw-validate-ascii](../../bin/amw-validate-ascii.py)
   as a **warn-only** gate. Mermaid's ASCII renderer is deterministic but
   its output width depends on the input labels — CJK characters, emoji,
   and long arrows can break column alignment. When this happens, the
@@ -258,7 +298,7 @@ override each token explicitly.
 
 ## Usage
 
-All invocations go through the shell wrapper `../../bin/amw-mermaid-render.sh`.
+All invocations go through the shell wrapper [amw-mermaid-render](../../bin/amw-mermaid-render.sh).
 It handles the "external/mermaid-render/ is missing" case cleanly, adds
 stdin input (the vendored render.mjs also supports `-i -`), and pipes
 ASCII output through the alignment validator.
@@ -414,7 +454,7 @@ Templates for all 5 types live under `../../external/mermaid-render/examples/`. 
    CSP-locked SVG, strip the Google Fonts `@import url(...)` line (the one
    that points at `fonts.googleapis.com`) from the `<style>` block; the
    system font stack takes over.
-2. **ASCII output must pass `../../bin/amw-validate-ascii.py` or warn loudly.**
+2. **ASCII output must pass [amw-validate-ascii](../../bin/amw-validate-ascii.py) or warn loudly.**
    The wrapper enforces this automatically — if the validator flags
    alignment issues, the stderr message is visible to the caller. Do not
    silence that warning; if it triggers, the fix is to shorten or rename
@@ -431,8 +471,8 @@ Templates for all 5 types live under `../../external/mermaid-render/examples/`. 
 
 ## Runtime dependencies
 
-- Node.js ≥ 18 — checked by `bin/amw-mermaid-render.sh` and by `/amw-doctor`.
-- `external/mermaid-render/` directory present with `package.json` and `scripts/`.
+- Node.js ≥ 18 — checked by [amw-mermaid-render](bin/amw-mermaid-render.sh) and by `/amw-doctor`.
+- `external/mermaid-render/` directory present with [package](package.json) and `scripts/`.
 - On first render, the wrapper calls `npm install` inside
   `external/mermaid-render/` to fetch `beautiful-mermaid@^0.1.3`. The
   resulting `node_modules/` is gitignored.
@@ -446,10 +486,10 @@ helper that is resilient to a cold checkout of the plugin:
 
 1. Try `import('beautiful-mermaid')` — fast path when `node_modules/` is already populated.
 2. On `MODULE_NOT_FOUND`, silently run `execSync('npm install --no-fund --no-audit')` in `external/mermaid-render/` (120s timeout, stderr passthrough).
-3. After install succeeds, import the package directly from `node_modules/beautiful-mermaid/dist/index.js` (belt-and-braces fallback; plain `import('beautiful-mermaid')` sometimes misses the just-installed copy on macOS).
+3. After install succeeds, import the package directly from [index](node_modules/beautiful-mermaid/dist/index.js) (belt-and-braces fallback; plain `import('beautiful-mermaid')` sometimes misses the just-installed copy on macOS).
 4. Any failure in step 2 or 3 exits with code 1 and prints the manual-fix line (`cd external/mermaid-render && npm install`).
 
-This means the first `bin/amw-mermaid-render.sh` invocation after `git clone`
+This means the first [amw-mermaid-render](bin/amw-mermaid-render.sh) invocation after `git clone`
 can take ~20-60 seconds (npm install), and every subsequent run is
 sub-second. `/amw-doctor` runs a dry render to pre-warm the install.
 
@@ -459,12 +499,12 @@ vendor-fetch instructions and `/amw-doctor` for the runtime probe.
 
 ## Resources
 
-- Orchestrator: `../amw-design-principles/SKILL.md`
-- Validator the ASCII path pipes through: `../amw-ascii-validator/SKILL.md`
-- Editorial diagram alternative (HTML+SVG, 13 fixed types, brand tokens): `../amw-diagram-editorial/SKILL.md`
-- Architecture diagram pipeline (accepts free text, emits Mermaid or SVG): `../amw-diagram-architecture/SKILL.md`
+- Orchestrator: [SKILL](../amw-design-principles/SKILL.md)
+- Validator the ASCII path pipes through: [SKILL](../amw-ascii-validator/SKILL.md)
+- Editorial diagram alternative (HTML+SVG, 13 fixed types, brand tokens): [SKILL](../amw-diagram-editorial/SKILL.md)
+- Architecture diagram pipeline (accepts free text, emits Mermaid or SVG): [SKILL](../amw-diagram-architecture/SKILL.md)
 - Vendored backend + LICENSE: `../../external/mermaid-render/`
-- Shell wrapper: `../../bin/amw-mermaid-render.sh`
+- Shell wrapper: [amw-mermaid-render](../../bin/amw-mermaid-render.sh)
 
 ## Error Handling
 
@@ -472,7 +512,7 @@ vendor-fetch instructions and `/amw-doctor` for the runtime probe.
 - `exit 3` — `node` not on PATH. Install Node.js ≥ 18.
 - `exit 1 + "Parse error on line N"` — invalid Mermaid syntax. Test it at https://mermaid.live first.
 - `exit 1 + "Unknown theme"` — theme name typo. Run `bin/amw-mermaid-render.sh --list-themes`.
-- `validate-ascii.py` warnings on stderr — the ASCII output has variable-width glyphs. Fix the input labels (shorten, remove CJK/emoji) and re-render.
+- [validate-ascii](validate-ascii.py) warnings on stderr — the ASCII output has variable-width glyphs. Fix the input labels (shorten, remove CJK/emoji) and re-render.
 
 ## Troubleshooting
 
@@ -671,18 +711,18 @@ Every technique in this skill is documented as a single reference file under `./
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-mermaid-render/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-mermaid-render/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. `.svg` or terminal-ASCII renderings of Mermaid source). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. `.svg` or terminal-ASCII renderings of Mermaid source). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -692,7 +732,7 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context

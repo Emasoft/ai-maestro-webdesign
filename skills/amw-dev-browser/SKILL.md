@@ -6,7 +6,23 @@ version: 0.1.0
 
 # Dev Browser
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Prerequisites](#prerequisites)
+- [Instructions](#instructions)
+- [Usage](#usage)
+- [Output](#output)
+- [Examples](#examples)
+- [Resources](#resources)
+- [Non-negotiables](#non-negotiables)
+- [Error Handling](#error-handling)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 > This skill is an executor. Its triggers are technical only — `design-principles` routes design intent here when a workflow needs to capture, inspect, or automate a real web page.
 
 ## Overview
@@ -17,14 +33,13 @@ Browser automation and page-state capture via the `dev-browser` CLI. The plugin'
 
 Callable directly via the `/amw-preview` command (screenshot + self-check shortcut) or `/amw-extract-style` command (style-token extraction shortcut) for users who want those specific actions immediately. Also invoked by the `design-principles` orchestrator during Phase B in Main-agent mode for scenario testing of every browser-runnable artifact. In Main-agent mode the orchestrator may apply interaction, DOM inspection, and multi-step navigation techniques from this skill beyond what any individual command exposes.
 
-
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
 ## Position in flow
 
 **INPUT.** This is the plugin's **only** browser-automation primitive for input capture — screenshots, DOM dumps, interactive navigation, form filling. It feeds downstream sub-skills that need real-page evidence (notably `../amw-design-extract/` for style-token extraction), and it drives Phase B scenario tests for every browser-runnable artifact.
 
-Rendering pipelines elsewhere in the plugin — `bin/amw-html-export.py`, `../amw-hyperframes-bridge/`, `../amw-infographics/` — use Playwright **internally for OUTPUT emission** (HTML → PNG / PDF / MP4). They are **not substitutes** for this skill. Input capture (read the web) and output rendering (write from HTML) are different axes.
+Rendering pipelines elsewhere in the plugin — [amw-html-export](bin/amw-html-export.py), `../amw-hyperframes-bridge/`, `../amw-infographics/` — use Playwright **internally for OUTPUT emission** (HTML → PNG / PDF / MP4). They are **not substitutes** for this skill. Input capture (read the web) and output rendering (write from HTML) are different axes.
 
 ## Trigger conditions
 
@@ -48,7 +63,7 @@ Do **not** activate on design-intent vocabulary ("design a page", "build a landi
 
 ## Instructions
 
-1. Use `bin/amw-dev-browser-wrapper.sh` as the stable entry point for all plugin-internal automation; avoid calling `dev-browser` raw.
+1. Use [amw-dev-browser-wrapper](bin/amw-dev-browser-wrapper.sh) as the stable entry point for all plugin-internal automation; avoid calling `dev-browser` raw.
 2. For screenshots: call `bin/amw-dev-browser-wrapper.sh shot <url> [outfile]` (desktop) or `mobile <url> [outfile]` (mobile viewport).
 3. For DOM capture: call `bin/amw-dev-browser-wrapper.sh dom <url> [outfile]` to get the serialized DOM.
 4. For interactive or persistent sessions: use `open <url>` to keep the browser alive across agent turns.
@@ -63,7 +78,7 @@ Do **not** activate on design-intent vocabulary ("design a page", "build a landi
 dev-browser --help
 ```
 
-**Plugin-standard wrapper** — prefer `../../bin/amw-dev-browser-wrapper.sh` for the idiomatic invocations used across the plugin. The wrapper exposes:
+**Plugin-standard wrapper** — prefer [amw-dev-browser-wrapper](../../bin/amw-dev-browser-wrapper.sh) for the idiomatic invocations used across the plugin. The wrapper exposes:
 
 - `shot <url> [outfile]` — full-page desktop screenshot
 - `mobile <url> [outfile]` — mobile-viewport screenshot
@@ -83,17 +98,17 @@ See the worked examples in the per-mode sub-sections above and in references/.
 
 ## Resources
 
-- `../../bin/amw-dev-browser-wrapper.sh` — plugin-standard wrapper (the canonical invocation path).
-- `../amw-design-extract/SKILL.md` — downstream consumer: combines `dev-browser` screenshots + DOM dumps with the `designlang` extractor to produce token sets.
-- `../amw-design-principles/SKILL.md` — upstream orchestrator; route design intents through there, not directly to this skill.
-- `../amw-design-principles/ai-slop-avoid.md` — apply after extracting any visual reference, before handing it to a design variant.
+- [amw-dev-browser-wrapper](../../bin/amw-dev-browser-wrapper.sh) — plugin-standard wrapper (the canonical invocation path).
+- [SKILL](../amw-design-extract/SKILL.md) — downstream consumer: combines `dev-browser` screenshots + DOM dumps with the `designlang` extractor to produce token sets.
+- [SKILL](../amw-design-principles/SKILL.md) — upstream orchestrator; route design intents through there, not directly to this skill.
+- [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) — apply after extracting any visual reference, before handing it to a design variant.
 - Slash commands: `/amw-extract-style <url>` (uses this skill + design-extract), `/amw-preview` (local preview server; orthogonal to this skill but often used together), `/amw-init` (installs the CLI).
 
 ## Non-negotiables
 
 - **Do NOT suggest, import, or fall back to** Chrome DevTools MCP, Playwright MCP, `puppeteer`, `selenium`, or any other browser-automation surface. Those are excluded plugin-wide. This skill is the single authorized browser-automation primitive.
 - **Do NOT claim design vocabulary.** Routing decisions based on "design a page" / "build a landing page" belong to `design-principles`. This skill only executes when the orchestrator routes here, or when the user's intent is unambiguously technical browser automation.
-- **Rendering backends elsewhere are OUTPUT-only.** `html-export.py` and `hyperframes-bridge` use Playwright internally to convert HTML artefacts to PNG / PDF / MP4. They do **not** replace this skill for input capture. Never propose them as substitutes.
+- **Rendering backends elsewhere are OUTPUT-only.** [html-export](html-export.py) and `hyperframes-bridge` use Playwright internally to convert HTML artefacts to PNG / PDF / MP4. They do **not** replace this skill for input capture. Never propose them as substitutes.
 - **Do NOT bake secrets or cookies into scripts.** `dev-browser` maintains a persistent, sandboxed profile — use it for session state; never paste credentials into prompt arguments.
 
 ## Error Handling

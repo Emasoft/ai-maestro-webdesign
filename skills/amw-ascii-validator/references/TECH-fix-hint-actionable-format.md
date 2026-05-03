@@ -13,7 +13,6 @@ also-in: ascii-diagram-validator-main/README.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-fix-hint-actionable-format — every finding carries a mechanical FIX:
 
 ## What it does
@@ -76,5 +75,5 @@ python3 bin/amw-validate-ascii.py /tmp/diagram.txt
 - [TECH-width-mismatch-rule](./TECH-width-mismatch-rule.md)
 - [TECH-vertical-line-continuity](./TECH-vertical-line-continuity.md)
 - [TECH-forbidden-chars-banlist](./TECH-forbidden-chars-banlist.md)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

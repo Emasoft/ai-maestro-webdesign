@@ -6,7 +6,26 @@ version: 0.1.0
 
 # Tailwind CSS v4 Reference
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`. This skill is an executor-reference under the design-principles rules. It does not own broad design intent.
+## Table of Contents
+
+- [Overview](#overview)
+- [Instructions](#instructions)
+- [Output](#output)
+- [Examples](#examples)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Prerequisites](#prerequisites)
+- [Setup (first use)](#setup-first-use)
+- [Structure](#structure)
+- [Reading strategy](#reading-strategy)
+- [Graceful degradation (when docs snapshot is absent or stale)](#graceful-degradation-when-docs-snapshot-is-absent-or-stale)
+- [Resources](#resources)
+- [Non-negotiables](#non-negotiables)
+- [Error Handling](#error-handling)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md). This skill is an executor-reference under the design-principles rules. It does not own broad design intent.
 
 ## Overview
 
@@ -35,7 +54,6 @@ See [gotchas](references/gotchas.md) for v3→v4 migration examples and [enginee
 ## Activation
 
 No dedicated slash command — this skill has no matching `/amw-*` shortcut. Invoked by the `design-principles` orchestrator during **Phase B** when the implementation target uses Tailwind CSS v4, or pulled in by `shadcn-ui` for Tailwind-specific questions. Also callable directly when the user names Tailwind v4 syntax, migration, or directive questions.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -88,7 +106,7 @@ Optional flags:
 - `references/docs-source.txt` — sync metadata (upstream repo, commit SHA, commit date, snapshot date). Ships with a pre-populated sentinel commit; gets overwritten by the sync script on each run.
 - `references/docs/` — synced Tailwind v4 MDX snapshot. **Not present until the user runs the sync script.**
 - `<references/docs-index.tsx>` — synced sidebar index mapping categories to doc slugs. **Not present until the user runs the sync script.**
-- `scripts/sync_tailwind_docs.py` — the sync script itself.
+- [sync_tailwind_docs](scripts/sync_tailwind_docs.py) — the sync script itself.
 
 ## Reading strategy
 
@@ -112,14 +130,14 @@ If the user is offline or cannot run the sync:
 
 ## Resources
 
-- `../amw-shadcn-ui/SKILL.md` — shadcn/ui ships Tailwind-based components; migration and `@theme` token design should stay aligned.
-- `../amw-design-principles/color-system.md` — the oklch token approach in design-principles can be expressed as `@theme` variables (`--color-*`) that Tailwind v4 auto-promotes into utilities.
-- `../amw-design-principles/spacing-rhythm.md` — Tailwind's spacing scale (`--spacing-*`) aligns with the 8pt grid used by design-principles.
-- `../amw-design-principles/typography-system.md` — Tailwind's type scale (`--text-*`, `--font-*`) maps to the typography tokens documented there.
+- [SKILL](../amw-shadcn-ui/SKILL.md) — shadcn/ui ships Tailwind-based components; migration and `@theme` token design should stay aligned.
+- [color-system](../amw-design-principles/color-system.md) — the oklch token approach in design-principles can be expressed as `@theme` variables (`--color-*`) that Tailwind v4 auto-promotes into utilities.
+- [spacing-rhythm](../amw-design-principles/spacing-rhythm.md) — Tailwind's spacing scale (`--spacing-*`) aligns with the 8pt grid used by design-principles.
+- [typography-system](../amw-design-principles/typography-system.md) — Tailwind's type scale (`--text-*`, `--font-*`) maps to the typography tokens documented there.
 
 ## Non-negotiables
 
-- Does NOT own broad design intent. The orchestrator (`../amw-design-principles/SKILL.md`) decides whether Tailwind is the right execution surface; this skill only answers Tailwind-specific questions.
+- Does NOT own broad design intent. The orchestrator ([SKILL](../amw-design-principles/SKILL.md)) decides whether Tailwind is the right execution surface; this skill only answers Tailwind-specific questions.
 - Docs under `references/docs/` are reference-only: never edit the synced MDX files. If they look wrong, re-sync — do not patch.
 - Never paraphrase utility names, directive names, or breaking-change lists from memory. Either the synced docs confirm it or the skill asks for a re-sync.
 - The sync command is the single source of truth for docs freshness. When a Tailwind v4 release changes behavior, the fix is to re-run sync, not to edit this SKILL.md.
@@ -128,7 +146,7 @@ If the user is offline or cannot run the sync:
 ## Error Handling
 
 - **Sync fails (network/git error):** report the exact command and error to the user; fall back to [gotchas](references/gotchas.md) + [engineering-playbook](references/engineering-playbook.md) for non-doc-lookup questions.
-- **Upstream repo structure changes (docs moved out of `src/docs/`):** the sync script raises a clear error; update `scripts/sync_tailwind_docs.py` and re-test. Do not silently adapt to stale paths.
+- **Upstream repo structure changes (docs moved out of `src/docs/`):** the sync script raises a clear error; update [sync_tailwind_docs](scripts/sync_tailwind_docs.py) and re-test. Do not silently adapt to stale paths.
 - **User asks a v3-specific question:** answer from [gotchas](references/gotchas.md) (v3→v4 deltas) and note that v3 docs are outside this skill's scope.
-- **Offline environment, docs not synced:** acknowledge the constraint, answer what `gotchas.md` + `engineering-playbook.md` cover, and defer authoritative utility lookups until the user can sync.
+- **Offline environment, docs not synced:** acknowledge the constraint, answer what [gotchas](gotchas.md) + [engineering-playbook](engineering-playbook.md) cover, and defer authoritative utility lookups until the user can sync.
 - **User asks about a post-snapshot Tailwind release:** re-run the sync and retry. If the release is so recent that upstream docs lag, say so instead of guessing.

@@ -13,7 +13,6 @@ also-in: ascii-diagrams-skill-main/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-classic-multi-service-architecture — client → gateway → services → DB
 
 ## What it does
@@ -73,5 +72,5 @@ pattern.
 - [TECH-classic-observability-stack](./TECH-classic-observability-stack.md)
 - [TECH-classic-k8s-topology](./TECH-classic-k8s-topology.md)
 - [network-topology](./network-topology.md) (legacy pattern file)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

@@ -15,7 +15,6 @@ also-in: image-generation/create-infographics/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Full-width section separator bands
 
 ## What it does
@@ -116,5 +115,5 @@ and mechanic breakdowns.
 - [TECH-section-header-pill](TECH-section-header-pill.md) — the pill alternative.
 - [TECH-dense-editorial-dna](TECH-dense-editorial-dna.md) — why structural separators
   matter.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

@@ -17,13 +17,12 @@ also-in: image-generation/create-infographics/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Preview server — live reload during builder sessions
 
 ## What it does
 
 Lightweight HTTP server on port 7783 that serves
-`.infographic/.preview.html` and auto-refreshes the browser tab
+[.preview](.infographic/.preview.html) and auto-refreshes the browser tab
 whenever the file changes. Used by Interactive Builder mode for
 live component preview.
 
@@ -60,14 +59,14 @@ Don't repeat this message on subsequent components.
 ## How auto-refresh works
 
 The browser polls `/__mtime__` every ~500ms. When the mtime of
-`.preview.html` changes, the browser reloads the page.
+[preview](.preview.html) changes, the browser reloads the page.
 
 ## Workflow during iteration
 
-1. Claude writes `.infographic/.preview.html` (full HTML doc).
+1. Claude writes [.preview](.infographic/.preview.html) (full HTML doc).
 2. Browser auto-refreshes, user sees the component.
 3. User says "looks good" or requests changes.
-4. If changes: Claude re-writes `.preview.html`. Browser refreshes.
+4. If changes: Claude re-writes [preview](.preview.html). Browser refreshes.
 5. Repeat until user approves.
 6. Approved HTML is saved to state.components[].html.
 
@@ -118,14 +117,14 @@ sandbox. Nothing is restricted.
 ## Gotchas
 
 - Port 7783 must be free. If taken, the server fails silently.
-- `.preview.html` must be a complete HTML document, not a fragment.
-- The state file (`project.json`) is NOT served — only
-  `.preview.html`.
+- [preview](.preview.html) must be a complete HTML document, not a fragment.
+- The state file ([project](project.json)) is NOT served — only
+  [preview](.preview.html).
 
 ## Cross-references
 
 - [TECH-interactive-builder-mode](TECH-interactive-builder-mode.md) — the mode this enables.
 - [TECH-preview-animations](TECH-preview-animations.md) — browser-only entrance animations.
 - [TECH-export-pipeline](TECH-export-pipeline.md) — where finalized HTML goes.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

@@ -7,6 +7,18 @@ also-in: diagrams-skills/agent-skill-diagramming-flows-main/SKILL.md
 
 # Flowchart grammar — nodes, shapes, direction
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [Node shapes (authoritative list)](#node-shapes-authoritative-list)
+- [Direction tokens](#direction-tokens)
+- [Connections](#connections)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 The Mermaid `flowchart` (also `graph`) grammar authors a directed
@@ -81,5 +93,5 @@ flowchart LR
 - [TECH-subgraph-grouping](TECH-subgraph-grouping.md) — composite / nested flowcharts.
 - [TECH-edge-styles](TECH-edge-styles.md) — arrows, labels, line styles in depth.
 - [TECH-sequence-grammar](TECH-sequence-grammar.md) — the Mermaid cousin for API/message flows.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

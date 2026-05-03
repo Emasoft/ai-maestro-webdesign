@@ -18,7 +18,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Bullet points rule — over paragraphs, always
 
 ## What it does
@@ -160,5 +159,5 @@ Short: "Not financial advice. DYOR."
 - [TECH-inline-token-coloring](TECH-inline-token-coloring.md) — the token-coloring implementation.
 - [TECH-dense-editorial-dna](TECH-dense-editorial-dna.md) — the "no paragraphs" rule.
 - [TECH-bullet-panel-component](TECH-bullet-panel-component.md) — the container pattern.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: `hyperframes snapshot` — capture key frames as PNG screenshots
 
 ## What it does
@@ -85,4 +84,4 @@ open snapshots/
 - [TECH-hyperframes-cli-inspect](TECH-hyperframes-cli-inspect.md) — programmatic layout audit; use both for pre-render QA
 - [TECH-hyperframes-cli-render](TECH-hyperframes-cli-render.md) — the full render step that follows successful QA
 - [TECH-hyperframes-cli-browser](TECH-hyperframes-cli-browser.md) — Chrome provisioning
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

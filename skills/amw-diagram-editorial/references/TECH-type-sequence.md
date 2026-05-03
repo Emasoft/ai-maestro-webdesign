@@ -7,6 +7,16 @@ also-in: SKILLS-TO-INTEGRATE/diagrams-skills/ux-flow-designer-main/references/me
 
 # TECH-type-sequence
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Emits a **sequence diagram** — horizontally arranged actor boxes at the top
@@ -38,7 +48,7 @@ label above in muted 10px `Geist Sans`. Arrow marker: small triangle,
 ## Minimal example
 
 OAuth 2.0 authorization code flow, attributed to
-`diagram-design-editorial/SKILL.md` lines 326-408:
+[SKILL](diagram-design-editorial/SKILL.md) lines 326-408:
 
 ```html
 <svg width="600" height="360" viewBox="0 0 600 360"
@@ -106,8 +116,8 @@ OAuth 2.0 authorization code flow, attributed to
 
 ## Cross-references
 
-- `../SKILL.md` — type table; sequence is for *time-ordered messages*
-- `../../amw-ux-flows/references/TECH-mermaid-sequence-authenticated.md` —
+- [SKILL](../SKILL.md) — type table; sequence is for *time-ordered messages*
+- [TECH-mermaid-sequence-authenticated](../../amw-ux-flows/references/TECH-mermaid-sequence-authenticated.md) —
   Mermaid equivalent when docs are in Markdown
 - [TECH-type-architecture](TECH-type-architecture.md) — if the diagram is about static topology
   rather than temporal flow

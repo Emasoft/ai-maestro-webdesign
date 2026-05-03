@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-type-pyramid
 
 ## What it does
@@ -113,7 +112,7 @@ and the top too thin — split into two diagrams or switch to a bar chart.
 
 ## Cross-references
 
-- `../SKILL.md` — 13-type table
+- [SKILL](../SKILL.md) — 13-type table
 - [TECH-type-tree](TECH-type-tree.md) — if the hierarchy is strictly parent-child
 - [TECH-type-layers](TECH-type-layers.md) — if the bands are equal-width
   abstraction layers, not narrowing tiers

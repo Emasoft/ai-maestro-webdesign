@@ -16,7 +16,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-mermaid-state-diagram-screen
 
 ## What it does
@@ -24,7 +23,7 @@ also-in:
 Generates a **per-screen state diagram** in Mermaid `stateDiagram-v2`
 syntax — captures all UI states a screen can be in (idle, loading,
 filling, validating, error, success) and the events that move between
-them. The diagram lives at `docs/ux-flows/diagrams/{uc-id}/states.md`.
+them. The diagram lives at [states](docs/ux-flows/diagrams/{uc-id}/states.md).
 
 ## When to use
 
@@ -150,9 +149,9 @@ stateDiagram-v2
 
 ## Cross-references
 
-- `../SKILL.md` — Phase 2 of the workflow
+- [SKILL](../SKILL.md) — Phase 2 of the workflow
 - [mermaid-patterns](mermaid-patterns.md) — the full reference bundled in the skill
 - [TECH-mermaid-flowchart-screen-map](TECH-mermaid-flowchart-screen-map.md) — sibling flowchart diagram
 - [TECH-mermaid-sequence-authenticated](TECH-mermaid-sequence-authenticated.md) — sibling sequence diagram
-- `../../amw-diagram-editorial/references/TECH-type-state-machine.md` —
+- [TECH-type-state-machine](../../amw-diagram-editorial/references/TECH-type-state-machine.md) —
   editorial HTML+SVG cousin for blog-ready state diagrams

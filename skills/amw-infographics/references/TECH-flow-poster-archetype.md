@@ -7,6 +7,17 @@ also-in: image-generation/create-infographics/resources/layout-patterns.md
 
 # Archetype 2: Flow Poster
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [The shape](#the-shape)
+- [CSS implementation](#css-implementation)
+- [Label rule](#label-rule)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Central flow diagram (vertical or circular) dominates the canvas,
@@ -133,5 +144,5 @@ percentage, token name. Never unlabeled arrows in a flow diagram.
 - [TECH-flow-with-arrows-component](TECH-flow-with-arrows-component.md) — the flow_with_arrows CSS.
 - [TECH-flywheel-loop-component](TECH-flywheel-loop-component.md) — circular variant.
 - [TECH-stacked-reference-archetype](TECH-stacked-reference-archetype.md) — default alternative.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

@@ -16,7 +16,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # `paint-order` and `spreadMethod` — power features
 
 ## What it does
@@ -111,5 +110,5 @@ gradient.
 - [TECH-material-simulation](TECH-material-simulation.md) — `reflect` is essential for metals.
 - [TECH-css-smil-animation](TECH-css-smil-animation.md) — `pathLength="1"` is the keystone
   for line-draw animations.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

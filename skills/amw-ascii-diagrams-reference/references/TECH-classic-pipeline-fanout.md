@@ -13,7 +13,6 @@ also-in: ascii-diagrams-skill-main/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-classic-pipeline-fanout — request → parse → split → rejoin
 
 ## What it does
@@ -66,12 +65,12 @@ format-specific parsers that converge on a common downstream step.
 - Column center of the top box and bottom box must be the same — otherwise
   the `|` entering the merge row drifts visually.
 - Two-way splits render cleanly; three-way splits need more horizontal
-  space — switch to `TECH-render-mode-layers.md` for auto-centering.
+  space — switch to [TECH-render-mode-layers](TECH-render-mode-layers.md) for auto-centering.
 
 ## Cross-references
 
 - [TECH-classic-flowchart-diamond](./TECH-classic-flowchart-diamond.md)
-- `../../amw-ascii-creator/references/TECH-render-mode-layers.md`
+- [TECH-render-mode-layers](../../amw-ascii-creator/references/TECH-render-mode-layers.md)
 - [flowcharts](./flowcharts.md) (legacy pattern file)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

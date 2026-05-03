@@ -8,14 +8,35 @@ status: stable
 
 # TECH: Converting Variant 2 (community 9-section) → Variant 1 (canonical)
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [When NOT to use](#when-not-to-use)
+- [Conversion overview](#conversion-overview)
+- [Token extraction from V2 prose](#token-extraction-from-v2-prose)
+  - [Colors](#colors)
+  - [Typography](#typography)
+  - [Spacing](#spacing)
+  - [Rounded](#rounded)
+  - [Components](#components)
+  - [Mermaid state diagram](#mermaid-state-diagram)
+  - [Sections 8-9 merging](#sections-8-9-merging)
+- [Information that may be lost](#information-that-may-be-lost)
+- [Inputs](#inputs)
+- [Validation after conversion](#validation-after-conversion)
+- [Round-trip notes](#round-trip-notes)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
-Documents the field-level conversion from a Variant 2 DESIGN.md (community 9-section format, all in prose) to a Variant 1 DESIGN.md (canonical `@google/design.md`, with YAML frontmatter). The bin script is `bin/amw-design-md-convert-v2-to-v1.py`. Pure-Python, no external deps beyond PyYAML.
+Documents the field-level conversion from a Variant 2 DESIGN.md (community 9-section format, all in prose) to a Variant 1 DESIGN.md (canonical `@google/design.md`, with YAML frontmatter). The bin script is [amw-design-md-convert-v2-to-v1](bin/amw-design-md-convert-v2-to-v1.py). Pure-Python, no external deps beyond PyYAML.
 
 ## When to use
 
 - The user provides a DESIGN.md from the public corpus (`awesome-design-md-pre-paywall`, design-swatches, etc.) and wants to use it as input to the plugin's downstream wireframe-builder, which prefers Variant 1.
-- The user has authored a Variant 2 file and now wants to lint it via `npx @google/design.md` (which only understands V1).
+- The user has authored a Variant 2 file and now wants to lint it via [design](npx @google/design.md) (which only understands V1).
 - Companion-file emission needs Variant 1 input (the emitter is V1-only currently).
 
 ## When NOT to use
@@ -218,4 +239,4 @@ The conversion is **lossy** in one direction (V2 → V1 drops some content into 
 - [canonical-spec-google-alpha](./canonical-spec-google-alpha.md) — V1 target format
 - [TECH-04-component-tokens](./TECH-04-component-tokens.md) — component tokens in V1
 - [TECH-12-companion-files](./TECH-12-companion-files.md) — emit companions from the converted V1
-- `../../../bin/amw-design-md-convert-v2-to-v1.py`
+- [amw-design-md-convert-v2-to-v1](../../../bin/amw-design-md-convert-v2-to-v1.py)

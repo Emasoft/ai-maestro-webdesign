@@ -6,11 +6,39 @@ version: 0.1.0
 
 # Text-Visual Retro — ASCII retrospectives and readouts
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Examples](#examples)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Inputs expected](#inputs-expected)
+- [Template archetypes](#template-archetypes)
+  - [1. Grid (categories side-by-side)](#1-grid-categories-side-by-side)
+  - [2. Milestone timeline](#2-milestone-timeline)
+  - [3. Heatmap](#3-heatmap)
+- [Glyph and width standards](#glyph-and-width-standards)
+- [Extended connection types](#extended-connection-types)
+- [Action-item rigor](#action-item-rigor)
+- [Validation gate (MANDATORY)](#validation-gate-mandatory)
+- [Instructions](#instructions)
+- [Technique selection](#technique-selection)
+- [References](#references)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+- [Prerequisites](#prerequisites)
+- [Resources](#resources)
+- [How to invoke via existing commands](#how-to-invoke-via-existing-commands)
+- [Non-negotiables](#non-negotiables)
+- [Error Handling](#error-handling)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 
 ## Overview
 
-Produces ASCII retrospective grids, milestone timelines, and heatmaps for team retros, experiment readouts, and launch post-mortems — designed to paste cleanly into PR descriptions, GitHub Discussions, or Slack. Three template archetypes: grid (categories side-by-side), milestone timeline (temporal story), and heatmap (density/frequency readout). Width ceiling 80 columns. Every artifact passes `bin/amw-validate-ascii.py` before delivery.
+Produces ASCII retrospective grids, milestone timelines, and heatmaps for team retros, experiment readouts, and launch post-mortems — designed to paste cleanly into PR descriptions, GitHub Discussions, or Slack. Three template archetypes: grid (categories side-by-side), milestone timeline (temporal story), and heatmap (density/frequency readout). Width ceiling 80 columns. Every artifact passes [amw-validate-ascii](bin/amw-validate-ascii.py) before delivery.
 
 ## Examples
 
@@ -19,7 +47,6 @@ See the `## Template archetypes` section below for minimal examples of a grid, m
 ## Activation
 
 No dedicated slash command — this skill has no matching `/amw-*` shortcut. Invoked by the `design-principles` orchestrator during Phase A (as a low-fi ASCII medium for retro grid sketches) or Phase B (when the approved design requires a validated ASCII retrospective artifact). The orchestrator may apply any grid, heatmap, or timeline technique from this skill without command-layer restriction.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -144,7 +171,7 @@ Entries without one of these are noise. If the user hasn't named a date or owner
 
 ## Validation gate (MANDATORY)
 
-Every retro artifact this skill emits MUST pass `../../bin/amw-validate-ascii.py` before being shown to the user.
+Every retro artifact this skill emits MUST pass [amw-validate-ascii](../../bin/amw-validate-ascii.py) before being shown to the user.
 
 The flow:
 
@@ -155,7 +182,7 @@ The flow:
 5. If FAIL → apply every `FIX:` hint, re-run. Loop until PASS.
 6. Never present an un-validated artifact.
 
-For heatmaps, `../../bin/amw-ascii-render.py` in `table` mode guarantees column alignment. Strongly recommended when the heatmap has >5 columns. See `../amw-ascii-validator/SKILL.md` for the JSON schema.
+For heatmaps, [amw-ascii-render](../../bin/amw-ascii-render.py) in `table` mode guarantees column alignment. Strongly recommended when the heatmap has >5 columns. See [SKILL](../amw-ascii-validator/SKILL.md) for the JSON schema.
 
 ## Instructions
 
@@ -241,18 +268,18 @@ Every technique in this skill is documented as a single reference file under `./
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-text-visual-retro/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-text-visual-retro/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. monospaced ASCII retro grids / milestone timelines / heatmaps for post-mortems). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. monospaced ASCII retro grids / milestone timelines / heatmaps for post-mortems). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -262,7 +289,7 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context
@@ -281,21 +308,21 @@ Resolve `$MAIN_ROOT` via `git worktree list | head -n1 | awk '{print $1}'` (main
 ## Prerequisites
 
 - **runtime_binaries:** `perl >= 5.10`
-- **python_packages:** none (optional `python3` for `bin/amw-ascii-render.py`)
+- **python_packages:** none (optional `python3` for [amw-ascii-render](bin/amw-ascii-render.py))
 - **npm_packages:** none
 - **mcp_servers:** none
-- **scripts:** `../../bin/amw-validate-ascii.py` (mandatory), `../../bin/amw-ascii-render.py table` (optional for heatmaps)
+- **scripts:** [amw-validate-ascii](../../bin/amw-validate-ascii.py) (mandatory), `../../bin/amw-ascii-render.py table` (optional for heatmaps)
 
 ## Resources
 
-- `../amw-design-principles/SKILL.md` — orchestrator.
-- `../amw-ascii-validator/SKILL.md` — validation contract.
-- `../amw-text-visual-workflows/SKILL.md` — sibling for workflows and timelines (the forward-looking kind).
-- `../amw-text-visual-arch/SKILL.md` — sibling for architecture diagrams.
-- `../amw-text-visual-state/SKILL.md` — sibling for state machines.
-- `../amw-text-visual-cheatsheets/SKILL.md` — sibling for CLI panels.
-- `../amw-ux-evaluator/SKILL.md` — per-page UX scoring, for post-launch evaluations that want a rubric rather than a retro.
-- `../amw-seo/SKILL.md` — for performance / Core Web Vitals retros specifically.
+- [SKILL](../amw-design-principles/SKILL.md) — orchestrator.
+- [SKILL](../amw-ascii-validator/SKILL.md) — validation contract.
+- [SKILL](../amw-text-visual-workflows/SKILL.md) — sibling for workflows and timelines (the forward-looking kind).
+- [SKILL](../amw-text-visual-arch/SKILL.md) — sibling for architecture diagrams.
+- [SKILL](../amw-text-visual-state/SKILL.md) — sibling for state machines.
+- [SKILL](../amw-text-visual-cheatsheets/SKILL.md) — sibling for CLI panels.
+- [SKILL](../amw-ux-evaluator/SKILL.md) — per-page UX scoring, for post-launch evaluations that want a rubric rather than a retro.
+- [SKILL](../amw-seo/SKILL.md) — for performance / Core Web Vitals retros specifically.
 - `/amw-eval` — slash command for UX evaluation.
 
 ## How to invoke via existing commands
@@ -307,7 +334,7 @@ No dedicated slash command. Invoke via:
 
 ## Non-negotiables
 
-- Every artifact passes `../../bin/amw-validate-ascii.py` before delivery. No exceptions.
+- Every artifact passes [amw-validate-ascii](../../bin/amw-validate-ascii.py) before delivery. No exceptions.
 - 80-column width ceiling.
 - No tabs.
 - No emoji or variable-width glyphs. Heatmap markers are exactly `[ ]  [~]  [+]  [++]  [!]`.

@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Proportional circles — area = value
 
 ## What it does
@@ -115,5 +114,5 @@ interest rather than baseline-aligning everything.
 
 - [TECH-chart-selection-guide](TECH-chart-selection-guide.md) — decision tree for chart type.
 - [TECH-svg-pie-chart](TECH-svg-pie-chart.md) — alternative for normalized percentages.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

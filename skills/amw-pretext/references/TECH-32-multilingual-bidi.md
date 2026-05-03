@@ -7,6 +7,18 @@ also-in: SKILL-13.md, SKILL-16.md, pretext-main-2/README.md
 
 # Multilingual / bidi / emoji measurement
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Recommended practices (source: pretext-typography-skill-main/references/multilingual-typography.md)](#recommended-practices-source-pretext-typography-skill-mainreferencesmultilingual-typographymd)
+- [QA checklist](#qa-checklist)
+- [Cross-references](#cross-references)
+
+
 **Category:** typography
 **Status:** stable
 

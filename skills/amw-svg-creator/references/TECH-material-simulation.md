@@ -17,7 +17,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Material simulation — metal, gold, glass, wood, water, stone, fabric
 
 ## What it does
@@ -126,5 +125,5 @@ directional.
 - [TECH-multi-stop-gradients](TECH-multi-stop-gradients.md) — the gradient primitive.
 - [TECH-fe-turbulence-noise](TECH-fe-turbulence-noise.md) — the noise primitive.
 - [TECH-specular-diffuse-lighting](TECH-specular-diffuse-lighting.md) — physics-based light for metals.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

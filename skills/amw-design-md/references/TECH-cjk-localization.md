@@ -9,6 +9,54 @@ extracted-from: 25 JP DESIGN.md files (awesome-design-md-jp), 6 KO DESIGN.md fil
 
 # TECH: CJK (Chinese / Japanese / Korean) localization for web design
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+  - [1. Typography (per language)](#1-typography-per-language)
+    - [Japanese (`ja` / `ja-JP`)](#japanese-ja-ja-jp)
+    - [Chinese — Simplified (`zh` / `zh-CN` / `zh-Hans`)](#chinese-simplified-zh-zh-cn-zh-hans)
+    - [Chinese — Traditional (`zh-TW` / `zh-Hant` / `zh-HK`)](#chinese-traditional-zh-tw-zh-hant-zh-hk)
+    - [Korean (`ko` / `ko-KR`)](#korean-ko-ko-kr)
+    - [Mixed Latin + CJK in the same line](#mixed-latin-cjk-in-the-same-line)
+  - [2. Layout](#2-layout)
+    - [Button widths](#button-widths)
+    - [Form labels](#form-labels)
+    - [Date inputs](#date-inputs)
+    - [Number formatting](#number-formatting)
+    - [Currency](#currency)
+    - [Phone numbers](#phone-numbers)
+    - [Postal codes](#postal-codes)
+    - [Address forms — BIG-ENDIAN order (CJK is OPPOSITE of Western)](#address-forms-big-endian-order-cjk-is-opposite-of-western)
+  - [3. Punctuation + line breaking](#3-punctuation-line-breaking)
+    - [CJK punctuation (full-width by default)](#cjk-punctuation-full-width-by-default)
+    - [Inter-word spacing — there is none in CJK](#inter-word-spacing-there-is-none-in-cjk)
+    - [Quotation marks (per language convention)](#quotation-marks-per-language-convention)
+  - [4. Cultural symbolism](#4-cultural-symbolism)
+  - [5. Microcopy patterns](#5-microcopy-patterns)
+    - [Politeness levels](#politeness-levels)
+    - [Direct vs implied subject](#direct-vs-implied-subject)
+    - [Imperative buttons](#imperative-buttons)
+    - [Confirmation prompts](#confirmation-prompts)
+  - [6. Locale machinery](#6-locale-machinery)
+    - [`lang` attribute matrix](#lang-attribute-matrix)
+    - [`hreflang` for multi-locale sites](#hreflang-for-multi-locale-sites)
+    - [BCP 47 codes — preferred forms in 2026](#bcp-47-codes-preferred-forms-in-2026)
+    - [Right-to-left](#right-to-left)
+    - [`Intl` API patterns](#intl-api-patterns)
+  - [7. SEO impacts](#7-seo-impacts)
+    - [Title length](#title-length)
+    - [Schema.org — `inLanguage`](#schemaorg-inlanguage)
+  - [8. Performance](#8-performance)
+    - [Font subsetting strategy](#font-subsetting-strategy)
+    - [`font-display: swap` is mandatory for CJK](#font-display-swap-is-mandatory-for-cjk)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+- [Source attribution](#source-attribution)
+
+
 ## What it does
 
 Provides a single reference for localizing webpages into Japanese, Chinese
@@ -53,8 +101,8 @@ distinct font-stack convention rooted in OS-bundled fonts.
 
 #### Japanese (`ja` / `ja-JP`)
 
-**Canonical body font stack** (per `awesome-design-md-jp-main/template/DESIGN.md`
-and `note/DESIGN.md` line 109-129):
+**Canonical body font stack** (per [DESIGN](awesome-design-md-jp-main/template/DESIGN.md)
+and [DESIGN](note/DESIGN.md) line 109-129):
 
 ```css
 /* Modern default — gothic body */
@@ -101,14 +149,14 @@ font-family:
    Best for native Japanese services where Japanese reading comfort
    dominates over Western sample-text aesthetic.
 
-**Body sizing**: 14–18px depending on density target. (Per `note/DESIGN.md`
-line 156: 18px / line-height 2.0 for article body; per `mercari/DESIGN.md`
-line 74: 15px / line-height 1.4 for compact UI; per `pixiv/DESIGN.md`
+**Body sizing**: 14–18px depending on density target. (Per [DESIGN](note/DESIGN.md)
+line 156: 18px / line-height 2.0 for article body; per [DESIGN](mercari/DESIGN.md)
+line 74: 15px / line-height 1.4 for compact UI; per [DESIGN](pixiv/DESIGN.md)
 line 72: 12px body for gallery UI). **Never go below 12px for any user-readable
-CJK content.** The `template/DESIGN.md` line 250 specifies 14–16px on mobile
+CJK content.** The [DESIGN](template/DESIGN.md) line 250 specifies 14–16px on mobile
 as the floor.
 
-**Line-height**: **1.5–2.0** is the canonical range (per `template/DESIGN.md`
+**Line-height**: **1.5–2.0** is the canonical range (per [DESIGN](template/DESIGN.md)
 line 102: "日本語本文は line-height: 1.5 以上を推奨（1.7〜2.0が読みやすい）").
 Specifically:
 
@@ -152,7 +200,7 @@ font-feature-settings: "palt", "kern";
 
 - `palt` — proportional alternates for Japanese punctuation. Tightens 「」、。
   to non-fullwidth proportional spacing. **Apply to headings, NOT to body**
-  (per `note/DESIGN.md` line 188: "letter-spacing: 0.04em と palt は
+  (per [DESIGN](note/DESIGN.md) line 188: "letter-spacing: 0.04em と palt は
   見出し専用。本文には適用しない"). WIRED is an exception — applies `palt`
   globally on body for editorial-tightness aesthetic.
 - `liga` — Latin ligatures (fi, fl). Cookpad applies `liga` only.
@@ -207,8 +255,8 @@ normal and intentional in Japanese — never normalize to one script.
 
 #### Chinese — Simplified (`zh` / `zh-CN` / `zh-Hans`)
 
-**Canonical body font stack** (per `awesome-design-md-zh-master/design-md-cn/sanity/DESIGN.md`
-line 66 and `bmw/DESIGN.md` line 66 — the rare cases the zh variant
+**Canonical body font stack** (per [DESIGN](awesome-design-md-zh-master/design-md-cn/sanity/DESIGN.md)
+line 66 and [DESIGN](bmw/DESIGN.md) line 66 — the rare cases the zh variant
 documents Chinese-specific fallback):
 
 ```css
@@ -231,9 +279,9 @@ font-family:
 **Note**: Source files in the zh variant **mostly translate Western brand
 DESIGN.md into Chinese prose** without changing the font stacks (e.g.
 Apple's stack remains "SF Pro Display..." — it is not localized to PingFang
-SC). The TWO files that do document a CJK fallback are `bmw/DESIGN.md`
+SC). The TWO files that do document a CJK fallback are [DESIGN](bmw/DESIGN.md)
 (BMW's global stack including Hiragino Sans GB / STXihei / Microsoft YaHei
-/ WenQuanYi Micro Hei) and `sanity/DESIGN.md` (which explicitly labels its
+/ WenQuanYi Micro Hei) and [DESIGN](sanity/DESIGN.md) (which explicitly labels its
 fallback as "回退/CJK"). The stack above is the consolidated industry-standard
 SC fallback chain reconstructed from those two files plus widely-known
 defaults.
@@ -243,7 +291,7 @@ Japanese — kanji compounds are usually 2 chars, not 3–4 like Japanese).
 Headings 18px+.
 
 **Line-height**: **1.5–1.75** is the canonical range (slightly lower than
-Japanese because SC chars are visually less complex). Per the `bmw/DESIGN.md`
+Japanese because SC chars are visually less complex). Per the [DESIGN](bmw/DESIGN.md)
 line 7 description: "60px 大写标题字重 300 是定义性的排版手势——轻字重字体在低语
 权威而非高喊" — the Chinese variant prefers tight headings, looser body.
 
@@ -305,9 +353,9 @@ broadly known web-standards behavior.
 
 #### Korean (`ko` / `ko-KR`)
 
-**Canonical body font stack** (per `awesome-k-design-md-main/design-md/toss/DESIGN.md`
-line 64-66, `naver/DESIGN.md` line 60-65, `coupang/DESIGN.md` line 62-64,
-`kakao/DESIGN.md` line 60-63):
+**Canonical body font stack** (per [DESIGN](awesome-k-design-md-main/design-md/toss/DESIGN.md)
+line 64-66, [DESIGN](naver/DESIGN.md) line 60-65, [DESIGN](coupang/DESIGN.md) line 62-64,
+[DESIGN](kakao/DESIGN.md) line 60-63):
 
 ```css
 font-family:
@@ -344,13 +392,13 @@ fragments syllable blocks visually. `word-break: keep-all` keeps Korean
 words intact. **All Korean DESIGN.md sources implicitly assume this** even
 though most do not state it — it's a well-known Hangul convention.
 
-**Body sizing**: 14–17px. Per `daangn/DESIGN.md` Body 1 = 16–17px, `toss/DESIGN.md`
-Body 1 = 17–18px, `naver/DESIGN.md` Body 1 = 15–16px. **15–16px is the safe
+**Body sizing**: 14–17px. Per [DESIGN](daangn/DESIGN.md) Body 1 = 16–17px, [DESIGN](toss/DESIGN.md)
+Body 1 = 17–18px, [DESIGN](naver/DESIGN.md) Body 1 = 15–16px. **15–16px is the safe
 default**; go to 17–18px for fintech / trust-critical UI.
 
 **Line-height**: **1.5** is the canonical default for Korean body (tight=1.3,
-relaxed=1.65–1.7). Per `toss/DESIGN.md` line 80-86, `daangn/DESIGN.md`
-line 80-85, `naver/DESIGN.md` line 80-85 — all three explicitly define:
+relaxed=1.65–1.7). Per [DESIGN](toss/DESIGN.md) line 80-86, [DESIGN](daangn/DESIGN.md)
+line 80-85, [DESIGN](naver/DESIGN.md) line 80-85 — all three explicitly define:
 
 ```
 Tight:      1.3
@@ -359,20 +407,20 @@ Relaxed:    1.65–1.7
 ```
 
 **Letter-spacing**: Slightly **negative** (`-0.005em` to `-0.02em`) is the
-norm for modern Korean UI. Per `toss/DESIGN.md` line 70-78: Display = -0.015em,
-Heading = -0.01em, Body = -0.01em, Caption = -0.005em. Per `daangn/DESIGN.md`
+norm for modern Korean UI. Per [DESIGN](toss/DESIGN.md) line 70-78: Display = -0.015em,
+Heading = -0.01em, Body = -0.01em, Caption = -0.005em. Per [DESIGN](daangn/DESIGN.md)
 similar. **Korean prefers negative tracking** because Apple SD Gothic Neo
 glyphs have generous default sidebearings; tightening creates the modern
 fintech look (Toss).
 
-**Number-tabular alignment**: Per `toss/DESIGN.md` and `coupang/DESIGN.md`
+**Number-tabular alignment**: Per [DESIGN](toss/DESIGN.md) and [DESIGN](coupang/DESIGN.md)
 Price specs — Korean fintech / e-commerce uses `font-variant-numeric:
 tabular-nums` for price columns (2,500원 vs 12,500원 must align right).
 
 #### Mixed Latin + CJK in the same line
 
-Per `wired/DESIGN.md` line 56-75 (Helvetica Neue first, then Japanese
-fonts) and `apple-jp/DESIGN.md` line 14-15 ("SF Pro JP" first), the
+Per [DESIGN](wired/DESIGN.md) line 56-75 (Helvetica Neue first, then Japanese
+fonts) and [DESIGN](apple-jp/DESIGN.md) line 14-15 ("SF Pro JP" first), the
 **Western-first cascade** is the de-facto industry pattern for mixed JP+EN
 content: the browser uses Latin glyphs from the Latin font and CJK glyphs
 from the Japanese font, which produces a more harmonious mixed line than
@@ -414,12 +462,12 @@ plus padding — which can look cramped without a min-width floor.
 | Korean | "확인" (confirm) / "취소" (cancel) | "회원가입" (signup) | **80–96px** (per toss/DESIGN.md primary button padding 12px 24px) |
 
 **Source values from real sites**:
-- Cookpad primary button: `padding: 8px 24px` (per `cookpad/DESIGN.md` line 124-128) → effective width ≈ 96px for "保存" (save)
-- Toss primary button: `padding: 12px 24px` (per `toss/DESIGN.md` line 121-122) → effective width ≈ 88px for "확인"
-- Mercari CTA "出品" (list item): `padding` per implementation, with `font-size: 14px` `weight: 700` (per `mercari/DESIGN.md` line 122-128)
+- Cookpad primary button: `padding: 8px 24px` (per [DESIGN](cookpad/DESIGN.md) line 124-128) → effective width ≈ 96px for "保存" (save)
+- Toss primary button: `padding: 12px 24px` (per [DESIGN](toss/DESIGN.md) line 121-122) → effective width ≈ 88px for "확인"
+- Mercari CTA "出品" (list item): `padding` per implementation, with `font-size: 14px` `weight: 700` (per [DESIGN](mercari/DESIGN.md) line 122-128)
 
 **Touch target**: 44×44px is the absolute floor (WCAG 2.1 minimum), per
-`template/DESIGN.md` line 248 ("最小サイズ: 44px × 44px (WCAG基準)"). Same
+[DESIGN](template/DESIGN.md) line 248 ("最小サイズ: 44px × 44px (WCAG基準)"). Same
 floor applies in all three CJK locales.
 
 #### Form labels
@@ -610,7 +658,7 @@ looks broken / amateur.
 | Bullet | `・` (U+30FB) | `·` |
 | Em-dash equivalent | `——` (two U+2014) or `─` (U+2500) | `--` or `—` |
 
-**Per `template/DESIGN.md` line 116-117 and replicated in cookpad / abema /
+**Per [DESIGN](template/DESIGN.md) line 116-117 and replicated in cookpad / abema /
 toyota / muji / line / sansan**, the canonical kinsoku character lists are:
 
 ```
@@ -704,7 +752,7 @@ of color/symbol combinations.
 
 Sources for the table:
 - Number 4 / 8 conventions: widely documented Asian cultural-gift / real-estate practice; not in DESIGN.md sources directly
-- Family-name ordering: confirmed by `kakao/DESIGN.md` line 4 ("기술과 사람이 만드는 더 나은 세상"), Korean-language DESIGN.md files use natural Korean grammar
+- Family-name ordering: confirmed by [DESIGN](kakao/DESIGN.md) line 4 ("기술과 사람이 만드는 더 나은 세상"), Korean-language DESIGN.md files use natural Korean grammar
 - White / black funerary connotation: cultural knowledge (NOT in DESIGN.md sources)
 
 ### 5. Microcopy patterns
@@ -720,8 +768,8 @@ Sources for the table:
 | Honorific (尊敬語) | お〜になる / 〜なさる | Customer-facing service | "ご注文いただきます" |
 | Humble (謙譲語) | お〜する / 〜いたす | Customer-facing service from "us" | "お送りいたします" |
 
-**Default for web copy**: です・ます (mid-formal). Per `freee/DESIGN.md`,
-`smarthr/DESIGN.md`, and `template/DESIGN.md` Do's & Don'ts sections —
+**Default for web copy**: です・ます (mid-formal). Per [DESIGN](freee/DESIGN.md),
+[DESIGN](smarthr/DESIGN.md), and [DESIGN](template/DESIGN.md) Do's & Don'ts sections —
 business/SaaS UIs use です・ます-base. **Cookpad** and **note** use a
 slightly softer です・ます with friendly hiragana endings ("おすすめ"
 instead of "オススメ" or "推奨"). E-commerce checkout flows often switch
@@ -736,9 +784,9 @@ to keigo (お買い上げいただきありがとうございます) at confirma
 | Polite (해요체) | -어요 / -아요 | Friendly UI (Daangn, Kakao) | "저장해요" |
 | Formal-polite (합쇼체) | -ㅂ니다 / -습니다 | Professional UI (Toss, Naver, Coupang) | "저장합니다" / "저장하시겠습니까?" |
 
-Per Toss `DESIGN.md` line 234-244 confirmation patterns — Korean fintech
+Per Toss [DESIGN](DESIGN.md) line 234-244 confirmation patterns — Korean fintech
 defaults to **합쇼체 (formal-polite)**: "정말 삭제하시겠습니까?". Per Daangn
-`DESIGN.md` Philosophy "Local: 동네 기반의 따뜻하고 친근한 경험" — community
+[DESIGN](DESIGN.md) Philosophy "Local: 동네 기반의 따뜻하고 친근한 경험" — community
 apps use **해요체 (friendly-polite)**.
 
 **Default for Korean web copy**: 합쇼체 for fintech / corporate / e-commerce
@@ -791,7 +839,7 @@ Do not literally translate "Click here" — use the action verb.
 
 #### Confirmation prompts
 
-Per `template/DESIGN.md` line 218 and reproductions in cookpad / muji /
+Per [DESIGN](template/DESIGN.md) line 218 and reproductions in cookpad / muji /
 toyota:
 
 | Pattern | Japanese | Korean | Chinese (SC) | Chinese (TC) |
@@ -800,7 +848,7 @@ toyota:
 | Strong (irreversible) | 「この操作は元に戻せません。続行しますか？」 | "이 작업은 되돌릴 수 없습니다. 계속하시겠습니까?" | "此操作不可撤销。是否继续？" | "此操作無法復原。是否繼續？" |
 | Generic Y/N | 「はい / いいえ」 | "예 / 아니오" | "是 / 否" | "是 / 否" |
 
-Per Toss `DESIGN.md` line 234-244 confirmation aesthetic — modern Korean
+Per Toss [DESIGN](DESIGN.md) line 234-244 confirmation aesthetic — modern Korean
 fintech uses formal honorific suffix `-시-` ("정말 ~ 하시겠습니까?") for ANY
 destructive action, regardless of severity.
 
@@ -970,7 +1018,7 @@ CJK fonts are **massive** in their unsubset form:
 
 **Strategy 1 — System fonts only (fastest)**
 
-Per `pixiv/DESIGN.md` line 56: pixiv uses `system-ui, -apple-system, ...,
+Per [DESIGN](pixiv/DESIGN.md) line 56: pixiv uses `system-ui, -apple-system, ...,
 "Noto Sans"` and **does not load any webfont**. Zero-byte font payload,
 instant first paint. Trade-off: typography is OS-dependent.
 
@@ -1039,7 +1087,7 @@ have arrived, and the user sees blank text. With `swap`, the system font
 renders immediately and is replaced when the webfont arrives — visible text
 the entire time.
 
-Per `note/DESIGN.md` line 197-200 — note explicitly applies
+Per [DESIGN](note/DESIGN.md) line 197-200 — note explicitly applies
 `-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 font-kerning: auto;` globally. Add these for CJK content too.
 
@@ -1195,11 +1243,11 @@ developers:
    absence of explicit override in Korean files + general Hangul typography
    knowledge.)
 
-2. **`palt` belongs on JP headings, not body.** Per `note/DESIGN.md` line
+2. **`palt` belongs on JP headings, not body.** Per [DESIGN](note/DESIGN.md) line
    188, applying `palt` and `letter-spacing: 0.04em` to body text *reduces*
    readability because palt was designed for tight headings. WIRED.jp is
    the rare exception (palt on body for editorial-tight aesthetic, per
-   `wired/DESIGN.md` line 144-150) — and even WIRED uses `palt` inconsistently
+   [DESIGN](wired/DESIGN.md) line 144-150) — and even WIRED uses `palt` inconsistently
    (excludes WiredMono).
 
 3. **Yen and yuan share the `¥` glyph.** A multi-currency cart that does
@@ -1263,17 +1311,17 @@ developers:
 
 ## Cross-references
 
-- `../SKILL.md` — design-md skill orchestrator
-- `../../../agents/amw-multilanguage-copywriter-agent.md` — handles JP keigo levels,
+- [SKILL](../SKILL.md) — design-md skill orchestrator
+- [amw-multilanguage-copywriter-agent](../../../agents/amw-multilanguage-copywriter-agent.md) — handles JP keigo levels,
   KO speech levels, CN politeness register; copy translation
-- `../../amw-design-principles/typography-system.md` —
+- [typography-system](../../amw-design-principles/typography-system.md) —
   generic typography rules; this TECH file extends with CJK-specific values
-- `../../amw-seo/SKILL.md` — for `hreflang`,
+- [SKILL](../../amw-seo/SKILL.md) — for `hreflang`,
   schema.org `inLanguage`, title-length impacts (referenced via the SEO
   skill's references/ folder)
-- `../../../agents/amw-form-designer-agent.md` — for CJK address forms with
+- [amw-form-designer-agent](../../../agents/amw-form-designer-agent.md) — for CJK address forms with
   big-endian order, postal-code autoload
-- `../../../agents/amw-accessibility-auditor-agent.md` — for CJK screen-reader
+- [amw-accessibility-auditor-agent](../../../agents/amw-accessibility-auditor-agent.md) — for CJK screen-reader
   pronunciation requirements (`lang` attribute is mandatory accessibility
   primitive)
 
@@ -1285,8 +1333,8 @@ This TECH file consolidates findings from:
   — 25 JP DESIGN.md files: abema, apple, connpass, cookpad, cybozu, droga5,
   freee, line, mec, mercari, moneyforward, muji, note, notion, novasell,
   pixiv, qiita, rakuten, sansan, smarthr, studio, tabelog, toyota, wired,
-  zenn — plus `template/DESIGN.md` (canonical 9-section JP template) and
-  `CONTRIBUTING.md` (quality criteria).
+  zenn — plus [DESIGN](template/DESIGN.md) (canonical 9-section JP template) and
+  [CONTRIBUTING](CONTRIBUTING.md) (quality criteria).
 
 - `docs_dev/extracted/google-labs/awesome-k-design-md-main/awesome-k-design-md-main/`
   — 6 KO DESIGN.md files: baemin, coupang, daangn, kakao, naver, toss
@@ -1297,8 +1345,8 @@ This TECH file consolidates findings from:
   — 58 ZH DESIGN.md files. **Note**: the zh variant is mostly *Chinese
   translation of Western DESIGN.md files* — most entries document Western
   brands (Stripe, Vercel, Linear, etc.) whose font stacks are NOT
-  Chinese-localized. Only `bmw/DESIGN.md` line 7 + 43 + 66 and
-  `sanity/DESIGN.md` line 66 explicitly document a Chinese fallback chain
+  Chinese-localized. Only [DESIGN](bmw/DESIGN.md) line 7 + 43 + 66 and
+  [DESIGN](sanity/DESIGN.md) line 66 explicitly document a Chinese fallback chain
   (Hiragino Sans GB / STXihei / Microsoft YaHei / WenQuanYi Micro Hei).
   This is a known gap — Chinese-specific UI conventions are documented
   here from general industry knowledge supplemented by those two files.

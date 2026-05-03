@@ -16,7 +16,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Content SEO — page elements + quality signals
 
 ## What it does
@@ -76,7 +75,7 @@ Title + H1 for a how-to article:
 
 Every heading maps to a question the user might have. The outline reflects real user intent.
 
-*Attributed to the seo-fundamentals skill — `SKILLS-TO-INTEGRATE/web-design/seo-fundamentals/SKILL.md`.*
+*Attributed to the seo-fundamentals skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/seo-fundamentals/SKILL.md).*
 
 ## Gotchas
 
@@ -88,4 +87,4 @@ Every heading maps to a question the user might have. The outline reflects real 
 ## Cross-references
 
 - [TECH-seo-eeat](TECH-seo-eeat.md), [TECH-seo-ai-content](TECH-seo-ai-content.md), [TECH-seo-structured-data](TECH-seo-structured-data.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

@@ -13,7 +13,6 @@ also-in: perfect-ascii-main/README.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-json-render-four-modes — JSON → ASCII, four exclusive modes
 
 ## What it does
@@ -38,7 +37,7 @@ fills in content.
 
 ## How it works
 
-The caller pipes a JSON string into `bin/amw-ascii-render.py`. The script validates
+The caller pipes a JSON string into [amw-ascii-render](bin/amw-ascii-render.py). The script validates
 the JSON has exactly one of the four mode keys, then dispatches to the
 corresponding renderer. On invalid input or a width overflow, it exits
 non-zero with a readable error; on success, it writes the ASCII to stdout.
@@ -79,6 +78,6 @@ Output (2-box vertical flowchart):
 - [TECH-render-mode-table](./TECH-render-mode-table.md)
 - [TECH-render-mode-layers](./TECH-render-mode-layers.md)
 - [TECH-render-mode-sequence](./TECH-render-mode-sequence.md)
-- `../../amw-ascii-validator/SKILL.md`
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [SKILL](../../amw-ascii-validator/SKILL.md)
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

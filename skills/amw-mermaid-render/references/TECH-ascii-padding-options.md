@@ -7,6 +7,17 @@ also-in: diagrams-skills/Pretty-mermaid-skills-main/SKILL.md, diagrams-skills/ag
 
 # `paddingX` / `paddingY` / `boxBorderPadding`
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [Defaults](#defaults)
+- [What each one does](#what-each-one-does)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Three tuning knobs on `renderMermaidAscii()` that control horizontal
@@ -75,6 +86,6 @@ const inline = renderMermaidAscii(diagram, {
 - [TECH-ascii-render-api](TECH-ascii-render-api.md) — the parent function.
 - [TECH-ascii-markdown-integration](TECH-ascii-markdown-integration.md) — wrapping output for markdown
   rendering contexts.
-- `../../../bin/amw-mermaid-render.sh` — the shell CLI that accepts `--padding-x`.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [amw-mermaid-render](../../../bin/amw-mermaid-render.sh) — the shell CLI that accepts `--padding-x`.
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

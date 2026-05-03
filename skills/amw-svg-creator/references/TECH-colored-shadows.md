@@ -14,7 +14,6 @@ also-in: image-generation/svg-creator/references/advanced-techniques.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Colored shadows (never pure black)
 
 ## What it does
@@ -82,5 +81,5 @@ drop-shadow filters use `#000` here, which is the amateur mistake.
 - [TECH-five-zone-lighting](TECH-five-zone-lighting.md) — where shadows live in the bigger model.
 - [TECH-drop-shadow-filter](TECH-drop-shadow-filter.md) — the full filter chain.
 - [TECH-vignette-overlay](TECH-vignette-overlay.md) — scene-level darkening at edges.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

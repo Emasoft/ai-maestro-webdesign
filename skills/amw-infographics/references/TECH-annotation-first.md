@@ -16,7 +16,6 @@ also-in: image-generation/create-infographics/resources/style-details.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Annotation-first — labels on charts, not in legends
 
 ## What it does
@@ -133,5 +132,5 @@ understand what they're seeing.
 - [TECH-reduction-pass](TECH-reduction-pass.md) — removes redundant labels.
 - [TECH-annotated-bar-chart](TECH-annotated-bar-chart.md) — a direct example of this pattern.
 - [TECH-bordered-section-component](TECH-bordered-section-component.md) — the callout-box pattern.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

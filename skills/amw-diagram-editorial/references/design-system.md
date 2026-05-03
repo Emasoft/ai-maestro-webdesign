@@ -11,7 +11,6 @@
 - [4. Density calibration](#4-density-calibration)
 - [5. Coordinate-level checklist](#5-coordinate-level-checklist)
 
-
 # Design System — full spec for editorial diagrams
 
 Load this file when a diagram needs the complete grid / typography / colour contract and the primitive scaffolds. The compact SKILL.md carries the summary; this file carries the full rules and worked examples.
@@ -105,7 +104,7 @@ Six semantic tokens — do not introduce new roles without explicit user instruc
 - **Accent reserved for 1–2 focal nodes.** The thing the reader looks at first. If everything is accent, nothing is accent.
 - **Everything else uses `ink`, `muted`, `paper-2`.** In that order of prominence.
 - **Target visual density: 4/10.** Ruthlessly sparse. Seven nodes is usually enough; twelve is always too many.
-- **oklch equivalents validate against `../../amw-design-principles/color-system.md`.** Brand-onboarded palettes must pass WCAG AA (4.5:1 at 12px) before shipping.
+- **oklch equivalents validate against [color-system](../../amw-design-principles/color-system.md).** Brand-onboarded palettes must pass WCAG AA (4.5:1 at 12px) before shipping.
 
 ### Focal node vs standard node
 

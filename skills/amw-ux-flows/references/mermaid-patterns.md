@@ -312,7 +312,7 @@ When a flow exceeds 20 nodes:
 1. Identify logical boundaries (auth, onboarding, core feature)
 2. Create a high-level flow with `[[Sub-flow]]` nodes
 3. Create separate detailed diagrams for each sub-flow
-4. Link with a note: `See: uc-001/flow-checkout.md`
+4. Link with a note: [flow-checkout](See: uc-001/flow-checkout.md)
 
 ### Consistent Styling
 
@@ -332,5 +332,5 @@ classDef error fill:#f8d7da,stroke:#dc3545,stroke-width:1px
 - **Edges**: Short labels — `Success`, `Fail`, `Tap`, `Submit`
 
 ### File Naming
-- Use kebab-case: `screen-map.md`, `flow.md`, `states.md`
+- Use kebab-case: [screen-map](screen-map.md), [flow](flow.md), [states](states.md)
 - Use case folders: `uc-001-registration/`, `uc-002-login/`

@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Edge best practices — when to use which arrow
 
 ## What it does
@@ -82,5 +81,5 @@ flowchart TD
 
 - [TECH-edge-styles](TECH-edge-styles.md) — the full arrow syntax catalog.
 - [TECH-flowchart-grammar](TECH-flowchart-grammar.md) — the parent grammar.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

@@ -19,7 +19,7 @@ Figma's official **Code to Canvas** integration captures rendered UI from the br
 |-------------|--------|
 | Figma desktop app | Must be installed and running |
 | Dev Mode MCP Server | Enabled in Figma desktop preferences |
-| `dev-browser` CLI | For opening wireframes in the browser (plugin-standard, wrapped by `bin/amw-dev-browser-wrapper.sh`) |
+| `dev-browser` CLI | For opening wireframes in the browser (plugin-standard, wrapped by [amw-dev-browser-wrapper](bin/amw-dev-browser-wrapper.sh)) |
 
 ### Setup (2 steps)
 
@@ -52,12 +52,12 @@ Figma's official **Code to Canvas** integration captures rendered UI from the br
 1. **Verify toolchain**
    - Check Dev Mode MCP Server is active in Figma desktop
    - Check `dev-browser` CLI is on PATH (`command -v dev-browser`)
-   - Offer install commands for any missing tool (see `references/install-commands.md`)
+   - Offer install commands for any missing tool (see [install-commands](references/install-commands.md))
 
 2. **Open wireframes in browser**
-   - Use `bin/amw-dev-browser-wrapper.sh open file://$(pwd)/docs/ux-flows/wireframes/<screen>.html` (or `mobile` for 375px) to load each wireframe
+   - Use [<screen>](bin/amw-dev-browser-wrapper.sh open file://$(pwd)/docs/ux-flows/wireframes/<screen>.html) (or `mobile` for 375px) to load each wireframe
    - Wireframes are already mobile-first (375px) from Phase 3
-   - For bulk capture, iterate over each screen in `docs/ux-flows/wireframes/INDEX.md`
+   - For bulk capture, iterate over each screen in [INDEX](docs/ux-flows/wireframes/INDEX.md)
 
 3. **Send to Figma**
    - For each wireframe open in the browser, use "Send this to Figma" via the Dev Mode MCP
@@ -66,7 +66,7 @@ Figma's official **Code to Canvas** integration captures rendered UI from the br
 4. **Organize in Figma**
    - Group frames by use case flow
    - Add flow connections between screens
-   - Name all frames matching the screen inventory from `docs/ux-flows/wireframes/INDEX.md`
+   - Name all frames matching the screen inventory from [INDEX](docs/ux-flows/wireframes/INDEX.md)
 
 5. **Apply design tokens** (if design system exists)
    - Read existing design tokens via the MCP

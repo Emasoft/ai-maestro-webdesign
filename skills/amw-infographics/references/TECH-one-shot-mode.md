@@ -17,7 +17,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # One-Shot mode (Mode B) — generate the full infographic in one pass
 
 ## What it does
@@ -125,5 +124,5 @@ Produces `{name}.png`, `{name}.pdf`, `{name}.svg`.
 - [TECH-dense-editorial-dna](TECH-dense-editorial-dna.md) — the quality check rules.
 - [TECH-anti-frontend-checklist](TECH-anti-frontend-checklist.md) — Step 4 details.
 - [TECH-export-pipeline](TECH-export-pipeline.md) — Step 5 details.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

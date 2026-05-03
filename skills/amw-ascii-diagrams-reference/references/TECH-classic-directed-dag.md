@@ -13,7 +13,6 @@ also-in: ascii-diagrams-skill-main/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-classic-directed-dag — build-dependency graph with backward edges
 
 ## What it does
@@ -62,7 +61,7 @@ leftward arrows for "depends on" relationships.
 
 ## Cross-references
 
-- `../../amw-diagram-architecture/SKILL.md` (JSON → Mermaid / SVG path)
+- [SKILL](../../amw-diagram-architecture/SKILL.md) (JSON → Mermaid / SVG path)
 - [graphs-annotations](./graphs-annotations.md) (legacy pattern file)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

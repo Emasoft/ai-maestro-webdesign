@@ -6,7 +6,26 @@ version: 0.1.0
 
 # SEO Evaluation Reference
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Instructions](#instructions)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Prerequisites](#prerequisites)
+- [Evaluation framework sections](#evaluation-framework-sections)
+- [Technique selection](#technique-selection)
+- [References](#references)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+- [Examples](#examples)
+- [Resources](#resources)
+- [Non-negotiables](#non-negotiables)
+- [Error Handling](#error-handling)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 
 ## Overview
 
@@ -16,16 +35,15 @@ SEO evaluation and Core Web Vitals interpretation framework. Knowledge-base only
 
 1. Classify the user's SEO concern into one of the 8 evaluation areas (E-E-A-T, Core Web Vitals, Technical SEO, Content SEO, Structured Data, AI-assisted content, Relative importance, Measurement).
 2. Walk the `## Technique selection` tree top-down and open only the single TECH reference file whose TOC matches the current concern.
-3. Gather live metrics when needed via `../amw-dev-browser/SKILL.md` (LCP candidate identification, resource sizes, layout shift observation, interaction latency); interpret them through the framework — this skill does not capture metrics itself.
+3. Gather live metrics when needed via [SKILL](../amw-dev-browser/SKILL.md) (LCP candidate identification, resource sizes, layout shift observation, interaction latency); interpret them through the framework — this skill does not capture metrics itself.
 4. Score against the relevant thresholds (LCP < 2.5s, INP < 200ms, CLS < 0.1 for Core Web Vitals; E-E-A-T signals for content quality) and produce a prioritized list of findings.
-5. When a combined UX + SEO audit is requested, pair with `../amw-ux-evaluator/SKILL.md` — run both evaluations and merge the finding lists by priority.
+5. When a combined UX + SEO audit is requested, pair with [SKILL](../amw-ux-evaluator/SKILL.md) — run both evaluations and merge the finding lists by priority.
 
 Walk the `## Technique selection` tree to pick the matching TECH reference for the user's SEO concern. Read only the file whose TOC matches the current need.
 
 ## Activation
 
 No dedicated slash command — this skill has no matching `/amw-*` shortcut. Invoked by the `design-principles` orchestrator during **Phase B** when the user requests SEO scoring alongside design work, or when `/amw-eval` triggers an SEO + UX combined audit. Also callable directly when the user explicitly names SEO, Core Web Vitals, E-E-A-T, or structured data.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -44,8 +62,8 @@ Does NOT trigger on: generic "make this look better", pure visual critique, copy
 
 ## Prerequisites
 - runtime_binaries: none (framework is prose-encoded)
-- Pairs with `../amw-dev-browser/SKILL.md` for live capture: LCP candidate identification, resource sizes, layout shift observation, interaction latency
-- Pairs with `../amw-ux-evaluator/SKILL.md` when user requests combined UX + SEO scoring
+- Pairs with [SKILL](../amw-dev-browser/SKILL.md) for live capture: LCP candidate identification, resource sizes, layout shift observation, interaction latency
+- Pairs with [SKILL](../amw-ux-evaluator/SKILL.md) when user requests combined UX + SEO scoring
 
 ## Evaluation framework sections
 
@@ -156,18 +174,18 @@ Every technique in this skill is documented as a single reference file under `./
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-seo/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-seo/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. SEO evaluation report `.md` files (no measurements taken — interpretation only)). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. SEO evaluation report `.md` files (no measurements taken — interpretation only)). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -177,7 +195,7 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context
@@ -195,12 +213,12 @@ Resolve `$MAIN_ROOT` via `git worktree list | head -n1 | awk '{print $1}'` (main
 
 ## Examples
 
-See each TECH file under `./references/` for the "Minimal example" section. E.g. `TECH-seo-cwv.md` shows a PageSpeed Insights interpretation workflow; `TECH-seo-structured-data.md` shows a JSON-LD Article schema snippet.
+See each TECH file under `./references/` for the "Minimal example" section. E.g. [TECH-seo-cwv](TECH-seo-cwv.md) shows a PageSpeed Insights interpretation workflow; [TECH-seo-structured-data](TECH-seo-structured-data.md) shows a JSON-LD Article schema snippet.
 
 ## Resources
-- `../amw-design-principles/SKILL.md` — orchestrator
-- `../amw-dev-browser/SKILL.md` — live page inspection for CWV capture
-- `../amw-ux-evaluator/SKILL.md` — pairs for combined UX + SEO scoring
+- [SKILL](../amw-design-principles/SKILL.md) — orchestrator
+- [SKILL](../amw-dev-browser/SKILL.md) — live page inspection for CWV capture
+- [SKILL](../amw-ux-evaluator/SKILL.md) — pairs for combined UX + SEO scoring
 - `/amw-eval` — user-facing command that runs ux-evaluator + seo together
 
 ## Non-negotiables

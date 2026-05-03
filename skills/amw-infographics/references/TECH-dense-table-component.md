@@ -7,6 +7,18 @@ also-in: image-generation/create-infographics/resources/style-details.md
 
 # `dense_table` — the designer's primary data format
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [CSS](#css)
+- [The signature rules](#the-signature-rules)
+- [HTML](#html)
+- [Usage rules](#usage-rules)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Compact reference table with colored row accents, tight cell
@@ -121,5 +133,5 @@ should have one.
 - [TECH-tier-comparison-component](TECH-tier-comparison-component.md) — the badge-specific variant.
 - [TECH-chain-color-coding](TECH-chain-color-coding.md) — for multi-chain row accents.
 - [TECH-copy-guide-numbers](TECH-copy-guide-numbers.md) — how to format numbers inside cells.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

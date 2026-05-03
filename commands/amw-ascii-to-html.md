@@ -5,6 +5,22 @@ description: "Shortcut for users who have an approved ASCII wireframe and want t
 
 # /amw-ascii-to-html
 
+## Table of Contents
+
+- [Satisfaction gate (non-skippable)](#satisfaction-gate-non-skippable)
+- [Arguments](#arguments)
+- [Prerequisite orchestration check](#prerequisite-orchestration-check)
+- [Action](#action)
+  - [1. Parse the wireframe](#1-parse-the-wireframe)
+  - [2. Map to HTML + CSS](#2-map-to-html-css)
+  - [3. Wrap in chrome (if requested)](#3-wrap-in-chrome-if-requested)
+  - [4. Tweaks block (optional)](#4-tweaks-block-optional)
+  - [5. AI-slop self-check](#5-ai-slop-self-check)
+  - [6. Save + preview](#6-save-preview)
+- [Non-negotiables](#non-negotiables)
+- [Failure modes](#failure-modes)
+
+
 Convert an ASCII wireframe — approved by the user during the `/amw-sketch` plan-phase loop — into a real self-contained HTML file that respects design-principles tokens and uses the appropriate starter-component chrome.
 
 ## Satisfaction gate (non-skippable)
@@ -30,16 +46,16 @@ One of:
 
 **Do not skip.** Before rendering, confirm:
 
-1. **Design tokens.** Are there tokens available from a prior `/amw-extract-style <url>` run? If yes, load them from the prior `/tmp/amw-extract-*-report.md`. If no, ask the user: *"No tokens on file. Use (a) starter-components defaults, (b) run `/amw-extract-style <url>` now, or (c) inline a palette?"* Do not invent.
+1. **Design tokens.** Are there tokens available from a prior `/amw-extract-style <url>` run? If yes, load them from the prior [amw-extract-*-report](/tmp/amw-extract-*-report.md). If no, ask the user: *"No tokens on file. Use (a) starter-components defaults, (b) run `/amw-extract-style <url>` now, or (c) inline a palette?"* Do not invent.
 2. **Canvas target.** Desktop, mobile, or both responsively? Default: both (a single HTML with a mobile-first CSS breakpoint at 768px).
-3. **Chrome.** Should the output sit inside `skills/amw-design-principles/starter-components/browser-window.html` (browser), `ios-frame.html` (iPhone), `android-frame.html` (Android), `macos-window.html` (macOS app), or raw page? Default: raw page unless the user signaled a device target.
+3. **Chrome.** Should the output sit inside [browser-window](skills/amw-design-principles/starter-components/browser-window.html) (browser), [ios-frame](ios-frame.html) (iPhone), [android-frame](android-frame.html) (Android), [macos-window](macos-window.html) (macOS app), or raw page? Default: raw page unless the user signaled a device target.
 4. **Interactive or static?** Static is default. If the wireframe has inputs/CTAs that need to navigate, ask whether to wire click-through to sibling HTML files (like `ux-flows` produces) or leave them as static placeholders.
 
 ## Action
 
 ### 1. Parse the wireframe
 
-Invoke `bin/amw-ascii-parse.py --mode wireframe --out /tmp/amw-ascii-html-<slug>-layout.json` (Phase B2). Until then, parse in-skill per `ascii-to-html` SKILL.md instructions.
+Invoke [amw-ascii-html-<slug>-layout](bin/amw-ascii-parse.py --mode wireframe --out /tmp/amw-ascii-html-<slug>-layout.json) (Phase B2). Until then, parse in-skill per `ascii-to-html` SKILL.md instructions.
 
 Layout JSON schema:
 
@@ -88,7 +104,7 @@ Any other text inside a box becomes literal content for the rendered element.
 
 If the user chose a device frame:
 
-- `browser-window` → put the generated page inside the `.main` slot of `browser-window.html`. Keep the address bar editable.
+- `browser-window` → put the generated page inside the `.main` slot of [browser-window](browser-window.html). Keep the address bar editable.
 - `ios-frame` / `android-frame` → put inside the device viewport slot; force mobile layout.
 - `macos-window` → two-column sidebar + main; the generated page goes in main.
 - `deck-stage` → treat it as a slide. Set `data-screen-label="01 Title"`.
@@ -97,7 +113,7 @@ If static, skip this step.
 
 ### 4. Tweaks block (optional)
 
-If the user asked for "live-editable palette" or similar, embed the `starter-components/tweaks-block.html` protocol:
+If the user asked for "live-editable palette" or similar, embed the [tweaks-block](starter-components/tweaks-block.html) protocol:
 
 ```html
 <script>
@@ -130,15 +146,15 @@ If any hit, revise once and re-check.
 
 ### 6. Save + preview
 
-- Save to `<working-dir>/<slug>.html` (descriptive name based on the wireframe's intent — `Landing Page.html`, not `output.html`). Do NOT use `v2` / `v3` suffixes unless the user asked for a comparison copy.
+- Save to [<slug>](<working-dir>/<slug>.html) (descriptive name based on the wireframe's intent — [Landing Page](Landing Page.html), not [output](output.html)). Do NOT use `v2` / `v3` suffixes unless the user asked for a comparison copy.
 - Immediately run `/amw-preview <path>` to open the file in dev-browser and capture the render.
 - Return the file path + the preview report path to the user.
 
 ## Non-negotiables
 
 - **One source file.** Default output is one self-contained `.html` with inline CSS + JS. Split only if > 1000 lines.
-- **No Framer Motion / GSAP.** Animation hints get routed through `starter-components/animations.html`'s Stage+Sprite timeline.
-- **React only if the input demands it.** For a static wireframe, emit plain HTML + CSS. Only emit React+Babel CDN if the wireframe includes interactive state. If React is emitted, follow `starter-components/react-babel-pins.md` — pinned versions, integrity hashes, per-file styles naming.
+- **No Framer Motion / GSAP.** Animation hints get routed through [animations](starter-components/animations.html)'s Stage+Sprite timeline.
+- **React only if the input demands it.** For a static wireframe, emit plain HTML + CSS. Only emit React+Babel CDN if the wireframe includes interactive state. If React is emitted, follow [react-babel-pins](starter-components/react-babel-pins.md) — pinned versions, integrity hashes, per-file styles naming.
 - **No scrollIntoView.** Use `window.scrollTo({top, behavior:'smooth'})` with manual offset, per ai-slop-avoid item 26.
 - **Respect the orchestrator's context-check.** Never invent tokens. If no tokens are supplied, use the design-principles defaults and annotate the file header accordingly.
 

@@ -21,7 +21,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Airdrop-Guide playbook — 10% (17/175)
 
 ## What it does
@@ -131,7 +130,7 @@ not vertical. Creates the "1 → 2 → 3 → 4" action feel.
 
 ## Reference template
 
-`templates/airdrop-guide.html`
+[airdrop-guide](templates/airdrop-guide.html)
 
 ## Archetype preference
 
@@ -154,5 +153,5 @@ simpler guides.
 - [TECH-step-process-component](TECH-step-process-component.md) — the claim steps.
 - [TECH-dense-table-component](TECH-dense-table-component.md) — the eligibility table.
 - [TECH-progress-bar-vesting](TECH-progress-bar-vesting.md) — the vesting bar.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

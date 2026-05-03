@@ -15,7 +15,6 @@ also-in: image-generation/svg-creator/scripts/svg_loop.py
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # The render-verify-deliver loop (mandatory)
 
 ## What it does
@@ -104,5 +103,5 @@ python3 /path/to/skill/scripts/svg_loop.py finish /home/claude/draft.svg output-
   applied while building.
 - [TECH-character-incremental-construction](TECH-character-incremental-construction.md) — category-specific
   iteration pattern.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

@@ -7,6 +7,18 @@ also-in: image-generation/create-infographics/resources/layout-patterns.md
 
 # Archetype 5: Cheat Sheet
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [The shape](#the-shape)
+- [CSS implementation](#css-implementation)
+- [The mixed-layout rule](#the-mixed-layout-rule)
+- [Flow connector between sections](#flow-connector-between-sections)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Maximum density. Multiple section types mixed freely — tables,
@@ -137,5 +149,5 @@ distinct sections to show flow.
 - [TECH-flow-poster-archetype](TECH-flow-poster-archetype.md) — when flow is the main story.
 - [TECH-section-variety-rule](TECH-section-variety-rule.md) — mandatory here.
 - [TECH-airdrop-guide-playbook](TECH-airdrop-guide-playbook.md) — airdrop guides often use this.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

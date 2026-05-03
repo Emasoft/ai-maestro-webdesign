@@ -13,7 +13,6 @@ also-in: perfect-ascii-main/README.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-render-mode-diagram — grid-based flowchart/block-diagram renderer
 
 ## What it does
@@ -83,5 +82,5 @@ vertical; same-row as horizontal.
 - [TECH-json-render-four-modes](./TECH-json-render-four-modes.md)
 - [TECH-lane-labeled-diagrams](./TECH-lane-labeled-diagrams.md)
 - [TECH-multi-line-box-body](./TECH-multi-line-box-body.md)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

@@ -6,11 +6,41 @@ version: 0.1.0
 
 # Text-Visual Cheatsheets — ASCII CLI command panels
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Examples](#examples)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Inputs expected](#inputs-expected)
+- [Panel format](#panel-format)
+  - [Standard layout](#standard-layout)
+  - [Column alignment](#column-alignment)
+  - [Highlighting critical / destructive commands](#highlighting-critical-destructive-commands)
+  - [Categorizing into sections](#categorizing-into-sections)
+  - [Placeholders and context](#placeholders-and-context)
+- [Glyph and width standards](#glyph-and-width-standards)
+- [Extended connection types](#extended-connection-types)
+- [Footer metadata](#footer-metadata)
+- [Validation gate (MANDATORY)](#validation-gate-mandatory)
+- [Instructions](#instructions)
+- [Technique selection](#technique-selection)
+- [References](#references)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+- [Prerequisites](#prerequisites)
+- [Resources](#resources)
+- [How to invoke via existing commands](#how-to-invoke-via-existing-commands)
+- [Non-negotiables](#non-negotiables)
+- [Error Handling](#error-handling)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 
 ## Overview
 
-Produces portable ASCII CLI command panels — tabular cheat sheets with rows for actions and columns for platforms (macOS/Linux bash/zsh + Windows PowerShell/CMD). Sections split by workflow stage. Destructive commands starred with footnote caveats. Width ceiling: 100 columns for GitHub READMEs, 80 for terminal `--help`. Every panel passes `bin/amw-validate-ascii.py` before delivery. ASCII only — no HTML or SVG output.
+Produces portable ASCII CLI command panels — tabular cheat sheets with rows for actions and columns for platforms (macOS/Linux bash/zsh + Windows PowerShell/CMD). Sections split by workflow stage. Destructive commands starred with footnote caveats. Width ceiling: 100 columns for GitHub READMEs, 80 for terminal `--help`. Every panel passes [amw-validate-ascii](bin/amw-validate-ascii.py) before delivery. ASCII only — no HTML or SVG output.
 
 ## Examples
 
@@ -19,7 +49,6 @@ See the `## Panel format` section below for a minimal standard-layout panel exam
 ## Activation
 
 No dedicated slash command — this skill has no matching `/amw-*` shortcut. Invoked by the `design-principles` orchestrator during Phase A (as a low-fi ASCII medium for CLI reference sketches) or Phase B (when the approved design requires a validated ASCII cheat-sheet artifact). The orchestrator may apply any column layout and platform-variant technique from this skill without command-layer restriction.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -148,7 +177,7 @@ Stale cheat sheets are worse than no cheat sheet. The footer forces accountabili
 
 ## Validation gate (MANDATORY)
 
-Every panel this skill emits MUST pass `../../bin/amw-validate-ascii.py` before being shown to the user.
+Every panel this skill emits MUST pass [amw-validate-ascii](../../bin/amw-validate-ascii.py) before being shown to the user.
 
 The flow:
 
@@ -159,7 +188,7 @@ The flow:
 5. If FAIL → apply every `FIX:` hint, re-run. Loop until PASS.
 6. Never present an un-validated panel.
 
-For tabular panels, `../../bin/amw-ascii-render.py` in `table` mode guarantees column alignment by construction. Strongly recommended when the panel has more than 5 columns or more than 10 rows. See `../amw-ascii-validator/SKILL.md` for the JSON schema.
+For tabular panels, [amw-ascii-render](../../bin/amw-ascii-render.py) in `table` mode guarantees column alignment by construction. Strongly recommended when the panel has more than 5 columns or more than 10 rows. See [SKILL](../amw-ascii-validator/SKILL.md) for the JSON schema.
 
 ## Instructions
 
@@ -233,18 +262,18 @@ Every technique in this skill is documented as a single reference file under `./
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-text-visual-cheatsheets/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-text-visual-cheatsheets/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. monospaced ASCII CLI cheat-sheet panels for READMEs and wiki pages). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. monospaced ASCII CLI cheat-sheet panels for READMEs and wiki pages). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -254,7 +283,7 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context
@@ -273,20 +302,20 @@ Resolve `$MAIN_ROOT` via `git worktree list | head -n1 | awk '{print $1}'` (main
 ## Prerequisites
 
 - **runtime_binaries:** `perl >= 5.10`
-- **python_packages:** none (optional `python3` for `bin/amw-ascii-render.py`)
+- **python_packages:** none (optional `python3` for [amw-ascii-render](bin/amw-ascii-render.py))
 - **npm_packages:** none
 - **mcp_servers:** none
-- **scripts:** `../../bin/amw-validate-ascii.py` (mandatory), `../../bin/amw-ascii-render.py table` (strongly recommended for >5 columns or >10 rows)
+- **scripts:** [amw-validate-ascii](../../bin/amw-validate-ascii.py) (mandatory), `../../bin/amw-ascii-render.py table` (strongly recommended for >5 columns or >10 rows)
 
 ## Resources
 
-- `../amw-design-principles/SKILL.md` — orchestrator.
-- `../amw-ascii-validator/SKILL.md` — validation contract.
-- `../amw-text-visual-workflows/SKILL.md` — sibling for workflow diagrams.
-- `../amw-text-visual-arch/SKILL.md` — sibling for architecture.
-- `../amw-text-visual-state/SKILL.md` — sibling for state machines.
-- `../amw-text-visual-retro/SKILL.md` — sibling for retrospectives.
-- `../amw-shadcn-ui/SKILL.md` / `../amw-tailwind-4/SKILL.md` — if the user wants the cheat sheet as a styled HTML page instead of ASCII, these are the reference-doc skills to route to.
+- [SKILL](../amw-design-principles/SKILL.md) — orchestrator.
+- [SKILL](../amw-ascii-validator/SKILL.md) — validation contract.
+- [SKILL](../amw-text-visual-workflows/SKILL.md) — sibling for workflow diagrams.
+- [SKILL](../amw-text-visual-arch/SKILL.md) — sibling for architecture.
+- [SKILL](../amw-text-visual-state/SKILL.md) — sibling for state machines.
+- [SKILL](../amw-text-visual-retro/SKILL.md) — sibling for retrospectives.
+- [SKILL](../amw-shadcn-ui/SKILL.md) / [SKILL](../amw-tailwind-4/SKILL.md) — if the user wants the cheat sheet as a styled HTML page instead of ASCII, these are the reference-doc skills to route to.
 - `/amw-ascii-to-svg` — if the user wants the panel as an SVG image (rare — usually the ASCII is the point).
 
 ## How to invoke via existing commands
@@ -298,7 +327,7 @@ No dedicated slash command. Invoke via:
 
 ## Non-negotiables
 
-- Every panel passes `../../bin/amw-validate-ascii.py` before delivery. No exceptions.
+- Every panel passes [amw-validate-ascii](../../bin/amw-validate-ascii.py) before delivery. No exceptions.
 - Column alignment is exact — no off-by-one pipes, no ragged edges.
 - 100-column README ceiling; 80-column terminal `--help` ceiling.
 - No tabs.

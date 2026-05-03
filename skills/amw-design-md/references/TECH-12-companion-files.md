@@ -8,15 +8,29 @@ status: stable
 
 # TECH: Companion files (tokens.css, tokens.json, component-inventory.md, usage-prompt.md)
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [The four companions](#the-four-companions)
+  - [1. [tokens](tokens.css) — CSS custom properties](#1-tokenstokenscss-css-custom-properties)
+  - [2. [tokens](tokens.json) — W3C Design Tokens format](#2-tokenstokensjson-w3c-design-tokens-format)
+  - [3. [component-inventory](component-inventory.md) — human-readable component list](#3-component-inventorycomponent-inventorymd-human-readable-component-list)
+  - [4. [usage-prompt](usage-prompt.md) — Drop-in agent prompt](#4-usage-promptusage-promptmd-drop-in-agent-prompt)
+- [Inputs to the emitter](#inputs-to-the-emitter)
+- [Resolution behavior](#resolution-behavior)
+- [Synchronization rule](#synchronization-rule)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
-Documents the four companion files the plugin can emit alongside a DESIGN.md to serve different downstream consumers (build systems, CI, AI agents, designers). The bin script is `bin/amw-design-md-emit-companions.py`.
+Documents the four companion files the plugin can emit alongside a DESIGN.md to serve different downstream consumers (build systems, CI, AI agents, designers). The bin script is [amw-design-md-emit-companions](bin/amw-design-md-emit-companions.py).
 
 The four companions all derive from a single source-of-truth DESIGN.md. Editing the DESIGN.md and re-running the emitter regenerates them. Hand-editing the companions is forbidden — the next emitter run overwrites the changes.
 
 ## The four companions
 
-### 1. `tokens.css` — CSS custom properties
+### 1. [tokens](tokens.css) — CSS custom properties
 
 A CSS file declaring every token as a `:root` custom property. Optional dark-mode `.dark` block for projects that declare dark-mode counterparts.
 
@@ -64,7 +78,7 @@ Consumers:
 - Tailwind v3 + shadcn projects (the CSS variables back the Tailwind utility classes).
 - Any framework that expects `:root`-declared tokens.
 
-### 2. `tokens.json` — W3C Design Tokens format
+### 2. [tokens](tokens.json) — W3C Design Tokens format
 
 JSON formatted per the W3C Design Tokens Community Group 2025.10 specification (https://www.designtokens.org/tr/2025.10/format/). Each token has `$value` and `$type`.
 
@@ -131,7 +145,7 @@ Consumers:
 
 The W3C format preserves token references (`{colors.primary}`) inside `components.*`.
 
-### 3. `component-inventory.md` — human-readable component list
+### 3. [component-inventory](component-inventory.md) — human-readable component list
 
 Markdown listing every component declared in `components:` frontmatter, with their resolved values, intended use, and example usage prompt. For designers and developers who want a "what components do we have" table without parsing YAML.
 
@@ -188,7 +202,7 @@ Consumers:
 - Code reviewers checking a generated component against the spec.
 - AI agents when one wants a TL;DR of declared components without parsing the full DESIGN.md.
 
-### 4. `usage-prompt.md` — Drop-in agent prompt
+### 4. [usage-prompt](usage-prompt.md) — Drop-in agent prompt
 
 A standalone markdown file with system-prompt-style language an AI agent can be given alongside a generation request. It bakes in the design system's identity, the color list, the typography list, and the must-not rules in a compact form.
 
@@ -250,16 +264,16 @@ Args:
 
 ## Resolution behavior
 
-- Token references (`{path.to.token}`) are resolved before emission. The resolved values appear in `tokens.css` (literal CSS), `component-inventory.md` (in the "Value (resolved)" column), and `usage-prompt.md` (literal hex inline).
-- Token references are PRESERVED in `tokens.json` (`{colors.primary}` stays as a reference) per W3C Design Tokens convention. Build tools using Style Dictionary expect this.
+- Token references (`{path.to.token}`) are resolved before emission. The resolved values appear in [tokens](tokens.css) (literal CSS), [component-inventory](component-inventory.md) (in the "Value (resolved)" column), and [usage-prompt](usage-prompt.md) (literal hex inline).
+- Token references are PRESERVED in [tokens](tokens.json) (`{colors.primary}` stays as a reference) per W3C Design Tokens convention. Build tools using Style Dictionary expect this.
 
 ## Synchronization rule
 
 Hard rule: companion files MUST stay in sync with DESIGN.md. The auditor agent's Pass 2 (drift) check (`X1`-`X6` of [review-rubric](review-rubric.md)) verifies this:
 
-- Every color in DESIGN.md appears in `tokens.json` with matching value.
-- Every CSS variable in `tokens.css` matches a DESIGN.md token.
-- `component-inventory.md` lists every declared component.
+- Every color in DESIGN.md appears in [tokens](tokens.json) with matching value.
+- Every CSS variable in [tokens](tokens.css) matches a DESIGN.md token.
+- [component-inventory](component-inventory.md) lists every declared component.
 
 Drift fails the audit. The fix is always: re-run the emitter, do not hand-edit.
 
@@ -268,4 +282,4 @@ Drift fails the audit. The fix is always: re-run the emitter, do not hand-edit.
 - [TECH-05-token-references](./TECH-05-token-references.md) — reference resolution
 - [TECH-15-design-md-as-input](./TECH-15-design-md-as-input.md) — how downstream agents consume the companion files
 - [review-rubric](./review-rubric.md) — `X1`-`X6` drift checks
-- `../../../bin/amw-design-md-emit-companions.py` — the bin script
+- [amw-design-md-emit-companions](../../../bin/amw-design-md-emit-companions.py) — the bin script

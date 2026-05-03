@@ -14,7 +14,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Step 5 — Generate VO + map timing to beats
 
 ## What it does
@@ -29,13 +28,13 @@ After SCRIPT.md (Step 3) and STORYBOARD.md (Step 4) exist, before building compo
 
 Three sub-steps:
 
-- **Generate TTS** — `npx hyperframes tts <script.txt> --voice af_heart --output narration.wav`. 12 bundled voices in the CLI (Kokoro-82M ships 54 total; the CLI exposes 12 via `BUNDLED_VOICES` in `tts/manager.ts`). Default voice is `af_heart`. Read [TECH-hyperframes-cli-tts](TECH-hyperframes-cli-tts.md) for voice selection rules.
-- **Transcribe for word-level timestamps** — `npx hyperframes transcribe narration.wav --model medium.en`. Produces `transcript.json` with per-word start/end times.
+- **Generate TTS** — `npx hyperframes tts <script.txt> --voice af_heart --output narration.wav`. 12 bundled voices in the CLI (Kokoro-82M ships 54 total; the CLI exposes 12 via `BUNDLED_VOICES` in [manager](tts/manager.ts)). Default voice is `af_heart`. Read [TECH-hyperframes-cli-tts](TECH-hyperframes-cli-tts.md) for voice selection rules.
+- **Transcribe for word-level timestamps** — `npx hyperframes transcribe narration.wav --model medium.en`. Produces [transcript](transcript.json) with per-word start/end times.
 - **Map timestamps to beats** — walk STORYBOARD.md beats in order, match each beat's narration text to the transcript, record the actual start/end seconds. Update STORYBOARD.md so every beat has a real duration (not a placeholder).
 
 ## Gate
 
-Both `narration.wav` and `transcript.json` exist. STORYBOARD.md beats have real per-beat durations written in (replacing the estimated ones).
+Both `narration.wav` and [transcript](transcript.json) exist. STORYBOARD.md beats have real per-beat durations written in (replacing the estimated ones).
 
 ## Minimal example
 
@@ -58,7 +57,7 @@ Updated STORYBOARD.md beat header:
   (was: "0-2.5 s" estimated)
 ```
 
-*Attributed to the website-to-hyperframes skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/website-to-hyperframes/SKILL.md`.*
+*Attributed to the website-to-hyperframes skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/website-to-hyperframes/SKILL.md).*
 
 ## Gotchas
 
@@ -71,4 +70,4 @@ Updated STORYBOARD.md beat header:
 
 - [TECH-hyperframes-capture-step-3-script](TECH-hyperframes-capture-step-3-script.md), [TECH-hyperframes-capture-step-4-storyboard](TECH-hyperframes-capture-step-4-storyboard.md), [TECH-hyperframes-capture-step-6-build](TECH-hyperframes-capture-step-6-build.md)
 - [TECH-hyperframes-cli-tts](TECH-hyperframes-cli-tts.md), [TECH-hyperframes-cli-transcribe](TECH-hyperframes-cli-transcribe.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

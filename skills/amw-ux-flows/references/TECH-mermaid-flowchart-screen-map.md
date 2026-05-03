@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-mermaid-flowchart-screen-map
 
 ## What it does
@@ -141,10 +140,10 @@ graph TD
 
 ## Cross-references
 
-- `../SKILL.md` — Phase 2 of the workflow
+- [SKILL](../SKILL.md) — Phase 2 of the workflow
 - [mermaid-patterns](mermaid-patterns.md) — the full reference bundled in the skill
 - [TECH-mermaid-state-diagram-screen](TECH-mermaid-state-diagram-screen.md) — per-UC state diagrams
 - [TECH-mermaid-sequence-authenticated](TECH-mermaid-sequence-authenticated.md) — per-UC sequence diagrams
 - [TECH-split-large-flows-subflow-linking](TECH-split-large-flows-subflow-linking.md) — splitting strategy
-- `../../amw-diagram-editorial/references/TECH-type-flowchart.md` — editorial
+- [TECH-type-flowchart](../../amw-diagram-editorial/references/TECH-type-flowchart.md) — editorial
   HTML+SVG cousin when the flowchart graduates to a blog asset

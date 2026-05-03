@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Sequence diagram activations
 
 ## What it does
@@ -97,5 +96,5 @@ sequenceDiagram
 - [TECH-sequence-grammar](TECH-sequence-grammar.md) — the parent grammar.
 - [TECH-sequence-notes-and-loops](TECH-sequence-notes-and-loops.md) — annotations and loops around
   activated regions.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

@@ -5,14 +5,27 @@ description: "Validate a DESIGN.md against the official @google/design.md spec �
 
 # /amw-design-md-lint
 
+## Table of Contents
+
+- [Arguments](#arguments)
+- [Action](#action)
+  - [1. Run the official linter](#1-run-the-official-linter)
+  - [2. Run the offline validator (always)](#2-run-the-offline-validator-always)
+  - [3. Aggregate](#3-aggregate)
+  - [4. Exit behavior](#4-exit-behavior)
+- [Non-negotiables](#non-negotiables)
+- [Failure modes](#failure-modes)
+- [Cross-references](#cross-references)
+
+
 Lint a DESIGN.md against the canonical Variant 1 spec. Two-pass:
 
 1. **Official linter** (`npx @google/design.md lint`) — wraps the Bun-based reference implementation. Catches frontmatter shape, section order, token reference resolution, and type rule violations.
-2. **Offline validator** (`bin/amw-design-md-validate.py`) — pure-Python pass for when `npx` is unavailable. Validates frontmatter + section order + token-reference resolution.
+2. **Offline validator** ([amw-design-md-validate](bin/amw-design-md-validate.py)) — pure-Python pass for when `npx` is unavailable. Validates frontmatter + section order + token-reference resolution.
 
 ## Arguments
 
-`$ARGUMENTS` should contain a DESIGN.md path (default: `./DESIGN.md`):
+`$ARGUMENTS` should contain a DESIGN.md path (default: [DESIGN](./DESIGN.md)):
 
 - `<path-to-DESIGN.md> [--offline]`
 
@@ -66,6 +79,6 @@ Combine both outputs into a single report:
 
 - [TECH-11-validation-and-lint](skills/amw-design-md/references/TECH-11-validation-and-lint.md)
 - [TECH-14-validation-failure-recovery](skills/amw-design-md/references/TECH-14-validation-failure-recovery.md)
-- `bin/amw-design-md-lint.sh`
-- `bin/amw-design-md-validate.py`
-- `bin/amw-design-md-contrast.py` (separate command — see `/amw-design-md-audit`)
+- [amw-design-md-lint](bin/amw-design-md-lint.sh)
+- [amw-design-md-validate](bin/amw-design-md-validate.py)
+- [amw-design-md-contrast](bin/amw-design-md-contrast.py) (separate command — see `/amw-design-md-audit`)

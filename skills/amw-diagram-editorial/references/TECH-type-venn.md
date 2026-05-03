@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-type-venn
 
 ## What it does
@@ -105,7 +104,7 @@ labels: inside the overlap region, italic `Instrument Serif` 11–12px
 
 ## Cross-references
 
-- `../SKILL.md` — 13-type table
+- [SKILL](../SKILL.md) — 13-type table
 - [TECH-type-quadrant](TECH-type-quadrant.md) — for two-axis positioning (often a better fit
   when users first think "Venn")
 - [design-system](design-system.md) — italic serif for overlap labels

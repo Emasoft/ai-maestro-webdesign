@@ -4,10 +4,10 @@
 - [2. Dispatch algorithm](#2-dispatch-algorithm)
 - [3. PNG refusal message (fixed)](#3-png-refusal-message-fixed)
 - [4. Per-format validator specs](#4-per-format-validator-specs)
-  - [4.1 ASCII — `bin/amw-validate-ascii.py` (primary) and `bin/amw-validate-ascii.py` (fallback)](#41-ascii-binamw-validate-asciipy-primary-and-binamw-validate-asciipy-fallback)
-  - [4.2 SVG — `bin/amw-validate-svg-diagram.sh`](#42-svg-binamw-validate-svg-diagramsh)
-  - [4.3 HTML — `bin/amw-validate-html-diagram.sh`](#43-html-binamw-validate-html-diagramsh)
-  - [4.4 Mermaid — `bin/amw-mermaid-lint.sh`](#44-mermaid-binamw-mermaid-lintsh)
+  - [4.1 ASCII — [amw-validate-ascii](bin/amw-validate-ascii.py) (primary) and [amw-validate-ascii](bin/amw-validate-ascii.py) (fallback)](#41-ascii-binamw-validate-asciipy-primary-and-binamw-validate-asciipy-fallback)
+  - [4.2 SVG — [amw-validate-svg-diagram](bin/amw-validate-svg-diagram.sh)](#42-svg-binamw-validate-svg-diagramsh)
+  - [4.3 HTML — [amw-validate-html-diagram](bin/amw-validate-html-diagram.sh)](#43-html-binamw-validate-html-diagramsh)
+  - [4.4 Mermaid — [amw-mermaid-lint](bin/amw-mermaid-lint.sh)](#44-mermaid-binamw-mermaid-lintsh)
 - [5. Caller integration patterns](#5-caller-integration-patterns)
   - [5.1 Post-create gate](#51-post-create-gate)
   - [5.2 Post-convert gate](#52-post-convert-gate)
@@ -16,12 +16,11 @@
 - [6. Known limitations (Phase 0)](#6-known-limitations-phase-0)
 - [7. Related references](#7-related-references)
 
+# Validation dispatcher — [amw-validate-diagram](bin/amw-validate-diagram.sh)
 
-# Validation dispatcher — `bin/amw-validate-diagram.sh`
+**Authoritative spec for how the plugin validates ANY diagram**, regardless of format. Consumers: `/amw-validate-any-diagram-format`, every `wd-create-or-modify-*-diagram` command (post-emit gate), every conversion (post-conversion gate), and [SKILL](ascii-validator/SKILL.md) (multi-format mode).
 
-**Authoritative spec for how the plugin validates ANY diagram**, regardless of format. Consumers: `/amw-validate-any-diagram-format`, every `wd-create-or-modify-*-diagram` command (post-emit gate), every conversion (post-conversion gate), and `ascii-validator/SKILL.md` (multi-format mode).
-
-The dispatcher is `bin/amw-validate-diagram.sh`. It routes to one of the per-format validators below, then normalizes their output to a single contract.
+The dispatcher is [amw-validate-diagram](bin/amw-validate-diagram.sh). It routes to one of the per-format validators below, then normalizes their output to a single contract.
 
 ## 1. Unified output contract
 
@@ -78,7 +77,7 @@ REFUSE: PNG is output-only by plugin directive; validate the source artifact ins
 
 Exit code `2`. This message is reproduced verbatim by:
 
-- `bin/amw-validate-diagram.sh` (top-level).
+- [amw-validate-diagram](bin/amw-validate-diagram.sh) (top-level).
 - `/amw-validate-any-diagram-format` (slash command).
 - Any `wd-create-or-modify-*-diagram` command that rejects a PNG modify-target.
 
@@ -86,16 +85,16 @@ Do not localize, do not rephrase — the message is a grep anchor for downstream
 
 ## 4. Per-format validator specs
 
-### 4.1 ASCII — `bin/amw-validate-ascii.py` (primary) and `bin/amw-validate-ascii.py` (fallback)
+### 4.1 ASCII — [amw-validate-ascii](bin/amw-validate-ascii.py) (primary) and [amw-validate-ascii](bin/amw-validate-ascii.py) (fallback)
 
-Already specified in `../../amw-ascii-validator/SKILL.md`. Relevant for this dispatcher:
+Already specified in [SKILL](../../amw-ascii-validator/SKILL.md). Relevant for this dispatcher:
 
 - Checks: consistent widths, box corner alignment, vertical line continuity, horizontal connections, wide-character detection, forbidden characters.
 - Exits 0 on PASS, 1 on FAIL.
 - Output: already conforms to the unified contract — the Perl validator emits `PASS: file` or `FAIL: line N: <msg> [FIX: ...]`.
-- Fallback: `bin/amw-validate-ascii.py` has identical CLI surface + identical exit codes + identical `FIX:` hint format. Use when Perl is unavailable (Windows, minimal containers).
+- Fallback: [amw-validate-ascii](bin/amw-validate-ascii.py) has identical CLI surface + identical exit codes + identical `FIX:` hint format. Use when Perl is unavailable (Windows, minimal containers).
 
-### 4.2 SVG — `bin/amw-validate-svg-diagram.sh`
+### 4.2 SVG — [amw-validate-svg-diagram](bin/amw-validate-svg-diagram.sh)
 
 Wraps:
 
@@ -106,7 +105,7 @@ Findings emitted by xmllint are re-formatted from its native `<path>:<line>: <ms
 
 Missing namespace emits: `FAIL: 1: SVG namespace declaration missing in first 500 bytes [FIX: add xmlns="http://www.w3.org/2000/svg" to the root <svg> element]`.
 
-### 4.3 HTML — `bin/amw-validate-html-diagram.sh`
+### 4.3 HTML — [amw-validate-html-diagram](bin/amw-validate-html-diagram.sh)
 
 Wraps:
 
@@ -117,7 +116,7 @@ xmllint findings use the same re-format as SVG (§4.2). Tidy findings (line N co
 
 Note: `xmllint --html` tolerates some HTML5-only constructs poorly (e.g. `<main>`). The wrapper does not filter these — the user should either fix the document to be HTML4-clean or rely on `tidy` for HTML5-aware linting. `/amw-doctor` checks whether `tidy` is installed.
 
-### 4.4 Mermaid — `bin/amw-mermaid-lint.sh`
+### 4.4 Mermaid — [amw-mermaid-lint](bin/amw-mermaid-lint.sh)
 
 Wraps `mmdc -i <path> -o /tmp/<hash>.svg -q`. Exit 0 + non-empty SVG = PASS. Otherwise we parse stderr for `Error` / `SyntaxError` / `Parse error on line N:` patterns and emit up to **3 FAIL lines** (noisy mmdc outputs are truncated for sanity).
 
@@ -152,7 +151,7 @@ esac
 
 ### 5.4 Multi-format mode (ascii-validator)
 
-`../../amw-ascii-validator/SKILL.md` carries a `## Multi-format mode` paragraph pointing at this file. The ASCII validator remains the primary interface for ASCII-only flows (ascii-sketch, `/amw-sketch`); this dispatcher is the entry point when the format is not yet known.
+[SKILL](../../amw-ascii-validator/SKILL.md) carries a `## Multi-format mode` paragraph pointing at this file. The ASCII validator remains the primary interface for ASCII-only flows (ascii-sketch, `/amw-sketch`); this dispatcher is the entry point when the format is not yet known.
 
 ## 6. Known limitations (Phase 0)
 

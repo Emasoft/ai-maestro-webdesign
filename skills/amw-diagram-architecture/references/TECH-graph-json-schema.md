@@ -7,6 +7,17 @@ also-in: SKILLS-TO-INTEGRATE/diagrams-skills/architecture-canvas/references/prom
 
 # TECH-graph-json-schema
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+- [Constraints](#constraints)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Defines the canonical **layered graph JSON** that all four output formats
@@ -122,5 +133,5 @@ SaaS analytics platform, 4 layers × 9 nodes × 8 edges:
 - [TECH-layer-palette-5-colors](TECH-layer-palette-5-colors.md) — the fixed palette for layer colors
 - [TECH-edge-budget-rule](TECH-edge-budget-rule.md) — `floor(n × 0.8)` cap
 - [TECH-stage1-graph-validation](TECH-stage1-graph-validation.md) — validation catalogue
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

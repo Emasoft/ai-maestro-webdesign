@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: 3-dimension evaluation framework (Position, Visual Weight, Spacing)
 
 ## What it does
@@ -83,7 +82,7 @@ Navbar CTA evaluation:
 | Spacing       | Warn   | 24 px to theme-toggle          | Could be 32 px for clearer group separation       |
 ```
 
-*Attributed to the ux-evaluator skill — `SKILLS-TO-INTEGRATE/web-design/ux-evaluator/SKILL.md`.*
+*Attributed to the ux-evaluator skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/ux-evaluator/SKILL.md).*
 
 ## Gotchas
 
@@ -97,4 +96,4 @@ Navbar CTA evaluation:
 - [TECH-uxeval-priority-rubric](TECH-uxeval-priority-rubric.md) — P1 / P2 / P3 prioritization
 - [TECH-uxeval-button-conventions](TECH-uxeval-button-conventions.md), [TECH-uxeval-navigation-conventions](TECH-uxeval-navigation-conventions.md), [TECH-uxeval-form-conventions](TECH-uxeval-form-conventions.md)
 - [balsamiq-button-principles](balsamiq-button-principles.md) — full reference
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

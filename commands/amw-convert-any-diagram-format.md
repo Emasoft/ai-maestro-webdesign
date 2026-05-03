@@ -5,6 +5,16 @@ description: "Shortcut for users who want to convert a specific diagram between 
 
 # /amw-convert-any-diagram-format
 
+## Table of Contents
+
+- [Arguments](#arguments)
+- [Supported format pairs](#supported-format-pairs)
+- [PNG hard rule](#png-hard-rule)
+- [Dispatch logic](#dispatch-logic)
+- [Output](#output)
+- [Failure exits](#failure-exits)
+
+
 Convert any supported diagram to a different format using the canonical N×N conversion matrix.
 
 ## Arguments

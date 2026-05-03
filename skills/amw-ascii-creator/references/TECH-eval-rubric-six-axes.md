@@ -13,7 +13,6 @@ also-in: perfect-ascii-main/bench/scenarios.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-eval-rubric-six-axes — score an ASCII diagram on six 1-5 axes
 
 ## What it does
@@ -67,7 +66,7 @@ score=82/90
 
 ## Cross-references
 
-- `../../amw-ascii-validator/SKILL.md`
+- [SKILL](../../amw-ascii-validator/SKILL.md)
 - [TECH-78-column-cap](./TECH-78-column-cap.md)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

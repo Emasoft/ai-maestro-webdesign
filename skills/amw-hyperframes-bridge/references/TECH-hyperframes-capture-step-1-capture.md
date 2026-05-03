@@ -14,7 +14,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Step 1 — Capture & Understand
 
 ## What it does
@@ -66,7 +65,7 @@ Print the summary to chat. The pipeline does not advance until the user confirms
 **Vibe:** technical, confident, quietly proud — no marketing fluff
 ```
 
-*Attributed to the website-to-hyperframes skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/website-to-hyperframes/SKILL.md`.*
+*Attributed to the website-to-hyperframes skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/website-to-hyperframes/SKILL.md).*
 
 ## Gotchas
 
@@ -78,6 +77,6 @@ Print the summary to chat. The pipeline does not advance until the user confirms
 ## Cross-references
 
 - [TECH-hyperframes-capture-step-2-design](TECH-hyperframes-capture-step-2-design.md)
-- `../../amw-design-extract/SKILL.md` — the designlang primitive used for capture
+- [SKILL](../../amw-design-extract/SKILL.md) — the designlang primitive used for capture
 - [TECH-hyperframes-capture-overview](TECH-hyperframes-capture-overview.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

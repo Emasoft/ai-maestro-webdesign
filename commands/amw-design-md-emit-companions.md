@@ -5,18 +5,30 @@ description: "Emit companion files from an existing Variant 1 DESIGN.md — toke
 
 # /amw-design-md-emit-companions
 
+## Table of Contents
+
+- [Arguments](#arguments)
+- [Action](#action)
+  - [1. Lint gate (default)](#1-lint-gate-default)
+  - [2. Run the emitter](#2-run-the-emitter)
+  - [3. Surface the result](#3-surface-the-result)
+- [Non-negotiables](#non-negotiables)
+- [Failure modes](#failure-modes)
+- [Cross-references](#cross-references)
+
+
 Emit a family of companion files from a canonical DESIGN.md so downstream tooling (CSS pipelines, Figma exports, agent prompts) can consume the design tokens without re-parsing the markdown.
 
 ## Arguments
 
 `$ARGUMENTS` may contain:
 
-- `<path-to-DESIGN.md>` — required (default: `./DESIGN.md`)
+- `<path-to-DESIGN.md>` — required (default: [DESIGN](./DESIGN.md))
 - `--targets <list>` — comma-separated subset of `css,json,inventory,prompt` (default: all four)
 - `--out-dir <dir>` — output directory (default: directory of the input DESIGN.md)
 - `--no-lint` — skip the pre-emit lint check (default: lint runs first)
 
-If no path is provided, default to `./DESIGN.md`.
+If no path is provided, default to [DESIGN](./DESIGN.md).
 
 ## Action
 
@@ -40,10 +52,10 @@ python3 bin/amw-design-md-emit-companions.py "<input>" \
 
 The script emits the requested files:
 
-- **`tokens.css`** — `:root { --primary: #...; --primary-foreground: #...; ... }` block. Pulls every color, typography, rounded, and spacing token from the YAML frontmatter.
-- **`tokens.json`** — W3C Design Tokens spec format. One file per token category (colors / typography / rounded / spacing) or a single combined file, controlled by `--single-json` flag (default: combined).
-- **`component-inventory.md`** — per-component variant table. Reads `components:` frontmatter and emits a markdown table of `Component | Variant | Properties | Notes`.
-- **`usage-prompt.md`** — a copy-paste-ready agent prompt: "You are building a UI that uses this design system. The tokens are: ... Always reference tokens by name; never hard-code values." Useful for non-AI-MAESTRO contexts (Cursor, Codex, plain Claude API).
+- **[tokens](tokens.css)** — `:root { --primary: #...; --primary-foreground: #...; ... }` block. Pulls every color, typography, rounded, and spacing token from the YAML frontmatter.
+- **[tokens](tokens.json)** — W3C Design Tokens spec format. One file per token category (colors / typography / rounded / spacing) or a single combined file, controlled by `--single-json` flag (default: combined).
+- **[component-inventory](component-inventory.md)** — per-component variant table. Reads `components:` frontmatter and emits a markdown table of `Component | Variant | Properties | Notes`.
+- **[usage-prompt](usage-prompt.md)** — a copy-paste-ready agent prompt: "You are building a UI that uses this design system. The tokens are: ... Always reference tokens by name; never hard-code values." Useful for non-AI-MAESTRO contexts (Cursor, Codex, plain Claude API).
 
 ### 3. Surface the result
 
@@ -66,5 +78,5 @@ The script emits the requested files:
 ## Cross-references
 
 - [TECH-12-companion-files](skills/amw-design-md/references/TECH-12-companion-files.md)
-- `bin/amw-design-md-emit-companions.py`
-- `bin/amw-design-md-lint.sh`
+- [amw-design-md-emit-companions](bin/amw-design-md-emit-companions.py)
+- [amw-design-md-lint](bin/amw-design-md-lint.sh)

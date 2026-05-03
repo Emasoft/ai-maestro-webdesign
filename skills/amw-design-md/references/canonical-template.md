@@ -3,10 +3,9 @@
 - [Filling guide](#filling-guide)
 - [Cross-references](#cross-references)
 
-
 # Canonical DESIGN.md template (Variant 1 — `@google/design.md` alpha)
 
-Copy the block below to a new `DESIGN.md`. Fill every `<placeholder>` with a real value. Leave optional sections out entirely if not relevant — do NOT leave empty section headers. After filling, run `bin/amw-design-md-lint.sh DESIGN.md` and fix any errors.
+Copy the block below to a new [DESIGN](DESIGN.md). Fill every `<placeholder>` with a real value. Leave optional sections out entirely if not relevant — do NOT leave empty section headers. After filling, run [amw-design-md-lint.sh DESIGN](bin/amw-design-md-lint.sh DESIGN.md) and fix any errors.
 
 This skeleton produces a file that passes `npx @google/design.md lint` cleanly.
 
@@ -198,7 +197,7 @@ components:
 
 When filling this template:
 
-1. **Every `<placeholder>` must become a real value.** Leaving any placeholder in place fails the slop checklist (`ai-slop-avoid.md` S4).
+1. **Every `<placeholder>` must become a real value.** Leaving any placeholder in place fails the slop checklist ([ai-slop-avoid](ai-slop-avoid.md) S4).
 2. **Hex values must be 6-digit `#xxxxxx`.** No CSS named colors. No `rgb()` in frontmatter.
 3. **`fontWeight` is a number 100–900.** Quoted or unquoted both work.
 4. **Token references use `{path.to.token}` syntax** — only inside the `components:` block, and only to existing paths.
@@ -217,10 +216,10 @@ Fix any errors before delivering.
 
 ## Cross-references
 
-- `canonical-spec-google-alpha.md` — full spec
-- `TECH-01-yaml-frontmatter.md` — YAML authoring tips
-- `TECH-02-color-tokens.md` — color authoring
-- `TECH-03-typography-tokens.md` — typography authoring
-- `TECH-04-component-tokens.md` — component variants
-- `TECH-06-do-donts.md` — actionable do/don't authoring
-- `../../amw-design-principles/ai-slop-avoid.md` — what NOT to write
+- [canonical-spec-google-alpha](canonical-spec-google-alpha.md) — full spec
+- [TECH-01-yaml-frontmatter](TECH-01-yaml-frontmatter.md) — YAML authoring tips
+- [TECH-02-color-tokens](TECH-02-color-tokens.md) — color authoring
+- [TECH-03-typography-tokens](TECH-03-typography-tokens.md) — typography authoring
+- [TECH-04-component-tokens](TECH-04-component-tokens.md) — component variants
+- [TECH-06-do-donts](TECH-06-do-donts.md) — actionable do/don't authoring
+- [ai-slop-avoid](../../amw-design-principles/ai-slop-avoid.md) — what NOT to write

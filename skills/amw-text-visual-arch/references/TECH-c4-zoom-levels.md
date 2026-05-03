@@ -13,7 +13,6 @@ also-in: cc-plugin-text-visualizations-main/README.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-c4-zoom-levels — context / container / component framing
 
 ## What it does
@@ -75,7 +74,7 @@ Container (inside "System"):
 ## Cross-references
 
 - [TECH-protocol-label-arrows](./TECH-protocol-label-arrows.md)
-- `../../amw-diagram-architecture/SKILL.md`
+- [SKILL](../../amw-diagram-architecture/SKILL.md)
 - [TECH-footnote-tags-deployment](./TECH-footnote-tags-deployment.md)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

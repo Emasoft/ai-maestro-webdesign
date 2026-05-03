@@ -8,6 +8,25 @@ status: stable
 
 # TECH: Color tokens authoring
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [Hard rules](#hard-rules)
+  - [At least primary required](#at-least-primary-required)
+  - [Hex format](#hex-format)
+  - [Recommended semantic names (non-normative)](#recommended-semantic-names-non-normative)
+  - [Tonal-scale convention](#tonal-scale-convention)
+- [Prose section authoring](#prose-section-authoring)
+- [Contrast checking](#contrast-checking)
+- [Common patterns](#common-patterns)
+  - [Light + dark mode token pairs](#light-dark-mode-token-pairs)
+  - [Brand-tinted shadows](#brand-tinted-shadows)
+- [Anti-patterns (from [ai-slop-avoid](ai-slop-avoid.md))](#anti-patterns-from-ai-slop-avoidai-slop-avoidmd)
+- [Worked example](#worked-example)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Documents how to declare the `colors:` map in YAML frontmatter and how to write the `## Colors` prose section. Covers required tokens, recommended naming, contrast checking, and tonal-scale conventions.
@@ -120,7 +139,7 @@ The `## Do's and Don'ts` or `## Components` prose explains which pair to use in 
 
 Variant 2 commonly uses brand-tinted shadow rgba like `rgba(26, 28, 30, 0.08)`. Variant 1 has no shadow token group; document brand-tinted shadow formulas in the `## Elevation & Depth` prose.
 
-## Anti-patterns (from `ai-slop-avoid.md`)
+## Anti-patterns (from [ai-slop-avoid](ai-slop-avoid.md))
 
 - **S1**: Color name without hex — fail.
 - **S2**: Token name in frontmatter mismatches hex in prose — fail.
@@ -167,4 +186,4 @@ A high-contrast neutral palette anchored by a single earthy red accent.
 - [TECH-01-yaml-frontmatter](./TECH-01-yaml-frontmatter.md) — YAML rules
 - [TECH-05-token-references](./TECH-05-token-references.md) — using `{colors.X}` in components
 - [TECH-11-validation-and-lint](./TECH-11-validation-and-lint.md) — running the contrast checker
-- `../ai-slop-avoid.md` — color-token anti-patterns
+- [ai-slop-avoid](../ai-slop-avoid.md) — color-token anti-patterns

@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Glow system — neon box-shadow + text-shadow
 
 ## What it does
@@ -116,5 +115,5 @@ On light backgrounds, glows look wrong. Disable them:
 - [TECH-signature-palette](TECH-signature-palette.md) — where glow colors come from.
 - [TECH-color-palette-recipes](TECH-color-palette-recipes.md) — palettes with explicit glow tokens.
 - [TECH-section-header-pill](TECH-section-header-pill.md) — a primary glow consumer.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

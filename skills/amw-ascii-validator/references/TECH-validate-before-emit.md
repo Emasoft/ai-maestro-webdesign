@@ -13,7 +13,6 @@ also-in: ascii-diagram-validator-main/README.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-validate-before-emit — never show un-validated ASCII
 
 ## What it does
@@ -32,7 +31,7 @@ erodes trust in every subsequent variant.
 
 ## How it works
 
-The canonical loop (adapted from `box-diagram-master/skills/amw-box-diagram/SKILL.md`
+The canonical loop (adapted from [SKILL](box-diagram-master/skills/amw-box-diagram/SKILL.md)
 workflow step 4-6):
 
 ```
@@ -72,7 +71,7 @@ fi
 ## Cross-references
 
 - [TECH-fix-hint-actionable-format](./TECH-fix-hint-actionable-format.md)
-- `../../amw-ascii-creator/SKILL.md` (Mode B workflow step 4-7)
-- `../../amw-box-diagram/SKILL.md` (Workflow section)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [SKILL](../../amw-ascii-creator/SKILL.md) (Mode B workflow step 4-7)
+- [SKILL](../../amw-box-diagram/SKILL.md) (Workflow section)
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

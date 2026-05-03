@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-wcag-contrast-validation
 
 ## What it does
@@ -102,9 +101,9 @@ contrast('#B0B0B0', '#FFFFFF') === 2.41    // fails even AA-Large 3:1
 
 ## Cross-references
 
-- `../SKILL.md` — orchestrator; contrast validation is non-skippable
+- [SKILL](../SKILL.md) — orchestrator; contrast validation is non-skippable
 - [TECH-brand-url-onboarding](TECH-brand-url-onboarding.md) — onboarding runs this immediately after
   palette extraction
-- `../../amw-design-principles/color-system.md` — oklch / WCAG AA reference
+- [color-system](../../amw-design-principles/color-system.md) — oklch / WCAG AA reference
 - [style-guide](style-guide.md) — the file whose tokens get validated
 - [TECH-four-px-grid-snap](TECH-four-px-grid-snap.md) — the other non-negotiable rule

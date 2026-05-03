@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Measurement — multi-signal SEO validation
 
 ## What it does
@@ -68,7 +67,7 @@ Q1 2026
 
 Narrative: impressions up faster than clicks (CTR drop) suggests ranking for queries with weaker match; worth auditing the 10 highest-impression queries for intent alignment.
 
-*Attributed to the seo-fundamentals skill — `SKILLS-TO-INTEGRATE/web-design/seo-fundamentals/SKILL.md`.*
+*Attributed to the seo-fundamentals skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/seo-fundamentals/SKILL.md).*
 
 ## Gotchas
 
@@ -81,4 +80,4 @@ Narrative: impressions up faster than clicks (CTR drop) suggests ranking for que
 
 - [TECH-seo-relative-importance](TECH-seo-relative-importance.md)
 - [TECH-seo-eeat](TECH-seo-eeat.md), [TECH-seo-cwv](TECH-seo-cwv.md), [TECH-seo-technical](TECH-seo-technical.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

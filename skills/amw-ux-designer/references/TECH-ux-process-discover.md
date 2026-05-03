@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: UX process — Discover & Research (Phase 1)
 
 ## What it does
@@ -43,7 +42,7 @@ Research plan for a SaaS onboarding flow:
 4. Audit competitor onboardings: Notion, Linear, Vercel — what do they do differently?
 5. Synthesize: 3 pain points ranked by frequency + impact. Top one drives the redesign brief.
 
-*Attributed to the ux-designer skill — `SKILLS-TO-INTEGRATE/web-design/ux-designer/SKILL.md`.*
+*Attributed to the ux-designer skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/ux-designer/SKILL.md).*
 
 ## Gotchas
 
@@ -56,4 +55,4 @@ Research plan for a SaaS onboarding flow:
 
 - [TECH-ux-rule-research](TECH-ux-rule-research.md) — detailed rule for interview planning, synthesis, and persona creation
 - [TECH-ux-process-define](TECH-ux-process-define.md) — next phase (Define)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

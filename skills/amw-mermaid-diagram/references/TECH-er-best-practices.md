@@ -14,7 +14,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # ER diagram best practices
 
 ## What it does
@@ -91,5 +90,5 @@ erDiagram
 - [TECH-er-grammar](TECH-er-grammar.md) — syntax reference.
 - [TECH-class-grammar](TECH-class-grammar.md) — when you'd rather show classes than
   tables.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

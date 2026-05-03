@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Website-to-Hyperframes capture — pipeline overview
 
 ## What it does
@@ -34,9 +33,9 @@ Seven steps, each with a gate:
 |---|---|---|
 | 1. Capture & Understand | Site summary (name, colors, fonts, assets, vibe) | Summary printed |
 | 2. Write DESIGN.md | Brand reference (6 sections, ~90 lines) | File exists |
-| 3. Write SCRIPT | Narration script | `SCRIPT.md` exists |
-| 4. Write STORYBOARD | Per-beat creative direction | `STORYBOARD.md` exists + asset audit table |
-| 5. Generate VO + timing | Narration audio + word-level timestamps | `narration.wav` + `transcript.json` |
+| 3. Write SCRIPT | Narration script | [SCRIPT](SCRIPT.md) exists |
+| 4. Write STORYBOARD | Per-beat creative direction | [STORYBOARD](STORYBOARD.md) exists + asset audit table |
+| 5. Generate VO + timing | Narration audio + word-level timestamps | `narration.wav` + [transcript](transcript.json) |
 | 6. Build Compositions | Self-reviewed hyperframes HTML | Every composition self-reviewed |
 | 7. Validate & Deliver | Lint + validate + preview + HANDOFF.md | `lint` + `validate` pass |
 
@@ -72,7 +71,7 @@ Pipeline:
 
 Output: `output.mp4`, 1080×1920, 25 sec.
 
-*Attributed to the website-to-hyperframes skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/website-to-hyperframes/SKILL.md`.*
+*Attributed to the website-to-hyperframes skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/website-to-hyperframes/SKILL.md).*
 
 ## Gotchas
 
@@ -91,4 +90,4 @@ Output: `output.mp4`, 1080×1920, 25 sec.
 - [TECH-hyperframes-capture-step-6-build](TECH-hyperframes-capture-step-6-build.md)
 - [TECH-hyperframes-capture-step-7-validate](TECH-hyperframes-capture-step-7-validate.md)
 - [TECH-hyperframes-composition-core](TECH-hyperframes-composition-core.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

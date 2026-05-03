@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # `step_process` — numbered steps with connector line
 
 ## What it does
@@ -158,5 +157,5 @@ For landscape canvases, flip to horizontal:
 - [TECH-flow-with-arrows-component](TECH-flow-with-arrows-component.md) — when steps aren't numbered.
 - [TECH-airdrop-guide-playbook](TECH-airdrop-guide-playbook.md) — the playbook that uses this heavily.
 - [TECH-arrows-and-connectors](TECH-arrows-and-connectors.md) — horizontal variant uses arrows.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

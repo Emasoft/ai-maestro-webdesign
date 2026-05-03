@@ -21,7 +21,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Crypto-Explainer playbook — 17% (29/175)
 
 ## What it does
@@ -112,7 +111,7 @@ Bebas Neue (display) + Montserrat (body).
 
 ## Reference template
 
-`templates/crypto-explainer.html`
+[crypto-explainer](templates/crypto-explainer.html)
 
 ## Archetype preference
 
@@ -134,5 +133,5 @@ feature-heavy explainers.
 - [TECH-flow-poster-archetype](TECH-flow-poster-archetype.md) — the default archetype.
 - [TECH-flow-with-arrows-component](TECH-flow-with-arrows-component.md) — the flow component.
 - [TECH-glow-system](TECH-glow-system.md) — the neon glow patterns.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

@@ -16,7 +16,6 @@ also-in: image-generation/create-infographics/resources/style-details.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Dense editorial DNA — the defining aesthetic
 
 ## What it does
@@ -102,5 +101,5 @@ Table cell padding:        6px 10px  (NOT 12px 16px)
 - [TECH-signature-palette](TECH-signature-palette.md) — colors and near-black backgrounds.
 - [TECH-arrows-and-connectors](TECH-arrows-and-connectors.md) — the flow diagram rule.
 - [TECH-stacked-reference-archetype](TECH-stacked-reference-archetype.md) — the default canvas architecture.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

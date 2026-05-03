@@ -7,6 +7,16 @@ also-in: pretext-frontend-motion-main (demo-family-map: Editorial Engine, Dynami
 
 # Multi-column text handoff
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 **Category:** layout
 **Status:** stable
 

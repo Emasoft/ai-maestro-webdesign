@@ -13,7 +13,6 @@ also-in: cc-plugin-text-visualizations-main/README.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-owner-action-items — `[ ] <action> (@owner, due YYYY-MM-DD)`
 
 ## What it does
@@ -67,6 +66,6 @@ Actions:
 
 - [TECH-milestone-timeline](./TECH-milestone-timeline.md)
 - [TECH-grid-side-by-side](./TECH-grid-side-by-side.md)
-- `../../amw-text-visual-workflows/references/TECH-metadata-annotation-conventions.md`
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [TECH-metadata-annotation-conventions](../../amw-text-visual-workflows/references/TECH-metadata-annotation-conventions.md)
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

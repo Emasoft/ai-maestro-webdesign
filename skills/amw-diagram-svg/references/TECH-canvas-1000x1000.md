@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-canvas-1000x1000
 
 ## What it does
@@ -104,9 +103,9 @@ Embedded inside responsive HTML:
 
 ## Cross-references
 
-- `../SKILL.md` — canvas is defined in the Usage section
+- [SKILL](../SKILL.md) — canvas is defined in the Usage section
 - [TECH-svg-group-structure](TECH-svg-group-structure.md) — recommended layering inside the canvas
 - [TECH-stroke-width-4-palette](TECH-stroke-width-4-palette.md) — default strokes at this canvas size
 - [TECH-node-shape-vocabulary](TECH-node-shape-vocabulary.md) — the shapes fit this canvas grid
-- `../../amw-diagram-architecture/references/TECH-svg-layered-layout.md` —
+- [TECH-svg-layered-layout](../../amw-diagram-architecture/references/TECH-svg-layered-layout.md) —
   alternative fixed-width 820 canvas for layered architecture diagrams

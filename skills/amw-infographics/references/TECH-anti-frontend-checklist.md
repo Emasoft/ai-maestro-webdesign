@@ -25,7 +25,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Anti-Frontend Checklist — pre-delivery gate
 
 ## What it does
@@ -130,5 +129,5 @@ unjustified decoration — scaled to the aesthetic.
 - [TECH-dense-editorial-dna](TECH-dense-editorial-dna.md) — the parent philosophy.
 - [TECH-section-variety-rule](TECH-section-variety-rule.md) — the variety rule this enforces.
 - [TECH-reduction-pass](TECH-reduction-pass.md) — the complementary strip-it-down pass.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

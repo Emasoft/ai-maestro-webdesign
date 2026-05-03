@@ -23,7 +23,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Game-Overview playbook — 14% (25/175)
 
 ## What it does
@@ -140,7 +139,7 @@ right default for THAT sub-type.
 
 ## Reference template
 
-`templates/game-overview.html`
+[game-overview](templates/game-overview.html)
 
 ## Gotchas
 
@@ -156,5 +155,5 @@ right default for THAT sub-type.
 - [TECH-character-card-grid](TECH-character-card-grid.md) — the signature component.
 - [TECH-radar-chart](TECH-radar-chart.md) — for character stat comparisons.
 - [TECH-tier-comparison-component](TECH-tier-comparison-component.md) — rarity tables.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

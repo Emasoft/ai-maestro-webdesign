@@ -5,6 +5,18 @@ description: "Shortcut for users who know they want a hand-drawn Excalidraw-styl
 
 # /amw-create-excalidraw-like-diagram-png
 
+## Table of Contents
+
+- [Preconditions (non-skippable)](#preconditions-non-skippable)
+  - [1. API key present](#1-api-key-present)
+  - [2. Explicit cost consent (per call)](#2-explicit-cost-consent-per-call)
+  - [3. PNG-output-only reminder (shown once per invocation)](#3-png-output-only-reminder-shown-once-per-invocation)
+- [Dispatch](#dispatch)
+- [Optional flags](#optional-flags)
+- [Output contract](#output-contract)
+- [Cross-references](#cross-references)
+
+
 Thin wrapper over `skills/amw-excalidraw-illustrations/`. The skill does the actual work; this command is the entry-point, cost-consent gate, and early-refusal check.
 
 ## Preconditions (non-skippable)

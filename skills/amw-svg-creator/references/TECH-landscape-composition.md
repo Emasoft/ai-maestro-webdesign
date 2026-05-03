@@ -13,20 +13,19 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Landscape scene composition — 7+ layers
 
 > **GATE — OUT OF SCOPE FOR SVG-CREATOR.**
 > This skill is GATED to icons / logos / technical SVG / patterns / animations only.
 > Scene illustrations — landscapes, interiors, skies, environments — are
-> **explicitly forbidden** by `../amw-design-principles/ai-slop-avoid.md` item 3
-> and by `../SKILL.md` (Scope — what this skill CANNOT produce).
+> **explicitly forbidden** by [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) item 3
+> and by [SKILL](../SKILL.md) (Scope — what this skill CANNOT produce).
 >
 > This reference file is retained **for technique reuse only** — the layer-stack
 > pattern (back-to-front z-ordering, atmospheric perspective desaturation) applies
 > legitimately to technical SVG diagrams with depth layers or gradient backgrounds.
 > If the user is requesting a landscape illustration or environmental scene: STOP,
-> cite `ai-slop-avoid.md` item 3, and route to placeholder or real assets.
+> cite [ai-slop-avoid](ai-slop-avoid.md) item 3, and route to placeholder or real assets.
 
 ## What it does
 
@@ -112,5 +111,5 @@ Foreground is full color.
 - [TECH-multi-stop-gradients](TECH-multi-stop-gradients.md) — the sky gradient pattern.
 - [TECH-vignette-overlay](TECH-vignette-overlay.md) — the edge-darkening pattern.
 - [TECH-atmospheric-effects](TECH-atmospheric-effects.md) — fog, rays, rain.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

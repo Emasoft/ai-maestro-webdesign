@@ -7,6 +7,16 @@ also-in: SKILLS-TO-INTEGRATE/diagrams-skills/architecture-canvas/SKILL.md, SKILL
 
 # TECH-type-architecture
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Emits an **architecture diagram** — a set of component rectangles joined by
@@ -23,9 +33,9 @@ solid for primary flow).
 - ≤10 components total. If the input has more, merge the minor ones or
   split into overview + detail.
 
-If the user hasn't committed — route back to `../SKILL.md` type-selection
+If the user hasn't committed — route back to [SKILL](../SKILL.md) type-selection
 question. If the intent is a free-text architecture that needs auto-layout,
-route to `../../amw-diagram-architecture/SKILL.md` instead; that skill emits
+route to [SKILL](../../amw-diagram-architecture/SKILL.md) instead; that skill emits
 JSON / Mermaid / SVG / PNG from free text.
 
 ## How it works
@@ -38,7 +48,7 @@ other component in `paper-2` with a 1px `ink` stroke. Technical sublabels
 
 ## Minimal example
 
-Attributed to `diagram-design-editorial/SKILL.md` lines 180-259:
+Attributed to [SKILL](diagram-design-editorial/SKILL.md) lines 180-259:
 
 ```html
 <svg width="640" height="400" viewBox="0 0 640 400"
@@ -83,8 +93,8 @@ Attributed to `diagram-design-editorial/SKILL.md` lines 180-259:
 
 ## Cross-references
 
-- `../SKILL.md` — type selection table + full 13-type chooser rule
+- [SKILL](../SKILL.md) — type selection table + full 13-type chooser rule
 - [design-system](design-system.md) — 4px grid, typography, color tokens
 - [primitive-annotation](primitive-annotation.md) — add italic side callouts for editorial asides
-- `../../amw-diagram-architecture/SKILL.md` — auto-layout from free text
+- [SKILL](../../amw-diagram-architecture/SKILL.md) — auto-layout from free text
 - [TECH-focal-accent-discipline](TECH-focal-accent-discipline.md) — the 1–2-accent rule in detail

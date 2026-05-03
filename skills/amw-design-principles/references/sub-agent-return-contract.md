@@ -20,10 +20,9 @@
 - [How main-agent consumes the contract](#how-main-agent-consumes-the-contract)
 - [Contract invariants (enforced by smoke tests)](#contract-invariants-enforced-by-smoke-tests)
 
-
 # Sub-agent return contract — canonical YAML schema
 
-Every sub-agent under `agents/amw-*.md` returns a report to main-agent in the shape below. The first block is a YAML frontmatter header the main-agent parses mechanically. The rest is free-form markdown for human readers and for main-agent's prose synthesis.
+Every sub-agent under [amw-*](agents/amw-*.md) returns a report to main-agent in the shape below. The first block is a YAML frontmatter header the main-agent parses mechanically. The rest is free-form markdown for human readers and for main-agent's prose synthesis.
 
 This schema is mandatory. Without it, main-agent has no way to decide mechanically whether to proceed, retry, escalate to user, or stop. Free-form markdown alone forces main-agent to re-read every report in full, which destroys its context and makes orchestration unreliable.
 
@@ -137,7 +136,7 @@ Main-agent's recommended next step, phrased as one of:
 The colon-separated form for `retry_with` is the convention; main-agent parses the parameter string and adjusts its next sub-agent invocation accordingly.
 
 ### `report_path` — required, string
-Absolute path to the full markdown report. Lives under `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>-<agent-name>-<slug>.md` per [agent-reports-location](agent-reports-location.md). Main-agent never inlines the report body in its own reply; it always cites the path.
+Absolute path to the full markdown report. Lives under [<YYYYMMDD_HHMMSS±HHMM>-<agent-name>-<slug>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>-<agent-name>-<slug>.md) per [agent-reports-location](agent-reports-location.md). Main-agent never inlines the report body in its own reply; it always cites the path.
 
 ## Markdown body structure
 

@@ -13,7 +13,6 @@ also-in: diagram-skill-main/REFERENCE.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-arrow-vocabulary — 6-type connection taxonomy
 
 ## What it does
@@ -71,7 +70,7 @@ Order ──── Invoice (association)
 ## Cross-references
 
 - [TECH-style-presets](./TECH-style-presets.md)
-- `../../amw-box-diagram/references/TECH-arrow-head-variants.md`
-- `../../amw-text-visual-workflows/references/TECH-async-arrow-vocabulary.md`
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [TECH-arrow-head-variants](../../amw-box-diagram/references/TECH-arrow-head-variants.md)
+- [TECH-async-arrow-vocabulary](../../amw-text-visual-workflows/references/TECH-async-arrow-vocabulary.md)
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

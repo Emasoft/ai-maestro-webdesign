@@ -14,7 +14,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-stroke-width-4-palette
 
 ## What it does
@@ -112,9 +111,9 @@ One-diagram-three-fills:
 
 ## Cross-references
 
-- `../SKILL.md` — palette in the Style section
+- [SKILL](../SKILL.md) — palette in the Style section
 - [TECH-node-shape-vocabulary](TECH-node-shape-vocabulary.md) — shapes all share this stroke
 - [TECH-arrow-marker-def](TECH-arrow-marker-def.md) — arrow sizing relative to 4px strokes
-- `../../amw-diagram-editorial/references/TECH-three-family-typography.md` —
+- [TECH-three-family-typography](../../amw-diagram-editorial/references/TECH-three-family-typography.md) —
   editorial cousin uses 1px hairlines instead of 4px bolds
-- `../../amw-design-principles/color-system.md` — brand override path
+- [color-system](../../amw-design-principles/color-system.md) — brand override path

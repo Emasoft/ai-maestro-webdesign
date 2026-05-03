@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # CSS horizontal bar chart — vesting / allocation strips
 
 ## What it does
@@ -165,5 +164,5 @@ requestAnimationFrame(() => {
   variant.
 - [TECH-svg-pie-chart](TECH-svg-pie-chart.md) — alternative for proportions.
 - [TECH-annotated-bar-chart](TECH-annotated-bar-chart.md) — SVG bar with annotations.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

@@ -7,18 +7,39 @@ author: ai-maestro-webdesign
 
 # UI/UX Reasoning (Last-Resort Library)
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Instructions](#instructions)
+- [Prerequisites](#prerequisites)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Library inventory](#library-inventory)
+- [Dependencies](#dependencies)
+- [Usage](#usage)
+- [Non-negotiables](#non-negotiables)
+- [Technique selection](#technique-selection)
+- [References](#references)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+- [Examples](#examples)
+- [Resources](#resources)
+- [Error Handling](#error-handling)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 > Only run this skill when design-principles has determined that Rule 1 context-gathering has no anchor — no UI kit, no brand tokens, no reference URL, no existing components, and the user cannot name a style. If any anchor exists, skip this skill entirely.
 
 ## Overview
 
-Last-resort fallback library consulted only when design-principles has exhausted Rule 1 context-gathering with no result. Collapses an infinite-choice space into a confirmable shortlist: 3 style + 3 palette + 3 font DNA candidates drawn from 67 UI styles, 161 color palettes, and 57 font pairings — all pre-filtered against `../amw-design-principles/ai-slop-avoid.md`. Produces named anchors only; the user picks, then `amw-ascii-sketch` resumes with those anchors.
+Last-resort fallback library consulted only when design-principles has exhausted Rule 1 context-gathering with no result. Collapses an infinite-choice space into a confirmable shortlist: 3 style + 3 palette + 3 font DNA candidates drawn from 67 UI styles, 161 color palettes, and 57 font pairings — all pre-filtered against [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md). Produces named anchors only; the user picks, then `amw-ascii-sketch` resumes with those anchors.
 
 ## Instructions
 
 1. Confirm the activation condition: only proceed if design-principles has already attempted Rule 1 context-gathering and found no anchors (no UI kit, no brand tokens, no reference URL, no existing components); if any anchor exists, stop and route back to `../amw-design-principles/`.
 2. Acknowledge the fallback in one sentence: "No anchors found — presenting three visual-DNA candidates from 67 styles / 161 palettes / 57 font pairings, filtered against ai-slop."
-3. Present three style candidates (name, 3-5 keywords, best-for, one-sentence feel), pre-filtered against `../amw-design-principles/ai-slop-avoid.md`.
+3. Present three style candidates (name, 3-5 keywords, best-for, one-sentence feel), pre-filtered against [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md).
 4. Present three palette candidates (mood tag, primary/secondary/CTA/background/text, one-sentence industry fit) and three font-pair candidates (heading + body, pairing rationale, tone).
 5. Ask the user to pick one from each column (or mix); do not emit HTML, ASCII wireframes, or CSS here — those belong to `../amw-ascii-sketch/`.
 
@@ -32,7 +53,6 @@ See `## Usage` below.
 ## Activation
 
 No dedicated slash command — this skill has no matching `/amw-*` shortcut. Invoked by the `design-principles` orchestrator during Phase A as a fallback library when Rule 1 context-gathering finds no anchor. The orchestrator may consult any reasoning rule, palette, font pairing, or landing-page pattern from this skill without command-layer restriction.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -77,7 +97,7 @@ Do NOT trigger on: "design a landing page", "make a nice site", "build a dashboa
 | Font pairings | 57 | Heading + body combos with Google Fonts URLs; pre-filtered to exclude ai-slop defaults |
 | Landing-page patterns | 24 | Conversion-optimized section structures, CTA placement, social-proof cadence |
 
-All outputs are descriptive anchors, not production tokens. Any palette chosen here must be re-expressed in oklch form via `../amw-design-principles/color-system.md` before the output phase.
+All outputs are descriptive anchors, not production tokens. Any palette chosen here must be re-expressed in oklch form via [color-system](../amw-design-principles/color-system.md) before the output phase.
 
 ## Dependencies
 
@@ -99,10 +119,10 @@ Do not generate HTML, ASCII wireframes, or CSS here. Those belong to `ascii-sket
 ## Non-negotiables
 
 - **Never runs on the happy path.** If any anchor exists (reference URL, brand doc, existing component, screenshot), skip this skill entirely.
-- **Every candidate is screened against `../amw-design-principles/ai-slop-avoid.md` BEFORE emission.** Inter, Roboto, Arial, system-default stacks are never proposed. Purple-blue linear gradients, rounded-card + 4px accent bar, AI-illustrated mascots — all filtered out at source.
+- **Every candidate is screened against [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) BEFORE emission.** Inter, Roboto, Arial, system-default stacks are never proposed. Purple-blue linear gradients, rounded-card + 4px accent bar, AI-illustrated mascots — all filtered out at source.
 - **At least three candidates per dimension.** Never a single recommendation — matches design-principles Rule 2.
-- **Palettes must be oklch-convertible.** See `../amw-design-principles/color-system.md`. If a palette can't be cleanly re-expressed in oklch, drop it.
-- **Font pairings must satisfy `../amw-design-principles/typography-system.md`** — two-family limit, full weight coverage, Google-Fonts-available.
+- **Palettes must be oklch-convertible.** See [color-system](../amw-design-principles/color-system.md). If a palette can't be cleanly re-expressed in oklch, drop it.
+- **Font pairings must satisfy [typography-system](../amw-design-principles/typography-system.md)** — two-family limit, full weight coverage, Google-Fonts-available.
 - **Does not emit HTML or code.** Output is named anchors. Handoff to `../amw-ascii-sketch/` is mandatory.
 - **Industry anti-patterns travel with every candidate.** If the reasoning rule for "finance" says avoid playful fonts and neon colors, the fallback output must annotate that constraint on fintech-leaning candidates.
 
@@ -242,18 +262,18 @@ Every technique in this skill is documented as a single reference file under `./
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-ui-ux-reasoning/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-ui-ux-reasoning/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. UI/UX reasoning notes (picked rules, palette, font pairing, pattern) as `.md`). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. UI/UX reasoning notes (picked rules, palette, font pairing, pattern) as `.md`). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -263,7 +283,7 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context
@@ -295,12 +315,12 @@ Example 3 — ai-slop filter applied before emission:
 
 ## Resources
 
-- `../amw-design-principles/SKILL.md` — orchestrator that routes here as a fallback
-- `../amw-ascii-sketch/SKILL.md` — resumes variant exploration once anchors are picked
-- `../amw-design-principles/color-system.md` — oklch structure the palettes must conform to
-- `../amw-design-principles/typography-system.md` — font-pairing compatibility rules
-- `../amw-design-principles/ai-slop-avoid.md` — mandatory filter applied BEFORE emission
-- `../amw-design-principles/question-templates.md` — the upstream checklist used to confirm no anchor exists
+- [SKILL](../amw-design-principles/SKILL.md) — orchestrator that routes here as a fallback
+- [SKILL](../amw-ascii-sketch/SKILL.md) — resumes variant exploration once anchors are picked
+- [color-system](../amw-design-principles/color-system.md) — oklch structure the palettes must conform to
+- [typography-system](../amw-design-principles/typography-system.md) — font-pairing compatibility rules
+- [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) — mandatory filter applied BEFORE emission
+- [question-templates](../amw-design-principles/question-templates.md) — the upstream checklist used to confirm no anchor exists
 
 ## Error Handling
 

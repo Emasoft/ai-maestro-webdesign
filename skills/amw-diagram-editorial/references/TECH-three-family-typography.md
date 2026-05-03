@@ -14,7 +14,6 @@ also-in:
 - [Minimal `<head>` snippet](#minimal-head-snippet)
 - [Cross-references](#cross-references)
 
-
 # TECH-three-family-typography
 
 ## What it does
@@ -107,7 +106,7 @@ Incorrect (mono creep — everything reads as code):
 
 ## Cross-references
 
-- `../SKILL.md` — typography overview in Design System section
+- [SKILL](../SKILL.md) — typography overview in Design System section
 - [design-system](design-system.md) — full type scale with sizes per role
 - [style-guide](style-guide.md) — the font-stack record (user-editable)
 - [TECH-brand-url-onboarding](TECH-brand-url-onboarding.md) — onboarding substitutes families but

@@ -13,7 +13,6 @@ also-in: diagram-skill-main/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-style-presets — `detallado` / `unicode` / `clasico` / `compacto`
 
 ## What it does
@@ -86,7 +85,7 @@ Client → Gateway ─┬─→ Service A → DB-A
 ## Cross-references
 
 - [TECH-arrow-vocabulary](./TECH-arrow-vocabulary.md)
-- `../../amw-ascii-creator/SKILL.md` (style presets section)
-- `../../amw-ascii-validator/references/TECH-forbidden-chars-banlist.md`
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [SKILL](../../amw-ascii-creator/SKILL.md) (style presets section)
+- [TECH-forbidden-chars-banlist](../../amw-ascii-validator/references/TECH-forbidden-chars-banlist.md)
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

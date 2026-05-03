@@ -16,7 +16,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Progress bar — vesting timeline with milestones
 
 ## What it does
@@ -138,5 +137,5 @@ visually "fills toward" the goal.
 - [TECH-bar-chart-css](TECH-bar-chart-css.md) — simpler horizontal bars.
 - [TECH-airdrop-guide-playbook](TECH-airdrop-guide-playbook.md) — 24% of airdrop guides use this.
 - [TECH-token-economics-playbook](TECH-token-economics-playbook.md) — 50% of token-economics use this.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

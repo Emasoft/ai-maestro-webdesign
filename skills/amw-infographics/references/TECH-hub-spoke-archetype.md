@@ -7,6 +7,17 @@ also-in: image-generation/create-infographics/resources/layout-patterns.md
 
 # Archetype 3: Hub & Spoke
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [The shape](#the-shape)
+- [CSS implementation](#css-implementation)
+- [Connection lines — SVG overlay](#connection-lines-svg-overlay)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Central entity (logo, token, platform) with radiating connections
@@ -120,5 +131,5 @@ overlay an SVG:
 - [TECH-ecosystem-playbook](TECH-ecosystem-playbook.md) — when to reach for this archetype.
 - [TECH-flow-poster-archetype](TECH-flow-poster-archetype.md) — if flows dominate more than hub.
 - [TECH-flywheel-loop-component](TECH-flywheel-loop-component.md) — circular variant.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

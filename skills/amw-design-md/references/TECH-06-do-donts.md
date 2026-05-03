@@ -8,6 +8,26 @@ status: stable
 
 # TECH: Authoring the Do's and Don'ts section
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [Why this section matters](#why-this-section-matters)
+- [Hard rules](#hard-rules)
+  - [Variant 1 — Section 8 "Do's and Don'ts"](#variant-1-section-8-dos-and-donts)
+  - [Variant 2 — Section 7 "Do's and Don'ts"](#variant-2-section-7-dos-and-donts)
+  - [Minimum count](#minimum-count)
+  - [Each rule must be specific and actionable](#each-rule-must-be-specific-and-actionable)
+  - [Cover the high-leverage failure modes](#cover-the-high-leverage-failure-modes)
+- [Recipe for a good Do](#recipe-for-a-good-do)
+- [Recipe for a good Don't](#recipe-for-a-good-dont)
+- [Brand-specific anti-patterns](#brand-specific-anti-patterns)
+- [Worked examples](#worked-examples)
+  - [Example A — Editorial minimalist (Variant 1 alternating style)](#example-a-editorial-minimalist-variant-1-alternating-style)
+  - [Example B — Developer SaaS (Variant 2 grouped style)](#example-b-developer-saas-variant-2-grouped-style)
+- [Common authoring mistakes](#common-authoring-mistakes)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Documents how to write the final section of a DESIGN.md (Variant 1: Section 8 "Do's and Don'ts"; Variant 2: Section 7 "Do's and Don'ts"). Covers content guidelines, minimum count, what makes a rule actionable vs vague, and worked examples.
@@ -180,6 +200,6 @@ These are gold. They tell the agent things it could not infer from tokens alone.
 ## Cross-references
 
 - [review-rubric](./review-rubric.md) — rubric `T6` (minimum 3 of each)
-- `../ai-slop-avoid.md` — anti-patterns S13, S14
+- [ai-slop-avoid](../ai-slop-avoid.md) — anti-patterns S13, S14
 - [canonical-template](./canonical-template.md) — Variant 1 placeholder
 - [community-9-section-template](./community-9-section-template.md) — Variant 2 placeholder

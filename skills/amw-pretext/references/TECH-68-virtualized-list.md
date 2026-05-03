@@ -7,6 +7,16 @@ also-in: SKILL-13, SKILL-16, SKILL-21, use-pretext/SKILL.md Recipe 4, pretext-ta
 
 # Virtualized list with variable-height text rows
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 **Category:** workflow
 **Status:** stable
 

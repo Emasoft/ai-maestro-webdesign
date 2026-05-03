@@ -5,6 +5,19 @@ description: "Diff two DESIGN.md revisions and surface what tokens / sections ch
 
 # /amw-design-md-diff
 
+## Table of Contents
+
+- [Arguments](#arguments)
+- [Action](#action)
+  - [1. Confirm both files exist and are Variant 1](#1-confirm-both-files-exist-and-are-variant-1)
+  - [2. Run the diff wrapper](#2-run-the-diff-wrapper)
+  - [3. Surface the result](#3-surface-the-result)
+  - [4. Recommend follow-up actions](#4-recommend-follow-up-actions)
+- [Non-negotiables](#non-negotiables)
+- [Failure modes](#failure-modes)
+- [Cross-references](#cross-references)
+
+
 Compare two DESIGN.md files and surface the structured token-level differences (colors changed, typography keys added/removed, components modified) in a way that is more readable than a raw `diff -u`.
 
 ## Arguments
@@ -57,7 +70,7 @@ The wrapper invokes `npx @google/design.md diff <a> <b>` for the structured diff
 
 ## Cross-references
 
-- `bin/amw-design-md-diff.sh`
-- `bin/amw-design-md-validate.py` (used by Python fallback)
+- [amw-design-md-diff](bin/amw-design-md-diff.sh)
+- [amw-design-md-validate](bin/amw-design-md-validate.py) (used by Python fallback)
 - [canonical-spec-google-alpha](skills/amw-design-md/references/canonical-spec-google-alpha.md)
 - [TECH-11-validation-and-lint](skills/amw-design-md/references/TECH-11-validation-and-lint.md)

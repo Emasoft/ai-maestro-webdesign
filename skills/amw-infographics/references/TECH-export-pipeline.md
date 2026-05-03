@@ -18,12 +18,11 @@ also-in: image-generation/create-infographics/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Export pipeline — HTML → PNG + PDF + SVG
 
 ## What it does
 
-`scripts/export.py` converts the final HTML infographic to PNG
+[export](scripts/export.py) converts the final HTML infographic to PNG
 (retina), PDF, and optionally SVG using Playwright + Chromium. The
 script spins up a local HTTP server so CDN fonts load correctly.
 
@@ -127,5 +126,5 @@ notes that the PDF can be dragged directly into Figma as a fallback.
 - [TECH-preview-server](TECH-preview-server.md) — the companion preview server.
 - [TECH-platform-sizing](TECH-platform-sizing.md) — the per-platform width table.
 - [TECH-anti-frontend-checklist](TECH-anti-frontend-checklist.md) — run BEFORE export.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

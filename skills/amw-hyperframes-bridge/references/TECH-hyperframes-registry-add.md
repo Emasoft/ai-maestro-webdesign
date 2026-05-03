@@ -10,11 +10,10 @@ also-in:
 - [When to use](#when-to-use)
 - [How it works](#how-it-works)
   - [Blocks vs components](#blocks-vs-components)
-  - [Paths (configurable in `hyperframes.json`)](#paths-configurable-in-hyperframesjson)
+  - [Paths (configurable in [hyperframes](hyperframes.json))](#paths-configurable-in-hyperframesjson)
 - [Minimal example](#minimal-example)
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
-
 
 # TECH: `hyperframes add` — install registry blocks + components
 
@@ -49,10 +48,10 @@ hyperframes add data-chart --no-clipboard
 
 | Type | What it is | Install location | Wiring |
 |---|---|---|---|
-| **Block** | Standalone sub-composition with own dimensions, duration, timeline | `compositions/<name>.html` | Include via `data-composition-src` in host |
-| **Component** | Effect snippet — no own dimensions | `compositions/components/<name>.html` | Paste HTML + CSS + JS into host composition |
+| **Block** | Standalone sub-composition with own dimensions, duration, timeline | [<name>](compositions/<name>.html) | Include via `data-composition-src` in host |
+| **Component** | Effect snippet — no own dimensions | [<name>](compositions/components/<name>.html) | Paste HTML + CSS + JS into host composition |
 
-### Paths (configurable in `hyperframes.json`)
+### Paths (configurable in [hyperframes](hyperframes.json))
 
 ```json
 {
@@ -86,17 +85,17 @@ Clipboard: wiring snippet copied
   data-height="1080"></div>
 ```
 
-*Attributed to the hyperframes-registry skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes-registry/SKILL.md`.*
+*Attributed to the hyperframes-registry skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes-registry/SKILL.md).*
 
 ## Gotchas
 
 - The snippet printed after install is a starting point — you still need to set `data-start`, `data-track-index`, and (for blocks) `data-composition-id` matching the block's internal ID.
 - Installing the same block twice overwrites the first install. Back up customizations before re-installing.
-- Registry URL points to `heygen-com/hyperframes/main/registry` by default. To use a fork or private registry, override `registry` in `hyperframes.json`.
+- Registry URL points to `heygen-com/hyperframes/main/registry` by default. To use a fork or private registry, override `registry` in [hyperframes](hyperframes.json).
 
 ## Cross-references
 
 - [TECH-hyperframes-registry-blocks](TECH-hyperframes-registry-blocks.md) — detailed block-wiring rules
 - [TECH-hyperframes-registry-components](TECH-hyperframes-registry-components.md) — detailed component-wiring rules
 - [TECH-hyperframes-cli-init](TECH-hyperframes-cli-init.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

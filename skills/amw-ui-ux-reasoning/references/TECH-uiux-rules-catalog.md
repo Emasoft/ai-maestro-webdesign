@@ -14,7 +14,6 @@ also-in:
 - [Top 10 distinctive rules — broken out as individual TECH files](#top-10-distinctive-rules-broken-out-as-individual-tech-files)
 - [Cross-references](#cross-references)
 
-
 # TECH: Reasoning-rules catalog (161 rules)
 
 ## What it does
@@ -65,11 +64,11 @@ rules = engine.search("fintech payment app")
 #   anti_patterns = ["playful rounded fonts", "neon colors", "AI purple gradients"]
 ```
 
-*Attributed to ui-ux-pro-max-skill by ara.so — `SKILLS-TO-INTEGRATE/web-design/ui-ux-pro-max-skill/SKILL.md`.*
+*Attributed to ui-ux-pro-max-skill by ara.so — [SKILL](SKILLS-TO-INTEGRATE/web-design/ui-ux-pro-max-skill/SKILL.md).*
 
 ## Gotchas
 
-- The raw catalog is permissive — it lists patterns observed on real sites, not all of them ai-slop-free. Always filter the output against `../../amw-design-principles/ai-slop-avoid.md` BEFORE proposing to the user.
+- The raw catalog is permissive — it lists patterns observed on real sites, not all of them ai-slop-free. Always filter the output against [ai-slop-avoid](../../amw-design-principles/ai-slop-avoid.md) BEFORE proposing to the user.
 - BM25 relevance can misfire on highly specific product descriptions — `"autonomous drone delivery fleet"` may resolve to a generic "logistics" rule. Inspect the returned category before committing to its anti-pattern list.
 - The catalog is a taxonomy credit to the upstream author; the plugin does NOT vendor the 161-rule data file itself. Agents can drill into specific rules via the upstream CLI (`npx uipro-cli rules search "<industry>"`) or treat this file as a conceptual reference.
 
@@ -86,5 +85,5 @@ Remaining 156 rules are addressable via the upstream CLI; this catalog documents
 ## Cross-references
 
 - [TECH-uiux-styles-catalog](TECH-uiux-styles-catalog.md), [TECH-uiux-palettes-catalog](TECH-uiux-palettes-catalog.md), [TECH-uiux-font-pairings-catalog](TECH-uiux-font-pairings-catalog.md), [TECH-uiux-lp-patterns-catalog](TECH-uiux-lp-patterns-catalog.md) — sibling catalogs
-- `../SKILL.md`
-- `../../amw-design-principles/ai-slop-avoid.md` — mandatory filter applied BEFORE emission
+- [SKILL](../SKILL.md)
+- [ai-slop-avoid](../../amw-design-principles/ai-slop-avoid.md) — mandatory filter applied BEFORE emission

@@ -6,11 +6,39 @@ version: 0.1.0
 
 # Text-Visual State — ASCII state machines
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Examples](#examples)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Inputs expected](#inputs-expected)
+- [Diagram format](#diagram-format)
+  - [Standard legend](#standard-legend)
+  - [Skeleton](#skeleton)
+  - [Annotated form with metrics and dashboards](#annotated-form-with-metrics-and-dashboards)
+- [Glyph and width standards](#glyph-and-width-standards)
+- [Extended connection types](#extended-connection-types)
+- [Completeness check](#completeness-check)
+- [Validation gate (MANDATORY)](#validation-gate-mandatory)
+- [Instructions](#instructions)
+- [Technique selection](#technique-selection)
+- [References](#references)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+- [Prerequisites](#prerequisites)
+- [Resources](#resources)
+- [How to invoke via existing commands](#how-to-invoke-via-existing-commands)
+- [Non-negotiables](#non-negotiables)
+- [Error Handling](#error-handling)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 
 ## Overview
 
-Produces ASCII state machines and user-journey storyboards that model stateful processes — user lifecycle, issue triage, experiment status, order lifecycle — using `[STATE]` bracket notation with labeled `-->` transition arrows, guard conditions, and optional metric/dashboard links. Every diagram passes a completeness check (all states have in/out edges) and `bin/amw-validate-ascii.py` before delivery. Width ceiling: 78 columns terminal, 100 GitHub ADR.
+Produces ASCII state machines and user-journey storyboards that model stateful processes — user lifecycle, issue triage, experiment status, order lifecycle — using `[STATE]` bracket notation with labeled `-->` transition arrows, guard conditions, and optional metric/dashboard links. Every diagram passes a completeness check (all states have in/out edges) and [amw-validate-ascii](bin/amw-validate-ascii.py) before delivery. Width ceiling: 78 columns terminal, 100 GitHub ADR.
 
 ## Examples
 
@@ -19,7 +47,6 @@ See the `## Diagram format` section below for a skeleton state machine and an an
 ## Activation
 
 No dedicated slash command — this skill has no matching `/amw-*` shortcut. Invoked by the `design-principles` orchestrator during Phase A (as a low-fi ASCII medium for state-machine sketches) or Phase B (when the approved design requires a validated ASCII state-machine artifact). The orchestrator may apply any state-transition, guard-condition, or storyboard technique from this skill without command-layer restriction.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -138,7 +165,7 @@ If any of these fail, fix before showing the user — an unreachable state or a 
 
 ## Validation gate (MANDATORY)
 
-Every diagram this skill emits MUST pass `../../bin/amw-validate-ascii.py` before being shown to the user.
+Every diagram this skill emits MUST pass [amw-validate-ascii](../../bin/amw-validate-ascii.py) before being shown to the user.
 
 The flow:
 
@@ -149,7 +176,7 @@ The flow:
 5. If FAIL → apply every `FIX:` hint, re-run. Loop until PASS.
 6. Never present an un-validated diagram.
 
-For state machines with many states and transitions (>10), prefer `../../bin/amw-ascii-render.py` in `diagram` mode with explicit boxes and connectors — the renderer guarantees alignment by construction. See `../amw-ascii-validator/SKILL.md` for the JSON schema.
+For state machines with many states and transitions (>10), prefer [amw-ascii-render](../../bin/amw-ascii-render.py) in `diagram` mode with explicit boxes and connectors — the renderer guarantees alignment by construction. See [SKILL](../amw-ascii-validator/SKILL.md) for the JSON schema.
 
 ## Instructions
 
@@ -223,18 +250,18 @@ Every technique in this skill is documented as a single reference file under `./
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-text-visual-state/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-text-visual-state/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. monospaced ASCII state machines + journey storyboards). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. monospaced ASCII state machines + journey storyboards). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -244,7 +271,7 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context
@@ -263,22 +290,22 @@ Resolve `$MAIN_ROOT` via `git worktree list | head -n1 | awk '{print $1}'` (main
 ## Prerequisites
 
 - **runtime_binaries:** `perl >= 5.10`
-- **python_packages:** none (optional `python3` for `bin/amw-ascii-render.py`)
+- **python_packages:** none (optional `python3` for [amw-ascii-render](bin/amw-ascii-render.py))
 - **npm_packages:** none
 - **mcp_servers:** none
-- **scripts:** `../../bin/amw-validate-ascii.py` (mandatory), `../../bin/amw-ascii-render.py diagram` (optional)
+- **scripts:** [amw-validate-ascii](../../bin/amw-validate-ascii.py) (mandatory), `../../bin/amw-ascii-render.py diagram` (optional)
 
 ## Resources
 
-- `../amw-design-principles/SKILL.md` — orchestrator. Rule 1 (context) binds — without a real state list, the diagram is fabrication.
-- `../amw-ascii-validator/SKILL.md` — validation contract.
-- `../amw-text-visual-workflows/SKILL.md` — sibling for flowcharts and timelines (not state).
-- `../amw-text-visual-arch/SKILL.md` — sibling for architecture diagrams.
-- `../amw-text-visual-cheatsheets/SKILL.md` — sibling for CLI panels.
-- `../amw-text-visual-retro/SKILL.md` — sibling for retrospectives.
-- `../amw-ux-flows/SKILL.md` — if the state machine is a user-journey precursor to clickable wireframes, route here after ASCII is approved.
-- `../amw-diagram-svg/SKILL.md` — natural-language → SVG flow diagrams, when SVG is required.
-- `../amw-ascii-to-svg/SKILL.md` — convert approved ASCII state machine to SVG.
+- [SKILL](../amw-design-principles/SKILL.md) — orchestrator. Rule 1 (context) binds — without a real state list, the diagram is fabrication.
+- [SKILL](../amw-ascii-validator/SKILL.md) — validation contract.
+- [SKILL](../amw-text-visual-workflows/SKILL.md) — sibling for flowcharts and timelines (not state).
+- [SKILL](../amw-text-visual-arch/SKILL.md) — sibling for architecture diagrams.
+- [SKILL](../amw-text-visual-cheatsheets/SKILL.md) — sibling for CLI panels.
+- [SKILL](../amw-text-visual-retro/SKILL.md) — sibling for retrospectives.
+- [SKILL](../amw-ux-flows/SKILL.md) — if the state machine is a user-journey precursor to clickable wireframes, route here after ASCII is approved.
+- [SKILL](../amw-diagram-svg/SKILL.md) — natural-language → SVG flow diagrams, when SVG is required.
+- [SKILL](../amw-ascii-to-svg/SKILL.md) — convert approved ASCII state machine to SVG.
 - `/amw-ascii-to-svg` — slash command for SVG conversion.
 
 ## How to invoke via existing commands
@@ -291,7 +318,7 @@ No dedicated slash command. Invoke via:
 
 ## Non-negotiables
 
-- Every diagram passes `../../bin/amw-validate-ascii.py` before delivery. No exceptions.
+- Every diagram passes [amw-validate-ascii](../../bin/amw-validate-ascii.py) before delivery. No exceptions.
 - 78-column terminal ceiling / 100-column GitHub ceiling.
 - No tabs.
 - Every arrow has a trigger label. Every state (except terminals) has entry and exit edges. Complete the model before drawing it.

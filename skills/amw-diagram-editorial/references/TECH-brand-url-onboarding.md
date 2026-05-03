@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-brand-url-onboarding
 
 ## What it does
@@ -23,7 +22,7 @@ user's live website in roughly 60 seconds. The agent fetches the user's
 homepage, extracts the dominant palette + font stack, maps everything to
 six semantic token roles (`paper`, `ink`, `muted`, `paper-2`, `accent`,
 `accent-fg`), runs WCAG AA contrast checks, and writes the result to
-`references/style-guide.md`.
+[style-guide](references/style-guide.md).
 
 ## When to use
 
@@ -65,7 +64,7 @@ Five fixed steps:
    `ink`, lighter `paper`) for failures. Never silently ship a failing
    pair.
 5. **Write + confirm.** Show a proposed diff to the user; on confirmation,
-   overwrite `references/style-guide.md` with the new oklch token
+   overwrite [style-guide](references/style-guide.md) with the new oklch token
    block and update the font-stack section.
 
 ## Minimal example
@@ -115,9 +114,9 @@ Code:  ui-monospace, "SF Mono", Menlo, monospace
 
 ## Cross-references
 
-- `../SKILL.md` — orchestrator; onboarding is step 1 before any diagram
-- `../../amw-dev-browser/SKILL.md` — the only authorised browser-automation
+- [SKILL](../SKILL.md) — orchestrator; onboarding is step 1 before any diagram
+- [SKILL](../../amw-dev-browser/SKILL.md) — the only authorised browser-automation
   primitive
-- `../../amw-design-principles/color-system.md` — oklch / WCAG AA reference
+- [color-system](../../amw-design-principles/color-system.md) — oklch / WCAG AA reference
 - [style-guide](style-guide.md) — the file onboarding writes
 - [TECH-wcag-contrast-validation](TECH-wcag-contrast-validation.md) — the contrast-check step in detail

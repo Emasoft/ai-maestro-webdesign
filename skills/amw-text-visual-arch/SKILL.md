@@ -6,11 +6,39 @@ version: 0.1.0
 
 # Text-Visual Architecture — ASCII system diagrams
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Examples](#examples)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Inputs expected](#inputs-expected)
+- [Diagram framing (pick one zoom level per diagram)](#diagram-framing-pick-one-zoom-level-per-diagram)
+  - [1. Context diagram](#1-context-diagram)
+  - [2. Container diagram](#2-container-diagram)
+  - [3. Component diagram](#3-component-diagram)
+- [Glyph and layout standards](#glyph-and-layout-standards)
+- [Extended connection types](#extended-connection-types)
+- [Multi-zoom presentation](#multi-zoom-presentation)
+- [Validation gate (MANDATORY)](#validation-gate-mandatory)
+- [Instructions](#instructions)
+- [Technique selection](#technique-selection)
+- [References](#references)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+- [Prerequisites](#prerequisites)
+- [Resources](#resources)
+- [How to invoke via existing commands](#how-to-invoke-via-existing-commands)
+- [Non-negotiables](#non-negotiables)
+- [Error Handling](#error-handling)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 
 ## Overview
 
-Produces layered ASCII architecture diagrams at context, container, or component zoom level for paste-compatible use in terminal output, GitHub PRs, markdown ADRs, and code comments. Uses standard `+---+` box glyphs with labeled protocol arrows. Every diagram passes `bin/amw-validate-ascii.py` before delivery. For the same structure rendered as SVG, route to `amw-diagram-architecture` after ASCII approval.
+Produces layered ASCII architecture diagrams at context, container, or component zoom level for paste-compatible use in terminal output, GitHub PRs, markdown ADRs, and code comments. Uses standard `+---+` box glyphs with labeled protocol arrows. Every diagram passes [amw-validate-ascii](bin/amw-validate-ascii.py) before delivery. For the same structure rendered as SVG, route to `amw-diagram-architecture` after ASCII approval.
 
 ## Examples
 
@@ -19,7 +47,6 @@ See the `## Diagram framing` section below for minimal examples of context, cont
 ## Activation
 
 No dedicated slash command — this skill has no matching `/amw-*` shortcut. Invoked by the `design-principles` orchestrator during Phase A (as a low-fi ASCII medium for architecture sketches) or Phase B (when the approved design requires a validated ASCII architecture artifact). The orchestrator may apply any zoom-level, context/container/component, and export technique from this skill without command-layer restriction.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -159,7 +186,7 @@ Do not produce all three zoom levels in one response unless the user asks — it
 
 ## Validation gate (MANDATORY)
 
-Every diagram this skill emits MUST pass `../../bin/amw-validate-ascii.py` before being shown to the user.
+Every diagram this skill emits MUST pass [amw-validate-ascii](../../bin/amw-validate-ascii.py) before being shown to the user.
 
 The flow:
 
@@ -170,7 +197,7 @@ The flow:
 5. If FAIL → apply every `FIX:` hint, re-run. Loop until PASS.
 6. Never present an un-validated diagram.
 
-For layered architectures with uniform rows, use `../../bin/amw-ascii-render.py` in `layers` mode — the renderer guarantees alignment by construction. See `../amw-ascii-validator/SKILL.md` for the JSON schema.
+For layered architectures with uniform rows, use [amw-ascii-render](../../bin/amw-ascii-render.py) in `layers` mode — the renderer guarantees alignment by construction. See [SKILL](../amw-ascii-validator/SKILL.md) for the JSON schema.
 
 ## Instructions
 
@@ -254,18 +281,18 @@ Every technique in this skill is documented as a single reference file under `./
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-text-visual-arch/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-text-visual-arch/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. monospaced ASCII layered architecture diagrams pasted into PRs / ADRs / terminals). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. monospaced ASCII layered architecture diagrams pasted into PRs / ADRs / terminals). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -275,7 +302,7 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context
@@ -294,21 +321,21 @@ Resolve `$MAIN_ROOT` via `git worktree list | head -n1 | awk '{print $1}'` (main
 ## Prerequisites
 
 - **runtime_binaries:** `perl >= 5.10`
-- **python_packages:** none (optional `python3` for `bin/amw-ascii-render.py`)
+- **python_packages:** none (optional `python3` for [amw-ascii-render](bin/amw-ascii-render.py))
 - **npm_packages:** none
 - **mcp_servers:** none
-- **scripts:** `../../bin/amw-validate-ascii.py` (mandatory), `../../bin/amw-ascii-render.py layers` (optional)
+- **scripts:** [amw-validate-ascii](../../bin/amw-validate-ascii.py) (mandatory), `../../bin/amw-ascii-render.py layers` (optional)
 
 ## Resources
 
-- `../amw-design-principles/SKILL.md` — orchestrator. Rule 1 (context) matters especially here: without knowing the real services, the diagram is a fabrication.
-- `../amw-ascii-validator/SKILL.md` — validation contract.
-- `../amw-text-visual-workflows/SKILL.md` — sibling for flowcharts and timelines.
-- `../amw-text-visual-state/SKILL.md` — sibling for state machines.
-- `../amw-text-visual-cheatsheets/SKILL.md` — sibling for CLI panels.
-- `../amw-text-visual-retro/SKILL.md` — sibling for retrospectives.
-- `../amw-diagram-architecture/SKILL.md` — if the user wants SVG / PNG instead of ASCII, route here after ASCII is approved.
-- `../amw-ascii-to-svg/SKILL.md` — convert approved ASCII to SVG.
+- [SKILL](../amw-design-principles/SKILL.md) — orchestrator. Rule 1 (context) matters especially here: without knowing the real services, the diagram is a fabrication.
+- [SKILL](../amw-ascii-validator/SKILL.md) — validation contract.
+- [SKILL](../amw-text-visual-workflows/SKILL.md) — sibling for flowcharts and timelines.
+- [SKILL](../amw-text-visual-state/SKILL.md) — sibling for state machines.
+- [SKILL](../amw-text-visual-cheatsheets/SKILL.md) — sibling for CLI panels.
+- [SKILL](../amw-text-visual-retro/SKILL.md) — sibling for retrospectives.
+- [SKILL](../amw-diagram-architecture/SKILL.md) — if the user wants SVG / PNG instead of ASCII, route here after ASCII is approved.
+- [SKILL](../amw-ascii-to-svg/SKILL.md) — convert approved ASCII to SVG.
 - `/amw-ascii-to-svg` — slash command for the SVG conversion step.
 
 ## How to invoke via existing commands
@@ -321,7 +348,7 @@ No dedicated slash command. Invoke via:
 
 ## Non-negotiables
 
-- Every diagram passes `../../bin/amw-validate-ascii.py` before delivery. No exceptions.
+- Every diagram passes [amw-validate-ascii](../../bin/amw-validate-ascii.py) before delivery. No exceptions.
 - 78-column terminal ceiling / 100-column GitHub ceiling. Never exceed 100.
 - No tab characters.
 - One zoom level per diagram; multi-zoom requests stack two diagrams, not merge them.

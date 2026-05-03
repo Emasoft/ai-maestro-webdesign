@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-type-quadrant
 
 ## What it does
@@ -52,7 +51,7 @@ Sans`, text-anchor middle.
 ## Minimal example
 
 Impact vs effort, one accent item. Attributed to
-`diagram-design-editorial/SKILL.md` lines 263-322:
+[SKILL](diagram-design-editorial/SKILL.md) lines 263-322:
 
 ```html
 <svg width="520" height="520" viewBox="0 0 520 520"
@@ -131,7 +130,7 @@ Impact vs effort, one accent item. Attributed to
 
 ## Cross-references
 
-- `../SKILL.md` — 13-type table
+- [SKILL](../SKILL.md) — 13-type table
 - [TECH-type-pyramid](TECH-type-pyramid.md) — if one-axis ranking is what you really want
 - [design-system](design-system.md) — axis-label format, dashed divider pattern,
   letter-spacing for quadrant labels

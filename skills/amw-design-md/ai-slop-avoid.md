@@ -1,5 +1,38 @@
 # AI-slop anti-patterns specific to DESIGN.md
 
+## Table of Contents
+
+- [Token authoring slop](#token-authoring-slop)
+  - [S1. Vibes without hex values](#s1-vibes-without-hex-values)
+  - [S2. Token name and prose name out of sync](#s2-token-name-and-prose-name-out-of-sync)
+  - [S3. Unresolved token references](#s3-unresolved-token-references)
+  - [S4. Placeholder text never filled in](#s4-placeholder-text-never-filled-in)
+  - [S5. Color names like "blue" or "red" instead of semantic roles](#s5-color-names-like-blue-or-red-instead-of-semantic-roles)
+  - [S6. Typography without a complete row](#s6-typography-without-a-complete-row)
+  - [S7. fontWeight as a string when not a number](#s7-fontweight-as-a-string-when-not-a-number)
+- [Structural slop](#structural-slop)
+  - [S8. Sections out of canonical order](#s8-sections-out-of-canonical-order)
+  - [S9. Duplicate section headings](#s9-duplicate-section-headings)
+  - [S10. Missing the `## Colors` section](#s10-missing-the-colors-section)
+  - [S11. YAML frontmatter not at line 1](#s11-yaml-frontmatter-not-at-line-1)
+  - [S12. YAML frontmatter that is not actually YAML](#s12-yaml-frontmatter-that-is-not-actually-yaml)
+- [Prose slop](#prose-slop)
+  - [S13. Marketing copy where rules belong](#s13-marketing-copy-where-rules-belong)
+  - [S14. Do's and Don'ts that are vague](#s14-dos-and-donts-that-are-vague)
+  - [S15. The `## Overview` section is a wall of adjectives](#s15-the-overview-section-is-a-wall-of-adjectives)
+- [Variant 2 — community 9-section specific](#variant-2-community-9-section-specific)
+  - [S16. Section 7 (Do's and Don'ts) with fewer than 3 dos and 3 don'ts](#s16-section-7-dos-and-donts-with-fewer-than-3-dos-and-3-donts)
+  - [S17. Section 8 (Responsive Behavior) without explicit px breakpoints](#s17-section-8-responsive-behavior-without-explicit-px-breakpoints)
+  - [S18. Section 9 (Agent Prompt Guide) missing a quick-color-reference](#s18-section-9-agent-prompt-guide-missing-a-quick-color-reference)
+  - [S19. Mermaid component-state diagram absent](#s19-mermaid-component-state-diagram-absent)
+- [Conversion slop](#conversion-slop)
+  - [S20. Variant 2 → Variant 1 conversion that loses data](#s20-variant-2-variant-1-conversion-that-loses-data)
+- [Companion-file slop](#companion-file-slop)
+  - [S21. tokens.css with hex values that don't match DESIGN.md frontmatter](#s21-tokenscss-with-hex-values-that-dont-match-designmd-frontmatter)
+  - [S22. tokens.json that is not W3C Design Tokens format](#s22-tokensjson-that-is-not-w3c-design-tokens-format)
+- [Final delivery gate](#final-delivery-gate)
+
+
 A DESIGN.md is a machine-readable specification, not a marketing brochure. Every anti-pattern below makes the file useless to the AI agents that will consume it. Run this checklist before delivering any DESIGN.md.
 
 ## Token authoring slop
@@ -10,10 +43,10 @@ Every color in the prose MUST have an exact `#xxxxxx` value either inline or in 
 - "midnight forest green" with no hex anywhere in the file
 - "the brand uses a vibrant red" with no hex anywhere
 
-The Google `@google/design.md` linter rejects DESIGN.md files with named-color references that have no token equivalent. The Variant 2 review rubric (`review-rubric.md` check `T1`) does the same.
+The Google `@google/design.md` linter rejects DESIGN.md files with named-color references that have no token equivalent. The Variant 2 review rubric ([review-rubric](review-rubric.md) check `T1`) does the same.
 
 ### S2. Token name and prose name out of sync
-If frontmatter has `colors.primary: "#1a1c1e"` and the prose says "**Primary (#0a0a0a)**", they do not match. The reader cannot tell which is canonical. This is a hard validation failure under `bin/amw-design-md-validate.py`.
+If frontmatter has `colors.primary: "#1a1c1e"` and the prose says "**Primary (#0a0a0a)**", they do not match. The reader cannot tell which is canonical. This is a hard validation failure under [amw-design-md-validate](bin/amw-design-md-validate.py).
 
 ### S3. Unresolved token references
 Frontmatter like `components.button-primary.backgroundColor: "{colors.primary-60}"` when no `colors.primary-60` exists is broken. Token references must resolve. The `npx @google/design.md lint` command catches these.
@@ -45,7 +78,7 @@ At minimum the `primary` color palette must be defined. A DESIGN.md without `## 
 Frontmatter must start at line 1 with exactly `---`. A blank line, a UTF-8 BOM, or any prose before the opening `---` breaks the parser.
 
 ### S12. YAML frontmatter that is not actually YAML
-Tabs instead of spaces, unquoted hex strings (`primary: #1a1c1e` without quotes), missing colons. `bin/amw-design-md-validate.py` catches these. So does `npx @google/design.md lint`.
+Tabs instead of spaces, unquoted hex strings (`primary: #1a1c1e` without quotes), missing colons. [amw-design-md-validate](bin/amw-design-md-validate.py) catches these. So does `npx @google/design.md lint`.
 
 ## Prose slop
 
@@ -71,7 +104,7 @@ The review rubric (`T6`) requires minimum 3 of each. Fewer indicates the file wa
 The whole point of Section 9 is to give the AI a TL;DR at the bottom of the file (LLMs attend strongly to recent context). Missing the quick reference defeats the format.
 
 ### S19. Mermaid component-state diagram absent
-The 9-section template (`references/community-9-section-template.md`) includes a `mermaid stateDiagram-v2` block under Section 4. Reviewers consider its absence a minor failure (rubric `S5/S6`).
+The 9-section template ([community-9-section-template](references/community-9-section-template.md)) includes a `mermaid stateDiagram-v2` block under Section 4. Reviewers consider its absence a minor failure (rubric `S5/S6`).
 
 ## Conversion slop
 
@@ -81,7 +114,7 @@ The community 9-section format has more granular tokens than the official format
 ## Companion-file slop
 
 ### S21. tokens.css with hex values that don't match DESIGN.md frontmatter
-If `DESIGN.md` says `primary: #1a1c1e` and `tokens.css` says `--primary: #0a0a0a`, the companion files have drifted. `bin/amw-design-md-emit-companions.py` regenerates them from the source-of-truth DESIGN.md to prevent this.
+If [DESIGN](DESIGN.md) says `primary: #1a1c1e` and [tokens](tokens.css) says `--primary: #0a0a0a`, the companion files have drifted. [amw-design-md-emit-companions](bin/amw-design-md-emit-companions.py) regenerates them from the source-of-truth DESIGN.md to prevent this.
 
 ### S22. tokens.json that is not W3C Design Tokens format
 The W3C format requires `$value` and `$type` fields per token. A flat `{"primary": "#1a1c1e"}` is NOT a tokens.json — it is a plain JSON object. Reviewers check for `$value` / `$type`.

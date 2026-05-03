@@ -7,6 +7,16 @@ also-in: diagrams-skills/Pretty-mermaid-skills-main/SKILL.md, diagrams-skills/ag
 
 # `renderMermaidAscii()` — Mermaid → ASCII / Unicode
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Synchronous function that renders Mermaid source as plain-text box-drawing
@@ -51,7 +61,7 @@ Options: `useAscii` (default `false` — Unicode), `paddingX` (5),
 - Output width is **not** clamped to 78 cols — wide diagrams overflow
   the terminal. Use tight `paddingX: 2, boxBorderPadding: 0` when
   rendering for narrow contexts.
-- Not a substitute for perfect-ASCII (`bin/amw-ascii-render.py`) — that
+- Not a substitute for perfect-ASCII ([amw-ascii-render](bin/amw-ascii-render.py)) — that
   tool renders from structured JSON and guarantees alignment; this
   renders from Mermaid grammar and prioritizes shape fidelity.
 
@@ -60,5 +70,5 @@ Options: `useAscii` (default `false` — Unicode), `paddingX` (5),
 - [TECH-ascii-padding-options](TECH-ascii-padding-options.md) — tuning horizontal/vertical spacing.
 - [TECH-svg-render-api](TECH-svg-render-api.md) — the async SVG cousin.
 - [TECH-ascii-markdown-integration](TECH-ascii-markdown-integration.md) — wrapping output in fenced code blocks.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

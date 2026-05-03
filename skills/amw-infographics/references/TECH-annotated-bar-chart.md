@@ -14,7 +14,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Annotated bar chart — SVG with callout + benchmark
 
 ## What it does
@@ -127,5 +126,5 @@ crossing the chart. No Chart.js dependency.
 - [TECH-annotation-first](TECH-annotation-first.md) — the "labels on chart" principle this
   implements.
 - [TECH-slope-chart](TECH-slope-chart.md) — for before/after stories.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

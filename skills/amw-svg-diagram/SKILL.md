@@ -6,11 +6,28 @@ version: 0.1.0
 
 # SVG Diagram — thin authoring + modify dispatcher
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
-> **Format spec (authoritative):** `../amw-diagram-formats/references/svg.md`.
-> **Modify pipeline (authoritative):** `../amw-diagram-formats/references/modify-flow.md`.
+## Table of Contents
 
-This skill does not redefine SVG primitives / viewport rules / text centering / cairosvg rasterization / the 54-technique filter cookbook — every one of those lives once in `../amw-diagram-formats/references/svg.md`. The skill's job is to DISPATCH between `diagram-svg` (freeform node-and-edge) and `diagram-architecture` (layered tiered arch) for creation, and to run the shared modify-flow when the input is an existing `.svg`.
+- [Overview](#overview)
+- [Instructions](#instructions)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Component detection table (excerpt)](#component-detection-table-excerpt)
+- [Pipeline (5 steps — matches shared modify-flow)](#pipeline-5-steps-matches-shared-modify-flow)
+- [Output](#output)
+- [Prerequisites](#prerequisites)
+- [Examples](#examples)
+- [Resources](#resources)
+- [Non-negotiables](#non-negotiables)
+- [Error Handling](#error-handling)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
+> **Format spec (authoritative):** [svg](../amw-diagram-formats/references/svg.md).
+> **Modify pipeline (authoritative):** [modify-flow](../amw-diagram-formats/references/modify-flow.md).
+
+This skill does not redefine SVG primitives / viewport rules / text centering / cairosvg rasterization / the 54-technique filter cookbook — every one of those lives once in [svg](../amw-diagram-formats/references/svg.md). The skill's job is to DISPATCH between `diagram-svg` (freeform node-and-edge) and `diagram-architecture` (layered tiered arch) for creation, and to run the shared modify-flow when the input is an existing `.svg`.
 
 ## Overview
 
@@ -20,9 +37,9 @@ Thin dispatcher for standalone SVG diagram authoring and modification. Accepts a
 
 1. Detect whether the input is a natural-language brief (create path) or an existing `.svg` file (modify path).
 2. For create path: choose `--kind freeform` (node-and-edge dispatch to `amw-diagram-svg`) or `--kind arch` (layered tiered dispatch to `amw-diagram-architecture`) based on the brief; use 1000×1000 viewBox with four-group structure (`defs`, `zones`, `nodes`, `labels`).
-3. For modify path: parse the existing `.svg` to IR with `bin/amw-parse-svg-diagram.py`; apply the requested edit to node/edge labels or structure in the IR.
+3. For modify path: parse the existing `.svg` to IR with [amw-parse-svg-diagram](bin/amw-parse-svg-diagram.py); apply the requested edit to node/edge labels or structure in the IR.
 4. Re-render from IR to SVG via `bin/amw-diagram-ir.py emit --format svg`.
-5. Validate with `bin/amw-validate-svg-diagram.sh` (well-formed XML + SVG namespace check); a FAIL aborts and leaves the original file untouched (retry budget = 3).
+5. Validate with [amw-validate-svg-diagram](bin/amw-validate-svg-diagram.sh) (well-formed XML + SVG namespace check); a FAIL aborts and leaves the original file untouched (retry budget = 3).
 
 See `## Pipeline (5 steps — matches shared modify-flow)` below.
 
@@ -30,12 +47,11 @@ See `## Pipeline (5 steps — matches shared modify-flow)` below.
 
 Callable directly via the `/amw-create-or-modify-svg-diagram` command (user shortcut for users who already know they want an SVG diagram and have either a brief or an existing `.svg` to modify), or invoked by the `design-principles` orchestrator during **Phase B** when the approved deliverable is a standalone SVG diagram. An agent in Main-agent mode may also invoke this skill directly via the orchestrator without going through the command.
 
-
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
 ## Position in flow
 
-OUTPUT (terminal). Emits exactly one standalone `.svg` file (well-formed XML, `xmlns="http://www.w3.org/2000/svg"`, no external resources). Downstream of `design-principles` orchestration when the user has committed to an SVG-diagram deliverable. Upstream of `bin/amw-svg-render.py` (PNG preview), `/amw-convert-any-diagram-format` (SVG → ASCII / HTML / Mermaid / PNG).
+OUTPUT (terminal). Emits exactly one standalone `.svg` file (well-formed XML, `xmlns="http://www.w3.org/2000/svg"`, no external resources). Downstream of `design-principles` orchestration when the user has committed to an SVG-diagram deliverable. Upstream of [amw-svg-render](bin/amw-svg-render.py) (PNG preview), `/amw-convert-any-diagram-format` (SVG → ASCII / HTML / Mermaid / PNG).
 
 ## Trigger conditions
 
@@ -52,11 +68,11 @@ Do NOT activate on:
 
 ## Component detection table (excerpt)
 
-Full node-shape + edge + viewport + filter + animation catalog lives in `../amw-diagram-formats/references/svg.md` §2 + §8 (54 techniques). The 8 rows below are the most common dispatch cues — consult the ref for the rest.
+Full node-shape + edge + viewport + filter + animation catalog lives in [svg](../amw-diagram-formats/references/svg.md) §2 + §8 (54 techniques). The 8 rows below are the most common dispatch cues — consult the ref for the rest.
 
 | SVG construct | IR node/edge kind | Ref |
 |---|---|---|
-| `<rect rx="20" ry="20">` | `node{shape:rect, kind:process, corner:rounded}` | `../amw-diagram-formats/references/svg.md` TECH-SV-15 |
+| `<rect rx="20" ry="20">` | `node{shape:rect, kind:process, corner:rounded}` | [svg](../amw-diagram-formats/references/svg.md) TECH-SV-15 |
 | `<ellipse> + <rect> + <ellipse>` (cylinder stack) | `node{kind:database}` | ref TECH-SV-16 |
 | `<circle>` | `node{kind:actor}` | ref TECH-SV-17 |
 | `<polygon>` 4-point diamond | `node{kind:decision}` | ref TECH-SV-18 |
@@ -68,55 +84,55 @@ Full node-shape + edge + viewport + filter + animation catalog lives in `../amw-
 ## Pipeline (5 steps — matches shared modify-flow)
 
 1. **Detect** source shape. If `$ARGUMENTS` is a path to an existing `.svg` → **modify path**. If it's a brief → **create path** (further dispatch by `--kind`: `arch` → `../amw-diagram-architecture/`, default `freeform` → `../amw-diagram-svg/`).
-2. **Parse** (modify path only) via `bin/amw-parse-svg-diagram.py` → IR (schema: `../amw-diagram-formats/references/ir-schema.md`). Geometric interpretation: rects → nodes, lines/paths+markers → edges. Create path skips this step.
+2. **Parse** (modify path only) via [amw-parse-svg-diagram](bin/amw-parse-svg-diagram.py) → IR (schema: [ir-schema](../amw-diagram-formats/references/ir-schema.md)). Geometric interpretation: rects → nodes, lines/paths+markers → edges. Create path skips this step.
 3. **IR operation:**
-   - Create path → generate IR from the brief, route to `../amw-diagram-svg/SKILL.md` (freeform) or `../amw-diagram-architecture/SKILL.md` (layered arch), let the producer emit.
-   - Modify path → apply the user's requested edit to the IR (text substitution on `nodes[*].label` for MVP; structural operations once Phase 1 parsers land — see `../amw-diagram-formats/references/modify-flow.md` §5.3).
-4. **Re-render** via `bin/amw-diagram-ir.py emit --format svg` (wraps the chosen producer for create path; emits the patched IR back to SVG for modify path). The renderer reads from `../amw-diagram-formats/references/svg.md` §1-§4 (primitives, viewport, text).
-5. **Re-validate** via `bin/amw-validate-svg-diagram.sh` (wraps `xmllint --noout --nonet` + SVG-namespace check + no-remote-resource grep; unified PASS/FAIL contract per `../amw-diagram-formats/references/validation-dispatcher.md`). Followed by **render-verify**: `bin/amw-svg-render.py render <file>` emits a PNG preview; Claude visually inspects before `bin/amw-svg-render.py finish` finalises. A FAIL aborts and leaves the original file untouched. Retry budget = 3.
+   - Create path → generate IR from the brief, route to [SKILL](../amw-diagram-svg/SKILL.md) (freeform) or [SKILL](../amw-diagram-architecture/SKILL.md) (layered arch), let the producer emit.
+   - Modify path → apply the user's requested edit to the IR (text substitution on `nodes[*].label` for MVP; structural operations once Phase 1 parsers land — see [modify-flow](../amw-diagram-formats/references/modify-flow.md) §5.3).
+4. **Re-render** via `bin/amw-diagram-ir.py emit --format svg` (wraps the chosen producer for create path; emits the patched IR back to SVG for modify path). The renderer reads from [svg](../amw-diagram-formats/references/svg.md) §1-§4 (primitives, viewport, text).
+5. **Re-validate** via [amw-validate-svg-diagram](bin/amw-validate-svg-diagram.sh) (wraps `xmllint --noout --nonet` + SVG-namespace check + no-remote-resource grep; unified PASS/FAIL contract per [validation-dispatcher](../amw-diagram-formats/references/validation-dispatcher.md)). Followed by **render-verify**: `bin/amw-svg-render.py render <file>` emits a PNG preview; Claude visually inspects before `bin/amw-svg-render.py finish` finalises. A FAIL aborts and leaves the original file untouched. Retry budget = 3.
 
 ## Output
 
-One standalone `.svg` file per invocation (well-formed XML, `xmlns="http://www.w3.org/2000/svg"`, no external resources). Accompanied by a PNG preview generated by `bin/amw-svg-render.py`. Output path follows project-inference rules from `../amw-design-principles/references/project-output-routing.md`.
+One standalone `.svg` file per invocation (well-formed XML, `xmlns="http://www.w3.org/2000/svg"`, no external resources). Accompanied by a PNG preview generated by [amw-svg-render](bin/amw-svg-render.py). Output path follows project-inference rules from [project-output-routing](../amw-design-principles/references/project-output-routing.md).
 
 ## Prerequisites
 
 - **runtime_binaries:** `python3 >= 3.8`, `xmllint` (libxml2) — both checked by `/amw-doctor`.
-- **python_packages:** `cairosvg` (for `bin/amw-svg-render.py` rasterization), `lxml` (`bin/amw-parse-svg-diagram.py`).
+- **python_packages:** `cairosvg` (for [amw-svg-render](bin/amw-svg-render.py) rasterization), `lxml` ([amw-parse-svg-diagram](bin/amw-parse-svg-diagram.py)).
 - **npm:** none.
-- **Shared scripts:** `bin/amw-parse-svg-diagram.py`, `bin/amw-diagram-ir.py`, `bin/amw-validate-svg-diagram.sh`, `bin/amw-svg-render.py` (render / finish / status / reset).
+- **Shared scripts:** [amw-parse-svg-diagram](bin/amw-parse-svg-diagram.py), [amw-diagram-ir](bin/amw-diagram-ir.py), [amw-validate-svg-diagram](bin/amw-validate-svg-diagram.sh), [amw-svg-render](bin/amw-svg-render.py) (render / finish / status / reset).
 
 ## Examples
 
-See `../amw-diagram-svg/SKILL.md` for freeform node-and-edge examples and `../amw-diagram-architecture/SKILL.md` for layered architecture examples.
+See [SKILL](../amw-diagram-svg/SKILL.md) for freeform node-and-edge examples and [SKILL](../amw-diagram-architecture/SKILL.md) for layered architecture examples.
 
 ## Resources
 
-- `../amw-diagram-formats/references/svg.md` — authoritative SVG format spec + 54-technique catalog.
-- `../amw-diagram-formats/references/modify-flow.md` — authoritative 6-step modify pipeline.
-- `../amw-diagram-formats/references/ir-schema.md` — IR schema consumed by `bin/amw-diagram-ir.py`.
-- `../amw-diagram-formats/references/validation-dispatcher.md` — unified validator output contract.
-- `../amw-svg-creator/SKILL.md` — GATED SVG producer (icons / logos / patterns / animations). NOT this skill's dispatch target — this skill is for structural diagrams only.
-- `../amw-diagram-svg/SKILL.md` — create-path backend for `--kind freeform`.
-- `../amw-diagram-architecture/SKILL.md` — create-path backend for `--kind arch` (layered).
-- `../amw-ascii-to-svg/SKILL.md` — upstream when input is ASCII (ASCII → SVG path).
-- `../amw-design-principles/SKILL.md` — orchestrator.
+- [svg](../amw-diagram-formats/references/svg.md) — authoritative SVG format spec + 54-technique catalog.
+- [modify-flow](../amw-diagram-formats/references/modify-flow.md) — authoritative 6-step modify pipeline.
+- [ir-schema](../amw-diagram-formats/references/ir-schema.md) — IR schema consumed by [amw-diagram-ir](bin/amw-diagram-ir.py).
+- [validation-dispatcher](../amw-diagram-formats/references/validation-dispatcher.md) — unified validator output contract.
+- [SKILL](../amw-svg-creator/SKILL.md) — GATED SVG producer (icons / logos / patterns / animations). NOT this skill's dispatch target — this skill is for structural diagrams only.
+- [SKILL](../amw-diagram-svg/SKILL.md) — create-path backend for `--kind freeform`.
+- [SKILL](../amw-diagram-architecture/SKILL.md) — create-path backend for `--kind arch` (layered).
+- [SKILL](../amw-ascii-to-svg/SKILL.md) — upstream when input is ASCII (ASCII → SVG path).
+- [SKILL](../amw-design-principles/SKILL.md) — orchestrator.
 
 ## Non-negotiables
 
-- Exactly one standalone `.svg` per invocation. Well-formed XML. `xmlns="http://www.w3.org/2000/svg"` on the root. (`../amw-diagram-formats/references/svg.md` §1.1)
-- No `<script>` in SVG output. No `<foreignObject>` with HTML. No remote `<image href="http...">`. (`../amw-diagram-formats/references/svg.md` §1.3)
-- Every emitted `.svg` passes `bin/amw-validate-svg-diagram.sh` AND render-verify (`bin/amw-svg-render.py render → finish` guard). A FAIL aborts; the original file is untouched.
-- Minimum 120-unit spacing on the active axis, 40-unit margin reserve — labels > 20 chars truncate with `...`. (`../amw-diagram-formats/references/svg.md` TECH-SV-21 + TECH-SV-22)
-- Animated SVGs carry the `@media (prefers-reduced-motion: reduce)` guard. (`../amw-diagram-formats/references/svg.md` TECH-SV-25)
-- Do NOT re-author the SVG spec inside this skill — reference `../amw-diagram-formats/references/svg.md`. If a rule is wrong, fix it there.
+- Exactly one standalone `.svg` per invocation. Well-formed XML. `xmlns="http://www.w3.org/2000/svg"` on the root. ([svg](../amw-diagram-formats/references/svg.md) §1.1)
+- No `<script>` in SVG output. No `<foreignObject>` with HTML. No remote `<image href="http...">`. ([svg](../amw-diagram-formats/references/svg.md) §1.3)
+- Every emitted `.svg` passes [amw-validate-svg-diagram](bin/amw-validate-svg-diagram.sh) AND render-verify (`bin/amw-svg-render.py render → finish` guard). A FAIL aborts; the original file is untouched.
+- Minimum 120-unit spacing on the active axis, 40-unit margin reserve — labels > 20 chars truncate with `...`. ([svg](../amw-diagram-formats/references/svg.md) TECH-SV-21 + TECH-SV-22)
+- Animated SVGs carry the `@media (prefers-reduced-motion: reduce)` guard. ([svg](../amw-diagram-formats/references/svg.md) TECH-SV-25)
+- Do NOT re-author the SVG spec inside this skill — reference [svg](../amw-diagram-formats/references/svg.md). If a rule is wrong, fix it there.
 
 ## Error Handling
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `bin/amw-validate-svg-diagram.sh` FAIL | Unclosed tag, stray `&`, missing `xmlns`, `<script>` present | Return the validator report verbatim; do not guess-repair. |
-| `bin/amw-svg-render.py` refuses `finish` | `render` step was never called | Run `bin/amw-svg-render.py render <file>` first; visually inspect the PNG. |
-| `cairosvg` blank output | Content outside viewBox, unsupported filter | Reposition inside viewBox; simplify filters per `../amw-diagram-formats/references/svg.md` §5.2. |
+| [amw-validate-svg-diagram](bin/amw-validate-svg-diagram.sh) FAIL | Unclosed tag, stray `&`, missing `xmlns`, `<script>` present | Return the validator report verbatim; do not guess-repair. |
+| [amw-svg-render](bin/amw-svg-render.py) refuses `finish` | `render` step was never called | Run `bin/amw-svg-render.py render <file>` first; visually inspect the PNG. |
+| `cairosvg` blank output | Content outside viewBox, unsupported filter | Reposition inside viewBox; simplify filters per [svg](../amw-diagram-formats/references/svg.md) §5.2. |
 | Modify path hits retry budget 3 FAILs | Patch conflicts with existing SVG structure | Surface validator findings; ask the user to refine the edit. |
-| Parser returns empty IR (modify path) | SVG has no detectable diagram primitives (raw artwork) | Raw-source stub per `modify-flow.md` §5.3; warn that structural patching is unavailable. |
+| Parser returns empty IR (modify path) | SVG has no detectable diagram primitives (raw artwork) | Raw-source stub per [modify-flow](modify-flow.md) §5.3; warn that structural patching is unavailable. |

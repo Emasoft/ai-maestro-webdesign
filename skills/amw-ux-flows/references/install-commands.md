@@ -22,8 +22,8 @@ This plugin uses `dev-browser` (via the plugin-standard wrapper) for any interac
 
 | Tool | Purpose | Install Command |
 |-----|---------|-----------------|
-| `dev-browser` CLI | Browser automation for wireframe preview (wrapped by `bin/amw-dev-browser-wrapper.sh`) | `/amw-init` (plugin-managed install) or manually: `npm install -g dev-browser && dev-browser install` |
-| `bin/amw-dev-browser-wrapper.sh` | Plugin-standard wrapper enforcing viewport/UA/output conventions | Bundled with the plugin — no install step |
+| `dev-browser` CLI | Browser automation for wireframe preview (wrapped by [amw-dev-browser-wrapper](bin/amw-dev-browser-wrapper.sh)) | `/amw-init` (plugin-managed install) or manually: `npm install -g dev-browser && dev-browser install` |
+| [amw-dev-browser-wrapper](bin/amw-dev-browser-wrapper.sh) | Plugin-standard wrapper enforcing viewport/UA/output conventions | Bundled with the plugin — no install step |
 
 Wireframe preview invocation from this skill:
 

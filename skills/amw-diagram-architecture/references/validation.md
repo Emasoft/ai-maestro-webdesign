@@ -15,7 +15,6 @@
   - [Format: `png`](#format-png)
 - [Validation Summary (quick reference)](#validation-summary-quick-reference)
 
-
 # Architecture Canvas — Output Validation
 
 Validation runs in two stages. Both must pass before returning output.

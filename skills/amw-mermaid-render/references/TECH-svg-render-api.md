@@ -13,7 +13,6 @@ also-in: diagrams-skills/Pretty-mermaid-skills-main/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # `renderMermaid()` — Mermaid → SVG
 
 ## What it does
@@ -67,7 +66,7 @@ Full option set: `bg`, `fg`, `font`, `transparent`, `line`, `accent`,
 
 - [TECH-ascii-render-api](TECH-ascii-render-api.md) — the sync ASCII cousin.
 - [TECH-mono-mode](TECH-mono-mode.md) — the 2-color theming foundation.
-- `../../../bin/amw-mermaid-render.sh` — the shell entrypoint used by every other
+- [amw-mermaid-render](../../../bin/amw-mermaid-render.sh) — the shell entrypoint used by every other
   plugin skill that needs Mermaid SVG.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

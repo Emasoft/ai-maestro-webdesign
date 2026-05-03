@@ -19,7 +19,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Navigation conventions (logo / primary / utilities)
 
 ## What it does
@@ -98,7 +97,7 @@ Desktop navbar done right:
 </nav>
 ```
 
-*Attributed to the ux-evaluator skill — `SKILLS-TO-INTEGRATE/web-design/ux-evaluator/SKILL.md`.*
+*Attributed to the ux-evaluator skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/ux-evaluator/SKILL.md).*
 
 ## Gotchas
 
@@ -110,5 +109,5 @@ Desktop navbar done right:
 ## Cross-references
 
 - [TECH-uxeval-button-conventions](TECH-uxeval-button-conventions.md), [TECH-uxeval-form-conventions](TECH-uxeval-form-conventions.md)
-- `../../amw-ux-designer/references/TECH-ux-rule-ia.md`
-- `../SKILL.md`
+- [TECH-ux-rule-ia](../../amw-ux-designer/references/TECH-ux-rule-ia.md)
+- [SKILL](../SKILL.md)

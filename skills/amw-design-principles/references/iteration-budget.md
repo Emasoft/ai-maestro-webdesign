@@ -8,11 +8,10 @@
 - [How agents apply this](#how-agents-apply-this)
 - [Cross-references](#cross-references)
 
-
 # Iteration budget — hard caps for all agent retry loops
 
 This document is the single source of truth for maximum attempt counts in
-every retry, fix, or regenerate loop across all `agents/amw-*.md` files.
+every retry, fix, or regenerate loop across all [amw-*](agents/amw-*.md) files.
 When an agent cites "per [iteration-budget](iteration-budget.md)", it means the cap it states
 is governed by this file.
 
@@ -20,9 +19,9 @@ is governed by this file.
 
 | Loop type | Canonical name | Hard cap | Applies to |
 |-----------|---------------|----------|------------|
-| ASCII validator fix loop | `ascii-validator-fix` | **5 attempts** | Any agent that runs `bin/amw-validate-ascii.py` in a render→validate→hint→re-validate cycle |
+| ASCII validator fix loop | `ascii-validator-fix` | **5 attempts** | Any agent that runs [amw-validate-ascii](bin/amw-validate-ascii.py) in a render→validate→hint→re-validate cycle |
 | LLM-based generator regenerate loop | `llm-generator-regen` | **3 attempts** | Any agent that calls an LLM to generate/revise an artifact, inspects the result, and re-prompts on failure |
-| Lint mechanical-fix loop | `lint-mechanical-fix` | **2 attempts** | Any agent that calls `bin/amw-design-md-lint.sh` or equivalent lint gate and then attempts programmatic fixes |
+| Lint mechanical-fix loop | `lint-mechanical-fix` | **2 attempts** | Any agent that calls [amw-design-md-lint](bin/amw-design-md-lint.sh) or equivalent lint gate and then attempts programmatic fixes |
 | Browser per-scenario timeout | `browser-scenario-timeout` | **10 s default; 30 s on `retry_with`** | `amw-browser-tester-agent` only; time-based, not attempt-count |
 
 Discovery / research agents (Tier 2 agents that perform one-shot analysis)
@@ -100,7 +99,7 @@ Each agent that has a retry loop MUST:
 2. Add `max_iterations`, `attempts_count`, and `attempts_log[]` to its
    **§13 (Return Contract worked example)** YAML header.
 3. Cite this file by relative path:
-   `../skills/amw-design-principles/references/iteration-budget.md`
+   [iteration-budget](../skills/amw-design-principles/references/iteration-budget.md)
 
 One-shot agents MUST acknowledge their one-shot status in §8 under a
 `### Iteration cap (one-shot)` sub-heading and set

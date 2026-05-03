@@ -17,7 +17,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Arrows & connectors — 71% of pieces
 
 ## What it does
@@ -138,5 +137,5 @@ names, token names:
 - [TECH-flow-poster-archetype](TECH-flow-poster-archetype.md) — the archetype where arrows
   dominate.
 - [TECH-flywheel-loop-component](TECH-flywheel-loop-component.md) — circular arrow pattern.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

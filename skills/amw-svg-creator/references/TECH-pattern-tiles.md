@@ -15,7 +15,6 @@ also-in: image-generation/svg-creator/references/advanced-techniques.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # `<pattern>` tiles — dots, diagonal lines, waves
 
 ## What it does
@@ -94,5 +93,5 @@ patternTransform="translate(5 0)"  Offset horizontally
   alternative "organic" background.
 - [TECH-fe-turbulence-noise](TECH-fe-turbulence-noise.md) — stochastic noise instead of
   regular tiling.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

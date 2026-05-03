@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Style profiles (pick ONE aesthetic per pretext output)
 
 **Category:** consult
@@ -21,7 +20,7 @@ also-in:
 
 ## What it does
 
-When generating pretext-powered output, pick ONE named style profile from `pretext-frontend-motion-main/references/style-profiles.md`:
+When generating pretext-powered output, pick ONE named style profile from [style-profiles](pretext-frontend-motion-main/references/style-profiles.md):
 - `editorial-paper` — literary / curatorial / paper texture / calmer motion
 - `technical-lab-white` — sparse / algorithmic / micro-labels / violet/blue/graphite
 - `kinetic-dark-poster` — cinematic / high-contrast / glowing type / motion-forward

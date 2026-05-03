@@ -7,7 +7,27 @@ author: ai-maestro-webdesign
 
 # UX Evaluator
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Instructions](#instructions)
+- [Examples](#examples)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Prerequisites](#prerequisites)
+- [Usage](#usage)
+- [Technique selection](#technique-selection)
+- [References](#references)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+- [Quick-lookup conventions](#quick-lookup-conventions)
+- [Resources](#resources)
+- [Non-negotiables](#non-negotiables)
+- [Error Handling](#error-handling)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 > Executor skill. Triggers are evaluation-specific only — `design-principles` routes already-rendered HTML here when the workflow calls for scored feedback before ship.
 
 ## Overview
@@ -29,7 +49,6 @@ See [TECH-uxeval-output-format](references/TECH-uxeval-output-format.md) for a c
 ## Activation
 
 Callable directly via the `/amw-eval` command (user shortcut — fast path for UX evaluation of a specific HTML file). Also invoked by the `design-principles` orchestrator as a Phase B validation step after HTML is produced in Main-agent mode. In Main-agent mode the orchestrator may apply the full 3-dimension framework and heuristic checklist from this skill beyond what the `/amw-eval` command parameters expose.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -176,18 +195,18 @@ Every technique in this skill is documented as a single reference file under `./
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-ux-evaluator/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-ux-evaluator/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. UX evaluation `.md` reports scoring Position / Visual Weight / Spacing). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. UX evaluation `.md` reports scoring Position / Visual Weight / Spacing). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -197,7 +216,7 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context
@@ -224,13 +243,13 @@ Full reference in [balsamiq-button-principles](references/balsamiq-button-princi
 
 ## Resources
 
-- `../amw-dev-browser/SKILL.md` — source of live-page DOM + computed-style capture when the input is a URL.
-- `../amw-design-principles/spacing-rhythm.md` — grid / alignment / whitespace rules the evaluator enforces.
-- `../amw-design-principles/typography-system.md` — type-scale compliance check.
-- `../amw-design-principles/color-system.md` — oklch / contrast validation for state surfaces.
-- `../amw-design-principles/ai-slop-avoid.md` — final scan for AI-slop patterns before a Pass verdict.
-- `../amw-ascii-to-html/SKILL.md` — upstream producer of the HTML this skill evaluates.
-- `../amw-ui-ux-reasoning/SKILL.md` — industry-specific anti-pattern taxonomy.
+- [SKILL](../amw-dev-browser/SKILL.md) — source of live-page DOM + computed-style capture when the input is a URL.
+- [spacing-rhythm](../amw-design-principles/spacing-rhythm.md) — grid / alignment / whitespace rules the evaluator enforces.
+- [typography-system](../amw-design-principles/typography-system.md) — type-scale compliance check.
+- [color-system](../amw-design-principles/color-system.md) — oklch / contrast validation for state surfaces.
+- [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) — final scan for AI-slop patterns before a Pass verdict.
+- [SKILL](../amw-ascii-to-html/SKILL.md) — upstream producer of the HTML this skill evaluates.
+- [SKILL](../amw-ui-ux-reasoning/SKILL.md) — industry-specific anti-pattern taxonomy.
 - [balsamiq-button-principles](references/balsamiq-button-principles.md) — full button-design reference corpus.
 - `/amw-eval` — user-facing slash command that runs this skill.
 
@@ -242,7 +261,7 @@ Full reference in [balsamiq-button-principles](references/balsamiq-button-princi
 - **Cite authoritative conventions, not preference.** Balsamiq, Nielsen, Material, or observable industry pattern (GitHub, Stripe, Notion, VS Code Docs).
 - **Does not substitute for Lighthouse or axe-core.** Scores design quality, not runtime perf, not programmatic a11y. Those run alongside, not inside.
 - **Prioritization is mandatory.** Every recommendation carries P1 / P2 / P3.
-- **Run the `ai-slop-avoid.md` scan before emitting a Pass.** A component can satisfy the 3 dimensions and still be AI-slop-shaped; the final check is non-skippable.
+- **Run the [ai-slop-avoid](ai-slop-avoid.md) scan before emitting a Pass.** A component can satisfy the 3 dimensions and still be AI-slop-shaped; the final check is non-skippable.
 
 ## Error Handling
 

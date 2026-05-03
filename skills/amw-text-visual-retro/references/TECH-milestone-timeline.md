@@ -13,7 +13,6 @@ also-in: cc-plugin-text-visualizations-main/README.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-milestone-timeline — weekly timeline + highlights + actions
 
 ## What it does
@@ -73,6 +72,6 @@ Actions:
 
 - [TECH-grid-side-by-side](./TECH-grid-side-by-side.md)
 - [TECH-owner-action-items](./TECH-owner-action-items.md)
-- `../../amw-text-visual-workflows/references/TECH-timeline-with-anchors.md`
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [TECH-timeline-with-anchors](../../amw-text-visual-workflows/references/TECH-timeline-with-anchors.md)
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

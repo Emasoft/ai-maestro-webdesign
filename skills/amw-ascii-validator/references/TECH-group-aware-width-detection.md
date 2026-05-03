@@ -13,7 +13,6 @@ also-in: box-diagram-master/README.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-group-aware-width-detection — per-structure width, not global mode
 
 ## What it does
@@ -93,6 +92,6 @@ Passes group-aware detection, FAILS global-mode detection:
 ## Cross-references
 
 - [TECH-width-mismatch-rule](./TECH-width-mismatch-rule.md)
-- `../../amw-box-diagram/SKILL.md`
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [SKILL](../../amw-box-diagram/SKILL.md)
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

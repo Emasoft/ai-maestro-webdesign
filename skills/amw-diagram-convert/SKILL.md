@@ -6,13 +6,37 @@ version: 0.1.0
 
 # Diagram Convert — cross-format dispatcher
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
-> **Conversion matrix (authoritative):** `../amw-diagram-formats/references/conversion-matrix.md`.
-> **Format detection (authoritative):** `../amw-diagram-formats/references/detect-format.md`.
-> **IR schema (authoritative):** `../amw-diagram-formats/references/ir-schema.md`.
-> **Validation contract (authoritative):** `../amw-diagram-formats/references/validation-dispatcher.md`.
+## Table of Contents
 
-This skill does not redefine format semantics — every conversion rule lives once in `../amw-diagram-formats/references/conversion-matrix.md`. The skill's job is to execute the dispatch algorithm and run the post-conversion validation gate.
+- [Overview](#overview)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [PNG hard rule](#png-hard-rule)
+- [Instructions](#instructions)
+- [Conversion pipeline (6 steps)](#conversion-pipeline-6-steps)
+  - [Step 1 — Detect source format](#step-1-detect-source-format)
+  - [Step 2 — Parse to IR (when needed)](#step-2-parse-to-ir-when-needed)
+  - [Step 3 — (Optional) IR-level operations](#step-3-optional-ir-level-operations)
+  - [Step 4 — Emit to target format](#step-4-emit-to-target-format)
+  - [Step 5 — Validate output](#step-5-validate-output)
+  - [Step 6 — Write to output path](#step-6-write-to-output-path)
+- [Routing rules summary (abridged)](#routing-rules-summary-abridged)
+- [PNG-as-target pipelines](#png-as-target-pipelines)
+- [Error Handling](#error-handling)
+- [Output](#output)
+- [Examples](#examples)
+- [Prerequisites](#prerequisites)
+- [Resources](#resources)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
+> **Conversion matrix (authoritative):** [conversion-matrix](../amw-diagram-formats/references/conversion-matrix.md).
+> **Format detection (authoritative):** [detect-format](../amw-diagram-formats/references/detect-format.md).
+> **IR schema (authoritative):** [ir-schema](../amw-diagram-formats/references/ir-schema.md).
+> **Validation contract (authoritative):** [validation-dispatcher](../amw-diagram-formats/references/validation-dispatcher.md).
+
+This skill does not redefine format semantics — every conversion rule lives once in [conversion-matrix](../amw-diagram-formats/references/conversion-matrix.md). The skill's job is to execute the dispatch algorithm and run the post-conversion validation gate.
 
 ## Overview
 
@@ -21,7 +45,6 @@ Cross-format diagram conversion across the full 5-format matrix (ASCII, HTML, SV
 ## Activation
 
 Callable directly via the `/amw-convert-any-diagram-format` command (user shortcut for users who have a diagram file and want to convert it to another format), or invoked by the `design-principles` orchestrator during **Phase B** as part of a broader create/convert workflow. An agent in Main-agent mode may also invoke this skill directly via the orchestrator without going through the command.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -42,7 +65,7 @@ TRANSFORM (terminal). Accepts one diagram file in any supported format and emits
 Do NOT activate on:
 - Generic "design a landing page" or "build a diagram" — use `../amw-design-principles/`.
 - Validating-only requests — use `/amw-validate-any-diagram-format`.
-- Comparing two diagrams — use `../amw-diagram-compare/SKILL.md`.
+- Comparing two diagrams — use [SKILL](../amw-diagram-compare/SKILL.md).
 
 ## PNG hard rule
 
@@ -59,11 +82,11 @@ PNG remains a valid TARGET for every other source format (see §PNG-as-target be
 
 ## Instructions
 
-1. Detect the source format with `bin/amw-diagram-detect-format.sh`; refuse immediately if source is PNG (PNG is output-only).
+1. Detect the source format with [amw-diagram-detect-format](bin/amw-diagram-detect-format.sh); refuse immediately if source is PNG (PNG is output-only).
 2. For conversions labeled "via IR" in the conversion matrix: parse the source to IR with `bin/amw-diagram-ir.py parse`; for "direct" cells, skip this step.
 3. Optionally apply IR-level mutations (label renames, structural edits) before emission if the caller requests a normalize-then-edit workflow.
-4. Emit to the target format using the dispatch table in `../amw-diagram-formats/references/conversion-matrix.md`; for two-step paths chain two conversions.
-5. Validate the output with `bin/amw-validate-diagram.sh`; a FAIL aborts the skill and surfaces FIX hints verbatim.
+4. Emit to the target format using the dispatch table in [conversion-matrix](../amw-diagram-formats/references/conversion-matrix.md); for two-step paths chain two conversions.
+5. Validate the output with [amw-validate-diagram](bin/amw-validate-diagram.sh); a FAIL aborts the skill and surfaces FIX hints verbatim.
 6. Save the output artifact and report the file path; document the conversion path taken.
 
 ## Conversion pipeline (6 steps)
@@ -74,7 +97,7 @@ PNG remains a valid TARGET for every other source format (see §PNG-as-target be
 src_fmt=$(bin/amw-diagram-detect-format.sh "$SOURCE_PATH")
 ```
 
-Decision tree: see `../amw-diagram-formats/references/detect-format.md` §2. Returns one of `ascii|html|svg|mermaid|png|unknown`. If `unknown`, ask the user to clarify the source format.
+Decision tree: see [detect-format](../amw-diagram-formats/references/detect-format.md) §2. Returns one of `ascii|html|svg|mermaid|png|unknown`. If `unknown`, ask the user to clarify the source format.
 
 If `src_fmt == "png"` → emit refusal message above and stop.
 
@@ -86,10 +109,10 @@ For cells labeled "via IR" in the conversion matrix:
 bin/amw-diagram-ir.py parse --in "$SOURCE_PATH" --out "/tmp/${HASH}.ir.json"
 ```
 
-- ASCII source → uses `bin/amw-ascii-parse.py` internally.
-- HTML source → uses `bin/amw-parse-html-diagram.py` (Phase 1, Task 1a).
-- SVG source → uses `bin/amw-parse-svg-diagram.py` (Phase 1, Task 1b).
-- Mermaid source → uses `bin/amw-parse-mermaid-diagram.py` (Phase 1, Task 1c).
+- ASCII source → uses [amw-ascii-parse](bin/amw-ascii-parse.py) internally.
+- HTML source → uses [amw-parse-html-diagram](bin/amw-parse-html-diagram.py) (Phase 1, Task 1a).
+- SVG source → uses [amw-parse-svg-diagram](bin/amw-parse-svg-diagram.py) (Phase 1, Task 1b).
+- Mermaid source → uses [amw-parse-mermaid-diagram](bin/amw-parse-mermaid-diagram.py) (Phase 1, Task 1c).
 
 For "direct" cells, this step is skipped — the named single-step tool handles both parse and emit.
 
@@ -109,7 +132,7 @@ Dispatch per the matrix cell `(src_fmt, target_fmt)`:
 | `wrap` | SVG → HTML: wrap SVG in `<!DOCTYPE html><html><body>{svg}</body></html>`. One-step, no IR. |
 | `impossible` | PNG-as-source — already refused at Step 1. |
 
-The full matrix with per-cell justifications lives at `../amw-diagram-formats/references/conversion-matrix.md`. This skill does NOT redefine it.
+The full matrix with per-cell justifications lives at [conversion-matrix](../amw-diagram-formats/references/conversion-matrix.md). This skill does NOT redefine it.
 
 ### Step 5 — Validate output
 
@@ -117,7 +140,7 @@ The full matrix with per-cell justifications lives at `../amw-diagram-formats/re
 bin/amw-validate-diagram.sh "$OUT_PATH"
 ```
 
-Unified PASS/FAIL contract per `../amw-diagram-formats/references/validation-dispatcher.md`. If FAIL, the conversion is aborted and the original source file is left untouched. Surface the FAIL lines and their `FIX:` hints to the user. Do NOT silently deliver an invalid output.
+Unified PASS/FAIL contract per [validation-dispatcher](../amw-diagram-formats/references/validation-dispatcher.md). If FAIL, the conversion is aborted and the original source file is left untouched. Surface the FAIL lines and their `FIX:` hints to the user. Do NOT silently deliver an invalid output.
 
 ### Step 6 — Write to output path
 
@@ -127,17 +150,17 @@ Log each intermediate file created during multi-step conversions so the user can
 
 ## Routing rules summary (abridged)
 
-Full table: `../amw-diagram-formats/references/conversion-matrix.md` §1. Key highlights:
+Full table: [conversion-matrix](../amw-diagram-formats/references/conversion-matrix.md) §1. Key highlights:
 
 | Source | Target | Route |
 |---|---|---|
 | ASCII | HTML | direct (`ascii-to-html` machinery) |
-| ASCII | SVG | direct (`ascii-to-svg` + `bin/amw-svg-render.py`) |
+| ASCII | SVG | direct (`ascii-to-svg` + [amw-svg-render](bin/amw-svg-render.py)) |
 | ASCII | Mermaid | via IR (lossy on positions) |
 | ASCII | PNG | direct (ASCII → SVG → `bin/amw-svg-render.py --png`) |
-| HTML | SVG | direct (`bin/amw-parse-html-diagram.py` extracts SVG) |
+| HTML | SVG | direct ([amw-parse-html-diagram](bin/amw-parse-html-diagram.py) extracts SVG) |
 | HTML | ASCII | via IR (lossy on styling) |
-| HTML | PNG | direct (`bin/amw-html-export.py` Playwright screenshot) |
+| HTML | PNG | direct ([amw-html-export](bin/amw-html-export.py) Playwright screenshot) |
 | SVG | HTML | wrap (minimal HTML wrapper) |
 | SVG | ASCII | via IR (lossy; heuristic) |
 | SVG | PNG | direct (`bin/amw-svg-render.py --png` / cairosvg) |
@@ -153,20 +176,20 @@ All four non-PNG sources support PNG as a direct target:
 
 | Source | PNG pipeline |
 |---|---|
-| ASCII | `bin/amw-ascii-parse.py` → `bin/amw-ascii-render.py` → SVG → `bin/amw-svg-render.py --png` (cairosvg) |
-| HTML | `bin/amw-html-export.py` (Playwright / Chromium headless screenshot) |
+| ASCII | [amw-ascii-parse](bin/amw-ascii-parse.py) → [amw-ascii-render](bin/amw-ascii-render.py) → SVG → `bin/amw-svg-render.py --png` (cairosvg) |
+| HTML | [amw-html-export](bin/amw-html-export.py) (Playwright / Chromium headless screenshot) |
 | SVG | `bin/amw-svg-render.py --png` (cairosvg) |
 | Mermaid | `mmdc -i x.mmd -o x.png` (mermaid-cli built-in) |
 
-See `../amw-diagram-formats/references/png.md` for DPI / background / padding options per backend.
+See [png](../amw-diagram-formats/references/png.md) for DPI / background / padding options per backend.
 
 ## Error Handling
 
 | Symptom | Cause | Resolution |
 |---|---|---|
-| `bin/amw-diagram-detect-format.sh` returns `unknown` | File has no decisive extension and no recognized content signature | Ask user to specify format explicitly with `--from <fmt>` |
+| [amw-diagram-detect-format](bin/amw-diagram-detect-format.sh) returns `unknown` | File has no decisive extension and no recognized content signature | Ask user to specify format explicitly with `--from <fmt>` |
 | Validation FAIL after conversion | Target format has structural errors (e.g. IR→ASCII produced misaligned boxes) | Surface all `FIX:` hints; do NOT deliver the invalid output; offer to retry |
-| IR parse returns empty nodes | Source diagram has no detectable graph structure (e.g. HTML page with no `<svg>`) | Warn user; offer the raw-source stub per `../amw-diagram-formats/references/modify-flow.md` §5.2 |
+| IR parse returns empty nodes | Source diagram has no detectable graph structure (e.g. HTML page with no `<svg>`) | Warn user; offer the raw-source stub per [modify-flow](../amw-diagram-formats/references/modify-flow.md) §5.2 |
 | PNG-as-source input detected | User mistakenly provided a `.png` instead of a source artifact | Emit the fixed refusal message verbatim and stop |
 | `cairosvg` missing for SVG→PNG | Dependency not installed | `exit 3`; direct user to `/amw-init` / `/amw-doctor` |
 | `playwright` missing for HTML→PNG | Dependency not installed | `exit 3`; direct user to `/amw-init` / `/amw-doctor` |
@@ -200,15 +223,15 @@ checked_by_wd_doctor:  [xmllint, mmdc, playwright, cairosvg, python3, perl]
 
 ## Resources
 
-- `../amw-diagram-formats/references/conversion-matrix.md` — authoritative N×N conversion dispatch table.
-- `../amw-diagram-formats/references/detect-format.md` — format sniffer spec.
-- `../amw-diagram-formats/references/ir-schema.md` — IR JSON schema + lossy-conversion table.
-- `../amw-diagram-formats/references/validation-dispatcher.md` — unified PASS/FAIL validator contract.
-- `../amw-diagram-formats/references/png.md` — PNG rasterization pipeline options.
-- `../amw-diagram-formats/references/modify-flow.md` — conversion is a degenerate modify-flow.
-- `../amw-ascii-to-html/SKILL.md` — ASCII → HTML direct-path producer.
-- `../amw-ascii-to-svg/SKILL.md` — ASCII → SVG direct-path producer.
-- `../amw-mermaid-render/SKILL.md` — Mermaid → SVG / ASCII / PNG renderer.
-- `../amw-ascii-validator/SKILL.md` — ASCII validation gate (post-convert).
-- `../amw-design-principles/SKILL.md` — orchestrator.
+- [conversion-matrix](../amw-diagram-formats/references/conversion-matrix.md) — authoritative N×N conversion dispatch table.
+- [detect-format](../amw-diagram-formats/references/detect-format.md) — format sniffer spec.
+- [ir-schema](../amw-diagram-formats/references/ir-schema.md) — IR JSON schema + lossy-conversion table.
+- [validation-dispatcher](../amw-diagram-formats/references/validation-dispatcher.md) — unified PASS/FAIL validator contract.
+- [png](../amw-diagram-formats/references/png.md) — PNG rasterization pipeline options.
+- [modify-flow](../amw-diagram-formats/references/modify-flow.md) — conversion is a degenerate modify-flow.
+- [SKILL](../amw-ascii-to-html/SKILL.md) — ASCII → HTML direct-path producer.
+- [SKILL](../amw-ascii-to-svg/SKILL.md) — ASCII → SVG direct-path producer.
+- [SKILL](../amw-mermaid-render/SKILL.md) — Mermaid → SVG / ASCII / PNG renderer.
+- [SKILL](../amw-ascii-validator/SKILL.md) — ASCII validation gate (post-convert).
+- [SKILL](../amw-design-principles/SKILL.md) — orchestrator.
 - `/amw-convert-any-diagram-format` — user-facing slash command.

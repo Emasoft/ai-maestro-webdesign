@@ -17,7 +17,6 @@ also-in: image-generation/create-infographics/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Platform sizing — Twitter, Instagram, LinkedIn, Pinterest
 
 ## What it does
@@ -146,5 +145,5 @@ python scripts/export.py -i infographic.html -o output/pinterest -f png --width 
 - [TECH-export-pipeline](TECH-export-pipeline.md) — the export script.
 - [TECH-design-brief](TECH-design-brief.md) — platform is Question 3 in the brief.
 - [TECH-dense-editorial-dna](TECH-dense-editorial-dna.md) — density targets by format.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

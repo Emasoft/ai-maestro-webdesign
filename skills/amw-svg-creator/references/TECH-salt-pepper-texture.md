@@ -14,7 +14,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Salt & pepper texture — two-layer professional grain
 
 ## What it does
@@ -92,5 +91,5 @@ grain over the clipped bounds without covering the underlying fill.
 - [TECH-fe-turbulence-noise](TECH-fe-turbulence-noise.md) — the simpler single-layer cousin.
 - [TECH-paper-texture-filter](TECH-paper-texture-filter.md) — warmer grain for editorial looks.
 - [TECH-colored-shadows](TECH-colored-shadows.md) — salt+pepper pairs well with blue shadows.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

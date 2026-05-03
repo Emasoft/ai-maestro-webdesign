@@ -16,7 +16,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Background depth — radial gradient orbs, scanlines, paper texture
 
 ## What it does
@@ -179,7 +178,7 @@ Playful/Loud:     Gradient mesh, saturation OK
 
 - [TECH-glow-system](TECH-glow-system.md) — the complementary element-level glows.
 - [TECH-signature-palette](TECH-signature-palette.md) — what `--primary-rgb` resolves to.
-- `../../amw-svg-creator/references/TECH-mesh-gradient-workaround.md` —
+- [TECH-mesh-gradient-workaround](../../amw-svg-creator/references/TECH-mesh-gradient-workaround.md) —
   the gradient mesh technique in depth.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

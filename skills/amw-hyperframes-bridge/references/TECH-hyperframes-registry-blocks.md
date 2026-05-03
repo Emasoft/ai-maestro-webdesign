@@ -16,12 +16,11 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Wiring registry blocks into host compositions
 
 ## What it does
 
-Blocks are standalone sub-compositions — own dimensions, own duration, own GSAP timeline. They install to `compositions/<name>.html` and are included in a host composition (typically `index.html`) via the `data-composition-src` attribute.
+Blocks are standalone sub-compositions — own dimensions, own duration, own GSAP timeline. They install to [<name>](compositions/<name>.html) and are included in a host composition (typically [index](index.html)) via the `data-composition-src` attribute.
 
 ## When to use
 
@@ -62,7 +61,7 @@ After wiring:
 
 ## Minimal example
 
-Host `index.html`:
+Host [index](index.html):
 
 ```html
 <div data-composition-id="intro" data-width="1920" data-height="1080">
@@ -91,7 +90,7 @@ Host `index.html`:
 </div>
 ```
 
-*Attributed to the hyperframes-registry skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes-registry/SKILL.md`.*
+*Attributed to the hyperframes-registry skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes-registry/SKILL.md).*
 
 ## Gotchas
 
@@ -104,4 +103,4 @@ Host `index.html`:
 
 - [TECH-hyperframes-registry-add](TECH-hyperframes-registry-add.md), [TECH-hyperframes-registry-components](TECH-hyperframes-registry-components.md)
 - [TECH-hyperframes-composition-core](TECH-hyperframes-composition-core.md), [TECH-hyperframes-data-attributes](TECH-hyperframes-data-attributes.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

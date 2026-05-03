@@ -7,6 +7,22 @@ also-in: image-generation/create-infographics/SKILL.md
 
 # Per-content-type signature palettes
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [The 5 major-type palettes](#the-5-major-type-palettes)
+- [Why these](#why-these)
+- [The full selection order](#the-full-selection-order)
+- [CSS variables per type](#css-variables-per-type)
+  - [Token-Economics](#token-economics)
+  - [Crypto-Explainer](#crypto-explainer)
+  - [Game-Overview](#game-overview)
+  - [Ecosystem](#ecosystem)
+  - [Airdrop-Guide](#airdrop-guide)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 When the content type is known — token-economics, crypto-explainer,
@@ -108,5 +124,5 @@ Each emerged from analyzing 175 pieces:
 - [TECH-game-overview-playbook](TECH-game-overview-playbook.md) — game-overview type rules.
 - [TECH-ecosystem-playbook](TECH-ecosystem-playbook.md) — ecosystem type rules.
 - [TECH-airdrop-guide-playbook](TECH-airdrop-guide-playbook.md) — airdrop-guide type rules.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

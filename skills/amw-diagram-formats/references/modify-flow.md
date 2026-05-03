@@ -21,7 +21,6 @@
   - [7.2 `webpage-to-diagram` (`/amw-modify-diagram-of-webpage`)](#72-webpage-to-diagram-amw-modify-diagram-of-webpage)
 - [8. Related references](#8-related-references)
 
-
 # Modify flow — shared pipeline for create-or-modify commands
 
 **Authoritative spec for the "modify" path** used by all 4 `wd-create-or-modify-*-diagram` commands:
@@ -157,33 +156,33 @@ The "atomic move on PASS" rule prevents partial outputs: a failed validate leave
 
 ### 5.1 ASCII modify (MVP structural)
 
-- Parse uses `bin/amw-ascii-parse.py` → structured boxes+connectors → IR (see `../../bin/amw-diagram-ir.py::parse_ascii`).
+- Parse uses [amw-ascii-parse](bin/amw-ascii-parse.py) → structured boxes+connectors → IR (see `../../bin/amw-diagram-ir.py::parse_ascii`).
 - Patch: direct edits on `nodes[*].label`, `edges[*]`.
-- Emit uses `bin/amw-ascii-render.py` (if structure is usable) OR falls back to raw-source passthrough.
-- Validate: `bin/amw-validate-ascii.py` (or `.py` on Windows).
+- Emit uses [amw-ascii-render](bin/amw-ascii-render.py) (if structure is usable) OR falls back to raw-source passthrough.
+- Validate: [amw-validate-ascii](bin/amw-validate-ascii.py) (or `.py` on Windows).
 
-Known limitation: not every hand-authored ASCII wireframe has clean boxes + connectors that `ascii-parse.py` can extract. When extraction yields zero boxes, parse falls through to raw-source stub; patching in that case is text editing only (no structural operations available until Phase 1).
+Known limitation: not every hand-authored ASCII wireframe has clean boxes + connectors that [ascii-parse](ascii-parse.py) can extract. When extraction yields zero boxes, parse falls through to raw-source stub; patching in that case is text editing only (no structural operations available until Phase 1).
 
 ### 5.2 HTML modify (MVP raw-source; Phase 1 structural)
 
-- Parse: raw-source stub (MVP). Phase 1 (`bin/amw-parse-html-diagram.py`) extracts inline SVG and DOM structure.
+- Parse: raw-source stub (MVP). Phase 1 ([amw-parse-html-diagram](bin/amw-parse-html-diagram.py)) extracts inline SVG and DOM structure.
 - Patch: text substitution inside `nodes[0].label` for MVP. Structural patching once Phase 1 lands.
 - Emit: for MVP, label verbatim. Phase 1 emits via design-principles starter-components.
-- Validate: `bin/amw-validate-html-diagram.sh` (xmllint --html + tidy).
+- Validate: [amw-validate-html-diagram](bin/amw-validate-html-diagram.sh) (xmllint --html + tidy).
 
 ### 5.3 SVG modify (MVP raw-source; Phase 1 structural)
 
-- Parse: raw-source stub. Phase 1 (`bin/amw-parse-svg-diagram.py`) does geometric interpretation (rects → nodes, lines/paths+markers → edges).
+- Parse: raw-source stub. Phase 1 ([amw-parse-svg-diagram](bin/amw-parse-svg-diagram.py)) does geometric interpretation (rects → nodes, lines/paths+markers → edges).
 - Patch: text substitution for MVP. Structural once Phase 1.
 - Emit: raw-source passthrough for MVP; minimal SVG for structured IRs.
-- Validate: `bin/amw-validate-svg-diagram.sh` (xmllint --noout + namespace check).
+- Validate: [amw-validate-svg-diagram](bin/amw-validate-svg-diagram.sh) (xmllint --noout + namespace check).
 
 ### 5.4 Mermaid modify (MVP raw-source; Phase 1 structural)
 
-- Parse: raw-source stub. Phase 1 (`bin/amw-parse-mermaid-diagram.py`) parses Mermaid grammars (flowchart / sequence / state / class / ER).
+- Parse: raw-source stub. Phase 1 ([amw-parse-mermaid-diagram](bin/amw-parse-mermaid-diagram.py)) parses Mermaid grammars (flowchart / sequence / state / class / ER).
 - Patch: text substitution for MVP. Grammar-aware once Phase 1.
 - Emit: raw-source passthrough for MVP; Phase 1 produces per-kind Mermaid grammars.
-- Validate: `bin/amw-mermaid-lint.sh` (mmdc dry-render).
+- Validate: [amw-mermaid-lint](bin/amw-mermaid-lint.sh) (mmdc dry-render).
 
 ## 6. Conversion is a modify-flow variant
 

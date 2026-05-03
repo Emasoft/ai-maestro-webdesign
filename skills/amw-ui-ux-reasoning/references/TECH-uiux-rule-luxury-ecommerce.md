@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Reasoning rule — Luxury E-commerce
 
 ## What it does
@@ -52,7 +51,7 @@ ds = gen.generate(
 # Avoid:     bento grids, gradient CTAs, rainbow badges, emoji
 ```
 
-*Attributed to ui-ux-pro-max-skill — `SKILLS-TO-INTEGRATE/web-design/ui-ux-pro-max-skill/SKILL.md`.*
+*Attributed to ui-ux-pro-max-skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/ui-ux-pro-max-skill/SKILL.md).*
 
 ## Gotchas
 
@@ -64,5 +63,5 @@ ds = gen.generate(
 
 - [TECH-uiux-rules-catalog](TECH-uiux-rules-catalog.md)
 - [TECH-uiux-pre-delivery-checklist](TECH-uiux-pre-delivery-checklist.md)
-- `../SKILL.md`
-- `../../amw-design-principles/ai-slop-avoid.md`
+- [SKILL](../SKILL.md)
+- [ai-slop-avoid](../../amw-design-principles/ai-slop-avoid.md)

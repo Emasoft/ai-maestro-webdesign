@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-node-shape-vocabulary
 
 ## What it does
@@ -111,9 +110,9 @@ Canonical mapping:
 
 ## Cross-references
 
-- `../SKILL.md` — node-type table lives in the Usage section
+- [SKILL](../SKILL.md) — node-type table lives in the Usage section
 - [TECH-canvas-1000x1000](TECH-canvas-1000x1000.md) — container for these shapes
 - [TECH-stroke-width-4-palette](TECH-stroke-width-4-palette.md) — the fixed 4px stroke
 - [TECH-arrow-marker-def](TECH-arrow-marker-def.md) — the arrowhead convention
-- `../../amw-diagram-editorial/references/TECH-type-flowchart.md` — editorial
+- [TECH-type-flowchart](../../amw-diagram-editorial/references/TECH-type-flowchart.md) — editorial
   cousin with different shape conventions (diamond, yes/no labels)

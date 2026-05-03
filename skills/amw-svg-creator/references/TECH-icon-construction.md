@@ -13,7 +13,6 @@ also-in: image-generation/svg-creator/references/advanced-techniques.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Icon construction — 24×24 stroke-based + app icons
 
 ## What it does
@@ -97,5 +96,5 @@ icons that look clear at 200px are illegible at 24.
   for halo-style icons.
 - [TECH-multi-stop-gradients](TECH-multi-stop-gradients.md) — the gradient patterns for app icons.
 - [TECH-drop-shadow-filter](TECH-drop-shadow-filter.md) — the shadow used under app icons.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

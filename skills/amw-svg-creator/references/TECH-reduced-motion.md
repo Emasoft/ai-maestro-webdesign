@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # `prefers-reduced-motion` — mandatory accessibility override
 
 ## What it does
@@ -100,5 +99,5 @@ duration rather than removed entirely:
 - [TECH-atmospheric-effects](TECH-atmospheric-effects.md) — stars / rain that need this override.
 - [TECH-character-incremental-construction](TECH-character-incremental-construction.md) — animated characters
   need it too.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

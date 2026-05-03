@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-type-nested
 
 ## What it does
@@ -115,7 +114,7 @@ Three-level cloud scope, accent on the innermost:
 
 ## Cross-references
 
-- `../SKILL.md` — 13-type table
+- [SKILL](../SKILL.md) — 13-type table
 - [TECH-type-tree](TECH-type-tree.md) — if parent-child relationships have explicit edges
 - [TECH-type-layers](TECH-type-layers.md) — for stacked abstraction without containment
 - [design-system](design-system.md) — opacity ramp, corner-label pattern

@@ -5,6 +5,18 @@ description: "Run the 5-pass audit on an existing DESIGN.md — structural integ
 
 # /amw-design-md-audit
 
+## Table of Contents
+
+- [Arguments](#arguments)
+- [Action](#action)
+  - [1. Spawn `amw-design-md-auditor-agent`](#1-spawn-amw-design-md-auditor-agent)
+  - [2. Surface the findings](#2-surface-the-findings)
+  - [3. Hand back to the user](#3-hand-back-to-the-user)
+- [Non-negotiables](#non-negotiables)
+- [Failure modes](#failure-modes)
+- [Cross-references](#cross-references)
+
+
 Audit a DESIGN.md across five passes:
 
 1. **Structural** — frontmatter shape, section order, type validity.
@@ -19,11 +31,11 @@ The auditor diagnoses; it does not fix. To repair, hand the file to `amw-design-
 
 `$ARGUMENTS` may contain:
 
-- `<path-to-DESIGN.md>` — required (default: `./DESIGN.md`)
+- `<path-to-DESIGN.md>` — required (default: [DESIGN](./DESIGN.md))
 - `--codebase <path>` — when present, switches to **Mode B** (file + codebase drift check)
 - `--severity <BLOCKER|MAJOR|MINOR|NIT>` — filter findings to >= the given severity (default: report all)
 
-If no path is provided, default to `./DESIGN.md`.
+If no path is provided, default to [DESIGN](./DESIGN.md).
 
 ## Action
 
@@ -38,7 +50,7 @@ codebase_path: "<--codebase value or null>"
 severity_filter: "<BLOCKER|MAJOR|MINOR|NIT|null>"
 ```
 
-The agent runs all 5 passes (or skips Pass 2 in Mode A) and writes a `<DESIGN.md>.critique.md` adjacent to the input.
+The agent runs all 5 passes (or skips Pass 2 in Mode A) and writes a [<DESIGN.md>.critique](<DESIGN.md>.critique.md) adjacent to the input.
 
 ### 2. Surface the findings
 
@@ -74,5 +86,5 @@ If BLOCKER findings exist, recommend:
 - [amw-design-md-auditor-agent](agents/amw-design-md-auditor-agent.md)
 - [audit-passes](skills/amw-design-md/references/audit-passes.md)
 - [review-rubric](skills/amw-design-md/references/review-rubric.md)
-- `bin/amw-design-md-lint.sh` (Pass 1 backbone)
-- `bin/amw-design-md-contrast.py` (Pass 3 backbone)
+- [amw-design-md-lint](bin/amw-design-md-lint.sh) (Pass 1 backbone)
+- [amw-design-md-contrast](bin/amw-design-md-contrast.py) (Pass 3 backbone)

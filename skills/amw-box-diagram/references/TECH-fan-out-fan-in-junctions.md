@@ -13,7 +13,6 @@ also-in: box-diagram-master/README.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-fan-out-fan-in-junctions — `┌┬┐` / `└┴┘` to diverge and rejoin
 
 ## What it does
@@ -91,5 +90,5 @@ Full fan-out + fan-in (source: box-diagram-master/README.md lines 16-26):
 - [TECH-unicode-rounded-corner-set](./TECH-unicode-rounded-corner-set.md)
 - [TECH-python-helper-pattern](./TECH-python-helper-pattern.md)
 - `../../amw-box-diagram/examples/ci-cd-pipeline.txt`
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

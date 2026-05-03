@@ -7,6 +7,19 @@ also-in: globalCC skill `pwa-development` for library-specific deep dive
 
 # Progressive Web Apps — installable web artifacts
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [Web App Manifest ([manifest](manifest.json))](#web-app-manifest-manifestmanifestjson)
+- [Service worker ([sw](sw.js))](#service-worker-swswjs)
+- [Install-banner UX](#install-banner-ux)
+- [Apple-touch-icon and platform metadata](#apple-touch-icon-and-platform-metadata)
+- [Required icon set](#required-icon-set)
+- [Lighthouse PWA audit thresholds](#lighthouse-pwa-audit-thresholds)
+- [What the agent MUST do](#what-the-agent-must-do)
+- [What the agent MUST NOT do](#what-the-agent-must-not-do)
+
+
 ## What it does
 
 Augments the produced HTML wireframe with the four PWA primitives every
@@ -17,7 +30,7 @@ contract; for library-specific patterns (Workbox / Vite-PWA-plugin /
 next-pwa) the user can consult the global Claude Code skill
 `pwa-development` — it is NOT a plugin skill, the link is informational.
 
-## Web App Manifest (`manifest.json`)
+## Web App Manifest ([manifest](manifest.json))
 
 Minimal valid manifest:
 
@@ -55,7 +68,7 @@ Reference HTML link:
 <meta name="theme-color" content="#0b5fff">
 ```
 
-## Service worker (`sw.js`)
+## Service worker ([sw](sw.js))
 
 Pick ONE caching strategy per route group. Mixing strategies in one
 worker without explicit reasoning produces stale assets.
@@ -215,7 +228,7 @@ Add to `<head>`:
 <link rel="icon" href="/icons/icon-16.png" sizes="16x16" type="image/png">
 ```
 
-iOS does NOT read `manifest.json` for the home-screen icon — it uses
+iOS does NOT read [manifest](manifest.json) for the home-screen icon — it uses
 `apple-touch-icon` exclusively. Forgetting this leaves iOS users with a
 screenshot-of-the-page as the installed icon.
 
@@ -252,7 +265,7 @@ To pass Lighthouse PWA category:
 
 ## What the agent MUST do
 
-1. Generate `manifest.json` with all required fields and a `purpose: maskable` icon variant
+1. Generate [manifest](manifest.json) with all required fields and a `purpose: maskable` icon variant
 2. Inline the service-worker registration script in `<head>` of every wireframe-builder HTML output
 3. Link `apple-touch-icon` for iOS coverage
 4. Add the `theme-color` meta for status bar

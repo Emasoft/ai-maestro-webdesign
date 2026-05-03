@@ -9,7 +9,6 @@
 - [7. Tools index (required backends)](#7-tools-index-required-backends)
 - [8. Related references](#8-related-references)
 
-
 # Conversion Matrix — 5 formats, N×N cells
 
 **Authoritative dispatch table** consumed by `/amw-convert-any-diagram-format` and every `wd-create-or-modify-*-diagram` command that needs to normalize an incoming diagram to a specific format.
@@ -28,9 +27,9 @@ Format specs referenced below:
 
 | From \ To | ASCII | HTML | SVG | Mermaid | PNG |
 |---|---|---|---|---|---|
-| **ASCII** | — | direct (`ascii-to-html`) | direct (`ascii-to-svg`) | via IR (manual layout → mermaid; lossy on positions) | direct (ASCII → SVG via `ascii-to-svg`, then rasterize via `bin/amw-svg-render.py` / cairosvg) |
-| **HTML** | via IR (parse inline SVG → IR → ASCII; lossy on styling) | — | direct (`bin/amw-parse-html-diagram.py` extracts SVG; wrap / strip CSS) | via IR (lossy; extract graph structure only) | direct (Playwright screenshot via `bin/amw-html-export.py`) |
-| **SVG** | via IR (SVG → IR → ASCII via `bin/amw-ascii-render.py`; lossy) | wrap (SVG embedded in minimal HTML wrapper) | — | via IR (lossy; rebuild as mermaid text) | direct (cairosvg or `bin/amw-svg-render.py --png`) |
+| **ASCII** | — | direct (`ascii-to-html`) | direct (`ascii-to-svg`) | via IR (manual layout → mermaid; lossy on positions) | direct (ASCII → SVG via `ascii-to-svg`, then rasterize via [amw-svg-render](bin/amw-svg-render.py) / cairosvg) |
+| **HTML** | via IR (parse inline SVG → IR → ASCII; lossy on styling) | — | direct ([amw-parse-html-diagram](bin/amw-parse-html-diagram.py) extracts SVG; wrap / strip CSS) | via IR (lossy; extract graph structure only) | direct (Playwright screenshot via [amw-html-export](bin/amw-html-export.py)) |
+| **SVG** | via IR (SVG → IR → ASCII via [amw-ascii-render](bin/amw-ascii-render.py); lossy) | wrap (SVG embedded in minimal HTML wrapper) | — | via IR (lossy; rebuild as mermaid text) | direct (cairosvg or `bin/amw-svg-render.py --png`) |
 | **Mermaid** | direct (`bin/amw-mermaid-render.sh --ascii`) | via SVG then wrap | direct (`bin/amw-mermaid-render.sh --svg`) | — | direct (`mmdc -i x.mmd -o x.png` or render to SVG then cairosvg) |
 | **PNG** | impossible (user directive — PNG is output-only) | impossible (same) | impossible (same) | impossible (same) | — |
 
@@ -53,7 +52,7 @@ PNG is output-only by plugin directive — re-authoring required from source art
 Provide the ASCII / HTML / SVG / Mermaid source instead.
 ```
 
-The refusal is implemented in `bin/amw-validate-diagram.sh` (exit code 2) and MUST be mirrored in `/amw-convert-any-diagram-format`, `/amw-compare-diagrams`, and every skill that dispatches through this matrix. No OCR fallback, no "best-effort" re-interpretation.
+The refusal is implemented in [amw-validate-diagram](bin/amw-validate-diagram.sh) (exit code 2) and MUST be mirrored in `/amw-convert-any-diagram-format`, `/amw-compare-diagrams`, and every skill that dispatches through this matrix. No OCR fallback, no "best-effort" re-interpretation.
 
 Detection: PNG magic bytes (`\x89PNG\r\n\x1a\n`) + `.png` extension. Either signal alone triggers refusal — a file named `.txt` that starts with PNG magic is still refused.
 
@@ -63,8 +62,8 @@ Every non-PNG source has a `direct` cell for PNG emission. The canonical pipelin
 
 | Source | Pipeline to PNG |
 |---|---|
-| ASCII | `bin/amw-ascii-parse.py` → `bin/amw-ascii-render.py` → ASCII → `bin/amw-svg-render.py --png` (SVG rasterization via cairosvg) |
-| HTML | `bin/amw-html-export.py` (Playwright / Chromium headless screenshot) |
+| ASCII | [amw-ascii-parse](bin/amw-ascii-parse.py) → [amw-ascii-render](bin/amw-ascii-render.py) → ASCII → `bin/amw-svg-render.py --png` (SVG rasterization via cairosvg) |
+| HTML | [amw-html-export](bin/amw-html-export.py) (Playwright / Chromium headless screenshot) |
 | SVG | `bin/amw-svg-render.py --png` (cairosvg rasterization) |
 | Mermaid | `mmdc -i x.mmd -o x.png` (mermaid-cli built-in PNG output) |
 
@@ -100,19 +99,19 @@ Round-tripping through `via IR` chains is ALLOWED but lossy. The dispatcher logs
 
 ## 6. Per-cell implementation notes
 
-**ASCII → HTML (direct)** — uses `../../amw-ascii-to-html/SKILL.md` machinery + design-principles starter-components. Output is a full responsive `.html`, not a `<pre>` embed. See [html](./html.md).
+**ASCII → HTML (direct)** — uses [SKILL](../../amw-ascii-to-html/SKILL.md) machinery + design-principles starter-components. Output is a full responsive `.html`, not a `<pre>` embed. See [html](./html.md).
 
-**ASCII → SVG (direct)** — uses `../../amw-ascii-to-svg/SKILL.md` + `bin/amw-ascii-parse.py` to tokenize, then `bin/amw-svg-render.py` to emit SVG primitives. See [svg](./svg.md).
+**ASCII → SVG (direct)** — uses [SKILL](../../amw-ascii-to-svg/SKILL.md) + [amw-ascii-parse](bin/amw-ascii-parse.py) to tokenize, then [amw-svg-render](bin/amw-svg-render.py) to emit SVG primitives. See [svg](./svg.md).
 
 **ASCII → Mermaid (via IR)** — lossy. ASCII positional information (exact cell coordinates) is dropped; the IR carries the node+edge graph, and the Mermaid emitter lays out via `flowchart TD` auto-layout. Users with position-critical ASCII should route ASCII → SVG (which preserves positions).
 
-**HTML → ASCII / SVG / Mermaid (via IR / direct)** — HTML parsing extracts the inline `<svg>` if present (direct HTML → SVG); otherwise it walks the DOM structure (via IR). Styling (CSS) is always dropped. Phase 1's `bin/amw-parse-html-diagram.py` replaces the raw-source stub with proper structural extraction.
+**HTML → ASCII / SVG / Mermaid (via IR / direct)** — HTML parsing extracts the inline `<svg>` if present (direct HTML → SVG); otherwise it walks the DOM structure (via IR). Styling (CSS) is always dropped. Phase 1's [amw-parse-html-diagram](bin/amw-parse-html-diagram.py) replaces the raw-source stub with proper structural extraction.
 
 **SVG → ASCII (via IR)** — geometric interpretation: `<rect>` → nodes, `<line>` / `<path>` + `<marker>` → edges. Heuristic. Best-effort. Users with dense SVGs should treat this as a starting draft.
 
 **SVG → HTML (wrap)** — one-step: wrap the SVG in a minimal HTML document with `<!DOCTYPE html><html><body>{svg}</body></html>`. No styling transformation. Use [html](./html.md) starter-components for production HTML.
 
-**Mermaid → ASCII / SVG (direct)** — `bin/amw-mermaid-render.sh` already supports both. The `--ascii` flag uses the vendored `beautiful-mermaid` backend's ASCII renderer.
+**Mermaid → ASCII / SVG (direct)** — [amw-mermaid-render](bin/amw-mermaid-render.sh) already supports both. The `--ascii` flag uses the vendored `beautiful-mermaid` backend's ASCII renderer.
 
 **X → PNG (direct)** — see §4.
 
@@ -120,17 +119,17 @@ Round-tripping through `via IR` chains is ALLOWED but lossy. The dispatcher logs
 
 | Tool | Purpose | Installed via |
 |---|---|---|
-| `bin/amw-ascii-parse.py` | ASCII → structured JSON | ships with plugin |
-| `bin/amw-ascii-render.py` | JSON → ASCII | ships with plugin |
-| `bin/amw-svg-render.py` | SVG → PNG / preview | ships with plugin (needs `cairosvg`) |
-| `bin/amw-html-export.py` | HTML → PNG / PDF | ships with plugin (needs `playwright`) |
-| `bin/amw-mermaid-render.sh` | Mermaid → SVG / ASCII / PNG | ships with plugin (needs `mmdc` + `beautiful-mermaid`) |
-| `bin/amw-parse-html-diagram.py` | HTML → IR | Phase 1 (Task 1a) |
-| `bin/amw-parse-svg-diagram.py` | SVG → IR | Phase 1 (Task 1b) |
-| `bin/amw-parse-mermaid-diagram.py` | Mermaid → IR | Phase 1 (Task 1c) |
-| `bin/amw-diagram-ir.py` | IR parse / emit / validate / diff | ships with plugin |
-| `bin/amw-diagram-detect-format.sh` | Format sniffer | ships with plugin |
-| `bin/amw-validate-diagram.sh` | Top-level validator | ships with plugin |
+| [amw-ascii-parse](bin/amw-ascii-parse.py) | ASCII → structured JSON | ships with plugin |
+| [amw-ascii-render](bin/amw-ascii-render.py) | JSON → ASCII | ships with plugin |
+| [amw-svg-render](bin/amw-svg-render.py) | SVG → PNG / preview | ships with plugin (needs `cairosvg`) |
+| [amw-html-export](bin/amw-html-export.py) | HTML → PNG / PDF | ships with plugin (needs `playwright`) |
+| [amw-mermaid-render](bin/amw-mermaid-render.sh) | Mermaid → SVG / ASCII / PNG | ships with plugin (needs `mmdc` + `beautiful-mermaid`) |
+| [amw-parse-html-diagram](bin/amw-parse-html-diagram.py) | HTML → IR | Phase 1 (Task 1a) |
+| [amw-parse-svg-diagram](bin/amw-parse-svg-diagram.py) | SVG → IR | Phase 1 (Task 1b) |
+| [amw-parse-mermaid-diagram](bin/amw-parse-mermaid-diagram.py) | Mermaid → IR | Phase 1 (Task 1c) |
+| [amw-diagram-ir](bin/amw-diagram-ir.py) | IR parse / emit / validate / diff | ships with plugin |
+| [amw-diagram-detect-format](bin/amw-diagram-detect-format.sh) | Format sniffer | ships with plugin |
+| [amw-validate-diagram](bin/amw-validate-diagram.sh) | Top-level validator | ships with plugin |
 
 `xmllint`, `tidy`, `mmdc`, `cairosvg`, `playwright` are user-installed via `/amw-init`; `/amw-doctor` reports status.
 

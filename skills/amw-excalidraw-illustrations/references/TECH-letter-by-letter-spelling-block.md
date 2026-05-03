@@ -7,6 +7,17 @@ also-in: skills/amw-excalidraw-illustrations/references/prompt-template-en.md
 
 # TECH-letter-by-letter-spelling-block
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+  - [Spell-out format](#spell-out-format)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Forces Gemini to render text correctly by **spelling out every key word
@@ -97,7 +108,7 @@ TEXT RULES — VERIFY LETTER BY LETTER:
 
 ## Cross-references
 
-- `../SKILL.md` — rules section
+- [SKILL](../SKILL.md) — rules section
 - [prompt-template-en](prompt-template-en.md) / [prompt-template-es](prompt-template-es.md) — complete prompts
   containing the spell-out block
 - [TECH-prompt-template-structure](TECH-prompt-template-structure.md) — the 7-section prompt this fits

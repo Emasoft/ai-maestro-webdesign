@@ -16,7 +16,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # ER diagram grammar (`erDiagram`)
 
 ## What it does
@@ -109,5 +108,5 @@ erDiagram
 - [TECH-class-grammar](TECH-class-grammar.md) — for OOP object models (similar cardinality shape).
 - [TECH-flowchart-grammar](TECH-flowchart-grammar.md) — when the data model is better shown
   as a graph than a schema.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

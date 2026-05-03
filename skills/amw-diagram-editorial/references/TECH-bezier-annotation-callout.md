@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-bezier-annotation-callout
 
 ## What it does
@@ -54,7 +53,7 @@ labels and from state-machine arrow markers — readers recognize it as
 
 ## Minimal example
 
-Attributed to `diagram-design-editorial/SKILL.md` lines 416-436:
+Attributed to [SKILL](diagram-design-editorial/SKILL.md) lines 416-436:
 
 ```html
 <svg width="520" height="320" viewBox="0 0 520 320">
@@ -103,7 +102,7 @@ Attributed to `diagram-design-editorial/SKILL.md` lines 416-436:
 
 ## Cross-references
 
-- `../SKILL.md` — Primitives section
+- [SKILL](../SKILL.md) — Primitives section
 - [primitive-annotation](primitive-annotation.md) — the full primitive spec this technique
   generalises
 - [TECH-three-family-typography](TECH-three-family-typography.md) — the rule that keeps italic serif

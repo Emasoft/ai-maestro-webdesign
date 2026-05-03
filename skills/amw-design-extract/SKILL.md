@@ -6,7 +6,26 @@ version: 0.1.0
 
 # Design Extract
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Prerequisites](#prerequisites)
+- [Instructions](#instructions)
+- [Usage](#usage)
+- [Examples](#examples)
+- [Resources](#resources)
+- [Non-negotiables](#non-negotiables)
+- [Technique selection](#technique-selection)
+- [References](#references)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+- [Error Handling](#error-handling)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 > This skill is an executor. Triggers are URL-extraction-specific only.
 
 ## Overview
@@ -17,14 +36,13 @@ Extracts a design system (colors, fonts, spacing, shadows, tokens) from a live U
 
 Callable directly via the `/amw-extract-style` command (user shortcut — fast path to extract tokens from a specific URL). Also invoked by the `design-principles` orchestrator during Phase A context-gathering (Rule 1) or at the start of Phase B in Main-agent mode. In Main-agent mode the orchestrator may apply token-mapping and design-system reconstruction techniques from this skill beyond what the `/amw-extract-style` command exposes.
 
-
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
 ## Position in flow
 
-INPUT. Provides concrete design tokens from a live reference URL, feeding design-principles Rule 1 (gather context). The extracted report feeds straight into `color-system.md`, `typography-system.md`, and `spacing-rhythm.md` so the downstream HTML step uses real tokens, not guesses.
+INPUT. Provides concrete design tokens from a live reference URL, feeding design-principles Rule 1 (gather context). The extracted report feeds straight into [color-system](color-system.md), [typography-system](typography-system.md), and [spacing-rhythm](spacing-rhythm.md) so the downstream HTML step uses real tokens, not guesses.
 
-When a structured, machine-parseable token specification is needed (the most common case for handing tokens to a Phase B agent or to an external coding agent), prefer the **`amw-design-md`** skill — it produces a Variant 1 DESIGN.md (the canonical `<@google/design.md>` format) directly from a URL via `bin/amw-design-md-from-url.sh`, and runs lint + WCAG-AA contrast checks. This skill (`amw-design-extract`) remains the looser-format URL extractor (designlang multi-format dump: Tailwind config, shadcn theme, React theme, Figma variables, CSS vars, W3C tokens, preview HTML); the two skills are siblings, not duplicates. Use `amw-design-md` when the user wants the canonical DESIGN.md format; use this skill when the user wants the multi-format token dump for direct integration into a build pipeline.
+When a structured, machine-parseable token specification is needed (the most common case for handing tokens to a Phase B agent or to an external coding agent), prefer the **`amw-design-md`** skill — it produces a Variant 1 DESIGN.md (the canonical `<@google/design.md>` format) directly from a URL via [amw-design-md-from-url](bin/amw-design-md-from-url.sh), and runs lint + WCAG-AA contrast checks. This skill (`amw-design-extract`) remains the looser-format URL extractor (designlang multi-format dump: Tailwind config, shadcn theme, React theme, Figma variables, CSS vars, W3C tokens, preview HTML); the two skills are siblings, not duplicates. Use `amw-design-md` when the user wants the canonical DESIGN.md format; use this skill when the user wants the multi-format token dump for direct integration into a build pipeline.
 
 ## Trigger conditions
 Fires on these specific phrasings:
@@ -48,16 +66,16 @@ Do NOT fire on: "design a landing page", "style my page", "build the UI", "make 
 
 ## Instructions
 
-1. Invoke `bin/amw-designlang-wrapper.sh` with one of four subcommands: `tokens`, `colors`, `fonts`, or `css` plus the target URL.
+1. Invoke [amw-designlang-wrapper](bin/amw-designlang-wrapper.sh) with one of four subcommands: `tokens`, `colors`, `fonts`, or `css` plus the target URL.
 2. For a full token dump (`tokens` subcommand), the wrapper emits eight files per URL (W3C tokens, Tailwind theme, shadcn theme, React theme, Figma variables, CSS vars, preview HTML, and report).
 3. Locate the output directory printed to stdout (default `$TMPDIR/ai-maestro-webdesign-tokens/<slug>/`), or override with `DL_OUT_DIR`.
-4. Pass the relevant output files (e.g. `css-vars.css`, `tailwind.theme.css`) to downstream skills (`ascii-to-html`, `svg-creator`, `tailwind-4`).
+4. Pass the relevant output files (e.g. [css-vars](css-vars.css), [tailwind.theme](tailwind.theme.css)) to downstream skills (`ascii-to-html`, `svg-creator`, `tailwind-4`).
 5. For combined screenshot + token extraction, use `/amw-extract-style <url>` which pairs this skill with `../amw-dev-browser/`.
 6. Document the token source and output paths in the job-completion report.
 
 ## Usage
 
-The canonical entry point is `bin/amw-designlang-wrapper.sh`. Do not call `npx designlang` directly from other skills — the wrapper normalizes output paths so downstream skills can locate the emitted files without hard-coded paths.
+The canonical entry point is [amw-designlang-wrapper](bin/amw-designlang-wrapper.sh). Do not call `npx designlang` directly from other skills — the wrapper normalizes output paths so downstream skills can locate the emitted files without hard-coded paths.
 
 Four subcommands:
 
@@ -82,14 +100,14 @@ A full `tokens` run emits eight files per URL:
 
 | File | Format | Feeds |
 |---|---|---|
-| `report.md` | multi-section Markdown report (count varies by designlang version) | design-principles Rule 1 context |
-| `tokens.w3c.json` | W3C Design Tokens | generic tooling, Style Dictionary |
-| `tailwind.theme.css` | Tailwind v4 `@theme` block | tailwind-4 skill |
-| `shadcn.theme.css` | shadcn/ui variables | shadcn-ui skill |
-| `react.theme.ts` | React theme object | any JSX output |
-| `figma.variables.json` | Figma Variables import | handoff to design team |
-| `css-vars.css` | `:root { --* }` block | ascii-to-html, svg-creator |
-| `preview.html` | Static palette/type preview | quick eyeballing |
+| [report](report.md) | multi-section Markdown report (count varies by designlang version) | design-principles Rule 1 context |
+| [tokens.w3c](tokens.w3c.json) | W3C Design Tokens | generic tooling, Style Dictionary |
+| [tailwind.theme](tailwind.theme.css) | Tailwind v4 `@theme` block | tailwind-4 skill |
+| [shadcn.theme](shadcn.theme.css) | shadcn/ui variables | shadcn-ui skill |
+| [react.theme](react.theme.ts) | React theme object | any JSX output |
+| [figma.variables](figma.variables.json) | Figma Variables import | handoff to design team |
+| [css-vars](css-vars.css) | `:root { --* }` block | ascii-to-html, svg-creator |
+| [preview](preview.html) | Static palette/type preview | quick eyeballing |
 
 For user-facing invocation, the command is `/amw-extract-style <url>`. That command combines this skill with `../amw-dev-browser/` so the user also gets a rendered screenshot alongside the token dump — one call, two inputs for design-principles.
 
@@ -99,17 +117,17 @@ See the worked examples in the per-mode sub-sections above and in references/.
 
 ## Resources
 
-- `../../bin/amw-designlang-wrapper.sh` — plugin-standard wrapper (the only valid invocation path)
-- `../amw-dev-browser/SKILL.md` — pairs with dev-browser for screenshot + DOM + style capture
+- [amw-designlang-wrapper](../../bin/amw-designlang-wrapper.sh) — plugin-standard wrapper (the only valid invocation path)
+- [SKILL](../amw-dev-browser/SKILL.md) — pairs with dev-browser for screenshot + DOM + style capture
 - `/amw-extract-style` — user-facing command that combines both
-- `../amw-design-principles/color-system.md` — extracted palette maps to this skill's oklch structure
-- `../amw-design-principles/typography-system.md` — extracted font stack maps to this skill's type rules
-- `../amw-design-principles/spacing-rhythm.md` — extracted spacing scale maps to this skill's rhythm rules
-- `../amw-ascii-to-html/SKILL.md` — consumes `css-vars.css` when an ASCII wireframe is rendered to HTML
+- [color-system](../amw-design-principles/color-system.md) — extracted palette maps to this skill's oklch structure
+- [typography-system](../amw-design-principles/typography-system.md) — extracted font stack maps to this skill's type rules
+- [spacing-rhythm](../amw-design-principles/spacing-rhythm.md) — extracted spacing scale maps to this skill's rhythm rules
+- [SKILL](../amw-ascii-to-html/SKILL.md) — consumes [css-vars](css-vars.css) when an ASCII wireframe is rendered to HTML
 
 ## Non-negotiables
 
-- **Do not bypass `bin/amw-designlang-wrapper.sh`.** It pins output paths so other skills can locate the artifacts; calling `npx designlang` directly defeats that.
+- **Do not bypass [amw-designlang-wrapper](bin/amw-designlang-wrapper.sh).** It pins output paths so other skills can locate the artifacts; calling `npx designlang` directly defeats that.
 - **Do not cache tokens inside the plugin repo.** Output goes to `$TMPDIR/ai-maestro-webdesign-tokens/<slug>/` or `$DL_OUT_DIR` — never inside `skills/` or `bin/`.
 - **Respect robots.txt and login walls.** If the target URL requires auth or forbids crawling, warn the user and stop. Do not pass `--cookie` or `--header` without explicit instruction.
 - **One URL at a time by default.** Bulk brand comparisons go through designlang's `brands` subcommand via raw pass-through — not this wrapper's four standard subcommands.
@@ -224,18 +242,18 @@ Every technique in this skill is documented as a single reference file under `./
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-design-extract/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-design-extract/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. `designlang/` output folders (tokens.json, palette.json, screenshots, report.html)). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. `designlang/` output folders (tokens.json, palette.json, screenshots, report.html)). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -245,7 +263,7 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context
@@ -268,4 +286,4 @@ Resolve `$MAIN_ROOT` via `git worktree list | head -n1 | awk '{print $1}'` (main
 - **Blank report / missing colors** — single-page app that fetches styles client-side. Re-run with `DL_ARGS="--wait 3000"` (passed through to designlang) or use `dev-browser` to screenshot + inspect first.
 - **Auth wall (401/403)** — the page required login. Stop and ask the user whether they want to pass a session cookie; do not proceed silently.
 - **Oversized palette (500+ colors)** — utility-CSS site (e.g. Tailwind-powered demo). Re-run with `--depth 0 --no-history` via raw pass-through; consider `colors` subcommand for just the essentials.
-- **`preview.html` opens blank** — browser blocked a local-file fetch. Serve the output directory with `bin/amw-preview-server.py` instead of double-clicking.
+- **[preview](preview.html) opens blank** — browser blocked a local-file fetch. Serve the output directory with [amw-preview-server](bin/amw-preview-server.py) instead of double-clicking.

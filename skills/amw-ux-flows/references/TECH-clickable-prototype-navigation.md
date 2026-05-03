@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-clickable-prototype-navigation
 
 ## What it does
@@ -167,11 +166,11 @@ Home screen with tab bar + navigable cards:
   file and opened from the desktop. JS breaks this expectation and
   eliminates the browser-as-preview loop.
 - **Tab bar must be consistent across screens.** If the "Home" tab
-  links to `home.html` on one screen, it must link to `home.html` on
+  links to [home](home.html) on one screen, it must link to [home](home.html) on
   every screen. Tab-bar divergence breaks the clickable-prototype
   illusion.
 - **Back buttons point to the actual previous screen**, not always to
-  `home.html`. The "back" meaning differs per flow; wire each back
+  [home](home.html). The "back" meaning differs per flow; wire each back
   button to the screen it came from.
 - **`:hover` and `:active` opacity changes** are the visual affordance
   that the element is clickable. Without them, stakeholders hover and
@@ -183,7 +182,7 @@ Home screen with tab bar + navigable cards:
 
 ## Cross-references
 
-- `../SKILL.md` — Phase 3 of the workflow
+- [SKILL](../SKILL.md) — Phase 3 of the workflow
 - [TECH-wireframe-html-mobile-first](TECH-wireframe-html-mobile-first.md) — the full HTML scaffold
 - [TECH-no-dead-end-screens](TECH-no-dead-end-screens.md) — companion rule (every screen has ≥1
   outgoing link)

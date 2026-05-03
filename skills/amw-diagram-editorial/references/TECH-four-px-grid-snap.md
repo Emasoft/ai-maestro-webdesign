@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-four-px-grid-snap
 
 ## What it does
@@ -120,7 +119,7 @@ Common mistakes an LLM makes without the snap pass:
 
 ## Cross-references
 
-- `../SKILL.md` — non-negotiables list (this is item 1)
+- [SKILL](../SKILL.md) — non-negotiables list (this is item 1)
 - [design-system](design-system.md) — grid + typography + color rules
 - [troubleshooting](troubleshooting.md) — first diagnosis for "looks AI-generated"
 - [TECH-focal-accent-discipline](TECH-focal-accent-discipline.md) — the other structural hard rule

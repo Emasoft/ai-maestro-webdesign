@@ -15,14 +15,13 @@ also-in:
 - [Out of scope for the bridge](#out-of-scope-for-the-bridge)
 - [Cross-references](#cross-references)
 
-
 # TECH: `hyperframes capture` — capture a website as editable Hyperframes components
 
 ## What it does
 
 Captures a live website (by URL) and converts its visual content into editable Hyperframes composition components. The output is a project directory containing HTML composition files, downloaded assets (images, SVGs), and a structured representation of the website's visual layout.
 
-This is the automated CLI path for the website-to-Hyperframes workflow. It complements the manual 7-step pipeline documented in `TECH-hyperframes-capture-step-*.md` but handles much of the capture-and-extract work programmatically.
+This is the automated CLI path for the website-to-Hyperframes workflow. It complements the manual 7-step pipeline documented in [TECH-hyperframes-capture-step-*](TECH-hyperframes-capture-step-*.md) but handles much of the capture-and-extract work programmatically.
 
 ## When to use
 
@@ -86,7 +85,7 @@ After capture, the output directory contains a partial Hyperframes project. The 
 
 ## Out of scope for the bridge
 
-The following CLI commands exist in the upstream monorepo but are out of scope for Phase B pipeline use. See the upstream `cli.mdx` and `external/hyperframes/packages/cli/src/cli.ts:26-53` for the complete command registry. Out-of-scope list (no TECH file in this directory): `play`, `benchmark`, `upgrade`, `skills`, `telemetry`, `catalog`, `compositions`, `info`, `docs`, `publish`. The general rule: any CLI command without a corresponding `TECH-hyperframes-cli-<name>.md` file in this directory is out of bridge scope.
+The following CLI commands exist in the upstream monorepo but are out of scope for Phase B pipeline use. See the upstream `cli.mdx` and `external/hyperframes/packages/cli/src/cli.ts:26-53` for the complete command registry. Out-of-scope list (no TECH file in this directory): `play`, `benchmark`, `upgrade`, `skills`, `telemetry`, `catalog`, `compositions`, `info`, `docs`, `publish`. The general rule: any CLI command without a corresponding [TECH-hyperframes-cli-<name>](TECH-hyperframes-cli-<name>.md) file in this directory is out of bridge scope.
 
 ## Cross-references
 
@@ -94,4 +93,4 @@ The following CLI commands exist in the upstream monorepo but are out of scope f
 - [TECH-hyperframes-capture-step-1-capture](TECH-hyperframes-capture-step-1-capture.md) — manual capture step (what this command automates)
 - [TECH-hyperframes-cli-render](TECH-hyperframes-cli-render.md) — the final render step
 - [TECH-hyperframes-cli-browser](TECH-hyperframes-cli-browser.md) — Chrome provisioning (required for capture)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

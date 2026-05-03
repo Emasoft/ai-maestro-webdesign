@@ -14,12 +14,11 @@
 - [8. Validation](#8-validation)
 - [9. Consumers](#9-consumers)
 
-
 # IR Schema — `diagram-ir/1.0`
 
-**Authoritative spec for the plugin's Intermediate Representation.** Pair this prose with the machine-readable `../schema.json`; they describe the same shape. Changes to either MUST change both together, and MUST be gated by an ADR + explicit version bump (§6 below).
+**Authoritative spec for the plugin's Intermediate Representation.** Pair this prose with the machine-readable [schema](../schema.json); they describe the same shape. Changes to either MUST change both together, and MUST be gated by an ADR + explicit version bump (§6 below).
 
-The IR is the pivot format used by `bin/amw-diagram-ir.py`, by every `amw-convert-any-diagram-format` dispatch, by `/amw-compare-diagrams`, and by the 4 `wd-create-or-modify-*-diagram` modify-flows. It is intentionally **lossy** (§5) — the goal is structural preservation, not byte-perfect round-trip.
+The IR is the pivot format used by [amw-diagram-ir](bin/amw-diagram-ir.py), by every `amw-convert-any-diagram-format` dispatch, by `/amw-compare-diagrams`, and by the 4 `wd-create-or-modify-*-diagram` modify-flows. It is intentionally **lossy** (§5) — the goal is structural preservation, not byte-perfect round-trip.
 
 ## 1. Top-level shape
 
@@ -112,7 +111,7 @@ Round-trip guidance:
 - Backwards-incompatible changes require:
   1. ADR in the repo documenting the motivation and migration path.
   2. Bump to `diagram-ir/1.1` or `diagram-ir/2.0` per semver (minor = additive, major = breaking).
-  3. Update to `../schema.json`, this document, and `bin/amw-diagram-ir.py::IR_VERSION` in the same commit.
+  3. Update to [schema](../schema.json), this document, and `bin/amw-diagram-ir.py::IR_VERSION` in the same commit.
   4. Parsers accept old versions for a deprecation window; emitters always emit the latest.
 - Additive changes (new optional field, new well-known annotation tag) are still minor-version bumps — consumers that rely on `additionalProperties: false` will break if we don't bump.
 
@@ -192,7 +191,7 @@ Round-trip guidance:
 
 ## 8. Validation
 
-Validation is enforced by `bin/amw-diagram-ir.py validate` and by `../schema.json` (the machine-readable mirror of this document). Both must agree.
+Validation is enforced by `bin/amw-diagram-ir.py validate` and by [schema](../schema.json) (the machine-readable mirror of this document). Both must agree.
 
 Beyond pure schema validation, the validator enforces two semantic invariants:
 
@@ -203,8 +202,8 @@ Both checks are present in `bin/amw-diagram-ir.py::validate`.
 
 ## 9. Consumers
 
-- `bin/amw-diagram-ir.py` (library + CLI).
-- `bin/amw-diagram-ir-diff.py` (Task 3c — future; consumes the `diff` op list specified in [diff-algorithm](./diff-algorithm.md)).
+- [amw-diagram-ir](bin/amw-diagram-ir.py) (library + CLI).
+- [amw-diagram-ir-diff](bin/amw-diagram-ir-diff.py) (Task 3c — future; consumes the `diff` op list specified in [diff-algorithm](./diff-algorithm.md)).
 - Every `wd-create-or-modify-*-diagram` command's modify-flow (see [modify-flow](./modify-flow.md)).
 - `/amw-convert-any-diagram-format` (see [conversion-matrix](./conversion-matrix.md)).
 - `/amw-compare-diagrams` (see [diff-algorithm](./diff-algorithm.md)).

@@ -7,6 +7,19 @@ also-in: image-generation/create-infographics/resources/font-pairings.md
 
 # Typography scale — minor third (1.25 ratio)
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [The scale](#the-scale)
+- [Weight-based hierarchy](#weight-based-hierarchy)
+- [Letter-spacing rules](#letter-spacing-rules)
+- [Tabular numerics (mandatory for numbers)](#tabular-numerics-mandatory-for-numbers)
+- [Summary rules](#summary-rules)
+- [Body font size rules (the density signature)](#body-font-size-rules-the-density-signature)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Harmonious size progression based on the minor-third ratio (1.25).
@@ -115,5 +128,5 @@ Never 14-16px body — that's frontend spacing, not editorial.
 - [TECH-font-system](TECH-font-system.md) — which fonts to use.
 - [TECH-dense-editorial-dna](TECH-dense-editorial-dna.md) — spacing and density signature.
 - [TECH-copy-guide-numbers](TECH-copy-guide-numbers.md) — formatting numbers for the scale.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

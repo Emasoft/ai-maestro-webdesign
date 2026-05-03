@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Waffle chart — 10×10 grid for % of total
 
 ## What it does
@@ -131,5 +130,5 @@ document.querySelectorAll('.waffle-grid').forEach(grid => {
 - [TECH-svg-pie-chart](TECH-svg-pie-chart.md) — alternative for the same data shape.
 - [TECH-chart-selection-guide](TECH-chart-selection-guide.md) — when to pick which.
 - [TECH-annotation-first](TECH-annotation-first.md) — the accompanying stat/label pattern.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

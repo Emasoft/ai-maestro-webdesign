@@ -16,20 +16,19 @@ also-in: image-generation/svg-creator/references/advanced-techniques.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Character construction — incremental with aggressive feedback
 
 > **GATE — OUT OF SCOPE FOR SVG-CREATOR.**
 > This skill is GATED to icons / logos / technical SVG / patterns / animations only.
 > Characters, avatars, mascots, figures, animals, and any "draw me X" illustration
-> request are **explicitly forbidden** by `../amw-design-principles/ai-slop-avoid.md`
-> item 3 and by `../SKILL.md` (Scope — what this skill CANNOT produce).
+> request are **explicitly forbidden** by [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md)
+> item 3 and by [SKILL](../SKILL.md) (Scope — what this skill CANNOT produce).
 >
 > This reference file is retained **for diagnosis only** — if a diagram element
 > happens to share a filter technique (e.g. thick rounded lines for connector
 > arrows), consult the relevant technique section. Do NOT use this file as a
 > template for generating SVG characters. If a user requests a character, mascot,
-> or figure: STOP, cite `ai-slop-avoid.md` item 3, and offer a placeholder box
+> or figure: STOP, cite [ai-slop-avoid](ai-slop-avoid.md) item 3, and offer a placeholder box
 > or route to real stock / commissioned assets.
 
 ## What it does
@@ -138,5 +137,5 @@ Offer to generate the static SVG as a starting point for import.
 - [TECH-five-zone-lighting](TECH-five-zone-lighting.md) — apply per body part once positions
   are right.
 - [TECH-reduced-motion](TECH-reduced-motion.md) — accessibility for animated characters.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

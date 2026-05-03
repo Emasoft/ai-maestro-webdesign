@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: UX process — Define (Phase 2)
 
 ## What it does
@@ -60,7 +59,7 @@ How-Might-We:
 
 > "How might we let Sarah reorder her weekly basics in under 90 seconds from a mobile screen?"
 
-*Attributed to the ux-designer skill — `SKILLS-TO-INTEGRATE/web-design/ux-designer/SKILL.md`.*
+*Attributed to the ux-designer skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/ux-designer/SKILL.md).*
 
 ## Gotchas
 
@@ -74,4 +73,4 @@ How-Might-We:
 - [TECH-ux-process-discover](TECH-ux-process-discover.md) — upstream (Phase 1)
 - [TECH-ux-process-ideate](TECH-ux-process-ideate.md) — downstream (Phase 3)
 - [TECH-ux-persona-template](TECH-ux-persona-template.md) — detail on persona creation
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

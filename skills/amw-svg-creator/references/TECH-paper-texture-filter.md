@@ -15,7 +15,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Paper texture filter
 
 ## What it does
@@ -83,5 +82,5 @@ into the mid-gray range before blending.
 - [TECH-salt-pepper-texture](TECH-salt-pepper-texture.md) — stronger cousin for illustrations.
 - [TECH-fe-component-transfer-color-grading](TECH-fe-component-transfer-color-grading.md) — the color-grading
   primitive this filter uses.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

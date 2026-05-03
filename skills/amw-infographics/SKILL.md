@@ -7,7 +7,35 @@ author: ai-maestro-webdesign
 
 # Infographics
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Instructions](#instructions)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [What this skill produces](#what-this-skill-produces)
+- [Design DNA (the non-negotiable set)](#design-dna-the-non-negotiable-set)
+- [Non-negotiable rules](#non-negotiable-rules)
+- [24-template index (`templates/`)](#24-template-index-templates)
+  - [Crypto / Web3](#crypto-web3)
+  - [Generic](#generic)
+  - [Template selection](#template-selection)
+- [Execution modes](#execution-modes)
+  - [A. Interactive Builder — preview each component live](#a-interactive-builder-preview-each-component-live)
+  - [B. One-Shot — generate the full infographic in one pass](#b-one-shot-generate-the-full-infographic-in-one-pass)
+  - [C. Guided Creative — two composition options before building](#c-guided-creative-two-composition-options-before-building)
+- [Quality gate (before delivery)](#quality-gate-before-delivery)
+- [Prerequisites](#prerequisites)
+- [Examples](#examples)
+- [Resources](#resources)
+- [Error Handling](#error-handling)
+- [Technique selection](#technique-selection)
+- [References](#references)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 > This skill is an executor. Its triggers are data-infographic-specific only — `design-principles` routes here when the user has real data or a structured brief and wants a shareable, dense editorial graphic.
 
 ## Overview
@@ -29,7 +57,6 @@ See the `## Execution modes` section below for the three authoritative mode work
 
 Callable directly via the `/amw-create-or-modify-html-diagram` command with `--style infographic` (user shortcut — fast path for infographic creation). Also invoked by the `design-principles` orchestrator as a Phase B renderer after Phase A approval in Main-agent mode when the user needs a dense editorial graphic. In Main-agent mode the orchestrator may apply the full 24-template library, 175-design DNA, and multi-format export techniques from this skill beyond what the command's parameters expose.
 
-
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
 ## Position in flow
@@ -39,7 +66,7 @@ This skill is **autonomous and self-contained** — any agent (the main-agent, a
 ## What this skill produces
 
 - **HTML** — self-contained, CDN fonts (Bebas Neue, Montserrat, Teko, Orbitron via Google Fonts) + Phosphor Icons + optional Chart.js.
-- **PNG** — retina (2x) via `../../bin/amw-html-export.py` (Playwright + Chromium).
+- **PNG** — retina (2x) via [amw-html-export](../../bin/amw-html-export.py) (Playwright + Chromium).
 - **PDF** — print-ready via the same script.
 - **Canvas sizes** (7): portrait-medium 1080×1440 (default), Twitter/X 1200×675, Instagram 1080×1080, Instagram portrait 1080×1350, LinkedIn 1200×627, Pinterest 1000×1500, website 1100×auto. Full table in [platform-sizes](resources/platform-sizes.md).
 
@@ -55,7 +82,7 @@ Derived from 175 real designs. The #1 failure mode is producing something that l
 - **Section variety is mandatory.** 4+ sections must use at least 3 different component types. If 3 sections in a row are card grids, redesign one of them.
 - **Arrows are load-bearing.** If content describes a process, economy, or flow — arrows are mandatory, always labeled (action, percentage, token name).
 - **Visible borders, not ghost borders.** Minimum `rgba(primary, 0.25)`. `rgba(255,255,255,0.08)` is invisible and looks like a frontend component.
-- **Tight spacing inside sections.** Card padding 12–16px (NOT 24–32px). Body font 11–13px for dense content (intentional poster/print-scale exception to design-principles' 16px desktop floor — infographics are shareable graphics, not webpages; see `../amw-design-principles/typography-system.md` for the floor rule this skill carves out from). Gap 8–12px between items. Whitespace separates *sections* from each other, not content within a section.
+- **Tight spacing inside sections.** Card padding 12–16px (NOT 24–32px). Body font 11–13px for dense content (intentional poster/print-scale exception to design-principles' 16px desktop floor — infographics are shareable graphics, not webpages; see [typography-system](../amw-design-principles/typography-system.md) for the floor rule this skill carves out from). Gap 8–12px between items. Whitespace separates *sections* from each other, not content within a section.
 - **Content format hierarchy.** Tables → bullet lists → flow diagrams → stat callouts → badges. Paragraphs are a last resort, reserved for 1–2 sentence hero intros.
 
 Full design DNA with code samples: [style-details](resources/style-details.md) (1062 lines) and [layout-patterns](resources/layout-patterns.md) (842 lines).
@@ -78,60 +105,60 @@ Each template is a fully-built reference piece using the V4 CSS standards (12px 
 
 | Template | File | Best for |
 |---|---|---|
-| Token Economics | `token-economics.html` | Allocation pie, vesting schedule, supply breakdown |
-| Crypto Explainer | `crypto-explainer.html` | Protocol explainers, how-it-works for DeFi/Web3 concepts |
-| Game Overview | `game-overview.html` | GameFi launch posters, character rosters, tokenomics |
-| Ecosystem Map | `ecosystem.html` | Partner directories, protocol integrations, chain ecosystems |
-| Airdrop Guide | `airdrop-guide.html` | Eligibility criteria, tier tables, claim steps, vesting |
-| Token Flywheel | `token-flywheel.html` | Value accrual loops, fee → buyback → burn cycles |
-| Staking & Yield | `staking-yield.html` | APY breakdown, staking tiers, yield source flow |
-| DeFi Protocol | `defi-protocol.html` | Protocol mechanics, fee structures, risk matrices |
-| Roadmap | `roadmap.html` | Phase cards, milestone tables, delivery timelines |
-| Stats Poster | `stats-poster.html` | Dominant single-stat hero, period-over-period tables |
-| Whitepaper Overview | `whitepaper-overview.html` | Technical summaries, problem/solution, competitor comparisons |
-| Game Event | `game-event.html` | Tournament schedules, prize tiers, participation guides |
-| Game Cheat Sheet | `game-cheat-sheet.html` | Quick-ref class/resource tables, combat/economy tips |
+| Token Economics | [token-economics](token-economics.html) | Allocation pie, vesting schedule, supply breakdown |
+| Crypto Explainer | [crypto-explainer](crypto-explainer.html) | Protocol explainers, how-it-works for DeFi/Web3 concepts |
+| Game Overview | [game-overview](game-overview.html) | GameFi launch posters, character rosters, tokenomics |
+| Ecosystem Map | [ecosystem](ecosystem.html) | Partner directories, protocol integrations, chain ecosystems |
+| Airdrop Guide | [airdrop-guide](airdrop-guide.html) | Eligibility criteria, tier tables, claim steps, vesting |
+| Token Flywheel | [token-flywheel](token-flywheel.html) | Value accrual loops, fee → buyback → burn cycles |
+| Staking & Yield | [staking-yield](staking-yield.html) | APY breakdown, staking tiers, yield source flow |
+| DeFi Protocol | [defi-protocol](defi-protocol.html) | Protocol mechanics, fee structures, risk matrices |
+| Roadmap | [roadmap](roadmap.html) | Phase cards, milestone tables, delivery timelines |
+| Stats Poster | [stats-poster](stats-poster.html) | Dominant single-stat hero, period-over-period tables |
+| Whitepaper Overview | [whitepaper-overview](whitepaper-overview.html) | Technical summaries, problem/solution, competitor comparisons |
+| Game Event | [game-event](game-event.html) | Tournament schedules, prize tiers, participation guides |
+| Game Cheat Sheet | [game-cheat-sheet](game-cheat-sheet.html) | Quick-ref class/resource tables, combat/economy tips |
 
 ### Generic
 
 | Template | File | Best for |
 |---|---|---|
-| NFT Showcase | `nft-showcase.html` | Rarity tiers, trait distribution, collection stats |
-| How It Works | `how-it-works.html` | Step-flow explainers, mechanics breakdowns |
-| Comparison | `comparison.html` | A vs B head-to-head with winner highlights |
-| Listicle | `listicle.html` | Ranked lists, top-N formats, scoring criteria |
-| Feature Roster | `feature-roster.html` | Product feature cards, feature matrix, pricing tiers |
-| Modern Timeline | `modern-timeline.html` | History/roadmap with done/active/planned track |
-| Dark Modern | `dark-modern.html` | General-purpose dark overview with data panels |
-| Data Story | `data-story.html` | KPI-dominant with horizontal bar charts, period tables |
-| Event Schedule | `event-schedule.html` | Conference/event day columns, speaker grid, session table |
-| Branded Minimal | `branded-minimal.html` | Brand-forward with pullquote, gradient accent bar |
-| Light Editorial | `light-editorial.html` | Light-mode reports, editorial research, press-ready output |
+| NFT Showcase | [nft-showcase](nft-showcase.html) | Rarity tiers, trait distribution, collection stats |
+| How It Works | [how-it-works](how-it-works.html) | Step-flow explainers, mechanics breakdowns |
+| Comparison | [comparison](comparison.html) | A vs B head-to-head with winner highlights |
+| Listicle | [listicle](listicle.html) | Ranked lists, top-N formats, scoring criteria |
+| Feature Roster | [feature-roster](feature-roster.html) | Product feature cards, feature matrix, pricing tiers |
+| Modern Timeline | [modern-timeline](modern-timeline.html) | History/roadmap with done/active/planned track |
+| Dark Modern | [dark-modern](dark-modern.html) | General-purpose dark overview with data panels |
+| Data Story | [data-story](data-story.html) | KPI-dominant with horizontal bar charts, period tables |
+| Event Schedule | [event-schedule](event-schedule.html) | Conference/event day columns, speaker grid, session table |
+| Branded Minimal | [branded-minimal](branded-minimal.html) | Brand-forward with pullquote, gradient accent bar |
+| Light Editorial | [light-editorial](light-editorial.html) | Light-mode reports, editorial research, press-ready output |
 
 ### Template selection
 
 | User says… | Template |
 |---|---|
-| "tokenomics", "vesting", "allocation" | `token-economics.html` |
-| "how does X protocol work", "explainer" | `crypto-explainer.html` or `how-it-works.html` |
-| "game overview", "NFT game" | `game-overview.html` |
-| "ecosystem", "partner map", "integrations" | `ecosystem.html` |
-| "airdrop", "claim guide", "eligibility" | `airdrop-guide.html` |
-| "flywheel", "value loop" | `token-flywheel.html` |
-| "staking", "yield", "APR" | `staking-yield.html` |
-| "DeFi", "AMM", "liquidity" | `defi-protocol.html` |
-| "roadmap", "Q1/Q2" | `roadmap.html` or `modern-timeline.html` |
-| "stats poster", "metrics" | `stats-poster.html` or `data-story.html` |
-| "whitepaper", "technical overview" | `whitepaper-overview.html` |
-| "tournament", "game event" | `game-event.html` |
-| "cheat sheet", "quick reference" | `game-cheat-sheet.html` |
-| "NFT collection", "rarity" | `nft-showcase.html` |
-| "compare X vs Y" | `comparison.html` |
-| "top 10", "best", "ranked" | `listicle.html` |
-| "product features", "pricing" | `feature-roster.html` |
-| "event", "conference", "schedule" | `event-schedule.html` |
-| "brand one-pager" | `branded-minimal.html` |
-| "light mode report", "editorial" | `light-editorial.html` |
+| "tokenomics", "vesting", "allocation" | [token-economics](token-economics.html) |
+| "how does X protocol work", "explainer" | [crypto-explainer](crypto-explainer.html) or [how-it-works](how-it-works.html) |
+| "game overview", "NFT game" | [game-overview](game-overview.html) |
+| "ecosystem", "partner map", "integrations" | [ecosystem](ecosystem.html) |
+| "airdrop", "claim guide", "eligibility" | [airdrop-guide](airdrop-guide.html) |
+| "flywheel", "value loop" | [token-flywheel](token-flywheel.html) |
+| "staking", "yield", "APR" | [staking-yield](staking-yield.html) |
+| "DeFi", "AMM", "liquidity" | [defi-protocol](defi-protocol.html) |
+| "roadmap", "Q1/Q2" | [roadmap](roadmap.html) or [modern-timeline](modern-timeline.html) |
+| "stats poster", "metrics" | [stats-poster](stats-poster.html) or [data-story](data-story.html) |
+| "whitepaper", "technical overview" | [whitepaper-overview](whitepaper-overview.html) |
+| "tournament", "game event" | [game-event](game-event.html) |
+| "cheat sheet", "quick reference" | [game-cheat-sheet](game-cheat-sheet.html) |
+| "NFT collection", "rarity" | [nft-showcase](nft-showcase.html) |
+| "compare X vs Y" | [comparison](comparison.html) |
+| "top 10", "best", "ranked" | [listicle](listicle.html) |
+| "product features", "pricing" | [feature-roster](feature-roster.html) |
+| "event", "conference", "schedule" | [event-schedule](event-schedule.html) |
+| "brand one-pager" | [branded-minimal](branded-minimal.html) |
+| "light mode report", "editorial" | [light-editorial](light-editorial.html) |
 
 ## Execution modes
 
@@ -146,8 +173,8 @@ Use when the user says "show me each", "piece by piece", "step by step", "let me
    Tell the user once: *"Preview running at http://localhost:7883 — it auto-refreshes on every render."*
 2. **Plan components** — state the archetype, density target, and component list. Get an explicit go-ahead.
 3. **Render one component at a time** to `<.infographic/.preview.html>` as a full self-contained HTML document. Ask for approval before locking it in.
-4. **Approval gate** — only write approved components to the state file `{cwd}/.infographic/{project}.json`. Verbatim HTML, no re-generation.
-5. **Assemble** on user command (`assemble`, `finalize`, `done`) — stitch approved components, wrap with header/footer, run Reduction Pass, export via `html-export.py`.
+4. **Approval gate** — only write approved components to the state file [{project}]({cwd}/.infographic/{project}.json). Verbatim HTML, no re-generation.
+5. **Assemble** on user command (`assemble`, `finalize`, `done`) — stitch approved components, wrap with header/footer, run Reduction Pass, export via [html-export](html-export.py).
 
 Full builder protocol (state file schema, approval vocabulary, assembly rules): [layout-patterns](resources/layout-patterns.md) and the `create-infographics` upstream SKILL.md.
 
@@ -195,8 +222,8 @@ Run both passes:
 - **python_packages:** `playwright ≥ 1.40.0`.
 - **npm_packages:** none required.
 - **mcp_servers:** none.
-- **CDN assets (run-time):** Google Fonts (Bebas Neue, Teko, Orbitron, Montserrat), Phosphor Icons, optional Chart.js. Offline environments need the CDN resolvable — `html-export.py` spins up a local HTTP server so Playwright resolves them cleanly.
-- **Shared scripts:** `../../bin/amw-html-export.py` (PNG / PDF / SVG export), `../../bin/amw-preview-server.py` (Mode A live preview).
+- **CDN assets (run-time):** Google Fonts (Bebas Neue, Teko, Orbitron, Montserrat), Phosphor Icons, optional Chart.js. Offline environments need the CDN resolvable — [html-export](html-export.py) spins up a local HTTP server so Playwright resolves them cleanly.
+- **Shared scripts:** [amw-html-export](../../bin/amw-html-export.py) (PNG / PDF / SVG export), [amw-preview-server](../../bin/amw-preview-server.py) (Mode A live preview).
 
 ## Examples
 
@@ -204,12 +231,12 @@ See `examples/` for 15 rendered PNG reference outputs covering each template fam
 
 ## Resources
 
-- `../amw-design-principles/SKILL.md` — upstream orchestrator; route here only when the user has structured data and wants a dense editorial graphic.
-- `../amw-design-principles/ai-slop-avoid.md` — final AI-slop scan every HTML output must pass.
-- `../amw-design-principles/color-system.md` — brand-color / WCAG AA validation when a custom color is supplied.
-- `../amw-design-principles/typography-system.md` — type-scale rules that compose with this skill's display-font hierarchy.
-- `../../bin/amw-html-export.py` — PNG / PDF / SVG export pipeline; shared with `hyperframes-bridge` and `ascii-to-html`.
-- `../../bin/amw-preview-server.py` — Mode A live preview server, port 7883.
+- [SKILL](../amw-design-principles/SKILL.md) — upstream orchestrator; route here only when the user has structured data and wants a dense editorial graphic.
+- [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) — final AI-slop scan every HTML output must pass.
+- [color-system](../amw-design-principles/color-system.md) — brand-color / WCAG AA validation when a custom color is supplied.
+- [typography-system](../amw-design-principles/typography-system.md) — type-scale rules that compose with this skill's display-font hierarchy.
+- [amw-html-export](../../bin/amw-html-export.py) — PNG / PDF / SVG export pipeline; shared with `hyperframes-bridge` and `ascii-to-html`.
+- [amw-preview-server](../../bin/amw-preview-server.py) — Mode A live preview server, port 7883.
 - [design-brief](resources/design-brief.md) — 5-question intake framework + aesthetic decision table.
 - [style-details](resources/style-details.md) — full 1062-line design system with component CSS patterns, type playbooks, reduction-pass rules.
 - [layout-patterns](resources/layout-patterns.md) — full 842-line layout and archetype scaffold library with CSS grid implementations per archetype.
@@ -220,7 +247,7 @@ See `examples/` for 15 rendered PNG reference outputs covering each template fam
 - [copy-guide](resources/copy-guide.md) — headline, callout, and label writing rules.
 - `templates/` — 24 reference templates (see index above).
 - `examples/` — 15 rendered PNG reference outputs for each template family.
-- `evals/evals.json` — 5 scenario test prompts + expected outcomes.
+- [evals](evals/evals.json) — 5 scenario test prompts + expected outcomes.
 
 ## Error Handling
 
@@ -232,7 +259,7 @@ See `examples/` for 15 rendered PNG reference outputs covering each template fam
 | "Component demo" repetition | Same component type repeated 3+ times in a row | Apply Section Variety Rule — at least 3 different component types across 4+ sections. |
 | Floating-islands sections | No arrows/connectors showing how sections relate | Add labeled arrows between related sections. Use consistent color coding to signal linked concepts. |
 | Playwright missing at export | `/amw-init` not run or `playwright install chromium` skipped | Install: `python3 -m pip install --user --break-system-packages playwright && python3 -m playwright install chromium --with-deps`. |
-| CDN fonts fall back to Times/Arial | Offline environment, or Google Fonts blocked | `html-export.py` defaults to spinning up a local HTTP server; confirm the host can reach `fonts.googleapis.com`. Fallback: use system-font stack and accept degraded editorial feel. |
+| CDN fonts fall back to Times/Arial | Offline environment, or Google Fonts blocked | [html-export](html-export.py) defaults to spinning up a local HTTP server; confirm the host can reach `fonts.googleapis.com`. Fallback: use system-font stack and accept degraded editorial feel. |
 | Fabricated stats in output | Skill guessed numbers not in the brief | Reject; regenerate using only the user's supplied data. Every non-user number is a Rule 1 violation. |
 | Wrong template chosen | User intent mapped to a generic template when a playbook fits | Re-read the Template Selection table; if the content type is one of the 5 playbooks (token-economics, crypto-explainer, game-overview, ecosystem, airdrop-guide), override and use the playbook template. |
 | Output is light mode when user wanted dark | Wording like "whitepaper" or "report" was misread as a light-mode signal | Dark is the default. Light mode requires an explicit user request ("light background", "white background", "print-ready report"). |
@@ -758,7 +785,7 @@ Every technique in this skill is documented as a single reference file under `./
     - What it does
     - When to use
     - The flow
-    - State file — `.infographic/{project}.json`
+    - State file — [{project}](.infographic/{project}.json)
     - Preview server
     - The approval gate (A4)
     - State schema per component
@@ -1086,18 +1113,18 @@ Every technique in this skill is documented as a single reference file under `./
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-infographics/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-infographics/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. self-contained HTML + retina PNG + print-ready PDF infographic posters). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. self-contained HTML + retina PNG + print-ready PDF infographic posters). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -1107,7 +1134,7 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context

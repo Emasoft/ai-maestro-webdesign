@@ -7,7 +7,28 @@ author: ai-maestro-webdesign
 
 # Diagram Editorial
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Prerequisites](#prerequisites)
+- [The 13 diagram types (selection table)](#the-13-diagram-types-selection-table)
+- [Design system (compact)](#design-system-compact)
+- [Brand onboarding (60 seconds)](#brand-onboarding-60-seconds)
+- [Resources](#resources)
+- [Instructions](#instructions)
+- [Technique selection](#technique-selection)
+- [References](#references)
+- [Examples](#examples)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+- [Non-negotiables](#non-negotiables)
+- [Error Handling](#error-handling)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 > This skill is an executor. Its triggers are editorial-diagram-specific only — `design-principles` routes here when the user wants a blog-ready or documentation-ready diagram and has committed to one of the 13 canonical types.
 
 ## Overview
@@ -17,7 +38,6 @@ Editorial-quality HTML+SVG diagrams with brand-matched styling. Supports 13 fixe
 ## Activation
 
 Callable directly via the `/amw-create-or-modify-html-diagram` command with `--style editorial` (user shortcut — fast path for editorial diagram creation). Also invoked by the `design-principles` orchestrator as a Phase B renderer after Phase A approval in Main-agent mode. In Main-agent mode the orchestrator may apply any of the 13 diagram types and brand-onboarding techniques from this skill beyond what the command's `--style` flag exposes.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -56,7 +76,7 @@ Do NOT activate on generic intent ("draw a picture", "design a page", "make an i
 ## Prerequisites
 
 - **runtime_binaries (system):** none at run-time — the HTML output opens in any browser. `node ≥ 22` is needed only if the user pairs this skill with `../amw-dev-browser/` for preview screenshots.
-- **runtime_binaries (installed via `/amw-init`):** none required. Optional: `dev-browser` CLI for `/amw-preview`, `python ≥ 3.8` + `cairosvg` for `bin/amw-svg-render.py` render-verify loop.
+- **runtime_binaries (installed via `/amw-init`):** none required. Optional: `dev-browser` CLI for `/amw-preview`, `python ≥ 3.8` + `cairosvg` for [amw-svg-render](bin/amw-svg-render.py) render-verify loop.
 - **python_packages:** none required.
 - **npm_packages:** none required.
 - **mcp_servers:** none.
@@ -98,20 +118,20 @@ To match the user's existing site:
 1. User invokes: `"onboard editorial diagrams to https://<site>"`.
 2. This skill routes through `../amw-dev-browser/` (**never** raw WebFetch) to fetch the homepage and serialize the DOM.
 3. Extract dominant palette + font stack. Map values to semantic roles — `paper`, `ink`, `muted`, `paper-2`, `accent`, `accent-fg`.
-4. Run WCAG AA contrast checks against `../amw-design-principles/color-system.md`. Auto-propose adjustments for failures; never silently ship a failing pair.
+4. Run WCAG AA contrast checks against [color-system](../amw-design-principles/color-system.md). Auto-propose adjustments for failures; never silently ship a failing pair.
 5. Show a proposed diff to the user; on confirmation, write tokens to [style-guide](references/style-guide.md) (user-editable) inside this skill folder.
 
 **First-run gate.** If the default tokens are still in place on first use in a new project, pause and ask the user: *"Run onboarding, paste tokens manually, or proceed with default (stone + rust)?"* Do not guess.
 
 ## Resources
 
-- `../amw-design-principles/SKILL.md` — upstream orchestrator; route here only when the user has committed to a specific editorial type.
-- `../amw-design-principles/color-system.md` — oklch palette + WCAG AA — extracted tokens must validate against this.
-- `../amw-design-principles/typography-system.md` — type scale and font-stack rules; the three families named above (Instrument Serif / Geist Sans / Geist Mono) are kept exactly as-is from the source skill and are load-bearing for editorial feel.
-- `../amw-design-principles/spacing-rhythm.md` — the 4px grid rule rides on top of this.
-- `../amw-design-principles/ai-slop-avoid.md` — every emitted diagram runs a final check against this file before delivery.
-- `../amw-dev-browser/SKILL.md` — the *only* authorized browser-automation primitive; use for brand onboarding instead of WebFetch.
-- `../../bin/amw-svg-render.py` — optional render-verify-finish loop when pixel-level inspection of the emitted SVG is needed before handoff.
+- [SKILL](../amw-design-principles/SKILL.md) — upstream orchestrator; route here only when the user has committed to a specific editorial type.
+- [color-system](../amw-design-principles/color-system.md) — oklch palette + WCAG AA — extracted tokens must validate against this.
+- [typography-system](../amw-design-principles/typography-system.md) — type scale and font-stack rules; the three families named above (Instrument Serif / Geist Sans / Geist Mono) are kept exactly as-is from the source skill and are load-bearing for editorial feel.
+- [spacing-rhythm](../amw-design-principles/spacing-rhythm.md) — the 4px grid rule rides on top of this.
+- [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) — every emitted diagram runs a final check against this file before delivery.
+- [SKILL](../amw-dev-browser/SKILL.md) — the *only* authorized browser-automation primitive; use for brand onboarding instead of WebFetch.
+- [amw-svg-render](../../bin/amw-svg-render.py) — optional render-verify-finish loop when pixel-level inspection of the emitted SVG is needed before handoff.
 - [type-rules](references/type-rules.md) — full per-type scaffolds and anchor coordinates for all 13 types.
 - [design-system](references/design-system.md) — full 4px-grid / typography / color / primitive spec with worked HTML+SVG code.
 - [troubleshooting](references/troubleshooting.md) — symptom-to-fix table (misaligned grid, brand-color mismatch, font loading, contrast failure, too dense, wrong type chosen).
@@ -124,7 +144,7 @@ To match the user's existing site:
 2. Run the 60-second brand onboarding: extract or confirm primary, secondary, accent, and neutral colors plus typeface; apply these as the editorial design system tokens.
 3. Select the relevant TECH reference file(s) from the technique selection tree below and read only the needed file.
 4. Author the HTML+SVG diagram following the editorial design system: 4px grid snap, three-family typography, WCAG-AA contrast on every color pair.
-5. Render and visually inspect the output with `bin/amw-svg-render.py` or in `dev-browser`; apply AI-slop gate.
+5. Render and visually inspect the output with [amw-svg-render](bin/amw-svg-render.py) or in `dev-browser`; apply AI-slop gate.
 6. Export the final artifact and write the job-completion report with all artifact paths.
 
 ## Technique selection
@@ -373,18 +393,18 @@ See the worked examples in the per-mode sub-sections above and in references/.
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-diagram-editorial/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-diagram-editorial/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. editorial-quality HTML + SVG diagram files). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. editorial-quality HTML + SVG diagram files). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -394,7 +414,7 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context
@@ -413,12 +433,12 @@ Resolve `$MAIN_ROOT` via `git worktree list | head -n1 | awk '{print $1}'` (main
 ## Non-negotiables
 
 - **Output is self-contained HTML.** Inline `<style>` + inline `<svg>` in a single `.html` file. No external CDN assets except optional Google Fonts / Bunny Fonts `<link>` (offline-tolerant fallback to system fonts). Bunny Fonts is a GDPR-friendly Google Fonts mirror at `fonts.bunny.net`; canonical inline form: `<link rel="stylesheet" href="https://fonts.bunny.net/css?family=geist:400,600|instrument-serif:400i">`.
-- **No AI-drawn illustrations.** Structural diagram primitives only — rectangles, lines, circles, arrows, text. Never generate portraits, scenes, mascots, or decorative SVG art; that is explicitly banned by `ai-slop-avoid.md`.
+- **No AI-drawn illustrations.** Structural diagram primitives only — rectangles, lines, circles, arrows, text. Never generate portraits, scenes, mascots, or decorative SVG art; that is explicitly banned by [ai-slop-avoid](ai-slop-avoid.md).
 - **Every coordinate divisible by 4.** Misaligned grids are the AI-generated tell. Enforce even for sketch filters.
 - **One accent color, 1–2 focal nodes.** If everything is accent, nothing is accent. Pick the node the reader should look at first, and leave the rest on `paper-2` + `ink`.
 - **Delete nodes until it hurts, then delete one more.** Target density is 4/10. Twelve-plus nodes means split into two diagrams or switch to a nested / layers type.
 - **Brand onboarding flows through `dev-browser`, not raw WebFetch.** Any URL-reading step in this skill must use `../amw-dev-browser/`.
-- **oklch colors, WCAG AA.** All palette changes go through `../amw-design-principles/color-system.md` validation. Do not hard-code hex without oklch equivalents in the token file.
+- **oklch colors, WCAG AA.** All palette changes go through [color-system](../amw-design-principles/color-system.md) validation. Do not hard-code hex without oklch equivalents in the token file.
 - **This skill does not substitute for `../amw-diagram-svg/`, `../amw-diagram-architecture/`, or `../amw-svg-creator/`.** If the user wants a freeform shape, an architecture graph, or an icon, route back to `design-principles` and let it pick.
 
 ## Error Handling

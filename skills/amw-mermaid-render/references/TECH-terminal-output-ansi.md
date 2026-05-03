@@ -14,7 +14,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Adding ANSI colors to ASCII output
 
 ## What it does
@@ -74,5 +73,5 @@ const coloredByStatus = ascii
 - [TECH-ascii-render-api](TECH-ascii-render-api.md) — produces the input text.
 - [TECH-ascii-markdown-integration](TECH-ascii-markdown-integration.md) — the NO-color cousin for
   persistent Markdown output.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

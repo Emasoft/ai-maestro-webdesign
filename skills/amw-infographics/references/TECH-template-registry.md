@@ -15,7 +15,6 @@ also-in: image-generation/create-infographics/templates/
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Template registry — 24 reference templates
 
 ## What it does
@@ -38,62 +37,62 @@ Every template uses:
 
 | Template | File | Primary | Best for |
 |----------|------|---------|----------|
-| **Token Economics** | `token-economics.html` | Amber `#E99A00` | Allocation pie, vesting, supply |
-| **Crypto Explainer** | `crypto-explainer.html` | Purple `#A764F6` | Protocol explainers, DeFi concepts |
-| **Game Overview** | `game-overview.html` | Gold `#F6A91A` | GameFi launches, character rosters |
-| **Ecosystem Map** | `ecosystem.html` | Green `#00E88A` | Partner directories, integrations |
-| **Airdrop Guide** | `airdrop-guide.html` | Amber `#E79A00` | Eligibility, claim steps, vesting |
-| **Token Flywheel** | `token-flywheel.html` | Green `#00E88A` | Value loops, buyback/burn cycles |
-| **Staking & Yield** | `staking-yield.html` | Blue `#00C9FF` | APY breakdown, staking tiers |
-| **DeFi Protocol** | `defi-protocol.html` | Cyan `#4ECBFF` | Mechanics, fee structures, risk |
-| **Project Roadmap** | `roadmap.html` | Purple `#B98AFF` | Phase cards, milestone tables |
-| **Stats Poster** | `stats-poster.html` | Amber `#E79A00` | Single-stat hero, period tables |
-| **Whitepaper Overview** | `whitepaper-overview.html` | Cyan `#4ECBFF` | Technical summaries, problem/solution |
-| **Game Event** | `game-event.html` | Red `#FF6B6B` | Tournament schedules, prizes |
-| **Game Cheat Sheet** | `game-cheat-sheet.html` | Green `#00E88A` | Class/resource refs, combat tips |
+| **Token Economics** | [token-economics](token-economics.html) | Amber `#E99A00` | Allocation pie, vesting, supply |
+| **Crypto Explainer** | [crypto-explainer](crypto-explainer.html) | Purple `#A764F6` | Protocol explainers, DeFi concepts |
+| **Game Overview** | [game-overview](game-overview.html) | Gold `#F6A91A` | GameFi launches, character rosters |
+| **Ecosystem Map** | [ecosystem](ecosystem.html) | Green `#00E88A` | Partner directories, integrations |
+| **Airdrop Guide** | [airdrop-guide](airdrop-guide.html) | Amber `#E79A00` | Eligibility, claim steps, vesting |
+| **Token Flywheel** | [token-flywheel](token-flywheel.html) | Green `#00E88A` | Value loops, buyback/burn cycles |
+| **Staking & Yield** | [staking-yield](staking-yield.html) | Blue `#00C9FF` | APY breakdown, staking tiers |
+| **DeFi Protocol** | [defi-protocol](defi-protocol.html) | Cyan `#4ECBFF` | Mechanics, fee structures, risk |
+| **Project Roadmap** | [roadmap](roadmap.html) | Purple `#B98AFF` | Phase cards, milestone tables |
+| **Stats Poster** | [stats-poster](stats-poster.html) | Amber `#E79A00` | Single-stat hero, period tables |
+| **Whitepaper Overview** | [whitepaper-overview](whitepaper-overview.html) | Cyan `#4ECBFF` | Technical summaries, problem/solution |
+| **Game Event** | [game-event](game-event.html) | Red `#FF6B6B` | Tournament schedules, prizes |
+| **Game Cheat Sheet** | [game-cheat-sheet](game-cheat-sheet.html) | Green `#00E88A` | Class/resource refs, combat tips |
 
 ## Generic templates (11)
 
 | Template | File | Primary | Best for |
 |----------|------|---------|----------|
-| **NFT Showcase** | `nft-showcase.html` | Teal `#1AA8B8` | Rarity tiers, trait distribution |
-| **How It Works** | `how-it-works.html` | Amber `#E99A00` | Step-flow explainers |
-| **Comparison** | `comparison.html` | Cyan + Red | A vs B head-to-head |
-| **Listicle** | `listicle.html` | Amber `#FFD166` | Ranked lists, top-N formats |
-| **Feature Roster** | `feature-roster.html` | Green `#00E88A` | Feature cards, pricing tiers |
-| **Modern Timeline** | `modern-timeline.html` | Purple `#B98AFF` | History/roadmap with tracks |
-| **Dark Modern** | `dark-modern.html` | Cyan `#4ECBFF` | General dark overview |
-| **Data Story** | `data-story.html` | Green `#00E88A` | KPI-dominant with bar charts |
-| **Event Schedule** | `event-schedule.html` | Red `#FF6B6B` | Conference day columns |
-| **Branded Minimal** | `branded-minimal.html` | Amber `#E99A00` | Brand-forward with pullquote |
-| **Light Editorial** | `light-editorial.html` | Blue `#1A4FD6` | Light-mode reports |
+| **NFT Showcase** | [nft-showcase](nft-showcase.html) | Teal `#1AA8B8` | Rarity tiers, trait distribution |
+| **How It Works** | [how-it-works](how-it-works.html) | Amber `#E99A00` | Step-flow explainers |
+| **Comparison** | [comparison](comparison.html) | Cyan + Red | A vs B head-to-head |
+| **Listicle** | [listicle](listicle.html) | Amber `#FFD166` | Ranked lists, top-N formats |
+| **Feature Roster** | [feature-roster](feature-roster.html) | Green `#00E88A` | Feature cards, pricing tiers |
+| **Modern Timeline** | [modern-timeline](modern-timeline.html) | Purple `#B98AFF` | History/roadmap with tracks |
+| **Dark Modern** | [dark-modern](dark-modern.html) | Cyan `#4ECBFF` | General dark overview |
+| **Data Story** | [data-story](data-story.html) | Green `#00E88A` | KPI-dominant with bar charts |
+| **Event Schedule** | [event-schedule](event-schedule.html) | Red `#FF6B6B` | Conference day columns |
+| **Branded Minimal** | [branded-minimal](branded-minimal.html) | Amber `#E99A00` | Brand-forward with pullquote |
+| **Light Editorial** | [light-editorial](light-editorial.html) | Blue `#1A4FD6` | Light-mode reports |
 
 ## Template selection by user intent
 
 | User says | Template |
 |-----------|----------|
-| "tokenomics", "vesting", "allocation" | `token-economics.html` |
-| "how does X protocol work", "explainer" | `crypto-explainer.html` |
-| "game overview", "NFT game" | `game-overview.html` |
-| "ecosystem", "partner map" | `ecosystem.html` |
-| "airdrop", "claim guide" | `airdrop-guide.html` |
-| "flywheel", "value loop" | `token-flywheel.html` |
-| "staking", "APY", "rewards" | `staking-yield.html` |
-| "DeFi protocol", "AMM" | `defi-protocol.html` |
-| "roadmap", "Q1/Q2" | `roadmap.html` or `modern-timeline.html` |
-| "stats", "metrics poster" | `stats-poster.html` or `data-story.html` |
-| "whitepaper" | `whitepaper-overview.html` |
-| "tournament", "prizes" | `game-event.html` |
-| "cheat sheet", "quick reference" | `game-cheat-sheet.html` |
-| "NFT collection", "rarity" | `nft-showcase.html` |
-| "compare X vs Y" | `comparison.html` |
-| "top 10", "ranked list" | `listicle.html` |
-| "product features", "pricing" | `feature-roster.html` |
-| "timeline", "history" | `modern-timeline.html` |
-| "data story", "dashboard" | `dark-modern.html` or `data-story.html` |
-| "event", "conference" | `event-schedule.html` |
-| "brand", "one-pager" | `branded-minimal.html` |
-| "light mode", "editorial" | `light-editorial.html` |
+| "tokenomics", "vesting", "allocation" | [token-economics](token-economics.html) |
+| "how does X protocol work", "explainer" | [crypto-explainer](crypto-explainer.html) |
+| "game overview", "NFT game" | [game-overview](game-overview.html) |
+| "ecosystem", "partner map" | [ecosystem](ecosystem.html) |
+| "airdrop", "claim guide" | [airdrop-guide](airdrop-guide.html) |
+| "flywheel", "value loop" | [token-flywheel](token-flywheel.html) |
+| "staking", "APY", "rewards" | [staking-yield](staking-yield.html) |
+| "DeFi protocol", "AMM" | [defi-protocol](defi-protocol.html) |
+| "roadmap", "Q1/Q2" | [roadmap](roadmap.html) or [modern-timeline](modern-timeline.html) |
+| "stats", "metrics poster" | [stats-poster](stats-poster.html) or [data-story](data-story.html) |
+| "whitepaper" | [whitepaper-overview](whitepaper-overview.html) |
+| "tournament", "prizes" | [game-event](game-event.html) |
+| "cheat sheet", "quick reference" | [game-cheat-sheet](game-cheat-sheet.html) |
+| "NFT collection", "rarity" | [nft-showcase](nft-showcase.html) |
+| "compare X vs Y" | [comparison](comparison.html) |
+| "top 10", "ranked list" | [listicle](listicle.html) |
+| "product features", "pricing" | [feature-roster](feature-roster.html) |
+| "timeline", "history" | [modern-timeline](modern-timeline.html) |
+| "data story", "dashboard" | [dark-modern](dark-modern.html) or [data-story](data-story.html) |
+| "event", "conference" | [event-schedule](event-schedule.html) |
+| "brand", "one-pager" | [branded-minimal](branded-minimal.html) |
+| "light mode", "editorial" | [light-editorial](light-editorial.html) |
 
 ## Usage
 
@@ -118,5 +117,5 @@ Every template uses:
 - [TECH-per-type-signature-palettes](TECH-per-type-signature-palettes.md) — palette defaults per type.
 - [TECH-token-economics-playbook](TECH-token-economics-playbook.md) — the playbook each template implements.
 - [TECH-one-shot-mode](TECH-one-shot-mode.md) — the mode that uses templates.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

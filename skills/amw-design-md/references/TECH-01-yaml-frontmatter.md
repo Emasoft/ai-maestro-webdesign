@@ -8,6 +8,23 @@ status: stable
 
 # TECH: Authoring the YAML frontmatter (Variant 1)
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [Hard rules](#hard-rules)
+  - [Delimiters](#delimiters)
+  - [Top-level fields](#top-level-fields)
+  - [Value type rules](#value-type-rules)
+  - [Token references](#token-references)
+  - [YAML quoting rules](#yaml-quoting-rules)
+- [Common gotchas](#common-gotchas)
+- [Worked example — minimal valid frontmatter](#worked-example-minimal-valid-frontmatter)
+- [Worked example — token reference inside components](#worked-example-token-reference-inside-components)
+- [Validation](#validation)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Documents the rules for writing the YAML frontmatter at the top of a Variant 1 (canonical `@google/design.md`) DESIGN.md file. Covers delimiters, top-level fields, value types, escaping rules, and common gotchas.

@@ -7,17 +7,47 @@ version: 0.1.0
 
 # ASCII Creator
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Instructions](#instructions)
+- [Two authoring modes (the skill classifies automatically)](#two-authoring-modes-the-skill-classifies-automatically)
+  - [Mode A — Structured (flowchart, table, layers, sequence)](#mode-a-structured-flowchart-table-layers-sequence)
+  - [Mode B — Freeform wireframe (framed rectangular UI mockup)](#mode-b-freeform-wireframe-framed-rectangular-ui-mockup)
+  - [Technique catalog](#technique-catalog)
+  - [Mode B gold-standard inspiration](#mode-b-gold-standard-inspiration)
+- [Technique selection](#technique-selection)
+- [References](#references)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+- [Style presets (orthogonal to mode selection)](#style-presets-orthogonal-to-mode-selection)
+  - [Preset examples](#preset-examples)
+- [Banned characters (severity-rated — enforced by validate-ascii.py)](#banned-characters-severity-rated-enforced-by-validate-asciipy)
+  - [CRITICAL — will definitely break alignment](#critical-will-definitely-break-alignment)
+  - [HIGH — likely to break alignment on common fonts](#high-likely-to-break-alignment-on-common-fonts)
+  - [MEDIUM — may break alignment on some fonts](#medium-may-break-alignment-on-some-fonts)
+  - [Always-banned regardless of tier](#always-banned-regardless-of-tier)
+- [Prerequisites](#prerequisites)
+- [Examples](#examples)
+- [Resources](#resources)
+- [Non-negotiables](#non-negotiables)
+- [Error Handling](#error-handling)
+- [Modify flow (shared)](#modify-flow-shared)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 > **Single-artifact authoring skill.** The plugin's plan-phase is `../amw-ascii-sketch/` (iterates three variants). This skill is for the opposite case — the user already knows what diagram they want, and wants ONE perfect ASCII file delivered. It is the ASCII twin of `../amw-svg-creator/`.
 
 ## Overview
 
-Produces ONE validated perfect-ASCII artifact from a brief. Uses `bin/amw-ascii-render.py` for structured diagrams (Mode A) or a hand-author-validate-iterate loop via `bin/amw-validate-ascii.py` (Mode B). The finishing skill — one invocation, one validated `.txt` file delivered.
+Produces ONE validated perfect-ASCII artifact from a brief. Uses [amw-ascii-render](bin/amw-ascii-render.py) for structured diagrams (Mode A) or a hand-author-validate-iterate loop via [amw-validate-ascii](bin/amw-validate-ascii.py) (Mode B). The finishing skill — one invocation, one validated `.txt` file delivered.
 
 ## Activation
 
 Callable directly via the `/amw-create-or-modify-ascii-diagram` command (user shortcut — fast path for single-artifact ASCII creation or modification). Also invoked by the `design-principles` orchestrator as a Phase B finisher after Phase A approval in Main-agent mode, when the user has committed to a specific ASCII artifact. In Main-agent mode the orchestrator may apply Mode A (structured via ascii-render.py) or Mode B (freeform validate-iterate) techniques from this skill beyond what the command exposes.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -46,8 +76,8 @@ Do NOT trigger on:
 ## Instructions
 
 1. Classify the brief as Mode A (structured: flowchart, table, layers, sequence) or Mode B (freeform rectangular wireframe/mockup).
-2. For Mode A: build the JSON spec, run `bin/amw-ascii-render.py`, sanity-check the rendered output, fix JSON errors and re-render until correct.
-3. For Mode B: author the ASCII frame, substitute banned characters before writing, save to `/tmp/ascii-creator-<slug>.txt`, run `bin/amw-validate-ascii.py`.
+2. For Mode A: build the JSON spec, run [amw-ascii-render](bin/amw-ascii-render.py), sanity-check the rendered output, fix JSON errors and re-render until correct.
+3. For Mode B: author the ASCII frame, substitute banned characters before writing, save to `/tmp/ascii-creator-<slug>.txt`, run [amw-validate-ascii](bin/amw-validate-ascii.py).
 4. Iterate on FIX hints from the validator until the output reaches PASS status; apply every hint, re-validate.
 5. Apply the matching style preset (`detallado`, `unicode`, `clasico`, or `compacto`) based on brief context or explicit request.
 6. Save the validated artifact with a descriptive English filename; write the job-completion report to `reports/webdesigner/`.
@@ -56,7 +86,7 @@ Do NOT trigger on:
 
 ### Mode A — Structured (flowchart, table, layers, sequence)
 
-Use when the brief describes a STRUCTURE — nodes + edges, rows + columns, tiers, messages between actors. The renderer `../../bin/amw-ascii-render.py` draws it pixel-perfect from a JSON spec, so alignment is guaranteed by construction.
+Use when the brief describes a STRUCTURE — nodes + edges, rows + columns, tiers, messages between actors. The renderer [amw-ascii-render](../../bin/amw-ascii-render.py) draws it pixel-perfect from a JSON spec, so alignment is guaranteed by construction.
 
 **Sub-modes:**
 
@@ -70,7 +100,7 @@ Use when the brief describes a STRUCTURE — nodes + edges, rows + columns, tier
 **Workflow:**
 
 1. Parse the brief. Identify sub-mode + extract entities (boxes, rows, connectors, etc.).
-2. Build JSON matching the schema in `../../bin/amw-ascii-render.py`'s top-of-file docstring. Keep labels under ~15 chars (renderer constraint).
+2. Build JSON matching the schema in [amw-ascii-render](../../bin/amw-ascii-render.py)'s top-of-file docstring. Keep labels under ~15 chars (renderer constraint).
 3. Run:
    ```bash
    echo '<JSON>' | python3 ../../bin/amw-ascii-render.py > /tmp/ascii-creator-<slug>.txt
@@ -79,11 +109,11 @@ Use when the brief describes a STRUCTURE — nodes + edges, rows + columns, tier
 4. Open the rendered `.txt` and sanity-check it visually. If connections look wrong or the layout is cramped, adjust the `grid` / `connectors` / `lanes` in the JSON and re-render.
 5. Save final: `cp /tmp/ascii-creator-<slug>.txt <working-dir>/<Descriptive Name>.txt`
 
-Structured output from `ascii-render.py` is NOT expected to pass the frame-width validator (it's trimmed-line, not framed). Skip the frame validator for Mode A. If the user explicitly wants the structured diagram wrapped in a frame, switch to Mode B after rendering.
+Structured output from [ascii-render](ascii-render.py) is NOT expected to pass the frame-width validator (it's trimmed-line, not framed). Skip the frame validator for Mode A. If the user explicitly wants the structured diagram wrapped in a frame, switch to Mode B after rendering.
 
 ### Mode B — Freeform wireframe (framed rectangular UI mockup)
 
-Use when the brief describes a RECTANGULAR artifact — dashboard, mobile frame, editorial poster, newspaper-column layout. The renderer cannot produce these; they are hand-authored, and alignment is enforced by `../../bin/amw-validate-ascii.py`.
+Use when the brief describes a RECTANGULAR artifact — dashboard, mobile frame, editorial poster, newspaper-column layout. The renderer cannot produce these; they are hand-authored, and alignment is enforced by [amw-validate-ascii](../../bin/amw-validate-ascii.py).
 
 **Workflow:**
 
@@ -114,7 +144,7 @@ Never present or save a FAILing artifact. The whole value of "perfect ASCII" is 
 
 ### Technique catalog
 
-The full technique catalog (95 validated patterns + the 12 JSON-render techniques migrated from `perfect-ascii`) is shared across skills under `../amw-diagram-formats/references/ascii.md`. For the JSON-rendering side specifically, this skill's own `references/` directory holds one `.md` per technique extracted from the `perfect-ascii` source:
+The full technique catalog (95 validated patterns + the 12 JSON-render techniques migrated from `perfect-ascii`) is shared across skills under [ascii](../amw-diagram-formats/references/ascii.md). For the JSON-rendering side specifically, this skill's own `references/` directory holds one `.md` per technique extracted from the `perfect-ascii` source:
 
 | TECH-ID | Category | One-line description |
 |---|---|---|
@@ -131,7 +161,7 @@ The full technique catalog (95 validated patterns + the 12 JSON-render technique
 | [TECH-78-column-cap](./references/TECH-78-column-cap.md) | ascii-render | Hard 78-col rule and its consequences |
 | [TECH-eval-rubric-six-axes](./references/TECH-eval-rubric-six-axes.md) | ascii-render | Score an ASCII diagram on six 1-5 axes |
 
-Before authoring Mode B (freeform wireframe), still consult the 95-technique catalog at `../amw-diagram-formats/references/ascii.md` for patterns like `[!]` markers, `├──┤` band rules, three-column `├┬┬┤` editorial layouts. Pick at least 10 distinct TECH-IDs per variant so each diagram demonstrates deliberate construction rather than a single-source port.
+Before authoring Mode B (freeform wireframe), still consult the 95-technique catalog at [ascii](../amw-diagram-formats/references/ascii.md) for patterns like `[!]` markers, `├──┤` band rules, three-column `├┬┬┤` editorial layouts. Pick at least 10 distinct TECH-IDs per variant so each diagram demonstrates deliberate construction rather than a single-source port.
 
 Representative IDs the rebuilt demo variants apply:
 - Baseline dashboard — TECH-02 (3-line buttons), TECH-03 (multi-line titled cards), TECH-23 (pipe-column table), TECH-38 (`[!]` markers), TECH-90 (`├──┤` band rules)
@@ -311,18 +341,18 @@ Every technique in this skill is documented as a single reference file under `./
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-ascii-creator/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-ascii-creator/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. ASCII `.txt` files (flowcharts, tables, sequence diagrams, framed wireframes)). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. ASCII `.txt` files (flowcharts, tables, sequence diagrams, framed wireframes)). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -332,7 +362,7 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context
@@ -477,7 +507,7 @@ If the user insists on including an emoji or CJK char, account for its 2-col wid
 
 - **runtime_binaries (system):** `python3 >= 3.8`, `perl >= 5.10` — both pre-installed on macOS and most Linux distros. `/amw-doctor` checks.
 - **python_packages / npm / mcp:** none — both tools are pure-stdlib in their respective languages.
-- **Shared scripts:** `../../bin/amw-ascii-render.py` (pure-Python renderer, 4 modes, 78-col max), `../../bin/amw-validate-ascii.py` (alignment + width + wide-char + forbidden-char validator).
+- **Shared scripts:** [amw-ascii-render](../../bin/amw-ascii-render.py) (pure-Python renderer, 4 modes, 78-col max), [amw-validate-ascii](../../bin/amw-validate-ascii.py) (alignment + width + wide-char + forbidden-char validator).
 
 ## Examples
 
@@ -485,20 +515,20 @@ See the worked examples in the per-mode sub-sections above and in references/.
 
 ## Resources
 
-- `../amw-ascii-sketch/SKILL.md` — upstream when the user wants to ITERATE. Sketch produces 3 variants for plan-phase iteration; once a direction is chosen, the result can either (a) pass through this skill to finalize the ASCII artifact file, or (b) pass directly to `ascii-to-html` for conversion.
-- `../amw-ascii-validator/SKILL.md` — documents the underlying validator tool-chain (`bin/amw-ascii-render.py`, `bin/amw-validate-ascii.py`) and the validation contract.
-- `../amw-ascii-to-html/SKILL.md` — downstream when the freeform wireframe should become HTML. Consumes Mode B output directly.
-- `../amw-ascii-to-svg/SKILL.md` — downstream when the structured diagram should become SVG. Consumes Mode A output.
-- `../amw-design-principles/SKILL.md` — orchestrator that routes here when the brief implies a single ASCII artifact rather than a variant set.
+- [SKILL](../amw-ascii-sketch/SKILL.md) — upstream when the user wants to ITERATE. Sketch produces 3 variants for plan-phase iteration; once a direction is chosen, the result can either (a) pass through this skill to finalize the ASCII artifact file, or (b) pass directly to `ascii-to-html` for conversion.
+- [SKILL](../amw-ascii-validator/SKILL.md) — documents the underlying validator tool-chain ([amw-ascii-render](bin/amw-ascii-render.py), [amw-validate-ascii](bin/amw-validate-ascii.py)) and the validation contract.
+- [SKILL](../amw-ascii-to-html/SKILL.md) — downstream when the freeform wireframe should become HTML. Consumes Mode B output directly.
+- [SKILL](../amw-ascii-to-svg/SKILL.md) — downstream when the structured diagram should become SVG. Consumes Mode A output.
+- [SKILL](../amw-design-principles/SKILL.md) — orchestrator that routes here when the brief implies a single ASCII artifact rather than a variant set.
 - `../amw-box-diagram/examples/` — **gold-standard Mode B reference diagrams** (`incident-response.txt`, `ci-cd-pipeline.txt`, `microservices.txt`). Read before authoring non-trivial wireframes.
-- `../../bin/amw-ascii-render.py` — renderer (JSON → ASCII)
-- `../../bin/amw-validate-ascii.py` — validator (ASCII → PASS/FAIL + FIX hints)
+- [amw-ascii-render](../../bin/amw-ascii-render.py) — renderer (JSON → ASCII)
+- [amw-validate-ascii](../../bin/amw-validate-ascii.py) — validator (ASCII → PASS/FAIL + FIX hints)
 
 ## Non-negotiables
 
 - One invocation emits **exactly one** `.txt` file. For multi-variant exploration, use `../amw-ascii-sketch/`.
-- Mode B output must PASS `bin/amw-validate-ascii.py` before being saved to the working directory.
-- Mode A output must successfully execute `bin/amw-ascii-render.py` (non-zero exit = not delivered).
+- Mode B output must PASS [amw-validate-ascii](bin/amw-validate-ascii.py) before being saved to the working directory.
+- Mode A output must successfully execute [amw-ascii-render](bin/amw-ascii-render.py) (non-zero exit = not delivered).
 - Banned characters are substituted BEFORE authoring, not during FIX iteration — don't rely on the validator to catch them.
 - Descriptive English filename (`Login Flow.txt`, `Dashboard Overview.txt`), never `diagram.txt` / `output.txt`.
 - If a FIX iteration hits 8+ retries, STOP — the brief may be structurally impossible at the chosen frame width; propose widening the frame or switching modes.
@@ -507,7 +537,7 @@ See the worked examples in the per-mode sub-sections above and in references/.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `ascii-render.py` exits with "width exceeds 78" | Label too long or too many columns in a horizontal layer | Shorten labels, split the diagram into two, or switch Mode A sub-mode (e.g. `layers` for wide architecture) |
+| [ascii-render](ascii-render.py) exits with "width exceeds 78" | Label too long or too many columns in a horizontal layer | Shorten labels, split the diagram into two, or switch Mode A sub-mode (e.g. `layers` for wide architecture) |
 | Validator reports "WIDTH_MISMATCH" on every line | Author is not padding trailing whitespace — every line in a frame must have the SAME column width | Pad each line with trailing spaces to the max line's width |
 | Validator reports "VERTICAL_MISALIGNED" | Nested box corners drift by a column between rows | Lock each `│` / `|` to an explicit column number, re-check each row |
 | Validator reports "WIDE_CHAR" on what you thought was 1-col | Emoji / CJK / filled triangle | Substitute per the banned-character table |
@@ -518,7 +548,7 @@ See the worked examples in the per-mode sub-sections above and in references/.
 
 ## Modify flow (shared)
 
-When the user points at an existing `.txt` / `.ascii` / `.md` file and asks to edit it (rather than author from scratch), this skill runs the **shared modify pipeline** instead of Mode A or Mode B. The pipeline is: **detect format → parse to IR (`bin/amw-diagram-ir.py parse`) → diff-aware IR patch → re-render (`bin/amw-diagram-ir.py emit --format ascii`) → re-validate (`bin/amw-validate-ascii.py`)**. The full, authoritative 6-step spec — including retry budget, atomic-move semantics, and per-format emitter fast paths — lives at `../amw-diagram-formats/references/modify-flow.md`. Do NOT re-implement the pipeline locally; reference that file.
+When the user points at an existing `.txt` / `.ascii` / `.md` file and asks to edit it (rather than author from scratch), this skill runs the **shared modify pipeline** instead of Mode A or Mode B. The pipeline is: **detect format → parse to IR (`bin/amw-diagram-ir.py parse`) → diff-aware IR patch → re-render (`bin/amw-diagram-ir.py emit --format ascii`) → re-validate ([amw-validate-ascii](bin/amw-validate-ascii.py))**. The full, authoritative 6-step spec — including retry budget, atomic-move semantics, and per-format emitter fast paths — lives at [modify-flow](../amw-diagram-formats/references/modify-flow.md). Do NOT re-implement the pipeline locally; reference that file.
 
 User intents that trigger the modify path (vs. create):
 
@@ -526,4 +556,4 @@ User intents that trigger the modify path (vs. create):
 - "change the label of box X" / "rename the `Login` node to `Auth`" / "replace `DB` with `Primary DB`"
 - "add a connector from A to B" / "remove the edge between Gateway and Worker" / "insert a box between X and Y"
 
-All three intents resolve to the same pipeline; the only thing that varies is step 3 (patch). MVP patching is text substitution on the parsed IR's `nodes[*].label` and `edges[*]` fields (see `../amw-diagram-formats/references/modify-flow.md` §5.1 for ASCII-specific guidance). Every modified artifact re-passes `bin/amw-validate-ascii.py` before save — a modify that would FAIL validation is rejected and the original file is left untouched.
+All three intents resolve to the same pipeline; the only thing that varies is step 3 (patch). MVP patching is text substitution on the parsed IR's `nodes[*].label` and `edges[*]` fields (see [modify-flow](../amw-diagram-formats/references/modify-flow.md) §5.1 for ASCII-specific guidance). Every modified artifact re-passes [amw-validate-ascii](bin/amw-validate-ascii.py) before save — a modify that would FAIL validation is rejected and the original file is left untouched.

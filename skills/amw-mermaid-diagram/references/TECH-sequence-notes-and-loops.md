@@ -16,7 +16,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Sequence diagram — notes, loops, alt/else blocks
 
 ## What it does
@@ -128,5 +127,5 @@ sequenceDiagram
 - [TECH-sequence-grammar](TECH-sequence-grammar.md) — the parent grammar.
 - [TECH-sequence-activations](TECH-sequence-activations.md) — activation blocks nest inside
   loops / alts seamlessly.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

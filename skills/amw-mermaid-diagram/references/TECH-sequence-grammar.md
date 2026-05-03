@@ -7,6 +7,20 @@ also-in: diagrams-skills/agent-skill-diagramming-flows-main/SKILL.md
 
 # Sequence diagram grammar
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [Participants](#participants)
+- [Message arrow types](#message-arrow-types)
+- [Activations — show processing time](#activations-show-processing-time)
+- [Notes](#notes)
+- [Loops & alt/else](#loops-altelse)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 `sequenceDiagram` grammar authors an interaction sequence between
@@ -105,5 +119,5 @@ sequenceDiagram
 - [TECH-state-grammar](TECH-state-grammar.md) — for FSMs where time isn't the axis.
 - [TECH-edge-styles](TECH-edge-styles.md) — not directly — sequence arrows differ from
   flowchart arrows.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

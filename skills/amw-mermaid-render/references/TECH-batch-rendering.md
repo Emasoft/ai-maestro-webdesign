@@ -13,7 +13,6 @@ also-in: diagrams-skills/Pretty-mermaid-skills-main/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Batch rendering — worker-pool directory mode
 
 ## What it does
@@ -86,5 +85,5 @@ Found 3 diagram(s) to render...
 - [TECH-svg-render-api](TECH-svg-render-api.md) — the per-file rendering function.
 - [TECH-ascii-render-api](TECH-ascii-render-api.md) — when `--format ascii`.
 - [TECH-built-in-themes](TECH-built-in-themes.md) — valid `--theme` values.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

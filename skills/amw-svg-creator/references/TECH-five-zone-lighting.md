@@ -13,7 +13,6 @@ also-in: image-generation/svg-creator/references/advanced-techniques.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Five-zone lighting model
 
 ## What it does
@@ -82,5 +81,5 @@ pulls an object out of flat-fill territory into perceived 3D.
 - [TECH-colored-shadows](TECH-colored-shadows.md) — the shadow-color rule in isolation.
 - [TECH-multi-stop-gradients](TECH-multi-stop-gradients.md) — the 5-stop radial maps to the five zones.
 - [TECH-character-incremental-construction](TECH-character-incremental-construction.md) — apply lighting per body part.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

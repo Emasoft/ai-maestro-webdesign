@@ -15,12 +15,11 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: `hyperframes init` — scaffold a project
 
 ## What it does
 
-Scaffolds a new hyperframes project with the right file structure, copies media, transcribes audio with Whisper, and installs the AI coding skills. Preferred over creating files by hand because it gets the wiring right (`index.html` structure, `hyperframes.json`, asset directories).
+Scaffolds a new hyperframes project with the right file structure, copies media, transcribes audio with Whisper, and installs the AI coding skills. Preferred over creating files by hand because it gets the wiring right ([index](index.html) structure, [hyperframes](hyperframes.json), asset directories).
 
 ## When to use
 
@@ -47,7 +46,7 @@ npx hyperframes init my-video --non-interactive
 
 ### Registry templates (`--example`)
 
-> **Note:** Only `blank` is bundled in the CLI (`templates/generators.ts` `BUNDLED_TEMPLATES`). All other templates are fetched from the Hyperframes template registry (requires internet access) and **fail without internet access**.
+> **Note:** Only `blank` is bundled in the CLI ([generators](templates/generators.ts) `BUNDLED_TEMPLATES`). All other templates are fetched from the Hyperframes template registry (requires internet access) and **fail without internet access**.
 
 - `blank` — empty composition *(bundled — works offline)*
 - `warm-grain` — warm palette + grain overlay *(remote registry)*
@@ -63,7 +62,7 @@ npx hyperframes init my-video --non-interactive
 
 - Creates `my-video/` directory
 - Copies provided media into `my-video/assets/`
-- Runs Whisper transcription on provided audio (outputs `transcript.json`)
+- Runs Whisper transcription on provided audio (outputs [transcript](transcript.json))
 - Installs the hyperframes + hyperframes-cli + gsap skills into the new project's `skills/` folder
 
 ## Minimal example
@@ -85,16 +84,16 @@ npx hyperframes init acme-launch --audio narration.mp3 --example blank
 #   skills/                 (hyperframes + hyperframes-cli + gsap skills installed)
 ```
 
-*Attributed to the hyperframes-cli skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes-cli/SKILL.md`.*
+*Attributed to the hyperframes-cli skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes-cli/SKILL.md).*
 
 ## Gotchas
 
 - Interactive mode asks about video type, dimensions, and duration. In CI, pass `--non-interactive` and supply these via flags.
-- `--example` templates overwrite `index.html`. Start from `blank` if you want maximum control.
+- `--example` templates overwrite [index](index.html). Start from `blank` if you want maximum control.
 - Whisper transcription can take 1-3 minutes depending on audio length. If you know you don't need transcription, don't pass `--audio`.
 
 ## Cross-references
 
 - [TECH-hyperframes-cli-preview](TECH-hyperframes-cli-preview.md), [TECH-hyperframes-cli-lint](TECH-hyperframes-cli-lint.md), [TECH-hyperframes-cli-render](TECH-hyperframes-cli-render.md)
 - [TECH-hyperframes-registry-add](TECH-hyperframes-registry-add.md) — adding blocks/components post-init
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

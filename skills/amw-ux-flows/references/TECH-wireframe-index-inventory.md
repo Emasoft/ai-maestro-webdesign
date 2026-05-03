@@ -14,12 +14,11 @@ also-in:
 - [Validation pass](#validation-pass)
 - [Cross-references](#cross-references)
 
-
 # TECH-wireframe-index-inventory
 
 ## What it does
 
-Generates `docs/ux-flows/wireframes/INDEX.md` — a **screen inventory
+Generates [INDEX](docs/ux-flows/wireframes/INDEX.md) — a **screen inventory
 table** cataloging every wireframe in the output directory with its
 purpose, related use cases, key UI elements, and outgoing navigation
 links. The index is the map of the clickable prototype.
@@ -74,8 +73,8 @@ Four-screen inventory:
   screen; more turns the table into a component listing. If the screen
   has 20+ elements, pick the 6 most important for orientation.
 - **Outgoing links list the unique TARGET screens**, not every anchor
-  tag. If the Login screen has 3 buttons that all go to `home.html`,
-  `home.html` appears ONCE.
+  tag. If the Login screen has 3 buttons that all go to [home](home.html),
+  [home](home.html) appears ONCE.
 - **Empty `Outgoing links` = dead-end = bug.** The inventory is a
   mechanical audit of [TECH-no-dead-end-screens](TECH-no-dead-end-screens.md); empty values must
   be fixed before shipping.
@@ -84,18 +83,18 @@ Four-screen inventory:
 
 ## Validation pass
 
-After emitting `INDEX.md`, run a quick sanity check:
+After emitting [INDEX](INDEX.md), run a quick sanity check:
 
 1. Every `.html` file in the directory has a row in the index.
 2. Every row has a non-empty `Outgoing links` column.
 3. Every target named in `Outgoing links` is itself a row in the index
    (no phantom targets).
 4. The `Related UCs` column references only UC-IDs that exist in
-   `docs/ux-flows/use-cases.md`.
+   [use-cases](docs/ux-flows/use-cases.md).
 
 ## Cross-references
 
-- `../SKILL.md` — Phase 3 step 3 (index generation)
+- [SKILL](../SKILL.md) — Phase 3 step 3 (index generation)
 - [TECH-wireframe-html-mobile-first](TECH-wireframe-html-mobile-first.md) — the HTML files being indexed
 - [TECH-no-dead-end-screens](TECH-no-dead-end-screens.md) — the rule this index audits
 - [TECH-clickable-prototype-navigation](TECH-clickable-prototype-navigation.md) — source of the link data

@@ -16,13 +16,13 @@ Thin dispatcher over `skills/amw-svg-diagram/` (create path) and [modify-flow](s
 
 2. **Route:**
    - Create path → [SKILL](skills/amw-svg-diagram/SKILL.md) pipeline. Further sub-dispatch by `--kind`: `arch` → `skills/amw-diagram-architecture/` (layered); default `freeform` → `skills/amw-diagram-svg/` (node-and-edge).
-   - Modify path → shared 6-step pipeline at [modify-flow](skills/amw-diagram-formats/references/modify-flow.md): detect → `bin/amw-parse-svg-diagram.py` → IR-patch → `bin/amw-diagram-ir.py emit --format svg` → `bin/amw-validate-svg-diagram.sh` + `bin/amw-svg-render.py render/finish`. Retry budget = 3. Atomic move on PASS.
+   - Modify path → shared 6-step pipeline at [modify-flow](skills/amw-diagram-formats/references/modify-flow.md): detect → [amw-parse-svg-diagram](bin/amw-parse-svg-diagram.py) → IR-patch → `bin/amw-diagram-ir.py emit --format svg` → [amw-validate-svg-diagram](bin/amw-validate-svg-diagram.sh) + `bin/amw-svg-render.py render/finish`. Retry budget = 3. Atomic move on PASS.
 
 3. **Optional flags:**
    - `--kind arch|freeform` — pick the create-path backend.
-   - `--png` — after SVG save, also rasterize via `bin/amw-svg-render.py` / cairosvg to a companion `.png`.
+   - `--png` — after SVG save, also rasterize via [amw-svg-render](bin/amw-svg-render.py) / cairosvg to a companion `.png`.
 
-4. **Output contract:** exactly one `.svg` file at the user's working directory with a descriptive Title-Case filename. `bin/amw-validate-svg-diagram.sh` PASS AND render-verify PASS are both non-skippable gates — a FAIL aborts with hints verbatim and leaves the original file (if any) untouched.
+4. **Output contract:** exactly one `.svg` file at the user's working directory with a descriptive Title-Case filename. [amw-validate-svg-diagram](bin/amw-validate-svg-diagram.sh) PASS AND render-verify PASS are both non-skippable gates — a FAIL aborts with hints verbatim and leaves the original file (if any) untouched.
 
 ## Cross-references
 
@@ -33,5 +33,5 @@ Thin dispatcher over `skills/amw-svg-diagram/` (create path) and [modify-flow](s
 - [SKILL](skills/amw-diagram-svg/SKILL.md) — create-path backend (freeform).
 - [SKILL](skills/amw-diagram-architecture/SKILL.md) — create-path backend (layered arch).
 - [SKILL](skills/amw-ascii-to-svg/SKILL.md) — upstream when input is ASCII.
-- `bin/amw-validate-svg-diagram.sh`, `bin/amw-parse-svg-diagram.py`, `bin/amw-diagram-ir.py`, `bin/amw-svg-render.py` — backing tools.
+- [amw-validate-svg-diagram](bin/amw-validate-svg-diagram.sh), [amw-parse-svg-diagram](bin/amw-parse-svg-diagram.py), [amw-diagram-ir](bin/amw-diagram-ir.py), [amw-svg-render](bin/amw-svg-render.py) — backing tools.
 - `/amw-preview` — optional next step for preview.

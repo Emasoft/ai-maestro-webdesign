@@ -17,7 +17,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Guided Creative (Mode C) — show two directions before building
 
 ## What it does
@@ -125,5 +124,5 @@ Apply changes when the user pastes updates.
 - [TECH-stacked-reference-archetype](TECH-stacked-reference-archetype.md) — the default archetype.
 - [TECH-flow-poster-archetype](TECH-flow-poster-archetype.md) — for flow-dominant picks.
 - [TECH-cheat-sheet-archetype](TECH-cheat-sheet-archetype.md) — for the densest mode.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

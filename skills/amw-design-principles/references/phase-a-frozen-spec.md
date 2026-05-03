@@ -9,10 +9,9 @@
 - [Worked example](#worked-example)
 - [Cross-references](#cross-references)
 
-
 # Phase A.5 Frozen Spec — canonical Phase B input contract
 
-This document defines the `phase-a-frozen-spec.json` schema and the protocol around it. The frozen spec is the single source of truth that every Phase B sub-agent reads at startup. It exists because the prior pattern — main-agent paraphrasing N Phase A YAML headers into N Phase B input contracts — burned an estimated **~30K orchestrator tokens per multi-artifact workflow** in redundant data-plumbing (4× duplicate `ai-slop-avoid.md` reads, 3× `color-system.md` reads, 6× return-contract spec reads, plus the per-sub-agent paraphrase passes). With the frozen spec, the cost is one `bin/amw-freeze-phase-a.sh` invocation and one absolute path passed into every Phase B input contract.
+This document defines the [phase-a-frozen-spec](phase-a-frozen-spec.json) schema and the protocol around it. The frozen spec is the single source of truth that every Phase B sub-agent reads at startup. It exists because the prior pattern — main-agent paraphrasing N Phase A YAML headers into N Phase B input contracts — burned an estimated **~30K orchestrator tokens per multi-artifact workflow** in redundant data-plumbing (4× duplicate [ai-slop-avoid](ai-slop-avoid.md) reads, 3× [color-system](color-system.md) reads, 6× return-contract spec reads, plus the per-sub-agent paraphrase passes). With the frozen spec, the cost is one [amw-freeze-phase-a](bin/amw-freeze-phase-a.sh) invocation and one absolute path passed into every Phase B input contract.
 
 The frozen spec is produced exactly once per Phase B run. It is **immutable for the duration of that run** — Phase B agents that detect drift (the `approved_ascii_sha256` no longer matches the file's current sha256) must fail fast and refuse to proceed. To incorporate fresh user input, main-agent emits a NEW frozen spec with a new timestamp and re-fans-out Phase B; the old spec stays on disk for audit trail.
 
@@ -62,7 +61,7 @@ Consumers MUST NOT add or rename keys. Schema evolution bumps `frozen_spec_versi
 
 ## Producers
 
-**Only `ai-maestro-webdesign-main-agent` writes a frozen spec**, and it does so exactly once between the Phase A satisfaction gate and the Phase B fan-out. Phase A sub-agents do NOT write to the spec directly — they emit their own reports per the standard sub-agent return contract, and main-agent aggregates the relevant `report_path` / `artifact_path` values into the spec via `bin/amw-freeze-phase-a.sh`.
+**Only `ai-maestro-webdesign-main-agent` writes a frozen spec**, and it does so exactly once between the Phase A satisfaction gate and the Phase B fan-out. Phase A sub-agents do NOT write to the spec directly — they emit their own reports per the standard sub-agent return contract, and main-agent aggregates the relevant `report_path` / `artifact_path` values into the spec via [amw-freeze-phase-a](bin/amw-freeze-phase-a.sh).
 
 The freeze invocation:
 
@@ -111,7 +110,7 @@ Each agent decides which keys it needs; the consumption matrix above is descript
 
 The frozen spec is **immutable for the duration of one Phase B run**. Specifically:
 
-1. Once `bin/amw-freeze-phase-a.sh` writes the JSON, the spec file is read-only by convention. Phase B agents do not write to it. Main-agent does not edit it.
+1. Once [amw-freeze-phase-a](bin/amw-freeze-phase-a.sh) writes the JSON, the spec file is read-only by convention. Phase B agents do not write to it. Main-agent does not edit it.
 2. Phase B agents that read the spec MUST recompute the sha256 of `approved_ascii_path` and compare to `approved_ascii_sha256`. On mismatch, the agent emits:
    ```yaml
    status: failed
@@ -122,7 +121,7 @@ The frozen spec is **immutable for the duration of one Phase B run**. Specifical
 3. If main-agent needs to change a hand-off (e.g. the user re-iterates on copy after Phase B has partially run), the procedure is:
    1. Cancel any in-flight Phase B work (sub-agents that haven't started skip; sub-agents in flight finish their current step and abandon).
    2. Iterate Phase A as needed (re-spawn discovery agents, re-render ASCII variants).
-   3. Emit a NEW frozen spec with a new timestamp via a fresh `bin/amw-freeze-phase-a.sh` invocation — the new path goes to `<MAIN_ROOT>/reports/webdesigner/phase-a-frozen/<new-ts±tz>-frozen-spec.json`.
+   3. Emit a NEW frozen spec with a new timestamp via a fresh [amw-freeze-phase-a](bin/amw-freeze-phase-a.sh) invocation — the new path goes to [<new-ts±tz>-frozen-spec](<MAIN_ROOT>/reports/webdesigner/phase-a-frozen/<new-ts±tz>-frozen-spec.json).
    4. Re-fan-out Phase B with the new `frozen_spec_path` in every sub-agent's input contract.
 4. The old spec stays on disk forever (gitignored under `reports/`). Audit tools can reconstruct the chain of frozen specs by sorting filenames lexicographically.
 
@@ -136,7 +135,7 @@ The spec file itself is written to:
 <MAIN_ROOT>/reports/webdesigner/phase-a-frozen/<YYYYMMDD_HHMMSS±HHMM>-frozen-spec.json
 ```
 
-where `<MAIN_ROOT>` is resolved via `git worktree list | head -n1 | awk '{print $1}'` per `~/.claude/rules/agent-reports-location.md`. Both `/reports/` and `/reports_dev/` are gitignored.
+where `<MAIN_ROOT>` is resolved via `git worktree list | head -n1 | awk '{print $1}'` per [agent-reports-location](~/.claude/rules/agent-reports-location.md). Both `/reports/` and `/reports_dev/` are gitignored.
 
 The `output_dir` field is the directory where Phase B's *user-facing* artifacts (HTML, SVG, MP4, MJML) land — typically inside the user's project, not under `reports/`. The spec itself is operational state, not a user-facing artifact.
 
@@ -145,12 +144,12 @@ The `output_dir` field is the directory where Phase B's *user-facing* artifacts 
 A luxury-resort landing page with two locales (English + French), GDPR scope, full SEO, and persona-driven empty states.
 
 **Phase A produced:**
-- `amw-brand-researcher-agent` report → competitor analysis + `tokens.json` at `~/projects/serene-isles/research/brand/tokens.json`
-- `amw-design-md-extractor-agent` report → `~/projects/serene-isles/DESIGN.md` (extracted from a reference URL)
-- `amw-user-research-analyst-agent` report → `~/projects/serene-isles/research/personas.md` + `ia.json`
-- `amw-legal-expert-agent` report → `~/projects/serene-isles/legal/cookie-banner.html`
-- `amw-seo-strategist-agent` (Phase A) report → `~/projects/serene-isles/seo/head-fragments.json`
-- `amw-multilanguage-copywriter-agent` report → `~/projects/serene-isles/copy/copy-en-fr.json`
+- `amw-brand-researcher-agent` report → competitor analysis + [tokens](tokens.json) at [tokens](~/projects/serene-isles/research/brand/tokens.json)
+- `amw-design-md-extractor-agent` report → [DESIGN](~/projects/serene-isles/DESIGN.md) (extracted from a reference URL)
+- `amw-user-research-analyst-agent` report → [personas](~/projects/serene-isles/research/personas.md) + [ia](ia.json)
+- `amw-legal-expert-agent` report → [cookie-banner](~/projects/serene-isles/legal/cookie-banner.html)
+- `amw-seo-strategist-agent` (Phase A) report → [head-fragments](~/projects/serene-isles/seo/head-fragments.json)
+- `amw-multilanguage-copywriter-agent` report → [copy-en-fr](~/projects/serene-isles/copy/copy-en-fr.json)
 - The approved ASCII variant → `/tmp/amw-sketch-serene-isles-final.txt`
 
 **Main-agent runs:**
@@ -201,5 +200,5 @@ bash bin/amw-freeze-phase-a.sh \
 - [agent-interaction-patterns](./agent-interaction-patterns.md) — data hand-off table; every row maps to a key in the frozen spec.
 - [sub-agent-return-contract](./sub-agent-return-contract.md) — the YAML headers Phase A sub-agents return; main-agent harvests `report_path` / `artifact_path` values from those headers when assembling the spec.
 - [two-mode-workflow](./two-mode-workflow.md) — the Phase A satisfaction gate and the Phase A → Phase B transition.
-- `../../../bin/amw-freeze-phase-a.sh` — the producer script (only main-agent invokes it).
-- `../../../agents/ai-maestro-webdesign-main-agent.md` §15 — the orchestration doctrine that mandates Phase A.5 between satisfaction gate and Phase B fan-out.
+- [amw-freeze-phase-a](../../../bin/amw-freeze-phase-a.sh) — the producer script (only main-agent invokes it).
+- [ai-maestro-webdesign-main-agent](../../../agents/ai-maestro-webdesign-main-agent.md) §15 — the orchestration doctrine that mandates Phase A.5 between satisfaction gate and Phase B fan-out.

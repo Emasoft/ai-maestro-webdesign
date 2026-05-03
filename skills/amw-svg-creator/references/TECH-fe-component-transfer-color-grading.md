@@ -16,7 +16,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # `feComponentTransfer` — per-channel color grading
 
 ## What it does
@@ -120,5 +119,5 @@ black to `(0.9, 0.6, 0.95)` at white.
   noise.
 - [TECH-material-simulation](TECH-material-simulation.md) — gradient-based material recipes
   (alternative to channel-level grading).
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

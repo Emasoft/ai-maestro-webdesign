@@ -7,6 +7,17 @@ also-in: SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes/SKILL.md
 
 # TECH: Step 2 — Write DESIGN.md
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+- [Gate](#gate)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Distills the captured site data into a brand reference every downstream composition reads before writing HTML. DESIGN.md is a cheat sheet, NOT a creative plan — the creative plan is Step 4 (STORYBOARD). DESIGN.md answers "what does this brand look and sound like", not "what should the video show".
@@ -28,7 +39,7 @@ Six sections, ~90 lines total:
 
 ## Gate
 
-`DESIGN.md` exists in the project directory. Every subsequent composition reads it before writing HTML.
+[DESIGN](DESIGN.md) exists in the project directory. Every subsequent composition reads it before writing HTML.
 
 ## Minimal example
 
@@ -69,7 +80,7 @@ control panel", not "startup landing page".
 - No emoji in copy
 ```
 
-*Attributed to the website-to-hyperframes + hyperframes skills — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/website-to-hyperframes/SKILL.md`.*
+*Attributed to the website-to-hyperframes + hyperframes skills — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/website-to-hyperframes/SKILL.md).*
 
 ## Gotchas
 
@@ -83,4 +94,4 @@ control panel", not "startup landing page".
 - [TECH-hyperframes-capture-step-1-capture](TECH-hyperframes-capture-step-1-capture.md), [TECH-hyperframes-capture-step-3-script](TECH-hyperframes-capture-step-3-script.md)
 - [TECH-hyperframes-identity-gate](TECH-hyperframes-identity-gate.md) — hard-gate rule this step satisfies
 - [TECH-hyperframes-visual-styles-library](TECH-hyperframes-visual-styles-library.md) — 8 named presets you can inherit from
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

@@ -3,7 +3,7 @@
 This folder holds in-scope examples for the `svg-creator` skill (icons, logos,
 patterns, data-vis primitives, SVG animations). It is intentionally empty at
 the moment — real in-scope examples will be added as they are produced by
-successful render-verify-finish loops via `../../../bin/amw-svg-render.py`.
+successful render-verify-finish loops via [amw-svg-render](../../../bin/amw-svg-render.py).
 
 ## What this skill ships (in-scope categories)
 
@@ -27,7 +27,7 @@ Those files have been moved to
 plugin) because:
 
 - The output category they represent — AI-drawn character / scene / mascot
-  illustrations — is explicitly banned by `../../amw-design-principles/ai-slop-avoid.md`
+  illustrations — is explicitly banned by [ai-slop-avoid](../../amw-design-principles/ai-slop-avoid.md)
   item 3 ("AI-drawn SVG illustrations / mascots / scenes"). The plugin's
   `svg-creator` skill refuses those requests and routes the user to a
   placeholder box + real asset.
@@ -39,5 +39,5 @@ plugin) because:
 
 Attribution and license traceability for the upstream skill (Apache 2.0,
 retained in `../LICENSE`) is preserved in the archived folder's own
-`README.md`. If the plugin's policy on AI-drawn characters ever changes
+[README](README.md). If the plugin's policy on AI-drawn characters ever changes
 (it will not, as of this version), those archived files can be re-evaluated.

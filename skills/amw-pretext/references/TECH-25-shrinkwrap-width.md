@@ -7,6 +7,16 @@ also-in: SKILL-11.md, SKILL-13.md, SKILL-15.md, SKILL-23.md, use-pretext/SKILL.m
 
 # Shrink-wrap container width (tightest multiline width)
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 **Category:** typography
 **Status:** stable
 

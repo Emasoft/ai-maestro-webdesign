@@ -7,6 +7,17 @@ also-in: globalCC skills `vercel-development`, `netlify-development`, `cloudflar
 
 # Production deployment targets
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When this is relevant](#when-this-is-relevant)
+- [Catalog](#catalog)
+- [Decision tree](#decision-tree)
+- [What main-agent surfaces](#what-main-agent-surfaces)
+- [What main-agent MUST NOT do](#what-main-agent-must-not-do)
+- [Plugin-scope boundary](#plugin-scope-boundary)
+
+
 ## What it does
 
 When the user asks "where do I deploy this?" after a Phase B build completes, the main-agent surfaces this catalog. The plugin produces unbuilt HTML/CSS/JS by default; deployment is out of plugin scope but the recommendations below let main-agent orient the user without inventing platform-specific advice.
@@ -20,8 +31,8 @@ Main-agent §15 mentions "production deployment" as out-of-scope, but a complete
 | Platform | Best for | Build step required | Notes |
 |---|---|---|---|
 | **Vercel** | Next.js / React / static; preview deploys per branch; serverless functions on `/api/*` | Auto-detected (Next.js, Astro, Vite, etc.) | Best DX for `target_stack=shadcn+next`; auto-imports environment variables; Edge runtime available. |
-| **Netlify** | Static / Jamstack; preview deploys; serverless functions; forms via Netlify Forms | Auto-detected (most frameworks); `_redirects` and `netlify.toml` give precise control | Best for `target_stack=static-html` or `tailwind-vanilla`; built-in form handling without server. |
-| **Cloudflare Pages** | Static / Workers; global CDN; lowest cold-start; Pages Functions on `/functions/` | Auto-detected; `wrangler.toml` for Workers integration | Best for performance-critical pages and global audiences; Workers integration unique. |
+| **Netlify** | Static / Jamstack; preview deploys; serverless functions; forms via Netlify Forms | Auto-detected (most frameworks); `_redirects` and [netlify](netlify.toml) give precise control | Best for `target_stack=static-html` or `tailwind-vanilla`; built-in form handling without server. |
+| **Cloudflare Pages** | Static / Workers; global CDN; lowest cold-start; Pages Functions on `/functions/` | Auto-detected; [wrangler](wrangler.toml) for Workers integration | Best for performance-critical pages and global audiences; Workers integration unique. |
 | **GitHub Pages** | Static-only; free; integrates with GitHub Actions | Manual via Actions or CI | Best for documentation sites, demos, OSS landing pages. No serverless / no env vars. |
 | **Render** | Full-stack with managed databases; auto-deploys from git | Detected per stack | Good for monolithic apps; cheaper than Vercel for heavy traffic. |
 | **AWS Amplify Hosting** | Production-grade with AWS integration (Cognito, AppSync) | Auto-detected | Best when the rest of the stack is AWS. More config than Vercel/Netlify. |
@@ -53,7 +64,7 @@ A single line in the final report's "Next steps" section:
 > - <platform-1> — <one-line reason>
 > - <platform-2> — <one-line reason>
 >
-> See `skills/amw-design-principles/references/TECH-deployment-targets.md` for the full catalog and decision tree.
+> See [TECH-deployment-targets](skills/amw-design-principles/references/TECH-deployment-targets.md) for the full catalog and decision tree.
 
 ## What main-agent MUST NOT do
 

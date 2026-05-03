@@ -13,7 +13,6 @@ also-in: perfect-ascii-main/README.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-render-mode-sequence — lifelines + messages + notes
 
 ## What it does
@@ -71,5 +70,5 @@ Top-level `sequence` key holds:
 
 - [TECH-json-render-four-modes](./TECH-json-render-four-modes.md)
 - [TECH-sequence-notes](./TECH-sequence-notes.md)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

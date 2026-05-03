@@ -14,7 +14,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Output format — structured evaluation report
 
 ## What it does
@@ -90,7 +89,7 @@ Full evaluation of a pricing-page CTA:
 | P2       | Add subtle shadow: 0 2px 4px rgba(0,0,0,.1) | current box-shadow: none          | Affordance — buttons look tappable |
 ```
 
-*Attributed to the ux-evaluator skill — `SKILLS-TO-INTEGRATE/web-design/ux-evaluator/SKILL.md`.*
+*Attributed to the ux-evaluator skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/ux-evaluator/SKILL.md).*
 
 ## Gotchas
 
@@ -103,4 +102,4 @@ Full evaluation of a pricing-page CTA:
 
 - [TECH-uxeval-3-dimension-framework](TECH-uxeval-3-dimension-framework.md)
 - [TECH-uxeval-priority-rubric](TECH-uxeval-priority-rubric.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: `--full` — everything-at-once extraction
 
 ## What it does
@@ -46,7 +45,7 @@ All eight token files are emitted once; the optional modes add supplementary fil
 npx designlang https://stripe.com --full
 ```
 
-*Attributed to designlang — `designlang-design-extract/SKILL.md`.*
+*Attributed to designlang — [SKILL](designlang-design-extract/SKILL.md).*
 
 ## Gotchas
 
@@ -58,4 +57,4 @@ npx designlang https://stripe.com --full
 
 - [TECH-designlang-basic-extraction](TECH-designlang-basic-extraction.md) — non-`--full` default
 - [TECH-designlang-dark-mode](TECH-designlang-dark-mode.md), [TECH-designlang-responsive](TECH-designlang-responsive.md), [TECH-designlang-interactions](TECH-designlang-interactions.md), [TECH-designlang-screenshots](TECH-designlang-screenshots.md) — the four modes `--full` enables
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

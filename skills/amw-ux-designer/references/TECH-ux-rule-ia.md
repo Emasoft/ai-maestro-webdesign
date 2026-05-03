@@ -19,7 +19,6 @@ also-in: SKILLS-TO-INTEGRATE/web-design/ux-designer/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Rule — Information Architecture
 
 ## What it does
@@ -91,7 +90,7 @@ Nav redesign for a B2B SaaS:
   — 7 items, all map to user tasks
 ```
 
-*Attributed to the ux-designer rule file — `SKILLS-TO-INTEGRATE/web-design/ux-designer/rules/information-architecture.md`.*
+*Attributed to the ux-designer rule file — [information-architecture](SKILLS-TO-INTEGRATE/web-design/ux-designer/rules/information-architecture.md).*
 
 ## Gotchas
 
@@ -103,4 +102,4 @@ Nav redesign for a B2B SaaS:
 ## Cross-references
 
 - [TECH-ux-rule-research](TECH-ux-rule-research.md), [TECH-ux-rule-accessibility](TECH-ux-rule-accessibility.md), [TECH-ux-rule-interaction](TECH-ux-rule-interaction.md), [TECH-ux-rule-visual](TECH-ux-rule-visual.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

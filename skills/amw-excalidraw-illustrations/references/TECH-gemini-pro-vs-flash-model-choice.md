@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-gemini-pro-vs-flash-model-choice
 
 ## What it does
@@ -40,7 +39,7 @@ text correctness is overlaid locally.
 
 ## How it works
 
-Model mapping in `scripts/generate.py`:
+Model mapping in [generate](scripts/generate.py):
 
 ```python
 MODELS = {
@@ -105,7 +104,7 @@ overlay_text(image_bytes, labels, output_path)
 
 ## Cross-references
 
-- `../SKILL.md` — model selection section
+- [SKILL](../SKILL.md) — model selection section
 - [TECH-two-phase-visual-then-overlay](TECH-two-phase-visual-then-overlay.md) — the fallback workflow that
   uses flash
 - [TECH-letter-by-letter-spelling-block](TECH-letter-by-letter-spelling-block.md) — the technique that pushes

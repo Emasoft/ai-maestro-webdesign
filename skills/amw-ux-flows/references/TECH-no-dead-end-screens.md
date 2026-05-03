@@ -14,7 +14,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-no-dead-end-screens
 
 ## What it does
@@ -121,7 +120,7 @@ an empty or zero outgoing-links list is a bug.
   file in this skill's convention (clickable prototypes don't overlap
   screens). The modal must have an "X close" link to its parent screen
   AND a confirmation link to wherever the action routes.
-- **Login-required screens** route the user to `login.html` if not
+- **Login-required screens** route the user to [login](login.html) if not
   authenticated — that is a valid outgoing link even if it's a
   redirect-like pattern.
 - **Error screens are not terminal either.** A 500-error wireframe
@@ -130,7 +129,7 @@ an empty or zero outgoing-links list is a bug.
 
 ## Cross-references
 
-- `../SKILL.md` — Phase 3 of the workflow
+- [SKILL](../SKILL.md) — Phase 3 of the workflow
 - [TECH-wireframe-html-mobile-first](TECH-wireframe-html-mobile-first.md) — the HTML scaffold
 - [TECH-clickable-prototype-navigation](TECH-clickable-prototype-navigation.md) — the link pattern
 - [TECH-wireframe-index-inventory](TECH-wireframe-index-inventory.md) — the index that audits this rule

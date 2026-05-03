@@ -7,6 +7,17 @@ also-in: diagrams-skills/agent-skill-diagramming-flows-main/render.ts
 
 # Terminal ASCII authoring — Bun-style one-liner
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [The minimal wrapper](#the-minimal-wrapper)
+- [Usage patterns](#usage-patterns)
+- [The key convention — newlines not semicolons](#the-key-convention-newlines-not-semicolons)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 A minimal Bun/TypeScript CLI that accepts a Mermaid source string and
@@ -86,15 +97,15 @@ bun run render.ts --padding-x 3 "graph TD; A --> B"
 - Single-argument mode only reads one positional — extra args are
   ignored silently.
 - Piping through shells can mangle escape sequences — use a heredoc:
-  `cat <<EOF | bun run render.ts` ... `EOF`.
+  [cat <<EOF | bun run render](cat <<EOF | bun run render.ts) ... `EOF`.
 
 ## Cross-references
 
-- `../../amw-mermaid-render/references/TECH-ascii-render-api.md` — the
+- [TECH-ascii-render-api](../../amw-mermaid-render/references/TECH-ascii-render-api.md) — the
   library function this wraps.
-- `../../amw-mermaid-render/references/TECH-ascii-padding-options.md` —
+- [TECH-ascii-padding-options](../../amw-mermaid-render/references/TECH-ascii-padding-options.md) —
   why the defaults (5, 5) were chosen.
 - `../../amw-mermaid-render/` — the full-featured plugin skill with batch
   support and more flags.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

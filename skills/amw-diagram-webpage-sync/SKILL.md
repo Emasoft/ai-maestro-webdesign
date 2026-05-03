@@ -6,10 +6,28 @@ version: 0.1.0
 
 # Diagram Webpage Sync — round-trip re-emitter
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
-> **Modify pipeline (authoritative):** `../amw-diagram-formats/references/modify-flow.md`.
-> **IR schema:** `../amw-diagram-formats/references/ir-schema.md`.
-> **HTML format spec:** `../amw-diagram-formats/references/html.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Instructions](#instructions)
+- [MVP limits (explicit, per plugin directive 2026-04-22)](#mvp-limits-explicit-per-plugin-directive-2026-04-22)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Pipeline (7 steps)](#pipeline-7-steps)
+- [Error Handling](#error-handling)
+- [Prerequisites](#prerequisites)
+- [Output](#output)
+- [Examples](#examples)
+- [Non-negotiables](#non-negotiables)
+- [Resources](#resources)
+- [Related commands](#related-commands)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
+> **Modify pipeline (authoritative):** [modify-flow](../amw-diagram-formats/references/modify-flow.md).
+> **IR schema:** [ir-schema](../amw-diagram-formats/references/ir-schema.md).
+> **HTML format spec:** [html](../amw-diagram-formats/references/html.md).
 
 This skill owns the **reverse leg** of the webpage round-trip: a user has edited a diagram (ASCII / SVG / Mermaid), and wants the webpage regenerated from it. The MVP strategy is **full re-emission** — run the ascii-to-html pipeline end-to-end, back up the old `.html` to `.bak`, and show a structural diff of what changed.
 
@@ -20,11 +38,11 @@ Re-emits an existing webpage from an edited diagram source (ASCII / SVG / Mermai
 ## Instructions
 
 1. Read the target webpage and reject if the primary diagram region is a PNG (`<img src="*.png">` or `data:image/png;base64,...`).
-2. Parse the current page to IR with `bin/amw-parse-html-diagram.py`; parse the new diagram to IR with `bin/amw-diagram-ir.py parse`.
+2. Parse the current page to IR with [amw-parse-html-diagram](bin/amw-parse-html-diagram.py); parse the new diagram to IR with `bin/amw-diagram-ir.py parse`.
 3. Compute the structural diff with `bin/amw-diagram-ir.py diff` and surface the add/remove/move operations as a Markdown summary before overwriting.
 4. Apply the patch via full re-emission: ASCII → `/amw-ascii-to-html`; SVG/Mermaid → emit intermediate ASCII first via IR, then `/amw-ascii-to-html`.
-5. Run `bin/amw-html-diff.py` to produce the HTML-level structural diff; save the original to `<webpage>.bak` atomically before overwriting.
-6. Validate with `bin/amw-validate-diagram.sh`; on PASS announce the `.bak` path and both diff summaries; on FAIL restore from `.bak` and exit 1.
+5. Run [amw-html-diff](bin/amw-html-diff.py) to produce the HTML-level structural diff; save the original to `<webpage>.bak` atomically before overwriting.
+6. Validate with [amw-validate-diagram](bin/amw-validate-diagram.sh); on PASS announce the `.bak` path and both diff summaries; on FAIL restore from `.bak` and exit 1.
 7. See the `## Pipeline (7 steps)` section below for the authoritative execution sequence.
 
 See the `## Pipeline (7 steps)` section below for the authoritative execution sequence.
@@ -38,7 +56,6 @@ Users who have significant manual CSS should instead use `/amw-sketch` + `/amw-a
 ## Activation
 
 Callable directly via the `/amw-modify-webpage-from-diagram` command (user shortcut for users who have an edited diagram and want to sync it back into an existing webpage), or invoked by the `design-principles` orchestrator during **Phase B** as the reverse leg of the webpage round-trip. An agent in Main-agent mode may also invoke this skill directly via the orchestrator without going through the command.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -61,14 +78,14 @@ Do NOT activate on:
 ## Pipeline (7 steps)
 
 1. **Read target.** Open the existing `<webpage.html>`. Reject if not a regular file. Reject if the primary diagram region is a `<img src="*.png">` or a `data:image/png;base64,...` — print the standard PNG refusal: *"REFUSE: PNG-embedded diagram cannot be modified — provide the source artifact (ASCII / HTML / SVG / Mermaid)."*
-2. **Parse current page to IR.** Call `bin/amw-parse-html-diagram.py --in <webpage.html> --out /tmp/amw-sync-<hash>-old-ir.json`. The result is the IR view of what's currently on the page (landmarks + inline SVG if any).
-3. **Parse the new diagram to IR.** `bin/amw-diagram-ir.py parse --in <new-diagram> --out /tmp/amw-sync-<hash>-new-ir.json`. The diagram can be ASCII / SVG / Mermaid (HTML is rejected — source and target would collide; use `/amw-ascii-to-html` with the new ASCII instead).
-4. **Compute structural diff.** Run `bin/amw-diagram-ir.py diff --a old-ir.json --b new-ir.json --out /tmp/amw-sync-<hash>-patch.json`. Surface the add/remove/move operations to the user as a Markdown summary before overwriting.
+2. **Parse current page to IR.** Call [amw-sync-<hash>-old-ir](bin/amw-parse-html-diagram.py --in <webpage.html> --out /tmp/amw-sync-<hash>-old-ir.json). The result is the IR view of what's currently on the page (landmarks + inline SVG if any).
+3. **Parse the new diagram to IR.** [amw-sync-<hash>-new-ir](bin/amw-diagram-ir.py parse --in <new-diagram> --out /tmp/amw-sync-<hash>-new-ir.json). The diagram can be ASCII / SVG / Mermaid (HTML is rejected — source and target would collide; use `/amw-ascii-to-html` with the new ASCII instead).
+4. **Compute structural diff.** Run [amw-sync-<hash>-patch](bin/amw-diagram-ir.py diff --a old-ir.json --b new-ir.json --out /tmp/amw-sync-<hash>-patch.json). Surface the add/remove/move operations to the user as a Markdown summary before overwriting.
 5. **Apply patch = full re-emission (MVP).** Instead of DOM-surgical patching, re-run the standard ascii-to-html pipeline:
    - If the diagram source is ASCII → pass directly to `/amw-ascii-to-html <new-diagram>`.
    - If SVG or Mermaid → emit intermediate ASCII via `bin/amw-diagram-ir.py emit --format ascii` on the NEW diagram's IR, then hand off to `/amw-ascii-to-html`.
    - Before overwrite, move the original to `<webpage>.bak` (atomic rename). Write the fresh HTML at the original path.
-6. **Run html-diff.** Call `bin/amw-html-diff.py --before <webpage>.bak --after <webpage> --out /tmp/amw-sync-<hash>-html-patch.json`. This reports what structurally changed at the HTML level (landmarks added / removed / reordered, headings renamed, inline SVGs added / removed). Pass this summary to the user alongside the IR-level patch from step 4.
+6. **Run html-diff.** Call [amw-sync-<hash>-html-patch](bin/amw-html-diff.py --before <webpage>.bak --after <webpage> --out /tmp/amw-sync-<hash>-html-patch.json). This reports what structurally changed at the HTML level (landmarks added / removed / reordered, headings renamed, inline SVGs added / removed). Pass this summary to the user alongside the IR-level patch from step 4.
 7. **Validate + announce.** `bin/amw-validate-diagram.sh <webpage>` (HTML branch). On PASS, announce the `.bak` location, the IR-level summary, and the HTML-level summary. On FAIL: restore from `.bak` (atomic move back), surface the validator FIX hints, exit 1.
 
 ## Error Handling
@@ -107,20 +124,20 @@ See the worked examples in the per-mode sub-sections above and in references/.
 - **`.bak` is always created before overwrite.** On validation failure, the `.bak` is restored atomically — the user's original file is never destroyed.
 - **MVP limit is surfaced, not silenced.** Every invocation prints the "full re-emission" disclaimer alongside the diff summary. Users who need surgical patching are pointed at `/amw-sketch` + `/amw-ascii-to-html` fresh.
 - **The IR is the pivot.** Even ASCII→ASCII sync goes through IR so the diff summary works uniformly.
-- Inherits the three hard rules from `../amw-design-principles/SKILL.md` via the `/amw-ascii-to-html` hand-off (tokens, variants on the greenfield path, AI-slop gate).
+- Inherits the three hard rules from [SKILL](../amw-design-principles/SKILL.md) via the `/amw-ascii-to-html` hand-off (tokens, variants on the greenfield path, AI-slop gate).
 
 ## Resources
 
-- `../amw-diagram-formats/references/modify-flow.md` — shared 6-step pipeline (§7.1 documents the webpage-sync composition).
-- `../amw-diagram-formats/references/ir-schema.md` — IR schema consumed.
-- `../amw-diagram-formats/references/html.md` — HTML format spec used by the re-emit step.
-- `../amw-ascii-to-html/SKILL.md` — terminal step of the re-emit pipeline.
-- `../amw-webpage-to-diagram/SKILL.md` — forward-leg pair.
-- `../../bin/amw-html-diff.py` — HTML structural diff (this skill's dedicated tool).
-- `../../bin/amw-diagram-ir.py` — IR parse / emit / diff / validate CLI.
-- `../../bin/amw-parse-html-diagram.py` — parses the old HTML page to IR.
-- `../../bin/amw-validate-diagram.sh` — unified validator dispatcher.
-- `../amw-design-principles/SKILL.md` — orchestrator.
+- [modify-flow](../amw-diagram-formats/references/modify-flow.md) — shared 6-step pipeline (§7.1 documents the webpage-sync composition).
+- [ir-schema](../amw-diagram-formats/references/ir-schema.md) — IR schema consumed.
+- [html](../amw-diagram-formats/references/html.md) — HTML format spec used by the re-emit step.
+- [SKILL](../amw-ascii-to-html/SKILL.md) — terminal step of the re-emit pipeline.
+- [SKILL](../amw-webpage-to-diagram/SKILL.md) — forward-leg pair.
+- [amw-html-diff](../../bin/amw-html-diff.py) — HTML structural diff (this skill's dedicated tool).
+- [amw-diagram-ir](../../bin/amw-diagram-ir.py) — IR parse / emit / diff / validate CLI.
+- [amw-parse-html-diagram](../../bin/amw-parse-html-diagram.py) — parses the old HTML page to IR.
+- [amw-validate-diagram](../../bin/amw-validate-diagram.sh) — unified validator dispatcher.
+- [SKILL](../amw-design-principles/SKILL.md) — orchestrator.
 
 ## Related commands
 

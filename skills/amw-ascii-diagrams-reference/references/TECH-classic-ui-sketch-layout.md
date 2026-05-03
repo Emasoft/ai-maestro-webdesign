@@ -13,7 +13,6 @@ also-in: ascii-diagrams-skill-main/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-classic-ui-sketch-layout — `+---+` UI wireframe mockup
 
 ## What it does
@@ -68,8 +67,8 @@ mockups in PRs, issues, and design docs where Figma/Sketch is overhead.
 
 ## Cross-references
 
-- `../../amw-ascii-sketch/SKILL.md`
-- `../../amw-ascii-creator/SKILL.md` (Mode B freeform wireframes)
+- [SKILL](../../amw-ascii-sketch/SKILL.md)
+- [SKILL](../../amw-ascii-creator/SKILL.md) (Mode B freeform wireframes)
 - [graphs-annotations](./graphs-annotations.md) (legacy pattern file)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

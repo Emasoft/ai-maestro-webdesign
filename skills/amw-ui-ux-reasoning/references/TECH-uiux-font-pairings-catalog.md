@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Font-pairings catalog (57 heading+body combos)
 
 ## What it does
@@ -85,7 +84,7 @@ Resulting HTML:
 </style>
 ```
 
-*Attributed to ui-ux-pro-max-skill — `SKILLS-TO-INTEGRATE/web-design/ui-ux-pro-max-skill/SKILL.md`.*
+*Attributed to ui-ux-pro-max-skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/ui-ux-pro-max-skill/SKILL.md).*
 
 ## Gotchas
 
@@ -97,6 +96,6 @@ Resulting HTML:
 ## Cross-references
 
 - [TECH-uiux-rules-catalog](TECH-uiux-rules-catalog.md), [TECH-uiux-styles-catalog](TECH-uiux-styles-catalog.md), [TECH-uiux-palettes-catalog](TECH-uiux-palettes-catalog.md)
-- `../../amw-design-principles/typography-system.md` — full weight coverage rule
-- `../../amw-design-principles/ai-slop-avoid.md` — Inter/Roboto filter
-- `../SKILL.md`
+- [typography-system](../../amw-design-principles/typography-system.md) — full weight coverage rule
+- [ai-slop-avoid](../../amw-design-principles/ai-slop-avoid.md) — Inter/Roboto filter
+- [SKILL](../SKILL.md)

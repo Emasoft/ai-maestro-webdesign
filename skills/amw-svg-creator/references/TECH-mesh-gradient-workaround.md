@@ -14,7 +14,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Mesh gradient workaround — layered radial gradients
 
 ## What it does
@@ -91,5 +90,5 @@ lighting — the hotspot offset toward a virtual light source.
 - [TECH-multi-stop-gradients](TECH-multi-stop-gradients.md) — individual gradient tuning.
 - [TECH-pattern-tiles](TECH-pattern-tiles.md) — regular-tile alternative for backgrounds.
 - [TECH-vignette-overlay](TECH-vignette-overlay.md) — often combined to darken edges.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

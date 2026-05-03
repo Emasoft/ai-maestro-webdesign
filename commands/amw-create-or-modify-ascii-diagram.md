@@ -5,7 +5,7 @@ description: "Shortcut for users who know they want a single ASCII diagram creat
 
 # /amw-create-or-modify-ascii-diagram
 
-Thin dispatcher over `skills/amw-ascii-creator/` (create path) and [modify-flow](skills/amw-diagram-formats/references/modify-flow.md) (modify path). Both paths share the same mandatory validation gate — `bin/amw-validate-ascii.py` — before any file is written to the user's working directory.
+Thin dispatcher over `skills/amw-ascii-creator/` (create path) and [modify-flow](skills/amw-diagram-formats/references/modify-flow.md) (modify path). Both paths share the same mandatory validation gate — [amw-validate-ascii](bin/amw-validate-ascii.py) — before any file is written to the user's working directory.
 
 ## Dispatch
 
@@ -30,8 +30,8 @@ Thin dispatcher over `skills/amw-ascii-creator/` (create path) and [modify-flow]
 - [SKILL](skills/amw-ascii-creator/SKILL.md) — authoring flow (Mode A / Mode B).
 - [modify-flow](skills/amw-diagram-formats/references/modify-flow.md) — shared modify pipeline (authoritative).
 - [ascii](skills/amw-diagram-formats/references/ascii.md) — ASCII format spec + 95-technique catalog.
-- `bin/amw-validate-ascii.py` — mandatory validation gate.
-- `bin/amw-diagram-ir.py` — IR parse / emit (modify flow steps 2 + 5).
-- `bin/amw-diagram-detect-format.sh` — format sniffer (modify dispatch).
+- [amw-validate-ascii](bin/amw-validate-ascii.py) — mandatory validation gate.
+- [amw-diagram-ir](bin/amw-diagram-ir.py) — IR parse / emit (modify flow steps 2 + 5).
+- [amw-diagram-detect-format](bin/amw-diagram-detect-format.sh) — format sniffer (modify dispatch).
 - `/amw-ascii-to-html` — natural next step when the user wants HTML.
 - `/amw-ascii-to-svg` — natural next step when the user wants SVG.

@@ -14,7 +14,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Glassmorphism filter — frosted glass effect
 
 ## What it does
@@ -86,5 +85,5 @@ the light catching the surface.
 - [TECH-fe-turbulence-noise](TECH-fe-turbulence-noise.md) — the noise primitive.
 - [TECH-specular-diffuse-lighting](TECH-specular-diffuse-lighting.md) — the shine primitive.
 - [TECH-paper-texture-filter](TECH-paper-texture-filter.md) — contrasting "paper" feel.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

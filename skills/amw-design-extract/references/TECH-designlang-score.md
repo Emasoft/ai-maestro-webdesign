@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: `designlang score` — design-quality scoring
 
 ## What it does
@@ -62,7 +61,7 @@ DESIGN SCORE: https://vercel.com  Grade A  (91/100)
   Tokenization:      A (95)
 ```
 
-*Attributed to designlang — `designlang-design-extract/SKILL.md`.*
+*Attributed to designlang — [SKILL](designlang-design-extract/SKILL.md).*
 
 ## Gotchas
 
@@ -74,5 +73,5 @@ DESIGN SCORE: https://vercel.com  Grade A  (91/100)
 
 - [TECH-designlang-diff](TECH-designlang-diff.md) — score two sites and compare
 - [TECH-designlang-brands](TECH-designlang-brands.md) — score N brands in a matrix
-- `../SKILL.md`
-- `../../amw-ux-evaluator/SKILL.md` — complementary UX scoring
+- [SKILL](../SKILL.md)
+- [SKILL](../../amw-ux-evaluator/SKILL.md) — complementary UX scoring

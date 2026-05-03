@@ -13,7 +13,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: UX process — Ideate & Design (Phase 3)
 
 ## What it does
@@ -46,7 +45,7 @@ For Sarah's "reorder basics in 90 seconds" problem, three low-fi concepts:
 
 Cheapest to test: #2. Build a greyscale wireframe, walk Sarah through it in a 20-min usability test.
 
-*Attributed to the ux-designer skill — `SKILLS-TO-INTEGRATE/web-design/ux-designer/SKILL.md`.*
+*Attributed to the ux-designer skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/ux-designer/SKILL.md).*
 
 ## Gotchas
 
@@ -59,5 +58,5 @@ Cheapest to test: #2. Build a greyscale wireframe, walk Sarah through it in a 20
 
 - [TECH-ux-process-define](TECH-ux-process-define.md) — upstream (Phase 2)
 - [TECH-ux-process-prototype](TECH-ux-process-prototype.md) — downstream (Phase 4)
-- `../../amw-ascii-sketch/SKILL.md` — ASCII-first implementation of this phase
-- `../SKILL.md`
+- [SKILL](../../amw-ascii-sketch/SKILL.md) — ASCII-first implementation of this phase
+- [SKILL](../SKILL.md)

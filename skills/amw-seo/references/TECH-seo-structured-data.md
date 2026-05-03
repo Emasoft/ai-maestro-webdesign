@@ -14,7 +14,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: Structured data (Schema.org / JSON-LD)
 
 ## What it does
@@ -81,7 +80,7 @@ FAQ schema on a product page:
 
 When eligible, Google renders an expandable FAQ accordion below the page's search snippet.
 
-*Attributed to the seo-fundamentals skill — `SKILLS-TO-INTEGRATE/web-design/seo-fundamentals/SKILL.md`.*
+*Attributed to the seo-fundamentals skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/seo-fundamentals/SKILL.md).*
 
 ## Gotchas
 
@@ -93,4 +92,4 @@ When eligible, Google renders an expandable FAQ accordion below the page's searc
 ## Cross-references
 
 - [TECH-seo-technical](TECH-seo-technical.md), [TECH-seo-content-quality](TECH-seo-content-quality.md)
-- `../SKILL.md`
+- [SKILL](../SKILL.md)

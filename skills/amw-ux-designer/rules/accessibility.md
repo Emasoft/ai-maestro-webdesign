@@ -1,5 +1,22 @@
 # Rule: Accessibility & Inclusive Design
 
+## Table of Contents
+
+- [Description](#description)
+- [WCAG AA Requirements (Minimum Standard)](#wcag-aa-requirements-minimum-standard)
+  - [Perceivable](#perceivable)
+  - [Operable](#operable)
+  - [Understandable](#understandable)
+  - [Robust](#robust)
+- [Inclusive Design Patterns](#inclusive-design-patterns)
+  - [Motor & Physical](#motor-physical)
+  - [Visual](#visual)
+  - [Cognitive](#cognitive)
+  - [Situational & Cultural](#situational-cultural)
+- [Testing Checklist](#testing-checklist)
+- [Common Mistakes](#common-mistakes)
+
+
 **Priority:** CRITICAL
 **Category:** Accessibility
 

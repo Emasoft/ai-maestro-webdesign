@@ -13,7 +13,6 @@ also-in: ascii-diagrams-skill-main/SKILL.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH-classic-timeline-events — scaled time axis with event labels
 
 ## What it does
@@ -59,8 +58,8 @@ steady-state visualizations.
 
 ## Cross-references
 
-- `../../amw-text-visual-workflows/references/TECH-timeline-with-anchors.md`
-- `../../amw-text-visual-retro/references/TECH-milestone-timeline.md`
+- [TECH-timeline-with-anchors](../../amw-text-visual-workflows/references/TECH-timeline-with-anchors.md)
+- [TECH-milestone-timeline](../../amw-text-visual-retro/references/TECH-milestone-timeline.md)
 - [sequences-tables](./sequences-tables.md) (legacy pattern file)
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

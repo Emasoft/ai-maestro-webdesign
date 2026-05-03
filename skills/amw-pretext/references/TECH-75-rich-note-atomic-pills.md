@@ -7,6 +7,16 @@ also-in: SKILL-15.md (rich-note.ts), pretext-text-measurement/SKILL.md Use Case 
 
 # Rich note (mixed inline fragments with atomic pills)
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 **Category:** motion
 **Status:** stable
 
@@ -42,7 +52,7 @@ walkRichInlineLineRanges(prepared, 320, range => {
 
 ## Minimal example
 
-See SKILL-15 `demos/rich-note.ts` + `rich-note.html` for a runnable demo.
+See SKILL-15 [rich-note](demos/rich-note.ts) + [rich-note](rich-note.html) for a runnable demo.
 
 ## Gotchas
 

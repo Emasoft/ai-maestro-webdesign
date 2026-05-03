@@ -19,7 +19,6 @@ also-in: image-generation/create-infographics/resources/color-palettes.md
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # Signature palette — near-black + amber + teal/blue complement
 
 ## What it does
@@ -136,5 +135,5 @@ it. Signature palette is the fallback, not the first choice.
 - [TECH-color-palette-recipes](TECH-color-palette-recipes.md) — all 13 named palette recipes.
 - [TECH-per-type-signature-palettes](TECH-per-type-signature-palettes.md) — content-type-specific palettes.
 - [TECH-chain-color-coding](TECH-chain-color-coding.md) — the multi-chain blockchain palette.
-- [`../SKILL.md`](../SKILL.md) — parent skill
+- [[SKILL](../SKILL.md)](../SKILL.md) — parent skill
 

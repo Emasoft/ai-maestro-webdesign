@@ -6,7 +6,28 @@ version: 0.1.0
 
 # Hyperframes Bridge
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+## Table of Contents
+
+- [Overview](#overview)
+- [Instructions](#instructions)
+- [Activation](#activation)
+- [Position in flow](#position-in-flow)
+- [Trigger conditions](#trigger-conditions)
+- [Prerequisites](#prerequisites)
+- [Input contract](#input-contract)
+- [Invocation pattern](#invocation-pattern)
+- [HTML composition rules (Hyperframes-specific)](#html-composition-rules-hyperframes-specific)
+- [Technique selection](#technique-selection)
+- [References](#references)
+- [Examples](#examples)
+- [Completion checklist](#completion-checklist)
+- [Output](#output)
+- [Resources](#resources)
+- [Non-negotiables](#non-negotiables)
+- [Error Handling](#error-handling)
+
+
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 > **External dependency wrapper.** The actual Hyperframes monorepo lives at `../../external/hyperframes/` (cloned by `/amw-init` step 6 if the user opts in, OR by this skill on first render as a fallback). This skill documents the shell-out pattern; it does NOT vendor the monorepo.
 
 ## Overview
@@ -15,7 +36,7 @@ Renders HTML compositions to MP4 video by shelling out to the Hyperframes monore
 
 ## Instructions
 
-1. Verify the external repo with two checks: `external/hyperframes/package.json` must exist, and `npx hyperframes render --help` must respond; fail fast if either check fails.
+1. Verify the external repo with two checks: [package](external/hyperframes/package.json) must exist, and `npx hyperframes render --help` must respond; fail fast if either check fails.
 2. Resolve the project directory: use `project_dir` if provided, or scaffold a temp project from `html_scene_path`; fail immediately if neither is supplied.
 3. Run the pre-render gate sequence in order: `lint → validate → inspect → render` (abort if any step returns non-zero).
 4. Execute `cd "$HF_PROJ_DIR" && npx hyperframes render --output <mp4>`; collect the output path.
@@ -27,7 +48,6 @@ See the `## Invocation pattern` section below for the authoritative execution st
 ## Activation
 
 No dedicated slash command — this skill has no matching `/amw-*` shortcut. Invoked by the `design-principles` orchestrator as the final Phase B step in Main-agent mode when the approved design requires MP4 video output. The orchestrator may apply the full Hyperframes shell-out pipeline and composition techniques from this skill without command-layer restriction.
-
 
 This skill is **autonomous and self-contained** — any agent (the main-agent, a sub-agent, or an external orchestrator) can use it by reading this SKILL.md and its references. The skill's techniques are NOT limited to what matching commands expose.
 
@@ -43,10 +63,10 @@ Invoke this skill ONLY when the request matches one of:
 - "HTML to MP4" / "website to video" / "page to video"
 - "create a video from this HTML composition"
 - "rasterize the composition to video"
-- Explicit mention of Hyperframes / `hyperframes render` / `.hf.html`
+- Explicit mention of Hyperframes / `hyperframes render` / [hf](.hf.html)
 
 Do NOT invoke on generic mentions of "animation", "motion", "video playback", or "animated component" — those belong to:
-- `../amw-design-principles/starter-components/animations.html` (in-browser Stage + Sprite timeline)
+- [animations](../amw-design-principles/starter-components/animations.html) (in-browser Stage + Sprite timeline)
 - `../amw-pretext/` (typographic motion — `pretext-art/` is a deprecated redirect)
 - The user's own pipeline
 
@@ -67,8 +87,8 @@ The bridge accepts two mutually exclusive inputs. Provide exactly one:
 
 | Field | Type | Description |
 |---|---|---|
-| `html_scene_path` | string (optional) | Absolute path to a single HTML file. The bridge scaffolds a temporary hyperframes project directory via `mktemp -d -t hf-XXXXXX` (POSIX-portable), writes the HTML as `index.html`, renders, then cleans up after the report is written. |
-| `project_dir` | string (optional) | Absolute path to a pre-existing hyperframes project directory (contains `index.html` and optionally `compositions/`, `assets/`). The bridge `cd`s directly into it — no scaffolding. Supports sub-compositions, audio, and external assets. |
+| `html_scene_path` | string (optional) | Absolute path to a single HTML file. The bridge scaffolds a temporary hyperframes project directory via `mktemp -d -t hf-XXXXXX` (POSIX-portable), writes the HTML as [index](index.html), renders, then cleans up after the report is written. |
+| `project_dir` | string (optional) | Absolute path to a pre-existing hyperframes project directory (contains [index](index.html) and optionally `compositions/`, `assets/`). The bridge `cd`s directly into it — no scaffolding. Supports sub-compositions, audio, and external assets. |
 
 If both are provided, `project_dir` wins. If neither is provided, fail immediately.
 
@@ -115,7 +135,7 @@ If both are provided, `project_dir` wins. If neither is provided, fail immediate
 
 ## HTML composition rules (Hyperframes-specific)
 
-Compositions use plain HTML with `data-*` timeline attributes on a `#stage` root and its children (tracks / clips / overlays). This is the same Stage + Sprite mental model as `../amw-design-principles/starter-components/animations.html` — Hyperframes extends it with multi-track audio/video mixing and offscreen deterministic render.
+Compositions use plain HTML with `data-*` timeline attributes on a `#stage` root and its children (tracks / clips / overlays). This is the same Stage + Sprite mental model as [animations](../amw-design-principles/starter-components/animations.html) — Hyperframes extends it with multi-track audio/video mixing and offscreen deterministic render.
 
 Key attributes (authoritative schema lives in `external/hyperframes/packages/core/` once cloned):
 
@@ -446,7 +466,7 @@ Every technique in this skill is documented as a single reference file under `./
     - Gotchas
     - Cross-references
 - **[./references/TECH-hyperframes-visual-styles-library.md](./references/TECH-hyperframes-visual-styles-library.md)**
-  - Description: `visual-styles.md` — 8 named visual-style presets
+  - Description: [visual-styles](visual-styles.md) — 8 named visual-style presets
   - TOC:
     - What it does
     - When to use
@@ -459,25 +479,25 @@ Every technique in this skill is documented as a single reference file under `./
 
 ## Examples
 
-See the worked examples in the per-step reference files under `./references/TECH-hyperframes-capture-step-*.md` (7-step website-to-video pipeline) and the composition authoring guide at [TECH-hyperframes-composition-core](./references/TECH-hyperframes-composition-core.md).
+See the worked examples in the per-step reference files under [TECH-hyperframes-capture-step-*](./references/TECH-hyperframes-capture-step-*.md) (7-step website-to-video pipeline) and the composition authoring guide at [TECH-hyperframes-composition-core](./references/TECH-hyperframes-composition-core.md).
 
 ## Completion checklist
 
 Before reporting a job using this skill as complete, verify every item below. FAIL on any item should trigger a remediation loop; do not deliver partial work.
 
 - Inputs captured verbatim from the user (brief, URL, reference files) — no silent paraphrasing that changes meaning.
-- At least one `TECH-*.md` file from `skills/amw-hyperframes-bridge/references/` was consulted and is cited in the final report.
+- At least one [TECH-*](TECH-*.md) file from `skills/amw-hyperframes-bridge/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
-- No AI-slop per `../amw-design-principles/ai-slop-avoid.md` (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
-- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
+- No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, stock-photo hero, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+- If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool ([amw-validate-ascii](bin/amw-validate-ascii.py), [amw-html-export](bin/amw-html-export.py), [amw-svg-render](bin/amw-svg-render.py), etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
-- User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
+- User-facing filename is descriptive English ([Login Flow](Login Flow.html), not [output](output.html)).
 
 ## Output
 
 This skill produces TWO kinds of output:
 
-1. **Artifact(s)** — the actual work product (e.g. hyperframes project folders + rendered MP4 videos). The output path is determined by **project inference**, NOT hardcoded. See [`../amw-design-principles/references/project-output-routing.md`](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
+1. **Artifact(s)** — the actual work product (e.g. hyperframes project folders + rendered MP4 videos). The output path is determined by **project inference**, NOT hardcoded. See [[project-output-routing](../amw-design-principles/references/project-output-routing.md)](../amw-design-principles/references/project-output-routing.md) for the full detection rules. Summary of the priority order:
    - User-supplied path (honor verbatim)
    - Framework convention (React/Vite/Next/Astro → `./src/...`; Flutter → `./lib/`; etc.)
    - Existing `./design/<subtype>/` folder if present
@@ -487,9 +507,9 @@ This skill produces TWO kinds of output:
    Every artifact file is listed with its path in the report (next item).
 
 2. **Job-completion report** — a markdown file at:
-   `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>-amw-video-producer-<slug>-<8-char-hash>.md`
+   [<YYYYMMDD_HHMMSS±HHMM>-amw-video-producer-<slug>-<8-char-hash>]($MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>-amw-video-producer-<slug>-<8-char-hash>.md)
 
-   (The agent name is embedded in the path so multi-agent runs in the same minute don't collide; the 8-char hash disambiguates re-runs of the same agent on the same input. This grammar matches `agents/amw-video-producer-agent.md` §7.10 — both producers MUST emit the same shape.)
+   (The agent name is embedded in the path so multi-agent runs in the same minute don't collide; the 8-char hash disambiguates re-runs of the same agent on the same input. This grammar matches [amw-video-producer-agent](agents/amw-video-producer-agent.md) §7.10 — both producers MUST emit the same shape.)
 
    The report must contain, in order:
    - **Inputs** — what the user provided + any auto-detected context
@@ -507,8 +527,8 @@ Resolve `$MAIN_ROOT` via `git worktree list | head -n1 | awk '{print $1}'` (main
 
 ## Resources
 
-- `../amw-design-principles/starter-components/animations.html` — the ~50-LOC Stage + Sprite timeline engine used for in-browser previews; Hyperframes shares the same rhythm.
-- `../../bin/amw-html-export.py` — **NOT a substitute.** `html-export` renders a single frame to PNG/PDF; Hyperframes renders a multi-frame MP4 using Puppeteer + Chrome (managed by `hyperframes browser ensure`) + FFmpeg.
+- [animations](../amw-design-principles/starter-components/animations.html) — the ~50-LOC Stage + Sprite timeline engine used for in-browser previews; Hyperframes shares the same rhythm.
+- [amw-html-export](../../bin/amw-html-export.py) — **NOT a substitute.** `html-export` renders a single frame to PNG/PDF; Hyperframes renders a multi-frame MP4 using Puppeteer + Chrome (managed by `hyperframes browser ensure`) + FFmpeg.
 - `../amw-dev-browser/` — **NOT a substitute.** `dev-browser` is for input/automation; Hyperframes is the output rasterizer.
 - `/amw-init` — installs Bun, FFmpeg, and clones `external/hyperframes/` on first use. Chrome for rendering is provisioned by Hyperframes itself via `hyperframes browser ensure`.
 - External repo: `https://github.com/heygen-com/hyperframes`
@@ -518,7 +538,7 @@ Resolve `$MAIN_ROOT` via `git worktree list | head -n1 | awk '{print $1}'` (main
 - Use the external monorepo via shell-out. Do NOT reimplement its pipeline inside the plugin.
 - Do NOT vendor Hyperframes source into `skills/` — 500+ files is wrong scope for a skill.
 - Do NOT substitute `dev-browser` for Hyperframes — they solve opposite problems (input vs. output).
-- Do NOT substitute `html-export.py` — single-frame PNG is not video.
+- Do NOT substitute [html-export](html-export.py) — single-frame PNG is not video.
 - The user MUST run `/amw-init` before first use to install Bun + FFmpeg and clone the external repo. Chrome is provisioned by running `(cd external/hyperframes && npx hyperframes browser ensure)` once after cloning.
 
 ## Error Handling

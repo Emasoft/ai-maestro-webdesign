@@ -5,6 +5,19 @@ description: "Shortcut for users who want to preview a specific local HTML file 
 
 # /amw-preview
 
+## Table of Contents
+
+- [Arguments](#arguments)
+- [Action](#action)
+  - [1. Prerequisite check](#1-prerequisite-check)
+  - [2. Serve the file](#2-serve-the-file)
+  - [3. Capture two screenshots](#3-capture-two-screenshots)
+  - [4. Self-check against design-principles](#4-self-check-against-design-principles)
+  - [5. Produce a compact report](#5-produce-a-compact-report)
+- [Non-negotiables](#non-negotiables)
+- [Failure modes](#failure-modes)
+
+
 Open the HTML file referenced by `$ARGUMENTS` (or the most recently edited `.html` in the current working directory if `$ARGUMENTS` is empty) in `dev-browser`, screenshot it at desktop and mobile widths, and run a brief design-principles self-check against the render.
 
 ## Arguments
@@ -47,7 +60,7 @@ Run these via DOM inspection through dev-browser — do not guess from the scree
 
 ### 5. Produce a compact report
 
-Write `/tmp/amw-preview-<slug>-report.md`:
+Write [amw-preview-<slug>-report](/tmp/amw-preview-<slug>-report.md):
 
 ```
 # Preview: <filename>

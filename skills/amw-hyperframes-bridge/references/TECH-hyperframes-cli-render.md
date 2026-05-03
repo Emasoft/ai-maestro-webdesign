@@ -17,7 +17,6 @@ also-in:
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 
-
 # TECH: `hyperframes render` — capture composition to MP4 / WebM
 
 ## What it does
@@ -114,7 +113,7 @@ Default `--workers auto` uses `cpuCount - 2` workers, also bounded by available 
 
 Run `npx hyperframes benchmark` to find the optimal setting for your machine.
 
-*Attributed to the hyperframes-cli skill — `SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes-cli/SKILL.md`.*
+*Attributed to the hyperframes-cli skill — [SKILL](SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes-cli/SKILL.md).*
 
 ## Gotchas
 
@@ -129,4 +128,4 @@ Run `npx hyperframes benchmark` to find the optimal setting for your machine.
 
 - [TECH-hyperframes-cli-lint](TECH-hyperframes-cli-lint.md), [TECH-hyperframes-cli-preview](TECH-hyperframes-cli-preview.md), [TECH-hyperframes-cli-validate](TECH-hyperframes-cli-validate.md), [TECH-hyperframes-cli-inspect](TECH-hyperframes-cli-inspect.md)
 - [TECH-hyperframes-cli-doctor](TECH-hyperframes-cli-doctor.md) — environment health check if render fails
-- `../SKILL.md`
+- [SKILL](../SKILL.md)
