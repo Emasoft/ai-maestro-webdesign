@@ -7,6 +7,18 @@ also-in: SKILLS-TO-INTEGRATE/web-design/hyperframes/skills/hyperframes/SKILL.md
 
 # TECH: Step 6 — Build Compositions
 
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [When to use](#when-to-use)
+- [How it works](#how-it-works)
+  - [Per-composition workflow](#per-composition-workflow)
+  - [Gate](#gate)
+- [Minimal example](#minimal-example)
+- [Gotchas](#gotchas)
+- [Cross-references](#cross-references)
+
+
 ## What it does
 
 Builds the actual HTML compositions, one per beat (or per scene grouping). Each composition reads DESIGN.md for identity, STORYBOARD.md for direction, transcript.json for timing. After each composition is written, run self-review for layout + asset placement + animation quality.
@@ -99,5 +111,7 @@ Composition skeleton for Beat 1 (hook):
 ## Cross-references
 
 - [TECH-hyperframes-composition-core](TECH-hyperframes-composition-core.md), [TECH-hyperframes-layout-before-animation](TECH-hyperframes-layout-before-animation.md), [TECH-hyperframes-data-attributes](TECH-hyperframes-data-attributes.md), [TECH-hyperframes-timeline-contract](TECH-hyperframes-timeline-contract.md), [TECH-hyperframes-scene-transitions](TECH-hyperframes-scene-transitions.md), [TECH-hyperframes-non-negotiables](TECH-hyperframes-non-negotiables.md)
+  > What it does · When to use · How it works · Approach (narrative order) · Single-file skeleton · Visual Identity Gate (MUST — before writing HTML) · Gotchas · Cross-references
 - [TECH-hyperframes-capture-step-7-validate](TECH-hyperframes-capture-step-7-validate.md)
-- `../SKILL.md`
+  > What it does · When to use · How it works · Validate sequence · Gate · Minimal example · Gotchas · Cross-references
+- [SKILL](../SKILL.md)

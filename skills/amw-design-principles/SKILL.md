@@ -46,7 +46,7 @@ Full spec: [two-mode-workflow](./references/two-mode-workflow.md). Summary here 
 
 ### Main-agent mode (requirements path)
 
-> **Executed by `../../agents/ai-maestro-webdesign-main-agent.md`** (or any upstream orchestrator following the same Phase A/B contract). See that agent for the full interactive discovery flow, resource-gathering checklist, sub-agent delegation rules, and Phase B spawning roster.
+> **Executed by [ai-maestro-webdesign-main-agent](../../agents/ai-maestro-webdesign-main-agent.md)** (or any upstream orchestrator following the same Phase A/B contract). See that agent for the full interactive discovery flow, resource-gathering checklist, sub-agent delegation rules, and Phase B spawning roster.
 >
 > The `agents/` folder ships 1 main-agent + 19 amw-* sub-agents across 4 tiers (discovery, production, specialists, QA). All sub-agents follow the canonical 14-section template documented at [agent-authoring-philosophy](./references/agent-authoring-philosophy.md). Cross-agent data hand-offs and the one-way tree topology are in [agent-interaction-patterns](./references/agent-interaction-patterns.md). Veto power (legal-expert, accessibility-auditor) and conflict-resolution rules are in [authority-hierarchy](./references/authority-hierarchy.md). The YAML return-contract schema every sub-agent emits is at [sub-agent-return-contract](./references/sub-agent-return-contract.md). The DO/DON'T rules agents follow when invoking skills are at [skill-invocation-protocol](./references/skill-invocation-protocol.md).
 
@@ -140,6 +140,7 @@ Standard plugin runtime — no skill-specific prerequisites beyond the global pl
 1. Read the brief and decide if this skill fires (broad design vocabulary: design, UI, mockup, landing page, wireframe, prototype, slide, deck, poster, website).
 2. Gather context: request UI kit, brand assets, or reference examples; use `amw-ui-ux-reasoning` as last resort if none are available.
 3. Run the question checklist from [question-templates](question-templates.md) (ask ≥ 10 questions), then declare the visual system (font + palette + spacing rhythm).
+  > Universal must-ask (every design task) · Context & starting point · Task & goal · Variant dimensions · Tweaks · Hard constraints · Task-specific additions · Landing page / Website · Slides / Deck · App / Prototype · Poster / Single image · Infographic / Data viz · Brand collateral (business cards / invitations / emblems) · Questions NOT to ask · Suggested format · Tip
 4. Run `/amw-sketch` to iterate ≥ 3 ASCII variants with the user; loop until an explicit satisfaction token is received.
 5. Apply the AI-slop-avoid.md gate over the approved direction before conversion.
 6. Convert to HTML via `/amw-ascii-to-html`, apply tokens, and deliver via `/amw-preview`.
@@ -364,7 +365,7 @@ Slash commands: `/amw-eval`, `/amw-preview`, `/amw-doctor`, `/amw-init`.
 
 ### Tier-4 specialists (on-demand, Phase B only)
 
-`amw-form-designer-agent`, `amw-email-designer-agent`, `amw-motion-designer-agent`, and `amw-component-library-architect-agent` are spawned by `ai-maestro-webdesign-main-agent` when the brief surfaces form / email / motion / token-system intent. They have no veto power and produce specs or exports consumed by Tier-3 producers. They are agents, not skills — invoke them via Task delegation, not skill activation. Full roster and delegation rules: `../../agents/ai-maestro-webdesign-main-agent.md` and [two-mode-workflow](./references/two-mode-workflow.md).
+`amw-form-designer-agent`, `amw-email-designer-agent`, `amw-motion-designer-agent`, and `amw-component-library-architect-agent` are spawned by `ai-maestro-webdesign-main-agent` when the brief surfaces form / email / motion / token-system intent. They have no veto power and produce specs or exports consumed by Tier-3 producers. They are agents, not skills — invoke them via Task delegation, not skill activation. Full roster and delegation rules: [ai-maestro-webdesign-main-agent](../../agents/ai-maestro-webdesign-main-agent.md) and [two-mode-workflow](./references/two-mode-workflow.md).
 
 ---
 

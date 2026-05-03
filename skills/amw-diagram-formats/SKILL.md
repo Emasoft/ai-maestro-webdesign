@@ -6,7 +6,7 @@ version: 0.1.0
 
 # Diagram Formats — shared reference library
 
-> **Orchestrated by:** `../amw-design-principles/SKILL.md`.
+> **Orchestrated by:** [SKILL](../amw-design-principles/SKILL.md).
 > **Consumer scope:** every other diagram skill and every `wd-*-diagram*` command pulls its format / IR / conversion / validation rules from this meta-skill. Do NOT re-author these specs inside the consumer skills — they cross-reference this library.
 
 ## Overview
@@ -92,10 +92,13 @@ Every entry below is an authoritative, hand-maintained source. Consumer skills a
 These live in `bin/`, not in this skill. The skill documents them; it does not own them.
 
 - `bin/amw-diagram-ir.py` — parse / emit / validate / diff the IR (see [ir-schema](./references/ir-schema.md)).
+  > Top-level shape · `nodes` · Well-known annotations · Raw-source fast path (MVP) · Lossy-conversion matrix · Versioning policy · Example IRs · Minimal flowchart (3 nodes, 2 edges) · Sequence (two actors, one message + note) · Architecture (3 layers) · Raw-source stub (MVP HTML → IR) · Validation · Consumers
 - `bin/amw-diagram-detect-format.sh` — sniffs format; see [detect-format](./references/detect-format.md).
+  > Contract · Decision tree (precedence top-down) · Content sniff window · Corner cases (by example) · 1 Mermaid-in-markdown · 2 HTML with inline `<svg>` · 3 SVG served as XHTML · 4 ASCII with a Mermaid-looking first line · 5 `.txt` wireframe without box-drawing · 6 PNG with a non-`.png` extension · 7 Empty file · Known limitations · Callers · When to extend this
 - `bin/amw-validate-diagram.sh` — top-level validator dispatcher; see [validation-dispatcher](./references/validation-dispatcher.md).
+  > Unified output contract · Dispatch algorithm · PNG refusal message (fixed) · Per-format validator specs · 1 ASCII — `bin/amw-validate-ascii.py` (primary) and `bin/amw-validate-ascii.py` (fallback) · 2 SVG — `bin/amw-validate-svg-diagram.sh` · 3 HTML — `bin/amw-validate-html-diagram.sh` · 4 Mermaid — `bin/amw-mermaid-lint.sh` · Caller integration patterns · 1 Post-create gate · 2 Post-convert gate · 3 Modify-flow loop · 4 Multi-format mode (ascii-validator) · Known limitations (Phase 0) · Related references
 - `bin/amw-validate-html-diagram.sh`, `bin/amw-validate-svg-diagram.sh`, `bin/amw-mermaid-lint.sh` — per-format validator wrappers (see the corresponding references/*.md).
-- `bin/amw-validate-ascii.py`, `bin/amw-validate-ascii.py` — ASCII validators; the contract lines up with the unified output format. See `../amw-ascii-validator/SKILL.md`.
+- `bin/amw-validate-ascii.py`, `bin/amw-validate-ascii.py` — ASCII validators; the contract lines up with the unified output format. See [SKILL](../amw-ascii-validator/SKILL.md).
 
 ## Locked decisions (do not re-litigate)
 
@@ -115,6 +118,7 @@ Per user directive 2026-04-22:
 2. Locate the needed file using the Reference index table: format spec, IR schema, conversion matrix, detect-format contract, validation dispatcher, modify-flow, or diff algorithm.
 3. Reference files via relative paths (`../amw-diagram-formats/references/<name>.md`); never copy the prose inline into other skills.
 4. Before performing any cross-format operation, check the conversion matrix at [conversion-matrix](references/conversion-matrix.md) for the correct cell type (`direct`, `via IR`, `via X`, `wrap`, or `impossible`).
+  > Full N×N table · Cell semantics · PNG-as-source refusal (mandatory) · PNG-as-target pipelines (all supported) · Dispatch algorithm · Per-cell implementation notes · Tools index (required backends) · Related references · ascii · html · svg · mermaid · png
 5. Consult `<references/locked-decisions.md>` for immutable rules established by user directive; do not override these decisions.
 
 Consumers reference this library via relative paths (`../amw-diagram-formats/references/<name>.md`). Never copy the prose inline. Use the Reference index table to find the right file for each concern (format spec, IR schema, conversion matrix, etc.). See `## Locked decisions` for immutable rules established by user directive.
@@ -139,11 +143,11 @@ On failure, the skill emits a non-zero exit code or returns a structured error i
 
 ## Resources
 
-- `../amw-design-principles/SKILL.md` — orchestrator; routes generic design intent to executor skills.
-- `../amw-ascii-creator/SKILL.md` — primary ASCII authoring skill; pulls [ascii](./references/ascii.md) + [modify-flow](./references/modify-flow.md).
-- `../amw-ascii-validator/SKILL.md` — ASCII validator; pulls [validation-dispatcher](./references/validation-dispatcher.md).
-- `../amw-ascii-sketch/SKILL.md` — plan-phase ASCII loop; pulls [ascii](./references/ascii.md).
-- `../amw-ascii-to-html/SKILL.md`, `../amw-ascii-to-svg/SKILL.md` — direct ASCII conversion skills.
+- [SKILL](../amw-design-principles/SKILL.md) — orchestrator; routes generic design intent to executor skills.
+- [SKILL](../amw-ascii-creator/SKILL.md) — primary ASCII authoring skill; pulls [ascii](./references/ascii.md) + [modify-flow](./references/modify-flow.md).
+- [SKILL](../amw-ascii-validator/SKILL.md) — ASCII validator; pulls [validation-dispatcher](./references/validation-dispatcher.md).
+- [SKILL](../amw-ascii-sketch/SKILL.md) — plan-phase ASCII loop; pulls [ascii](./references/ascii.md).
+- [SKILL](../amw-ascii-to-html/SKILL.md), [SKILL](../amw-ascii-to-svg/SKILL.md) — direct ASCII conversion skills.
 
 ## Non-negotiables
 

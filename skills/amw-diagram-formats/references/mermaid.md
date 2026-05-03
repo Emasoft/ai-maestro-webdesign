@@ -38,16 +38,19 @@
 This file is the single authoritative spec for Mermaid within the `ai-maestro-webdesign` plugin. Every skill that creates, modifies, validates, or converts Mermaid pulls from this file. Supported grammars, themes, `mmdc` CLI flags, output paths (SVG / PNG / ASCII), validation, and the technique catalog are all below.
 
 **Consumers (cross-references):**
-- `../../amw-mermaid-render/SKILL.md` — the ONLY Mermaid renderer in the plugin
-- `../../amw-diagram-architecture/SKILL.md` — emits Mermaid source text
-- `../../amw-ux-flows/SKILL.md` — PRD → Mermaid wireframes
+- [SKILL](../../amw-mermaid-render/SKILL.md) — the ONLY Mermaid renderer in the plugin
+- [SKILL](../../amw-diagram-architecture/SKILL.md) — emits Mermaid source text
+- [SKILL](../../amw-ux-flows/SKILL.md) — PRD → Mermaid wireframes
 - `../../external/mermaid-render/` — vendored beautiful-mermaid backend
 - `../../bin/amw-mermaid-render.sh` — shell wrapper (SVG / PNG / ASCII)
 - `../../bin/amw-mermaid-lint.sh` (planned; Task 0c) — validator wrapper (`mmdc` dry-run)
 - `../../bin/amw-validate-ascii.py` — warn-only gate on ASCII rendering
 - [ir-schema](./ir-schema.md) — when Mermaid is a source of the diagram IR
+  > Top-level shape · `nodes` · Well-known annotations · Raw-source fast path (MVP) · Lossy-conversion matrix · Versioning policy · Example IRs · Minimal flowchart (3 nodes, 2 edges) · Sequence (two actors, one message + note) · Architecture (3 layers) · Raw-source stub (MVP HTML → IR) · Validation · Consumers
 - [conversion-matrix](./conversion-matrix.md) — Mermaid → {ASCII, HTML, SVG, PNG} cells
+  > Full N×N table · Cell semantics · PNG-as-source refusal (mandatory) · PNG-as-target pipelines (all supported) · Dispatch algorithm · Per-cell implementation notes · Tools index (required backends) · Related references · ascii · html · svg · mermaid · png
 - [validation-dispatcher](./validation-dispatcher.md) — Mermaid validator branch
+  > Unified output contract · Dispatch algorithm · PNG refusal message (fixed) · Per-format validator specs · 1 ASCII — `bin/amw-validate-ascii.py` (primary) and `bin/amw-validate-ascii.py` (fallback) · 2 SVG — `bin/amw-validate-svg-diagram.sh` · 3 HTML — `bin/amw-validate-html-diagram.sh` · 4 Mermaid — `bin/amw-mermaid-lint.sh` · Caller integration patterns · 1 Post-create gate · 2 Post-convert gate · 3 Modify-flow loop · 4 Multi-format mode (ascii-validator) · Known limitations (Phase 0) · Related references
 
 ---
 

@@ -1,5 +1,24 @@
 # Color System — hard rules
 
+## Table of Contents
+
+- [I. Always prefer oklch over rgb / hex / hsl](#i-always-prefer-oklch-over-rgb-hex-hsl)
+  - [Why](#why)
+  - [Syntax](#syntax)
+  - [Comfort ranges](#comfort-ranges)
+- [II. WCAG contrast — hard requirement](#ii-wcag-contrast-hard-requirement)
+  - [Checking tools](#checking-tools)
+- [III. Palette structure (cap at 5–7 colors)](#iii-palette-structure-cap-at-57-colors)
+  - [Standard 6-color framework](#standard-6-color-framework)
+  - [Rules](#rules)
+- [IV. Dark mode is not a simple inversion](#iv-dark-mode-is-not-a-simple-inversion)
+  - [Wrong approach](#wrong-approach)
+  - [Right approach](#right-approach)
+- [V. Color temperature](#v-color-temperature)
+- [VI. Palette inspiration libraries (use these instead of inventing)](#vi-palette-inspiration-libraries-use-these-instead-of-inventing)
+- [VII. Self-check list](#vii-self-check-list)
+
+
 > Color is not picked by eye. It is picked by **color space + contrast numbers + a structured palette**.
 
 ---

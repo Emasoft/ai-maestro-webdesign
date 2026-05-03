@@ -88,7 +88,7 @@ Do not localize, do not rephrase — the message is a grep anchor for downstream
 
 ### 4.1 ASCII — `bin/amw-validate-ascii.py` (primary) and `bin/amw-validate-ascii.py` (fallback)
 
-Already specified in `../../amw-ascii-validator/SKILL.md`. Relevant for this dispatcher:
+Already specified in [SKILL](../../amw-ascii-validator/SKILL.md). Relevant for this dispatcher:
 
 - Checks: consistent widths, box corner alignment, vertical line continuity, horizontal connections, wide-character detection, forbidden characters.
 - Exits 0 on PASS, 1 on FAIL.
@@ -152,7 +152,7 @@ esac
 
 ### 5.4 Multi-format mode (ascii-validator)
 
-`../../amw-ascii-validator/SKILL.md` carries a `## Multi-format mode` paragraph pointing at this file. The ASCII validator remains the primary interface for ASCII-only flows (ascii-sketch, `/amw-sketch`); this dispatcher is the entry point when the format is not yet known.
+[SKILL](../../amw-ascii-validator/SKILL.md) carries a `## Multi-format mode` paragraph pointing at this file. The ASCII validator remains the primary interface for ASCII-only flows (ascii-sketch, `/amw-sketch`); this dispatcher is the entry point when the format is not yet known.
 
 ## 6. Known limitations (Phase 0)
 
@@ -164,6 +164,10 @@ esac
 ## 7. Related references
 
 - [detect-format](./detect-format.md) — the sniffer whose output this dispatcher routes on.
+  > Contract · Decision tree (precedence top-down) · Content sniff window · Corner cases (by example) · 1 Mermaid-in-markdown · 2 HTML with inline `<svg>` · 3 SVG served as XHTML · 4 ASCII with a Mermaid-looking first line · 5 `.txt` wireframe without box-drawing · 6 PNG with a non-`.png` extension · 7 Empty file · Known limitations · Callers · When to extend this
 - [ascii](./ascii.md) / [html](./html.md) / [svg](./svg.md) / [mermaid](./mermaid.md) — per-format specs (authored by the sibling `format-refs` agent).
+  > Format definition · 1 Character repertoire · 2 Forbidden characters (validator rejects) · 3 State / status markers · Dimensional constraints · Parse rules · Emission rules · 1 Four JSON modes · 2 Key renderer invariants · Validation rules · 1 Checks · 2 Validation is MANDATORY before delivery · Per-source breakdown of the technique catalog · Technique catalog · S1 — box-diagram-master (gold examples) · S2 — ascii-diagrams-skill (CHI'24 refs, 7 files) · S3 — cc-plugin-text-visualizations (5 skills) · S4 — perfect-ascii (renderer) · S5 — diagram-skill styles (ASCII-STYLES.md) · S6 — baybee-diagram (SVG patterns with ASCII equivalents) · S7 — diagram-design-editorial (editorial) · S8 — Structural pairing rules (enforced by validator) · S9 — Cross-cutting style rules · Migration note (2026-04-22) · SKILL · SKILL · SKILL · SKILL · SKILL · SKILL · …(+9)
 - [modify-flow](./modify-flow.md) — pipeline that closes the loop with this dispatcher.
+  > The pipeline · Create vs modify dispatch · Step-by-step detail · Step 1 — Detect · Step 2 — Parse to IR · Step 3 — Patch · Step 4 — (loop point) · Step 5 — Emit · Step 6 — Re-validate · Work directory and file naming · Per-format guidance · 1 ASCII modify (MVP structural) · 2 HTML modify (MVP raw-source; Phase 1 structural) · 3 SVG modify (MVP raw-source; Phase 1 structural) · 4 Mermaid modify (MVP raw-source; Phase 1 structural) · Conversion is a modify-flow variant · Composition with round-trip skills · 1 `diagram-webpage-sync` (`/amw-modify-webpage-from-diagram`) · 2 `webpage-to-diagram` (`/amw-modify-diagram-of-webpage`) · Related references · `/amw-create-or-modify-ascii-diagram` → backed by `ascii-creator` · `/amw-create-or-modify-html-diagram` → backed by `html-diagram` · `/amw-create-or-modify-svg-diagram` → backed by `svg-diagram` · `/amw-create-or-modify-mermaid-diagram` → backed by `mermaid-diagram` · `diagram-webpage-sync` / `/amw-modify-webpage-from-diagram` · `webpage-to-diagram` / `/amw-modify-diagram-of-webpage`
 - [ir-schema](./ir-schema.md) — note that IR validation is separate (use `bin/amw-diagram-ir.py validate`) — this document is about validating **rendered artifacts**, not IR JSON.
+  > Top-level shape · `nodes` · Well-known annotations · Raw-source fast path (MVP) · Lossy-conversion matrix · Versioning policy · Example IRs · Minimal flowchart (3 nodes, 2 edges) · Sequence (two actors, one message + note) · Architecture (3 layers) · Raw-source stub (MVP HTML → IR) · Validation · Consumers

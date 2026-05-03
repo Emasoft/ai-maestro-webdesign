@@ -92,5 +92,7 @@ Pre-render checklist:
 ## Cross-references
 
 - [TECH-hyperframes-composition-core](TECH-hyperframes-composition-core.md), [TECH-hyperframes-timeline-contract](TECH-hyperframes-timeline-contract.md), [TECH-hyperframes-data-attributes](TECH-hyperframes-data-attributes.md), [TECH-hyperframes-scene-transitions](TECH-hyperframes-scene-transitions.md)
+  > What it does · When to use · How it works · Approach (narrative order) · Single-file skeleton · Visual Identity Gate (MUST — before writing HTML) · Gotchas · Cross-references
 - [TECH-hyperframes-cli-lint](TECH-hyperframes-cli-lint.md) — the linter that catches most of these
-- `../SKILL.md`
+  > What it does · When to use · How it works · Minimal example · CI integration · Gotchas · Cross-references
+- [SKILL](../SKILL.md)

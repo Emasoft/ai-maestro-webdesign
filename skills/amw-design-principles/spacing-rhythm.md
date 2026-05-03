@@ -1,5 +1,30 @@
 # Spacing and rhythm — hard rules
 
+## Table of Contents
+
+- [I. 8pt grid system](#i-8pt-grid-system)
+  - [Allowed spacing values](#allowed-spacing-values)
+  - [T-shirt naming (use tokens)](#t-shirt-naming-use-tokens)
+  - [Forbidden](#forbidden)
+- [II. Fibonacci spacing rhythm (large-scale)](#ii-fibonacci-spacing-rhythm-large-scale)
+- [III. Vertical rhythm (baseline grid)](#iii-vertical-rhythm-baseline-grid)
+  - [Core rule](#core-rule)
+  - [Result](#result)
+- [IV. Hit targets (tappable areas)](#iv-hit-targets-tappable-areas)
+- [V. Alignment](#v-alignment)
+  - [Left vs centered vs justified](#left-vs-centered-vs-justified)
+  - [Forbidden](#forbidden-1)
+- [VI. Three principles of whitespace](#vi-three-principles-of-whitespace)
+  - [1. The most important element gets the most whitespace around it](#1-the-most-important-element-gets-the-most-whitespace-around-it)
+  - [2. Related elements cluster, unrelated elements separate (Gestalt proximity)](#2-related-elements-cluster-unrelated-elements-separate-gestalt-proximity)
+  - [3. Outer whitespace > inner whitespace](#3-outer-whitespace-inner-whitespace)
+- [VII. Border radius](#vii-border-radius)
+  - [Rules](#rules)
+- [VIII. Shadow system](#viii-shadow-system)
+  - [Rules](#rules-1)
+- [IX. Self-check](#ix-self-check)
+
+
 > Spacing is not "whatever feels comfortable." You **pick from a fixed set of numbers**. Any spacing value not in the table is forbidden.
 
 ---

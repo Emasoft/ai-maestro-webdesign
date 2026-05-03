@@ -103,5 +103,7 @@ Host `index.html`:
 ## Cross-references
 
 - [TECH-hyperframes-registry-add](TECH-hyperframes-registry-add.md), [TECH-hyperframes-registry-components](TECH-hyperframes-registry-components.md)
+  > What it does · When to use · How it works · Blocks vs components · Paths (configurable in `hyperframes.json`) · Minimal example · Gotchas · Cross-references
 - [TECH-hyperframes-composition-core](TECH-hyperframes-composition-core.md), [TECH-hyperframes-data-attributes](TECH-hyperframes-data-attributes.md)
-- `../SKILL.md`
+  > What it does · When to use · How it works · Approach (narrative order) · Single-file skeleton · Visual Identity Gate (MUST — before writing HTML) · Gotchas · Cross-references
+- [SKILL](../SKILL.md)

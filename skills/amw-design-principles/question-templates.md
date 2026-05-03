@@ -1,5 +1,25 @@
 # Question Templates for Design Tasks
 
+## Table of Contents
+
+- [Universal must-ask (every design task)](#universal-must-ask-every-design-task)
+  - [1. Context & starting point](#1-context-starting-point)
+  - [2. Task & goal](#2-task-goal)
+  - [3. Variant dimensions](#3-variant-dimensions)
+  - [4. Tweaks](#4-tweaks)
+  - [5. Hard constraints](#5-hard-constraints)
+- [Task-specific additions](#task-specific-additions)
+  - [Landing page / Website](#landing-page-website)
+  - [Slides / Deck](#slides-deck)
+  - [App / Prototype](#app-prototype)
+  - [Poster / Single image](#poster-single-image)
+  - [Infographic / Data viz](#infographic-data-viz)
+  - [Brand collateral (business cards / invitations / emblems)](#brand-collateral-business-cards-invitations-emblems)
+- [Questions NOT to ask](#questions-not-to-ask)
+- [Suggested format](#suggested-format)
+- [Tip](#tip)
+
+
 > **Rule**: before kicking off any design task, ask at least 10 questions. Be greedy, don't be shy.
 > One focused round of questions beats three rounds of rework.
 

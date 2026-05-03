@@ -158,6 +158,7 @@ Main-agent's orchestration doctrine (§15 of main-agent spec) captures the exact
 For every sub-agent invocation, main-agent's steps are:
 
 1. **Prepare the input** — for Phase A invocations, take relevant fields from prior sub-agents' YAML headers + report bodies. For Phase B invocations, the input contract is a single `frozen_spec_path` (per Phase A.5; see [phase-a-frozen-spec](./phase-a-frozen-spec.md)) plus any artifact paths produced by upstream Phase B sub-agents
+  > Schema · Field reference · Producers · Consumers · Mutability · Path conventions · Worked example · Cross-references
 2. **Spawn the sub-agent** via Task(subagent_type=<agent-name>, prompt=<input>)
 3. **Parse the YAML header** — check `status`, `blocking_issues`, `next_action`
 4. **Decide** — proceed / retry / escalate / stop (per the return-contract consumption pseudo-code)
@@ -192,3 +193,4 @@ The cost is that main-agent carries the data-plumbing burden: reading output fro
 - Main-agent's §15 Orchestration Doctrine cites this document.
 - Smoke test: every hand-off in the table above is cross-checked against the sender's output schema and the receiver's input schema.
 - Phase B input contracts are defined as `frozen_spec_path` only (per [phase-a-frozen-spec](./phase-a-frozen-spec.md)); any agent's §5 that lists individual paths instead of `frozen_spec_path` is non-compliant with P1-1.
+  > Schema · Field reference · Producers · Consumers · Mutability · Path conventions · Worked example · Cross-references

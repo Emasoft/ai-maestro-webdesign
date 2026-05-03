@@ -70,4 +70,5 @@ Typical workflow:
 ## Cross-references
 
 - [TECH-hyperframes-cli-init](TECH-hyperframes-cli-init.md), [TECH-hyperframes-cli-lint](TECH-hyperframes-cli-lint.md), [TECH-hyperframes-cli-render](TECH-hyperframes-cli-render.md), [TECH-hyperframes-cli-validate](TECH-hyperframes-cli-validate.md)
-- `../SKILL.md`
+  > What it does · When to use · How it works · Registry templates (`--example`) · Side effects · Minimal example · Gotchas · Cross-references
+- [SKILL](../SKILL.md)

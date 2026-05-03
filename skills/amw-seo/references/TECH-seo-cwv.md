@@ -77,5 +77,6 @@ Interpretation:
 ## Cross-references
 
 - [TECH-seo-eeat](TECH-seo-eeat.md), [TECH-seo-technical](TECH-seo-technical.md), [TECH-seo-content-quality](TECH-seo-content-quality.md)
-- `../SKILL.md`
-- `../../amw-dev-browser/SKILL.md` — live capture for CWV diagnostics
+  > What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+- [SKILL](../SKILL.md)
+- [SKILL](../../amw-dev-browser/SKILL.md) — live capture for CWV diagnostics

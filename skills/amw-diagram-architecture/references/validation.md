@@ -112,6 +112,7 @@ No additional checks beyond Stage 1. The validated graph JSON IS the output.
 
 Confirm the final JSON is well-formed before returning:
 - Parse it with `JSON.parse` — if this fails, re-run the repair recipe in [prompts](prompts.md)
+  > System Prompt · API Call Pattern · JSON Repair
 - Confirm the top-level keys `title`, `subtitle`, `layers`, `nodes`, `edges` are all present
 
 ---

@@ -116,10 +116,15 @@ The plugin ships 20 agents total (1 main-agent + 7 Tier-2 + 8 Tier-3 + 4 Tier-4 
 ### Cross-references
 
 - [agent-authoring-philosophy](./agent-authoring-philosophy.md) — why agents differ from skills (recipe layer vs judgment layer); mandatory 14-section template
+  > Skills and agents are not the same kind of thing · What an agent actually needs · Recipe layer (deterministic floor) · Judgment layer (non-deterministic surface) · Why the judgment layer matters in this plugin specifically · The 14-section canonical template · What this document is NOT · Cross-references
 - [sub-agent-return-contract](./sub-agent-return-contract.md) — YAML header schema every amw-* sub-agent returns to main-agent
+  > Schema · Field semantics · `agent` — required, string · `phase` — required, enum `A | B` · `status` — required, enum `ok | partial | failed` · `confidence` — required, enum `high | medium | low` · `execution_time_ms` — optional, int · `max_iterations` — required, int · `attempts_count` — required, int · `attempts_log` — required, list of objects · `blocking_issues` — required (empty list ok), list of strings · `warnings` — required (empty list ok), list of strings · `artifact_paths` — required (empty list ok), list of objects · `recommendations` — required (empty list ok), list of strings · `next_action` — required, string (free-form but see conventions) · `report_path` — required, string · Markdown body structure · How main-agent consumes the contract · Contract invariants (enforced by smoke tests)
 - [agent-interaction-patterns](./agent-interaction-patterns.md) — explicit data hand-offs between agents in Phase A and Phase B; the one-way tree topology
+  > Topology invariants · Phase A data flow · Phase A data hand-offs (carried by main-agent between sub-agent invocations) · Phase B data flow · Phase B data hand-offs · Phase B sequencing rules · What main-agent does between sub-agent calls · Error propagation · Why this topology (instead of peer-to-peer) · Enforcement
 - [skill-invocation-protocol](./skill-invocation-protocol.md) — DO/DON'T block for how agents invoke skills without re-triggering the orchestrator
+  > The problem · The protocol · DO · DON'T · Examples · Correct: agent produces an HTML mockup from approved ASCII · Incorrect: agent tries to delegate back through commands · Correct: agent needs to produce a diagram in Mermaid format · Incorrect: agent uses Skill tool with a vague English prompt · Enforcement
 - [authority-hierarchy](./authority-hierarchy.md) — conflict-resolution rules; veto power for legal-expert and accessibility-auditor
+  > Domains and authority · Veto power — what it means · Resolution rules by conflict pattern · Pattern 1: Visual vs. functional tension · Pattern 2: SEO vs. UX content hierarchy · Pattern 3: Copywriter locale vs. legal disclaimer · Pattern 4: Production agent vs. discovery agent · Pattern 5: Two discovery agents with opposite readings of the same data · Pattern 6: Missing data from a domain · Pattern 7: Upstream contradiction between user and an agent · How main-agent applies the hierarchy · What the hierarchy does NOT do · Enforcement
 
 ---
 

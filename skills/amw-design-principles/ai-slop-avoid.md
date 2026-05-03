@@ -1,5 +1,47 @@
 # AI-Slop Anti-Pattern List
 
+## Table of Contents
+
+- [I. Visual style](#i-visual-style)
+  - [1. Purple-blue / pink-purple gradient backgrounds](#1-purple-blue-pink-purple-gradient-backgrounds)
+  - [2. Rounded card + 4 px colored left-accent](#2-rounded-card-4-px-colored-left-accent)
+  - [3. AI-drawn SVG illustrations / mascots / scenes](#3-ai-drawn-svg-illustrations-mascots-scenes)
+  - [4. Emoji overuse](#4-emoji-overuse)
+  - [5. Unrestrained glassmorphism](#5-unrestrained-glassmorphism)
+  - [6. Cool-but-meaningless 3D decor](#6-cool-but-meaningless-3d-decor)
+- [II. Typography](#ii-typography)
+  - [7. Default-font trap](#7-default-font-trap)
+  - [8. Weight soup](#8-weight-soup)
+  - [9. Excessive script / handwriting fonts](#9-excessive-script-handwriting-fonts)
+- [III. Layout](#iii-layout)
+  - [10. Hero → 3-column features → CTA → footer, universal template](#10-hero-3-column-features-cta-footer-universal-template)
+  - [11. Alternating white / pale-gray section backgrounds](#11-alternating-white-pale-gray-section-backgrounds)
+  - [12. One icon per feature](#12-one-icon-per-feature)
+  - [13. Trust-marker carpet](#13-trust-marker-carpet)
+  - [14. Every card the same size](#14-every-card-the-same-size)
+- [IV. Content and copy](#iv-content-and-copy)
+  - [15. Placeholder names / testimonials / numbers](#15-placeholder-names-testimonials-numbers)
+  - [16. Invented statistics](#16-invented-statistics)
+  - [17. Filler paragraphs](#17-filler-paragraphs)
+  - [18. Meaningless subtitles](#18-meaningless-subtitles)
+  - [19. Exclamation / question-mark fever](#19-exclamation-question-mark-fever)
+- [V. Interaction and motion](#v-interaction-and-motion)
+  - [20. First-viewport blanket fade-in + Y-translate](#20-first-viewport-blanket-fade-in-y-translate)
+  - [21. Everything `hover: scale(1.05) + shadow`](#21-everything-hover-scale105-shadow)
+  - [22. Parallax everywhere](#22-parallax-everywhere)
+- [VI. Color](#vi-color)
+  - [23. Saturation at the ceiling](#23-saturation-at-the-ceiling)
+  - [24. Infinitely expanding palette](#24-infinitely-expanding-palette)
+  - [25. Dark mode ≠ straight inversion](#25-dark-mode-straight-inversion)
+  - [26. Never use `scrollIntoView`](#26-never-use-scrollintoview)
+- [Self-check workflow](#self-check-workflow)
+- [VII. Content density principle (positive stance)](#vii-content-density-principle-positive-stance)
+  - [Every element must earn its place](#every-element-must-earn-its-place)
+  - [Whitespace is not a problem to fix](#whitespace-is-not-a-problem-to-fix)
+  - [Icons are not default accessories](#icons-are-not-default-accessories)
+  - [When there's a content gap, ask the user](#when-theres-a-content-gap-ask-the-user)
+
+
 > **A thousand no's for one yes.** Each item below is an instant tell for AI-generated work.
 > Each entry names: ❌ the anti-pattern → ✅ a better alternative → 📝 the reason.
 
