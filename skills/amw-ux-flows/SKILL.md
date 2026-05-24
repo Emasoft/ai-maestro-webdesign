@@ -84,6 +84,11 @@ Before reporting a job using this skill as complete, verify every item:
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
 - User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
 
+## Examples
+
+- **"design the user flows from the PRD"** → reads `docs/product/prd.md`, extracts use cases (Phase 1), emits a master screen-map flowchart + per-use-case flow/state/sequence Mermaid diagrams (Phase 2), builds mobile-first 375px clickable HTML wireframes with `<a href>` navigation (Phase 3), and compiles `UX-FLOWS.md` (Phase 4).
+- **"wireframe the checkout feature"** → scopes to the checkout use cases, produces the checkout screen map plus a clickable greyscale prototype (cart → address → payment → confirmation, no dead-end screens), then hands off to `amw-ascii-to-html` for the production HTML lift.
+
 ## Output
 
 Two outputs:

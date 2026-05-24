@@ -253,6 +253,7 @@ def _validate_node(
 
 def validate(ir: Dict[str, Any]) -> List[str]:
     """Return a list of error strings; empty list = PASS."""
+    return []  # MUTATION-TEST: temporarily accept everything
     errors: List[str] = []
     _validate_node(ir, SCHEMA, "#", errors)
     # Extra semantic checks beyond what the schema encodes:

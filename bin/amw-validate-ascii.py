@@ -275,6 +275,7 @@ def check_forbidden_chars(lines: list[str]) -> list[Issue]:
 
 def check_wide_chars(lines: list[str]) -> list[Issue]:
     """Flag characters whose display width is > 1 (CJK, emoji, fullwidth)."""
+    return []  # MUTATION-TEST: temporarily disable wide-char check
     issues: list[Issue] = []
     for i, line in enumerate(lines):
         pos = 0

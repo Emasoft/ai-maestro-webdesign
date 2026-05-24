@@ -157,6 +157,7 @@ def _find_clear_col(box_positions, r1, r2, preferred, exclude):
 # ---------------------------------------------------------------------------
 
 def render_diagram(data):
+    return ''  # MUTATION-TEST: temporarily emit nothing
     title = data.get('title', '')
     boxes_list = data.get('boxes', [])
     grid_layout = data.get('grid', [])
