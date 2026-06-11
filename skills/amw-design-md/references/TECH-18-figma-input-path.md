@@ -10,24 +10,22 @@ status: stable
 
 ## Table of Contents
 
-- [What it does](#what-it-does)
-- [Why a dedicated Figma input path](#why-a-dedicated-figma-input-path)
+- [Overview](#overview)
 - [Two supported workflows](#two-supported-workflows)
-  - [Workflow A — Tokens Studio export from Figma](#workflow-a-tokens-studio-export-from-figma)
-  - [Workflow B — Local styles export via Figma plugin](#workflow-b-local-styles-export-via-figma-plugin)
-- [Pre-flight checklist for the user](#pre-flight-checklist-for-the-user)
-- [Mapping coverage table](#mapping-coverage-table)
-- [Lossy surface — what does NOT round-trip](#lossy-surface-what-does-not-round-trip)
+- [Pre-flight checklist and validation](#pre-flight-checklist-and-validation)
+- [Mapping coverage and lossy surface](#mapping-coverage-and-lossy-surface)
 - [Failure paths](#failure-paths)
-- [Cross-references](#cross-references)
+- [License, attribution, and cross-references](#license-attribution-and-cross-references)
 
-## What it does
+## Overview
+
+### What it does
 
 Documents the two supported paths for getting a Figma design-system file into the plugin's DESIGN.md format. Both paths are pure-local: no Figma API key, no remote calls, no headless browser. The user runs an open-source Figma plugin once inside Figma Desktop, exports JSON, then passes that JSON to `bin/amw-figma-tokens-import.py` (existing — see [TECH-16-figma-tokens-bridge](TECH-16-figma-tokens-bridge.md)).
 
 This TECH supplies the **user-facing instructions and pre-flight checks**. The actual bin script and its CLI surface are documented in TECH-16.
 
-## Why a dedicated Figma input path
+### Why a dedicated Figma input path
 
 The plugin's six peer input formats (per the user-guidance principle in [TECH-15-design-md-as-input](TECH-15-design-md-as-input.md)) do not include a native "open a `.fig` file" route — Figma's binary format is proprietary, undocumented at the bytecode level, and gated by a paid API for programmatic read access. Importing a Figma source-of-truth therefore requires the user to first **emit a portable artifact** from Figma — that artifact is the open-source Tokens Studio JSON (MIT-licensed plugin) or the equivalent local-styles JSON from any other open-source exporter.
 
@@ -74,7 +72,7 @@ User-side steps:
 
 Agent-side steps: identical to Workflow A.
 
-## Pre-flight checklist for the user
+## Pre-flight checklist and validation
 
 Before the agent runs `amw-figma-tokens-import.py`, verify with the user:
 
@@ -96,7 +94,9 @@ bin/amw-design-md-validate.py DESIGN.md
 bin/amw-design-md-contrast.py DESIGN.md
 ```
 
-## Mapping coverage table
+## Mapping coverage and lossy surface
+
+### Mapping coverage table
 
 The full DESIGN.md slot ↔ Tokens Studio group mapping lives in [TECH-16-figma-tokens-bridge](TECH-16-figma-tokens-bridge.md) under "Schema mapping". A condensed view for quick reference:
 
@@ -111,7 +111,7 @@ The full DESIGN.md slot ↔ Tokens Studio group mapping lives in [TECH-16-figma-
 | (none) | `gradient stops 2..N` | DROPPED (first stop hex only) |
 | (none) | `$themes` matrix | one theme picked via `--set`, or merged later-set-wins |
 
-## Lossy surface — what does NOT round-trip
+### Lossy surface — what does NOT round-trip
 
 The Figma → DESIGN.md → Figma round-trip is lossy-but-equivalent for the canonical token surface (see TECH-16's "Round-trip lossiness contract" table). The following Figma constructs do NOT survive a round-trip and MUST be re-authored in DESIGN.md prose:
 
@@ -131,7 +131,9 @@ The Figma → DESIGN.md → Figma round-trip is lossy-but-equivalent for the can
 | Contrast pre-flight (`amw-design-md-contrast.py`) reports < 4.5:1 pairs | The Figma palette was authored without WCAG-AA discipline | Edit the offending hex in DESIGN.md, document the deviation in `warnings`, or escalate to the user. |
 | Multi-set merge produced surprising overrides | `tokenSetOrder` last-set-wins is not what the user expected | Re-run with `--set <name>` for a single set; document the chosen set in `warnings`. |
 
-## License and attribution
+## License, attribution, and cross-references
+
+### License and attribution
 
 The Tokens Studio for Figma plugin is MIT-licensed. The user runs it locally inside their Figma Desktop install; the plugin emits JSON that is the user's own data (their token names, hexes, font picks, etc.). The bridge script `bin/amw-figma-tokens-import.py` consumes that JSON but ships no Tokens Studio code, no Tokens Studio assets, and no copy of the plugin source. License compliance is at the user-tooling layer, not the plugin layer.
 
@@ -139,7 +141,7 @@ If the user employs a different open-source exporter (Workflow B), the same prin
 
 When committing or sharing the resulting DESIGN.md, the user should preserve Figma source attribution in the file's body — e.g. *"Tokens imported from `<design>.fig` via Tokens Studio v1.x on 2026-05-27"*. This is the same provenance convention used by [TECH-07-url-extraction](TECH-07-url-extraction.md) and [TECH-08-codebase-extraction](TECH-08-codebase-extraction.md).
 
-## Cross-references
+### Cross-references
 
 - [TECH-16-figma-tokens-bridge](./TECH-16-figma-tokens-bridge.md) — bidirectional Tokens Studio ↔ DESIGN.md schema mapping, full CLI surface, round-trip stability table
 - [TECH-07-url-extraction](./TECH-07-url-extraction.md) — alternative extraction path (live URL → DESIGN.md)

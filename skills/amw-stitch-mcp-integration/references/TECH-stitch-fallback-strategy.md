@@ -5,10 +5,7 @@
 - [What it documents](#what-it-documents)
 - [When this file applies](#when-this-file-applies)
 - [Decision tree](#decision-tree)
-- [Choosing between Nodes A and B when both apply](#choosing-between-nodes-a-and-b-when-both-apply)
-- [Worked example — MCP absent, user has a URL](#worked-example-mcp-absent-user-has-a-url)
-- [Worked example — MCP absent, codebase only](#worked-example-mcp-absent-codebase-only)
-- [Worked example — MCP absent, no source at all](#worked-example-mcp-absent-no-source-at-all)
+- [Worked examples](#worked-examples)
 - [Non-negotiables for the fallback path](#non-negotiables-for-the-fallback-path)
 - [Cross-references](#cross-references)
 
@@ -94,11 +91,13 @@ START
 
 **Fidelity vs Stitch:** N/A — this node is a graceful halt, not a substitute.
 
-## Choosing between Nodes A and B when both apply
+### Choosing between Nodes A and B when both apply
 
 When the user has BOTH a URL and a codebase (typical for projects under active development), prefer Node A (`amw-design-extract`) when the user said "the design should look like <url>" and prefer Node B (`amw-design-md-from-codebase.py`) when the user said "extract from the current project". When the intent is ambiguous, ask once.
 
-## Worked example — MCP absent, user has a URL
+## Worked examples
+
+### MCP absent, user has a URL
 
 Scenario: `amw-design-md-author-agent` ran the Stitch integration skill. The probe returned "tool not found". The user originally said "pull from stitch workspace acme-marketing" but also mentioned "the design should look like https://stripe.com" earlier in the conversation.
 
@@ -109,7 +108,7 @@ Scenario: `amw-design-md-author-agent` ran the Stitch integration skill. The pro
 5. The caller hands the artifacts to `amw-design-md-author-agent`, which proceeds with its normal interview to add the intent layer.
 6. The final report records: "Stitch MCP probe failed (tool not found). Fell back to Node A (amw-design-extract) per TECH-stitch-fallback-strategy.md. Artifacts: <paths>. Fidelity: ~80% vs Stitch direct extraction."
 
-## Worked example — MCP absent, codebase only
+### MCP absent, codebase only
 
 Scenario: a user runs `amw-design-md-author-agent` on a checked-out repo and mentions "import from stitch if you can". No URL, no brief.
 
@@ -119,7 +118,7 @@ Scenario: a user runs `amw-design-md-author-agent` on a checked-out repo and men
 4. The caller invokes `bin/amw-design-md-from-codebase.py <repo>`. The script detects Tailwind and emits the DESIGN.md draft.
 5. Caller proceeds with `amw-design-md-author-agent`'s normal flow.
 
-## Worked example — MCP absent, no source at all
+### MCP absent, no source at all
 
 Scenario: a user says "design a landing page for a new startup, ideally importing from stitch".
 

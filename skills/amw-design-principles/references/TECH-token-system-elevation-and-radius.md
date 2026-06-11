@@ -16,13 +16,10 @@ also-in: TECH-named-color-shadow-techniques.md (colored shadow rule applies to e
 ## Table of Contents
 
 - [What this is](#what-this-is)
-- [The z-index layer table](#the-z-index-layer-table)
-- [The 7-tier elevation/shadow scale](#the-7-tier-elevationshadow-scale)
-- [The 7-step radius scale + role mapping](#the-7-step-radius-scale--role-mapping)
+- [The three depth scales](#the-three-depth-scales)
 - [Token block — canonical declaration](#token-block--canonical-declaration)
 - [Breaks if](#breaks-if)
-- [Component example A — modal stack with backdrop](#component-example-a--modal-stack-with-backdrop)
-- [Component example B — card with hover lift](#component-example-b--card-with-hover-lift)
+- [Component examples](#component-examples)
 - [Cross-references](#cross-references)
 
 ## What this is
@@ -34,7 +31,11 @@ Three depth-related token families live together because they're always specifie
 
 These three jointly answer the question "how does this element relate to the page in depth and form?". Without a token contract, agents (and humans) invent random `z-index: 999`, random box-shadow blur radii, and random border-radius values per component — and the page reads as a stack of stickers, not a coherent depth system.
 
-## The z-index layer table
+## The three depth scales
+
+The three families below — z-index layers, elevation shadows, radius scale — are specified together because they jointly describe how an element relates to the page in depth and form. Each has its own table, defaults, and hard rules; the consolidated CSS for all three is in [Token block — canonical declaration](#token-block--canonical-declaration).
+
+### The z-index layer table
 
 The plugin uses **8 named z-index layers**. Every `z-index` value in markup MUST be a `var(--z-*)` token. Raw integers (`z-index: 100`, `z-index: 9999`) are forbidden — they cause the layer-drift bug where each new component picks a slightly higher value until the stack ordering becomes nondeterministic.
 
@@ -56,7 +57,7 @@ The integer values are spaced by 100 so future inserts don't require renumbering
 1. Never use `z-index: 9999` or any other "I want to be on top" magic number. If the existing layers don't cover the case, the case is wrong — re-evaluate why a new layer is needed.
 2. Negative z-index is allowed ONLY for decorative background SVG glyphs that must sit visually behind page content but in the same stacking context. Tokenize this as `--z-behind: -1`; do NOT use `-100` or random negatives.
 
-## The 7-tier elevation/shadow scale
+### The 7-tier elevation/shadow scale
 
 Material 3 names these "elevation levels"; this plugin names them by the **dp tier they correspond to** (0 / 1 / 2 / 4 / 8 / 16 / 24) but the values themselves are pixel-rendered CSS shadows. The dp naming is preserved for cross-team communication; the actual rendered offsets/blurs are what matter.
 
@@ -78,7 +79,7 @@ Material 3 names these "elevation levels"; this plugin names them by the **dp ti
 
 **No mixing colored + neutral shadows on the same page.** A card with a blue-tinted shadow next to a card with a slate-tinted shadow reads as two different design systems. Pick one shadow model per page.
 
-## The 7-step radius scale + role mapping
+### The 7-step radius scale + role mapping
 
 A 7-step scale covers everything from "sharp" to "pill." Each step has a default role; deviations are allowed but rare.
 
@@ -179,7 +180,9 @@ The auditor and wireframe builder reject the elevation/radius/z-index block when
 - Elevation skipping by ≥2 tiers in a hover transition (e.g., `--elevation-1` resting → `--elevation-4` on hover); the visual jump is too large. Hover transitions should move by 1 tier.
 - Dark-theme shadows reuse the light-theme alpha values — they will be invisible.
 
-## Component example A — modal stack with backdrop
+## Component examples
+
+### Example A — modal stack with backdrop
 
 A modal with backdrop, dialog, dropdown inside, and a tooltip pointing at the dropdown:
 
@@ -227,7 +230,7 @@ Reading the depth: overlay (z 1300) < modal (z 1400) < dropdown inside modal (z 
 
 Reading the form: modal uses `--radius-4`, button inside uses `--radius-2` (one tier smaller). Modal uses `--elevation-5`; button at rest uses `--elevation-1`. On button hover, lift one tier to `--elevation-3` (skip `--elevation-2` is allowed because it's a hover transition matching the brand voice — the rule against ≥2-tier skips applies to RESTING-state designs, not hover deltas).
 
-## Component example B — card with hover lift
+### Example B — card with hover lift
 
 A feature card that lifts on hover, with chromatic shadow:
 

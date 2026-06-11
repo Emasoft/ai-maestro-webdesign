@@ -13,18 +13,9 @@ status: stable
 
 - [What it does](#what-it-does)
 - [The interpolation contract](#the-interpolation-contract)
-- [Syntax](#syntax)
-- [Why prose references tokens, not raw values](#why-prose-references-tokens-not-raw-values)
 - [Dead-reference detection](#dead-reference-detection)
-  - [What counts as dead](#what-counts-as-dead)
-  - [What does NOT count as dead](#what-does-not-count-as-dead)
-- [Resolution order](#resolution-order)
-- [Where interpolation is enforced](#where-interpolation-is-enforced)
-- [Where interpolation is suggested but not enforced](#where-interpolation-is-suggested-but-not-enforced)
-- [Worked examples](#worked-examples)
-  - [Pass examples](#pass-examples)
-  - [Fail examples](#fail-examples)
-- [Lint message format](#lint-message-format)
+- [Enforcement scope](#enforcement-scope)
+- [Worked examples and lint output](#worked-examples-and-lint-output)
 - [Implementation notes](#implementation-notes)
 - [Cross-references](#cross-references)
 
@@ -54,7 +45,7 @@ This syntax is machine-substitutable. An emitter, an agent, or a downstream cons
 
 The substitution is one-pass, no nested resolution, no expression evaluation. Each `{token.ref}` resolves to exactly one literal value.
 
-## Syntax
+### Syntax
 
 The grammar is strict:
 
@@ -77,7 +68,7 @@ Permitted top-keys are exactly those declared at the top level of the YAML front
 
 Path depth is limited to 4 levels (most paths are 2 or 3 levels). Deeper paths usually indicate that the frontmatter is over-nested.
 
-## Why prose references tokens, not raw values
+### Why prose references tokens, not raw values
 
 When DESIGN.md prose contains raw hex / px values instead of `{token.ref}` references, three problems arise:
 
@@ -109,7 +100,7 @@ The following do NOT trigger the dead-reference check:
 - The escaped form `\{colors.primary\}` (used to document the interpolation syntax in meta-text).
 - References to CSS custom properties via `var(--name)` — that's a different convention, validated by CSS lint, not by this check.
 
-## Resolution order
+### Resolution order
 
 When the validator encounters `{a.b.c}`, it resolves in this order:
 
@@ -130,7 +121,9 @@ colors:
 
 then `{colors.brand}` resolves to the literal string `'{colors.primary}'`, NOT to `'#1A1C1E'`. Indirection chains are not supported in the frontmatter; the source-of-truth is always a literal.
 
-## Where interpolation is enforced
+## Enforcement scope
+
+### Where interpolation is enforced
 
 Interpolation (use `{token.ref}` instead of raw value) is ENFORCED in:
 
@@ -147,7 +140,7 @@ Dead-reference detection is ENFORCED everywhere `{token.ref}` syntax appears, in
 - §10 Iteration Guide.
 - §11 Known Gaps.
 
-## Where interpolation is suggested but not enforced
+### Where interpolation is suggested but not enforced
 
 Interpolation is SUGGESTED (warning, not error) in:
 
@@ -158,7 +151,7 @@ Interpolation is SUGGESTED (warning, not error) in:
 
 The asymmetry: STRUCTURAL content (token tables, component specs) is strict; NARRATIVE content (prose explaining the system) is permissive.
 
-## Worked examples
+## Worked examples and lint output
 
 ### Pass examples
 
@@ -206,7 +199,7 @@ Three failures:
 
 Validator emits three P1 errors and blocks delivery.
 
-## Lint message format
+### Lint message format
 
 When a dead reference is detected, the validator emits:
 

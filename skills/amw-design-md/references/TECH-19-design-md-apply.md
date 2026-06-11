@@ -10,21 +10,16 @@ status: stable
 
 ## Table of Contents
 
-- [What it does](#what-it-does)
-- [When this TECH applies](#when-this-tech-applies)
+- [Overview and scope](#overview-and-scope)
 - [The five-pass apply pipeline](#the-five-pass-apply-pipeline)
-  - [Pass 1 — Raw-hex sweep](#pass-1-raw-hex-sweep)
-  - [Pass 2 — Raw-px sweep](#pass-2-raw-px-sweep)
-  - [Pass 3 — Typography sweep](#pass-3-typography-sweep)
-  - [Pass 4 — WCAG contrast pair-check](#pass-4-wcag-contrast-pair-check)
-  - [Pass 5 — Do's and Don'ts enforcement](#pass-5-dos-and-donts-enforcement)
-- [Replacement table — DESIGN.md slot → CSS-var name](#replacement-table-designmd-slot-css-var-name)
-- [Token-resolution algorithm](#token-resolution-algorithm)
+- [Token resolution — replacement table and algorithm](#token-resolution-replacement-table-and-algorithm)
 - [Failure paths](#failure-paths)
 - [Worked example](#worked-example)
 - [Cross-references](#cross-references)
 
-## What it does
+## Overview and scope
+
+### What it does
 
 Documents the **token-enforcement workflow** used by `amw-wireframe-builder-agent` (and any other producer agent that generates HTML / CSS / JSX from a DESIGN.md). The apply step takes a freshly synthesized HTML draft plus the canonical DESIGN.md and rewrites every raw value into a token reference, then verifies WCAG-AA contrast on every emitted color pair, then checks the result against the DESIGN.md's `## Do's and Don'ts` section.
 
@@ -38,7 +33,7 @@ Apply is the **last code-gen step before delivery**. It catches:
 
 This is the symmetric inverse of [TECH-15-design-md-as-input](TECH-15-design-md-as-input.md) — that TECH explains how the DESIGN.md is READ at the start of Phase B; this TECH explains how the DESIGN.md is ENFORCED at the end of Phase B before the artifact is shipped.
 
-## When this TECH applies
+### When this TECH applies
 
 - `amw-wireframe-builder-agent` has produced a draft HTML and is about to deliver it.
 - A producer agent has rendered SVG / JSX / MJML and needs token discipline applied before delivery.
@@ -133,7 +128,9 @@ Read the DESIGN.md's `## Do's and Don'ts` section (Variant 1 §8 / Variant 2 §7
 
 Heuristics are best-effort — they catch the high-leverage Don'ts but cannot enforce every nuanced rule. Don'ts that the heuristic engine cannot verify get listed in `warnings` for human review.
 
-## Replacement table — DESIGN.md slot → CSS-var name
+## Token resolution — replacement table and algorithm
+
+### Replacement table — DESIGN.md slot → CSS-var name
 
 Apply uses the same naming scheme as `bin/amw-design-md-emit-companions.py`:
 
@@ -157,7 +154,7 @@ Apply uses the same naming scheme as `bin/amw-design-md-emit-companions.py`:
 
 If the project already imports `tokens.css` via `<link>` or `<style>`, the variables are already declared and the apply pass simply rewrites the literals — no `:root` block injection needed.
 
-## Token-resolution algorithm
+### Token-resolution algorithm
 
 For a given literal value `V` and DESIGN.md group `G` (e.g. `colors`):
 

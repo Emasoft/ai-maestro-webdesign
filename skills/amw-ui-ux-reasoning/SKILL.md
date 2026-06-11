@@ -13,7 +13,7 @@ author: ai-maestro-webdesign
 ## Overview
 
 Last-resort fallback library consulted only when design-principles has exhausted Rule 1 context-gathering with no result. Collapses an infinite-choice space into a confirmable shortlist: 3 style + 3 palette + 3 font DNA candidates drawn from 67 UI styles, 161 color palettes, and 57 font pairings — all pre-filtered against [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md). Produces named anchors only; the user picks, then `amw-ascii-sketch` resumes with those anchors.
-> [ai-slop-avoid.md] I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
+> [ai-slop-avoid.md] Visual style and color · Typography · Layout · Content and copy · Interaction and motion · Self-check workflow and positive principles · Consolidated AI-cliché tell catalogs
 
 ## Activation
 
@@ -67,7 +67,7 @@ All outputs are descriptive anchors, not production tokens. Any palette chosen h
 1. Confirm activation: only proceed if design-principles has already attempted Rule 1 context-gathering and found no anchors.
 2. Acknowledge the fallback in one sentence: "No anchors found — three visual-DNA candidates from 67 styles / 161 palettes / 57 font pairings, filtered against ai-slop."
 3. Present three style candidates (name, 3-5 keywords, best-for, one-sentence feel), pre-filtered against [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md).
-> [ai-slop-avoid.md] I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
+> [ai-slop-avoid.md] Visual style and color · Typography · Layout · Content and copy · Interaction and motion · Self-check workflow and positive principles · Consolidated AI-cliché tell catalogs
 4. Present three palette candidates (mood tag, primary/secondary/CTA/background/text, one-sentence industry fit) and three font-pair candidates (heading + body, pairing rationale, tone).
 5. Ask the user to pick one from each column (or mix); do not emit HTML, ASCII wireframes, or CSS — those belong to `../amw-ascii-sketch/`.
 
@@ -87,12 +87,12 @@ Do not generate HTML, ASCII wireframes, or CSS. This skill's only job is to coll
 
 - **Never runs on the happy path.** If any anchor exists (reference URL, brand doc, existing component, screenshot), skip this skill entirely.
 - **Every candidate is screened against [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) BEFORE emission.** Inter, Roboto, Arial, system-default stacks are never proposed. Purple-blue linear gradients, rounded-card + 4px accent bar, AI-illustrated mascots — all filtered out at source.
-> [ai-slop-avoid.md] I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
+> [ai-slop-avoid.md] Visual style and color · Typography · Layout · Content and copy · Interaction and motion · Self-check workflow and positive principles · Consolidated AI-cliché tell catalogs
 - **At least three candidates per dimension.** Never a single recommendation — matches design-principles Rule 2.
 - **Palettes must be oklch-convertible** per [color-system](../amw-design-principles/color-system.md). If a palette can't be cleanly re-expressed in oklch, drop it.
 > [color-system.md] I. Always prefer oklch over rgb / hex / hsl · II. WCAG contrast — hard requirement · III. Palette structure (cap at 5–7 colors) · IV. Dark mode is not a simple inversion · V. Color temperature · VI. Palette inspiration libraries (use these instead of inventing) · VII. Self-check list
 - **Font pairings must satisfy [typography-system](../amw-design-principles/typography-system.md)** — two-family limit, full weight coverage, Google-Fonts-available.
-> [typography-system.md] I. Modular type scale · II. Font-weight hierarchy (only 2–3 levels) · III. Line-height · IV. Letter-spacing · V. Font-pairing rules · VI. Recommended font stacks (avoiding AI slop) · VII. Fallback-stack syntax · VIII. Forbidden AI-giveaway fonts (T-043)
+> [typography-system.md] Type scale & metrics (size, weight, line-height, letter-spacing) · Font selection (pairing, stacks, fallbacks, forbidden fonts)
 - **Does not emit HTML or code.** Output is named anchors. Handoff to `../amw-ascii-sketch/` is mandatory.
 - **Industry anti-patterns travel with every candidate.** If the rule for "finance" says avoid playful fonts and neon, the fallback output must annotate that constraint on fintech-leaning candidates.
 

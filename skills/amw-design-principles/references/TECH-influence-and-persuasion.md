@@ -10,23 +10,17 @@ also-in: TECH-microcopy-patterns.md (CTA copy that compounds with social-proof +
 
 ## Table of contents
 
-- [What it does](#what-it-does)
-- [When this file fires](#when-this-file-fires)
+- [Overview and when this file fires](#overview-and-when-this-file-fires)
 - [The 7 Cialdini principles → UI patterns](#the-7-cialdini-principles--ui-patterns)
-  - [1. Reciprocity](#1-reciprocity)
-  - [2. Scarcity](#2-scarcity)
-  - [3. Authority](#3-authority)
-  - [4. Social proof](#4-social-proof)
-  - [5. Liking](#5-liking)
-  - [6. Commitment & consistency](#6-commitment--consistency)
-  - [7. Unity](#7-unity)
 - [The 8-category friction audit](#the-8-category-friction-audit)
 - [Conversion-impact data (use to back proposals with numbers)](#conversion-impact-data-use-to-back-proposals-with-numbers)
 - [Anti-patterns — when persuasion becomes dark UX](#anti-patterns--when-persuasion-becomes-dark-ux)
 - [Breaks if](#breaks-if)
 - [Cross-references](#cross-references)
 
-## What it does
+## Overview and when this file fires
+
+### What it does
 
 Catalogues evidence-based persuasion principles and conversion-rate-optimisation (CRO) data, then maps each principle to a concrete UI pattern. This file is what the orchestrator consults before signing off any landing page, pricing page, signup flow, checkout, or call-to-action block.
 
@@ -34,7 +28,7 @@ Two distinct things live here:
 - **Cialdini's 7 principles of influence** (`Influence: Science and Practice`, Cialdini 2009; expanded to 7 with `Unity` in `Pre-Suasion`, 2016) — translated to web UI patterns.
 - **An 8-category friction audit** — the questions every conversion-affecting screen must answer before it ships.
 
-## When this file fires
+### When this file fires
 
 Read this file when the user's brief contains any of:
 - "increase signups" / "conversion" / "checkout" / "pricing" / "trial flow" / "lead capture"

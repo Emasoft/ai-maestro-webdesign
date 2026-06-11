@@ -10,25 +10,20 @@ status: stable
 
 ## Table of Contents
 
-- [What it does](#what-it-does)
-- [When to use](#when-to-use)
+- [Overview](#overview)
 - [Hard rules](#hard-rules)
-  - [Delimiters](#delimiters)
-  - [Top-level fields](#top-level-fields)
-  - [Value type rules](#value-type-rules)
-  - [Token references](#token-references)
-  - [YAML quoting rules](#yaml-quoting-rules)
 - [Common gotchas](#common-gotchas)
-- [Worked example — minimal valid frontmatter](#worked-example-minimal-valid-frontmatter)
-- [Worked example — token reference inside components](#worked-example-token-reference-inside-components)
+- [Worked examples](#worked-examples)
 - [Validation](#validation)
 - [Cross-references](#cross-references)
 
-## What it does
+## Overview
+
+### What it does
 
 Documents the rules for writing the YAML frontmatter at the top of a Variant 1 (canonical `@google/design.md`) DESIGN.md file. Covers delimiters, top-level fields, value types, escaping rules, and common gotchas.
 
-## When to use
+### When to use
 
 - Every time you author a new Variant 1 DESIGN.md.
 - Every time you edit an existing Variant 1 frontmatter.
@@ -118,7 +113,9 @@ YAML accepts unquoted strings, single-quoted, and double-quoted. The plugin conv
 | Trailing comma in YAML | Linter: parse error | Remove trailing comma |
 | Empty value: `description:` | Some parsers warn | Either fill it or remove the key |
 
-## Worked example — minimal valid frontmatter
+## Worked examples
+
+### Minimal valid frontmatter
 
 ```yaml
 ---
@@ -137,7 +134,7 @@ typography:
 
 This passes `npx @google/design.md lint` with no warnings.
 
-## Worked example — token reference inside components
+### Token reference inside components
 
 ```yaml
 ---

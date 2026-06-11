@@ -20,8 +20,7 @@ also-in: TECH-brand-voltage.md (the one accent hue feeds `primary`); TECH-named-
 - [The on-* pair invariants (WCAG-AA gate)](#the-on--pair-invariants-wcag-aa-gate)
 - [Token block — canonical declaration](#token-block--canonical-declaration)
 - [Breaks if](#breaks-if)
-- [Component example A — pricing card](#component-example-a--pricing-card)
-- [Component example B — toast/alert stack](#component-example-b--toaststack-alert)
+- [Component examples](#component-examples)
 - [Cross-references](#cross-references)
 
 ## What this is
@@ -150,7 +149,9 @@ The wireframe builder and the design-md auditor reject the token block when any 
 - A second chromatic accent (saturation > 50%) appears under any non-primary role — secondary/tertiary/surface variants must stay neutral or low-saturation (see brand-voltage).
 - Status colors (warning/success/info) are declared but their pairs are not — incomplete role families are worse than absent ones.
 
-## Component example A — pricing card
+## Component examples
+
+### Example A — pricing card
 
 Three-tier pricing with one "most popular" tier elevated. Token-only colors:
 
@@ -184,7 +185,7 @@ Three-tier pricing with one "most popular" tier elevated. Token-only colors:
 
 Two background roles in one card (`primary-container` body + `primary` for the badge + CTA), each with its matching `on-*` foreground. Every text-on-background pair passes ≥ 4.5:1 by construction because the token block validated it.
 
-## Component example B — toast / alert stack
+### Example B — toast / alert stack
 
 Three toast variants — info, success, error — each using its semantic role pair plus the outline role for the hairline. No raw hex anywhere:
 

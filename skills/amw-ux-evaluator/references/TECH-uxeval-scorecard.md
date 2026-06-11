@@ -11,43 +11,37 @@ The YAML scorecard is a structured, machine-parseable sidecar that the `amw-ux-e
 
 ## Table of Contents
 
-- [1. What this is](#1-what-this-is)
-- [2. When to emit](#2-when-to-emit)
-- [3. File naming and location](#3-file-naming-and-location)
-- [4. Schema — the YAML 1.2 contract](#4-schema--the-yaml-12-contract)
-- [5. Field semantics](#5-field-semantics)
-- [6. Severity vs priority — the distinction](#6-severity-vs-priority--the-distinction)
-- [7. How the verdict aggregates](#7-how-the-verdict-aggregates)
-- [8. Worked example — full YAML](#8-worked-example--full-yaml)
-- [9. Consumer contracts](#9-consumer-contracts)
-- [10. Cross-references](#10-cross-references)
+- [1. Overview — what it is, when to emit, where it lives](#1-overview--what-it-is-when-to-emit-where-it-lives)
+- [2. Schema and field semantics](#2-schema-and-field-semantics)
+- [3. Scoring model — severity, priority, and verdict aggregation](#3-scoring-model--severity-priority-and-verdict-aggregation)
+- [4. Worked example — full YAML](#4-worked-example--full-yaml)
+- [5. Consumer contracts](#5-consumer-contracts)
+- [6. Cross-references](#6-cross-references)
 
 ---
 
-## 1. What this is
+## 1. Overview — what it is, when to emit, where it lives
+
+### 1.1 What this is
 
 The Markdown evaluation report produced by `amw-ux-evaluator` (see `TECH-uxeval-output-format.md`) is designed for human readers: prose rationale, a three-row analysis table, prioritized recommendations in Markdown. It cannot be mechanically consumed by `amw-browser-tester-agent` or by the main orchestrator without LLM re-parsing, which is fragile and token-expensive.
 
 The YAML scorecard solves this. It encodes the same evaluation findings in a fixed schema that:
 
 - Is parseable by `yaml.safe_load()` in Python with zero post-processing.
-- Assigns `severity` to every dimension finding (distinct from `priority` — see §6).
+- Assigns `severity` to every dimension finding (distinct from `priority` — see §3.1).
 - Provides a deterministic `overall.verdict` field (`PASS | NEEDS_CHANGES | BLOCKED`) that agents can gate on without reading prose.
 - Carries a `recommendations` list with structured fields so the main orchestrator can surface action items without parsing free-form text.
 
 The Markdown report remains unchanged. The YAML scorecard is written as a sidecar file with the same slug.
 
----
-
-## 2. When to emit
+### 1.2 When to emit
 
 **Always emit** when `amw-ux-evaluator` runs in agent-orchestrated mode — that is, when invoked by `amw-browser-tester-agent` or any other sub-agent as part of a Phase B pipeline. In this mode the scorecard is consumed programmatically and is as mandatory as the Markdown report.
 
 **Optional** when invoked directly via the `/amw-eval` command from the user. In direct-command mode the user reads the Markdown; the YAML scorecard adds noise unless the user explicitly requests it (e.g. "give me the scorecard too" or "I need the YAML output").
 
----
-
-## 3. File naming and location
+### 1.3 File naming and location
 
 The scorecard is a sidecar to the Markdown report, derived by appending `.scorecard.yaml` to the Markdown base slug:
 
@@ -67,9 +61,11 @@ Both files live in the same directory, resolved by the canonical output-routing 
 
 ---
 
-## 4. Schema — the YAML 1.2 contract
+## 2. Schema and field semantics
 
-Every field in the schema is documented in §5. Replace `<...>` placeholders with real values when emitting; the skeleton below uses illustrative examples inline.
+### 2.1 Schema — the YAML 1.2 contract
+
+Every field in the schema is documented in §2.2. Replace `<...>` placeholders with real values when emitting; the skeleton below uses illustrative examples inline.
 
 ```yaml
 schema_version: "1.0"
@@ -141,9 +137,7 @@ ai_slop_scan:
 notes: "Evaluated at desktop viewport 1440x900. Mobile breakpoint not included in this scorecard run — invoke separately for 375x812."
 ```
 
----
-
-## 5. Field semantics
+### 2.2 Field semantics
 
 | Key | Type | Required | Allowed values | Consumer use |
 |---|---|---|---|---|
@@ -171,7 +165,7 @@ notes: "Evaluated at desktop viewport 1440x900. Mobile breakpoint not included i
 | `recommendations[].id` | string | yes | `"REC-NNN"` (3-digit, 1-indexed) | Stable reference within this scorecard |
 | `recommendations[].dimension` | string | yes | `"position"`, `"visual_weight"`, `"spacing"`, `"cross-cutting"` | Routes fix to the right sub-agent |
 | `recommendations[].severity` | string | yes | `"blocker"`, `"high"`, `"medium"`, `"low"` | Matches parent dimension severity unless cross-cutting |
-| `recommendations[].priority` | string | yes | `"P1"`, `"P2"`, `"P3"` | Per existing priority rubric (§6) |
+| `recommendations[].priority` | string | yes | `"P1"`, `"P2"`, `"P3"` | Per existing priority rubric (§3.1) |
 | `recommendations[].change` | string | yes | imperative sentence ≤ 120 chars | Actionable change description |
 | `recommendations[].evidence_ref` | string | yes | selector + value | Locates the element the change applies to |
 | `recommendations[].cited_principle` | string | yes | short name | Same citation as `evidence[].convention_source` |
@@ -183,7 +177,9 @@ notes: "Evaluated at desktop viewport 1440x900. Mobile breakpoint not included i
 
 ---
 
-## 6. Severity vs priority — the distinction
+## 3. Scoring model — severity, priority, and verdict aggregation
+
+### 3.1 Severity vs priority — the distinction
 
 Both `severity` and `priority` appear in this scorecard. They are different axes and must NOT be conflated.
 
@@ -209,9 +205,7 @@ The same issue can score at different positions on each axis:
 
 The evaluator assigns severity by measuring the user impact. The evaluator assigns priority using the P1/P2/P3 rubric defined in `TECH-uxeval-priority-rubric.md`. The user or project manager may override priority scheduling but may NOT override severity — severity is a factual measure of impact, not a negotiable deadline.
 
----
-
-## 7. How the verdict aggregates
+### 3.2 How the verdict aggregates
 
 The `overall.verdict` field is derived deterministically from per-dimension results. Apply these rules in order; the first matching rule wins:
 
@@ -225,7 +219,7 @@ Count fields (`blocking_count`, `high_count`, `medium_count`, `low_count`) refle
 
 ---
 
-## 8. Worked example — full YAML
+## 4. Worked example — full YAML
 
 Evaluation: Pricing Page CTA at desktop 1440x900.
 
@@ -306,7 +300,7 @@ notes: "Evaluated at desktop viewport 1440x900 only. Mobile breakpoint requires 
 
 ---
 
-## 9. Consumer contracts
+## 5. Consumer contracts
 
 **Emits:**
 
@@ -320,7 +314,7 @@ notes: "Evaluated at desktop viewport 1440x900 only. Mobile breakpoint requires 
 
 ---
 
-## 10. Cross-references
+## 6. Cross-references
 
 - [TECH-uxeval-3-dimension-framework](./TECH-uxeval-3-dimension-framework.md) — Position / Visual Weight / Spacing rubric, verdict definitions, evaluation workflow
 - [TECH-uxeval-output-format](./TECH-uxeval-output-format.md) — Markdown report format (the human-readable sidecar this scorecard complements)

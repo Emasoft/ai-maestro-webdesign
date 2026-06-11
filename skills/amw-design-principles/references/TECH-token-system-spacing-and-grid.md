@@ -16,14 +16,11 @@ also-in: TECH-token-system-density-modes.md (compact/comfortable/spacious multip
 ## Table of Contents
 
 - [What this is](#what-this-is)
-- [The 4/8pt baseline](#the-48pt-baseline)
-- [The 10-step spacing scale](#the-10-step-spacing-scale)
-- [Inline vs block axis tokens](#inline-vs-block-axis-tokens)
+- [The spacing scale — 4/8pt baseline, 10 steps, inline/block axes](#the-spacing-scale--48pt-baseline-10-steps-inlineblock-axes)
 - [Responsive grid — 12-col / 16-col + breakpoints](#responsive-grid--12-col--16-col--breakpoints)
 - [Token block — canonical declaration](#token-block--canonical-declaration)
 - [Breaks if](#breaks-if)
-- [Component example A — card grid with section rhythm](#component-example-a--card-grid-with-section-rhythm)
-- [Component example B — form field stack](#component-example-b--form-field-stack)
+- [Component examples](#component-examples)
 - [Cross-references](#cross-references)
 
 ## What this is
@@ -32,7 +29,9 @@ Spacing in this plugin is **token-quantized to a base unit of 4 px**, expanded i
 
 This file gives the baseline rationale, the 10-step scale with when-to-use guidance, the inline/block axis split, the 12-col/16-col grid contract, the canonical token block, and the breaks-if invariants.
 
-## The 4/8pt baseline
+## The spacing scale — 4/8pt baseline, 10 steps, inline/block axes
+
+### The 4/8pt baseline
 
 **Why 4 and 8.**
 
@@ -51,7 +50,7 @@ The 4pt grid trumps the 8pt grid in **two cases**:
 
 Everywhere else (sections, cards, forms, body copy), prefer 8 px multiples.
 
-## The 10-step spacing scale
+### The 10-step spacing scale
 
 The scale is named by step. Every spacing token in DESIGN.md is one of these.
 
@@ -77,7 +76,7 @@ The scale is named by step. Every spacing token in DESIGN.md is one of these.
 
 Skipping a step is allowed (you can go from 4 to 6 to 8). Inverting a step (a smaller value below a larger one in the same context) is forbidden — it breaks rhythm.
 
-## Inline vs block axis tokens
+### Inline vs block axis tokens
 
 Spacing is **directional**. The plugin uses logical-property tokens, not physical ones:
 
@@ -204,7 +203,9 @@ The auditor and wireframe builder reject the spacing block when any of the follo
 - Mobile gutter exceeds desktop gutter (gutters should grow with viewport, not shrink).
 - A grid template skips columns randomly (`grid-template-columns: 1fr 2fr 1fr 5fr`) — column ratios should derive from the 12-or-16-col base.
 
-## Component example A — card grid with section rhythm
+## Component examples
+
+### Component example A — card grid with section rhythm
 
 A three-card feature grid with proper inter-section + inter-card rhythm:
 
@@ -253,7 +254,7 @@ A three-card feature grid with proper inter-section + inter-card rhythm:
 
 Reading the rhythm: 64 (section top) → 24 (heading-to-grid) → 32 (card-to-card) → 24 (intra-card). Each step is on the named scale, each step is monotonic-or-equal as you zoom in.
 
-## Component example B — form field stack
+### Component example B — form field stack
 
 A login form with field stack + button rhythm:
 

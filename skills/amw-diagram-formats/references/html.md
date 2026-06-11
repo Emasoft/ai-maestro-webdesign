@@ -1,15 +1,12 @@
 ## Table of Contents
 
-- [1. Format definition](#1-format-definition)
-- [2. Starter-components mapping](#2-starter-components-mapping)
-- [3. Tweaks protocol invariants (HARD RULES)](#3-tweaks-protocol-invariants-hard-rules)
-- [4. React / Babel pin rules](#4-react-babel-pin-rules)
-- [5. AI-slop-avoid gate (12-item checklist)](#5-ai-slop-avoid-gate-12-item-checklist)
-- [6. ARIA / keyboard / a11y patterns](#6-aria-keyboard-a11y-patterns)
-- [7. CSS custom properties (Tweaks-compatible)](#7-css-custom-properties-tweaks-compatible)
-- [8. Per-source breakdown of the technique catalog](#8-per-source-breakdown-of-the-technique-catalog)
-- [9. Technique catalog](#9-technique-catalog)
-- [10. Migration note (2026-04-22)](#10-migration-note-2026-04-22)
+- [Overview — canonical format reference](#overview--canonical-format-reference)
+- [Format and structure](#format-and-structure)
+- [Interactive runtime — Tweaks protocol and React / Babel pins](#interactive-runtime--tweaks-protocol-and-react--babel-pins)
+- [Quality gates — AI-slop avoidance and accessibility](#quality-gates--ai-slop-avoidance-and-accessibility)
+- [Tokens — CSS custom properties (Tweaks-compatible)](#tokens--css-custom-properties-tweaks-compatible)
+- [Technique catalog (100 techniques)](#technique-catalog-100-techniques)
+- [Migration note (2026-04-22)](#migration-note-2026-04-22)
 
 ## Overview — canonical format reference
 
@@ -42,7 +39,9 @@ This file is the single authoritative spec for HTML diagrams and HTML pages emit
 
 ---
 
-## 1. Format definition
+## Format and structure
+
+### Format definition
 
 HTML emissions in this plugin are **single-file, self-contained `.html` artifacts** with:
 - Inline CSS in `<style>` — no external stylesheets
@@ -52,7 +51,7 @@ HTML emissions in this plugin are **single-file, self-contained `.html` artifact
 
 No build step. No `npm install`. No bundler. A cold clone of the plugin opens the emitted file directly in a browser and it renders.
 
-### 1.1 File structure (baseline)
+#### File structure (baseline)
 
 ```html
 <!DOCTYPE html>
@@ -78,7 +77,7 @@ No build step. No `npm install`. No bundler. A cold clone of the plugin opens th
 </html>
 ```
 
-### 1.2 Semantic-HTML requirements
+#### Semantic-HTML requirements
 
 - **Top-level landmarks**: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>` — NEVER `<div role="...">` override (TECH-42)
 - **One `<h1>` per page**, heading hierarchy without skips
@@ -87,9 +86,7 @@ No build step. No `npm install`. No bundler. A cold clone of the plugin opens th
 - **Forms**: every `<input>` has `<label for="id">` or `aria-label` (TECH-50)
 - **Code**: `<pre><code>`, monospace stack (TECH-67)
 
----
-
-## 2. Starter-components mapping
+### Starter-components mapping
 
 The plugin ships 9 canonical chrome components under `skills/amw-design-principles/starter-components/`. Every HTML emitter references one of these as shell; the content sits inside.
 
@@ -107,11 +104,13 @@ The plugin ships 9 canonical chrome components under `skills/amw-design-principl
 
 ---
 
-## 3. Tweaks protocol invariants (HARD RULES)
+## Interactive runtime — Tweaks protocol and React / Babel pins
+
+### Tweaks protocol invariants (HARD RULES)
 
 The `tweaks-block.html` component implements a two-way postMessage protocol with a host page. Three invariants a future Claude MUST NOT break:
 
-### 3.1 Listener-before-announce
+#### Listener-before-announce
 
 ```javascript
 // ✅ CORRECT ORDER
@@ -123,7 +122,7 @@ window.parent.postMessage({type: '__edit_mode_available'}, '*');  // announces f
 window.addEventListener('message', handler);          // registers too late
 ```
 
-### 3.2 Partial-keys only
+#### Partial-keys only
 
 `__edit_mode_set_keys` carries **only changed keys**, never the full config:
 
@@ -135,7 +134,7 @@ postMessage({type: '__edit_mode_set_keys', edits: {primary: '#ff0000'}});
 postMessage({type: '__edit_mode_set_keys', edits: entireConfig});
 ```
 
-### 3.3 Valid JSON EDITMODE block
+#### Valid JSON EDITMODE block
 
 The `/*EDITMODE-BEGIN*/ … /*EDITMODE-END*/` block stays valid JSON with **double-quoted keys AND string values**. The host parses it and writes back to disk; a syntax slip bricks persistence.
 
@@ -149,9 +148,7 @@ The `/*EDITMODE-BEGIN*/ … /*EDITMODE-END*/` block stays valid JSON with **doub
 /*EDITMODE-END*/
 ```
 
----
-
-## 4. React / Babel pin rules
+### React / Babel pin rules
 
 Exact versions, exact integrity hashes, NEVER `react@18` shorthand, NEVER `type="module"`.
 
@@ -176,7 +173,9 @@ Exact versions, exact integrity hashes, NEVER `react@18` shorthand, NEVER `type=
 
 ---
 
-## 5. AI-slop-avoid gate (12-item checklist)
+## Quality gates — AI-slop avoidance and accessibility
+
+### AI-slop-avoid gate (12-item checklist)
 
 Every HTML emission passes this gate BEFORE save. Full list in [ai-slop-avoid](../../amw-design-principles/ai-slop-avoid.md) — this is the short version run as a grep:
 > [ai-slop-avoid.md] I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance)
@@ -200,9 +199,7 @@ Final grep before save:
 grep -E "linear-gradient|border-radius.*border-left|Inter|Roboto|🚀|✨|scrollIntoView" <file>
 ```
 
----
-
-## 6. ARIA / keyboard / a11y patterns
+### ARIA / keyboard / a11y patterns
 
 Rule priority: **User-Needs → Accessibility → Usability → Visual Hierarchy → Consistency** (TECH-41). A11y sits ABOVE visual in the trade-off stack.
 
@@ -217,7 +214,7 @@ Rule priority: **User-Needs → Accessibility → Usability → Visual Hierarchy
 
 ---
 
-## 7. CSS custom properties (Tweaks-compatible)
+## Tokens — CSS custom properties (Tweaks-compatible)
 
 Tokens exposed at `:root` drive both the page and the Tweaks protocol:
 
@@ -239,7 +236,9 @@ Tweaks edits: `document.documentElement.style.setProperty('--foo', value)` — n
 
 ---
 
-## 8. Per-source breakdown of the technique catalog
+## Technique catalog (100 techniques)
+
+### Per-source breakdown of the technique catalog
 
 | Src | Source material | TECH range | Focus |
 |---|---|---|---|
@@ -255,13 +254,11 @@ Tweaks edits: `document.documentElement.style.setProperty('--foo', value)` — n
 
 Total: **100 techniques**, 9 sources.
 
----
-
-## 9. Technique catalog
+### Catalog
 
 Format: `TECH-NN <name>: <description> | source: <path>:<section> | applies-to: <ASCII-pattern-or-HTML-concern>`
 
-### S1 — design-principles starter-components (canonical chrome)
+#### S1 — design-principles starter-components (canonical chrome)
 
 TECH-01 react-babel-pin: include `react@18.3.1` UMD + `react-dom@18.3.1` UMD + `@babel/standalone@7.29.0` with `integrity` hashes; never `react@18`, never `type="module"` | source: starter-components/react-babel-pins.md:7-11 | applies-to: any emitted HTML containing React
 TECH-02 styles-object-prefix: `const terminalStyles = {...}`, never `const styles = {...}` (globals collide across Babel blocks) | source: starter-components/react-babel-pins.md:22-34 | applies-to: JSX-emitting pages with multiple Babel files
@@ -282,7 +279,7 @@ TECH-16 hit-target-min: desktop nav `width: 28px; height: 28px` OK for chrome; a
 TECH-17 border-radius-scale: 12px window, 8px cards, 6px small buttons — matches design-principles 8pt grid | source: starter-components/browser-window.html:25,101 | applies-to: every rounded element
 TECH-18 font-stack-ui-sans: `font-family: ui-sans-serif, system-ui` default fallback; replace when design-extract tokens override | source: starter-components/browser-window.html:19 | applies-to: body font base
 
-### S2 — ai-slop-avoid (output-ban gate)
+#### S2 — ai-slop-avoid (output-ban gate)
 
 TECH-19 no-purple-gradient: reject `linear-gradient(135deg, #667eea, #764ba2)` on hero bg | source: ai-slop-avoid.md:12-14 | applies-to: every hero / full-width section bg emitted
 TECH-20 no-left-accent-card: reject `border-left: 4px solid <color>` on cards; prefer background shift / hairline rule | source: ai-slop-avoid.md:17-20 | applies-to: every card / alert / callout emitted
@@ -297,7 +294,7 @@ TECH-28 no-fake-testimonials: reject "Sarah J., CEO at TechCorp" + stars; use wh
 TECH-29 no-scrollIntoView: BAN `element.scrollIntoView({behavior:'smooth'})`; use `window.scrollTo({top, behavior:'smooth'})` with manual offset | source: ai-slop-avoid.md:182-185 | applies-to: every scroll-anchor / nav click / CTA smooth-scroll
 TECH-30 content-density-earn: every element must answer "what task does this perform?"; delete if decorative | source: ai-slop-avoid.md:205-217 | applies-to: final pass before save
 
-### S3 — ui-ux-pro-max-skill (industry patterns)
+#### S3 — ui-ux-pro-max-skill (industry patterns)
 
 TECH-31 landing-pattern-per-industry: select from 24 landing-page patterns matched to industry (luxury spa ≠ SaaS ≠ fintech) — do NOT default to "hero → 3 columns → CTA → footer" | source: ui-ux-pro-max-skill/SKILL.md:72 | applies-to: landing-page archetype selection
 TECH-32 palette-per-industry: match color palette to industry context from 161-palette library (not hardcoded primary) | source: ui-ux-pro-max-skill/SKILL.md:72 | applies-to: token selection when user has no brand
@@ -310,7 +307,7 @@ TECH-38 hero-density-editorial: hero carries one big line + short supporting sen
 TECH-39 stack-multi-framework: same skill emits React, NextJS, Astro, Vue, raw HTML — parse tokens once, emit via template literal | source: ui-ux-pro-max-skill/SKILL.md:99-101 | applies-to: stack parameter handling
 TECH-40 cta-placement-pattern: follows the industry pattern (above-the-fold for SaaS, bottom-of-page for luxury) | source: ui-ux-pro-max-skill/SKILL.md:76 | applies-to: CTA placement from ASCII position
 
-### S4 — ux-designer + accessibility
+#### S4 — ux-designer + accessibility
 
 TECH-41 priority-order-a11y: rule priority User-Needs → **Accessibility** → Usability → Visual Hierarchy → Consistency (A11y is above visual) | source: ux-designer/SKILL.md:39 | applies-to: trade-off resolution in emission
 TECH-42 semantic-nav-header-main: use `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>` — NOT `<div>` with aria-role override | source: ux-designer/rules/accessibility.md | applies-to: frame → semantic skeleton
@@ -323,7 +320,7 @@ TECH-48 keyboard-tab-order-dom: DOM order must match visual order (no `tabindex 
 TECH-49 th-scope-row-col: every `<th>` gets `scope="col"` or `scope="row"` | source: ux-designer/rules/accessibility.md | applies-to: pipe-table → `<table>` conversion
 TECH-50 label-input-for: every `<input>` has an associated `<label for="id">` (or `aria-label`) | source: ux-designer/rules/accessibility.md | applies-to: `[__ placeholder __]` → `<input>` conversion
 
-### S5 — create-infographics (editorial density)
+#### S5 — create-infographics (editorial density)
 
 TECH-51 density-target-8-to-15: 8–15 content blocks per 1080×1440 canvas — fewer than 6 is "too sparse" | source: create-infographics/SKILL.md:99 | applies-to: long-form vertical wireframes
 TECH-52 bold-visible-borders: borders ≥ `rgba(primary, 0.3)`; `rgba(255,255,255,0.08)` is ghost-border — BAN | source: create-infographics/SKILL.md:44 | applies-to: card/section borders
@@ -336,7 +333,7 @@ TECH-58 header-all-caps-bold: section headers ALWAYS all-caps when editorial (de
 TECH-59 outer-canvas-border: 1-2px solid accent-colored `body { outline: 2px solid var(--primary); }` — signature move | source: create-infographics/SKILL.md:86 | applies-to: poster/dashboard-style pages only
 TECH-60 neon-glow-on-accent: `box-shadow: 0 0 20px rgba(primary, 0.4)` on accent elements — 57% of editorial pieces | source: create-infographics/SKILL.md:84 | applies-to: CTA / badge / key-metric emission
 
-### S6 — diagram-design-editorial (self-contained HTML+SVG)
+#### S6 — diagram-design-editorial (self-contained HTML+SVG)
 
 TECH-61 no-build-no-external: emit single-file HTML with inline CSS+SVG, no `<link>` to CDN CSS, no npm dependency | source: diagram-design-editorial/SKILL.md:18 | applies-to: every ASCII→HTML output (single-file rule)
 TECH-62 no-mermaid-no-shadow: reject Mermaid renders, reject shadow-heavy styling — clean line-art aesthetic | source: diagram-design-editorial/SKILL.md:18 | applies-to: when wireframe has a diagram region
@@ -347,7 +344,7 @@ TECH-66 inline-svg-for-sparkline: sparkline/chart regions render as inline `<svg
 TECH-67 monospace-for-code-blocks: any `<pre><code>` block uses `ui-monospace, SFMono-Regular, Menlo, monospace` | source: starter-components/tweaks-block.html:22 + diagram-design-editorial | applies-to: terminal/code-preview wireframes
 TECH-68 minimal-color-palette: 2–3 colors per diagram (accent + neutral + 1 semantic max) | source: diagram-design-editorial/SKILL.md + ai-slop-avoid.md:170-172 | applies-to: diagram-region coloring
 
-### S7 — ascii-creator mirror (pattern recognition)
+#### S7 — ascii-creator mirror (pattern recognition)
 
 TECH-69 rounded-frame-to-container: `╭─╮ / │..│ / ╰─╯` outer → `<div class="container" style="max-width:1200px; margin: 0 auto">` | source: ascii-creator/references/techniques.md:TECH-01 | applies-to: outer frame detection
 TECH-70 3-line-button-to-button: `╭──╮ / │ label │ / ╰──╯` → `<button type="button">label</button>` with min-height 44px | source: ascii-creator/references/techniques.md:TECH-02 | applies-to: every CTA button
@@ -362,7 +359,7 @@ TECH-78 sparkline-axis-to-svg: `│ ────────── │` axis-lik
 TECH-79 numbered-stage-to-ol: `1. ALERT` / `2. TRIAGE` → `<ol>` with `<li>` — never `<ul>` | source: ascii-creator/references/techniques.md:TECH-11 | applies-to: numbered stage lists
 TECH-80 inline-route-arrow-list: `→ check wal sender queue` → `<li>` with `::before { content: "→ "; }` | source: ascii-creator/references/techniques.md:TECH-12 | applies-to: sub-action lists inside alert cards
 
-### S8 — CHI'24 ASCII classics (mockup → HTML skeleton)
+#### S8 — CHI'24 ASCII classics (mockup → HTML skeleton)
 
 TECH-81 ui-mockup-sidebar-grid: `+---+------+` sidebar + main → `grid-template-columns: 260px 1fr` | source: graphs-annotations.md:77-90 | applies-to: dashboard wireframes with nav sidebar
 TECH-82 pipe-table-to-table: `Path | Req | p99` with `-----|-----|----` rule below → `<table><thead><th scope="col">` | source: sequences-tables.md:31-36 | applies-to: data tables inside a frame
@@ -375,7 +372,7 @@ TECH-88 classic-plus-ascii-passthrough: `+---+|   |+---+` present (user chose cl
 TECH-89 namespace-container-to-fieldset: outer `+-- NS0 namespace --+` → `<fieldset><legend>NS0 namespace</legend>` | source: network-topology.md:67-72 | applies-to: grouped regions with a border-label
 TECH-90 stack-top-bottom-to-semantic: `TOP --> +-----+` → `<aside data-stack-end="top">` with order CSS | source: data-structures.md:28-34 | applies-to: rare — stack/queue wireframes
 
-### S9 — ascii-parse.py (in-repo tokenizer hooks)
+#### S9 — ascii-parse.py (in-repo tokenizer hooks)
 
 TECH-91 find_boxes-to-bounding: `find_boxes()` returns `{x, y, w, h, text}` — this is the component's bounding box in char-cells; convert 1 char ≈ 12px width, 1 row ≈ 20px height (rough-scale, actual tokens override) | source: bin/amw-ascii-parse.py:131 (find_boxes) | applies-to: box → HTML region mapping
 TECH-92 find_arrows-to-flow: `find_arrows()` returns `{row, col, symbol, direction}` — emit inline SVG `<polyline>` overlay OR `::after` arrow glyph | source: bin/amw-ascii-parse.py:200 (find_arrows) | applies-to: arrow → visual flow in final HTML
@@ -390,7 +387,7 @@ TECH-100 empty-line-in-box-to-padding: `│                 │` all-space row �
 
 ---
 
-## 10. Migration note (2026-04-22)
+## Migration note (2026-04-22)
 
 This file is the **canonical home** for the HTML technique catalog. It supersedes:
 - `skills/amw-ascii-to-html/references/techniques.md` (100 techniques, moved here in full)

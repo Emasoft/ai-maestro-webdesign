@@ -14,19 +14,6 @@ status: stable
 - [What it does](#what-it-does)
 - [Why a spec exists](#why-a-spec-exists)
 - [The 13 rules](#the-13-rules)
-  - [Rule 1 — 9 sections mandatory, fixed order](#rule-1--9-sections-mandatory-fixed-order)
-  - [Rule 2 — Section heading format](#rule-2--section-heading-format)
-  - [Rule 3 — Every color value in backticks](#rule-3--every-color-value-in-backticks)
-  - [Rule 4 — Elevation table exactly 3 columns](#rule-4--elevation-table-exactly-3-columns)
-  - [Rule 5 — Shadow Philosophy required prose in §6](#rule-5--shadow-philosophy-required-prose-in-6)
-  - [Rule 6 — Iteration Guide numbered list](#rule-6--iteration-guide-numbered-list)
-  - [Rule 7 — Do's and Don'ts parallel in count](#rule-7--dos-and-donts-parallel-in-count)
-  - [Rule 8 — Spacing scale base unit is 8px](#rule-8--spacing-scale-base-unit-is-8px)
-  - [Rule 9 — §9 Agent Prompt Guide last in body](#rule-9--9-agent-prompt-guide-last-in-body)
-  - [Rule 10 — One sentence per visual rule](#rule-10--one-sentence-per-visual-rule)
-  - [Rule 11 — Typography roles must declare 3 properties](#rule-11--typography-roles-must-declare-3-properties)
-  - [Rule 12 — Component definitions must cite tokens, never raw values](#rule-12--component-definitions-must-cite-tokens-never-raw-values)
-  - [Rule 13 — Frontmatter precedes the H1](#rule-13--frontmatter-precedes-the-h1)
 - [How the rules combine](#how-the-rules-combine)
 - [Linter enforcement](#linter-enforcement)
 - [Variant 1 vs Variant 2 differences](#variant-1-vs-variant-2-differences)
@@ -46,7 +33,7 @@ The 13 rules constrain the variance until structural extraction becomes mechanic
 
 ## The 13 rules
 
-### Rule 1 — 9 sections mandatory, fixed order
+**Rule 1 — 9 sections mandatory, fixed order**
 
 Variant 1 has exactly 9 mandatory body sections, in this order:
 
@@ -64,7 +51,7 @@ Optional trailing sections §10 (Iteration Guide) and §11 (Known Gaps) per [TEC
 
 Reordering, omitting, or renaming any of the 9 mandatory sections is a P0 lint error.
 
-### Rule 2 — Section heading format
+**Rule 2 — Section heading format**
 
 Every section heading uses the literal format `## N. Name` where N is the section number and Name is the canonical section title. No deviation in casing, no extra punctuation, no parenthetical addendum.
 
@@ -84,7 +71,7 @@ Incorrect:
 
 The exact section names per spec.md L321 are: Identity / Color / Typography / Spacing & Rhythm / Surfaces & Elevation / Components / Motion / Do's and Don'ts / Agent Prompt Guide.
 
-### Rule 3 — Every color value in backticks
+**Rule 3 — Every color value in backticks**
 
 Color values everywhere in the document — frontmatter, prose, tables, component definitions — must be wrapped in backticks. This is for machine extraction: the linter and emitters look for color values via the backtick-wrapped regex `\`#[0-9A-Fa-f]{3,8}\``.
 
@@ -100,7 +87,7 @@ The primary color is #1A1C1E. The accent shifts to #B8422E on hover.
 
 This rule applies to hex, rgb, hsl, oklch, and named CSS colors. Even `white` and `black` are wrapped when referenced as design-system values.
 
-### Rule 4 — Elevation table exactly 3 columns
+**Rule 4 — Elevation table exactly 3 columns**
 
 Section 5 Surfaces & Elevation contains a markdown table with exactly 3 columns: Level, Treatment, Use. Adding a fourth column (e.g. "Token", "CSS") is a lint error.
 
@@ -115,7 +102,7 @@ Canonical format:
 
 The 3-column constraint is enforced because the emitter that produces `tokens.css` consumes exactly those three columns and emits one CSS class per row. A 4th column breaks the emitter contract.
 
-### Rule 5 — Shadow Philosophy required prose in §6
+**Rule 5 — Shadow Philosophy required prose in §6**
 
 Section 6 Components must contain a paragraph titled "Shadow Philosophy" that states the design system's stance on shadows. This is prose, not a table — it answers questions like "When do you use a shadow vs a rule line? When do you stack shadows? When do you not?".
 
@@ -132,13 +119,13 @@ element is the maximum. The shadow color is always pure black at low opacity
 
 The Shadow Philosophy is a frequently-ignored brand-defining decision. Forcing its inclusion in §6 surfaces it to every coding agent.
 
-### Rule 6 — Iteration Guide numbered list
+**Rule 6 — Iteration Guide numbered list**
 
 Section 10 (when present — see Rule 1 and [TECH-22-section-10-11-extended](TECH-22-section-10-11-extended.md)) must use a numbered list `1.`, `2.`, `3.` — not bullets. The numbering signals priority order.
 
 A bulleted §10 is a lint warning (not error) because the file is still parseable, but the ordering signal is lost.
 
-### Rule 7 — Do's and Don'ts parallel in count
+**Rule 7 — Do's and Don'ts parallel in count**
 
 Section 8 contains both a "Do's" list and a "Don'ts" list. The two lists must have the SAME COUNT of items. Asymmetric lists (4 dos, 2 don'ts) is a lint warning — it suggests the author abandoned the section partway.
 
@@ -159,19 +146,19 @@ Canonical example:
 - Use Tailwind utility classes
 ```
 
-### Rule 8 — Spacing scale base unit is 8px
+**Rule 8 — Spacing scale base unit is 8px**
 
 Section 4 Spacing & Rhythm declares the spacing scale. The base unit is always 8px. Permitted values are multiples of 8 (8, 16, 24, 32, 40, 48, 64, 80, 96) plus the optional half-step 4px for tight inline gaps.
 
 Other base units (4px, 6px, 10px) are a lint warning. The 8px base is enforced because (a) every standard typography baseline grid divides cleanly by 8, (b) Tailwind's default spacing scale aligns to 8px, and (c) shadcn / Radix tokens align to 8px.
 
-### Rule 9 — §9 Agent Prompt Guide last in body
+**Rule 9 — §9 Agent Prompt Guide last in body**
 
 When §9 Agent Prompt Guide is present, it appears LAST in the canonical 9-section body — after Do's and Don'ts. This is because §9 is the high-density agent-consumption block; placing it last means an agent that reads top-to-bottom encounters all tokens (§2-§6), motion (§7), brand rules (§8), and then the operationalization (§9).
 
 §10 and §11 (when present) follow §9.
 
-### Rule 10 — One sentence per visual rule
+**Rule 10 — One sentence per visual rule**
 
 Every visual rule in prose form (NOT in tables, NOT in code blocks) is a single sentence. Compound sentences with multiple semicolons are split.
 
@@ -187,7 +174,7 @@ Cards use a 1px border on `--neutral-200`; modals add a backdrop blur; popovers 
 
 This rule produces grep-friendly DESIGN.md text. Every prose visual rule becomes a single line for indexing.
 
-### Rule 11 — Typography roles must declare 3 properties
+**Rule 11 — Typography roles must declare 3 properties**
 
 Each typography role in §3 must declare at minimum:
 - Family
@@ -207,7 +194,7 @@ Format (table form):
 
 A role with only `family` and `size` (missing line-height) is a P1 lint error.
 
-### Rule 12 — Component definitions must cite tokens, never raw values
+**Rule 12 — Component definitions must cite tokens, never raw values**
 
 Section 6 Components defines each component (button, input, card, etc.) using token references like `var(--primary)` or `{colors.primary}` — NEVER raw hex / px values. Raw values break the substitution chain: an agent that wants to re-skin the component must hunt for raw values instead of editing the token.
 
@@ -233,7 +220,7 @@ Incorrect:
 
 Dead token references (`var(--primary)` when no `primary` token is declared) are P1 lint errors per [TECH-27-token-interpolation](TECH-27-token-interpolation.md).
 
-### Rule 13 — Frontmatter precedes the H1
+**Rule 13 — Frontmatter precedes the H1**
 
 YAML frontmatter is the first content in the file. It is delimited by `---` on its own line, contains the canonical fields per [TECH-01-yaml-frontmatter](TECH-01-yaml-frontmatter.md), and ends with another `---`. The H1 (the document title) appears AFTER the closing `---`.
 

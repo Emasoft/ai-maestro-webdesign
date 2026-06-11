@@ -9,14 +9,15 @@ license: MIT
 
 ## Table of Contents
 
-- Motor and perceptual laws (Fitts, Hick-Hyman, Doherty)
-- Memory and cognition (Miller, Cognitive Load, Information Foraging, Chunking)
-- Motivation and emotion (Goal-Gradient, Von Restorff, Zeigarnik, Peak-End, Aesthetic-Usability, Jakob, Pareto)
-- Gestalt perception (Proximity, Similarity, Closure, Continuity, Common Region, Common Fate, Figure-Ground)
-- Attention and habituation (Banner Blindness, Serial Position)
-- Behavioral models (Fogg B=MAT, Sigmoid Adoption)
-- Norman's vocabulary (Mental Model, Affordance, Signifier, Mapping, Constraints, Feedback)
-- Meta-laws of software (Tesler, Postel, Conway, Hofstadter)
+- [About this encyclopedia](#about-this-encyclopedia)
+- [Motor and perceptual laws](#motor-and-perceptual-laws)
+- [Memory and cognition](#memory-and-cognition)
+- [Motivation and emotion](#motivation-and-emotion)
+- [Gestalt perception](#gestalt-perception)
+- [Attention and habituation](#attention-and-habituation)
+- [Behavioral models](#behavioral-models)
+- [Norman's foundational vocabulary](#normans-foundational-vocabulary)
+- [Meta-laws of software](#meta-laws-of-software)
 - [Cross-references](#cross-references)
 
 ## About this encyclopedia
@@ -32,11 +33,15 @@ A working reference of the laws, principles, and effects that govern human-compu
 5. **Web-design example** — a concrete application in the page, screen, or component the plugin actually produces.
 6. **Related references** — cross-links to other TECH-*.md files (when relevant).
 
-The laws are grouped roughly: motor/perceptual laws first (Fitts, Hick), memory/cognition laws next (Miller, Cognitive Load), motivational and emotional laws (Goal-Gradient, Peak-End), Gestalt perception, attention and habituation (Banner Blindness, Serial Position), behavioral models (Fogg, Sigmoid), Norman's foundational vocabulary (Mental Model, Affordance, Signifier, Mapping, Constraints, Feedback), and the meta-laws about software systems themselves (Tesler, Postel, Conway, Hofstadter).
+The laws are grouped roughly: motor/perceptual laws first (Fitts, Hick, Doherty), memory/cognition laws next (Miller, Cognitive Load, Information Foraging, Chunking), motivational and emotional laws (Goal-Gradient, Von Restorff, Zeigarnik, Peak-End, Aesthetic-Usability, Jakob, Pareto), Gestalt perception, attention and habituation (Banner Blindness, Serial Position), behavioral models (Fogg, Sigmoid), Norman's foundational vocabulary (Mental Model, Affordance, Signifier, Mapping, Constraints, Feedback), and the meta-laws about software systems themselves (Tesler, Postel, Conway, Hofstadter).
 
 ---
 
-## Fitts's Law
+## Motor and perceptual laws
+
+Laws that govern how fast users can point at, choose among, and respond to interface elements: Fitts's Law (pointing), Hick-Hyman Law (choosing), and the Doherty Threshold (system response pacing).
+
+### Fitts's Law
 
 **Source.** Paul M. Fitts, 1954, "The information capacity of the human motor system in controlling the amplitude of movement," *Journal of Experimental Psychology*.
 
@@ -65,9 +70,7 @@ A pricing page with three plans. The recommended plan's CTA button is 56 px tall
 - `TECH-touch-targets.md` (if present) — exact pixel rules for touch.
 - `spacing-rhythm.md` — vertical rhythm interacts with target sizes.
 
----
-
-## Hick-Hyman Law
+### Hick-Hyman Law
 
 **Source.** William Edmund Hick, 1952, and Ray Hyman, 1953, working independently on choice-reaction time. Often called simply "Hick's Law."
 
@@ -96,39 +99,7 @@ A SaaS pricing page with 3 plans (Hobby, Pro, Enterprise) plus a "Compare all fe
 - `design-heuristics.md` §III.
 - `TECH-landing-anatomy.md` — landing-page section budgets.
 
----
-
-## Miller's Law (7 plus-or-minus 2)
-
-**Source.** George A. Miller, 1956, "The magical number seven, plus or minus two: Some limits on our capacity for processing information," *Psychological Review*.
-
-**Statement.** The number of objects an average human can hold in working memory is about 7, plus or minus 2. Miller's original paper covered a range of perceptual and memory tasks; the "7+/-2" tagline is a simplification.
-
-**When it applies.**
-
-- Phone-number formatting, OTP codes, license plates — anything the user must read, remember briefly, and re-enter.
-- Navigation depth: a deeply nested menu where the user must remember "I went Settings → Account → Privacy → Sharing → Apps" exceeds working memory and the user backs out.
-- Step counts in wizards (best 3–7 steps).
-- Items on a single screen that the user must compare without scrolling.
-
-**When it does NOT apply / common misuse.**
-
-- Miller never said "show only 7 items in a menu." He said working memory holds about 7 *chunks*. A list of 50 grouped restaurants ("Italian: 12, Japanese: 8, ...") holds only as many chunks as the user needs to compare at once, not 50.
-- Modern psychometrics revises working memory closer to 4 chunks (Cowan, 2001). The 7+/-2 number is approximate, not precise.
-- "Menu items must be under 7" is the common misreading. The right framing is: **chunk and group so the user never holds more than ~7 items in working memory simultaneously**.
-
-**Web-design example.**
-
-A checkout flow with 5 steps (Cart → Shipping → Payment → Review → Confirmation). Each step shows a step indicator with the current step highlighted; the user does not need to remember which step they're on. Compare to a wizard with 11 unlabeled "Next" steps and no indicator — by step 6 the user has lost track of where they are and how much further to go.
-
-**Related references.**
-
-- `design-heuristics.md` §IV.
-- [Chunking](#chunking) — the technique used to *expand* effective working memory.
-
----
-
-## Doherty Threshold
+### Doherty Threshold
 
 **Source.** Walter J. Doherty and Ahrvind J. Thadani, IBM, 1982, "The Economic Value of Rapid Response Time."
 
@@ -157,236 +128,39 @@ A search input that filters a 10,000-row product list. Naive implementation: sen
 
 ---
 
-## Goal-Gradient Effect
+## Memory and cognition
 
-**Source.** Clark L. Hull, 1932, observed in rats running a maze; reformulated for human consumer behavior by Ran Kivetz, Oleg Urminsky, and Yuhuang Zheng, 2006, "The Goal-Gradient Hypothesis Resurrected" (Journal of Marketing Research).
+Laws that govern how much information users can hold, process, and forage for: Miller's Law (working-memory capacity), Cognitive Load Theory (kinds of mental load), Information Foraging Theory (scent-driven search), and Chunking (expanding effective capacity by grouping).
 
-**Statement.** The tendency to approach a goal increases with proximity to the goal. People accelerate as they near completion.
+### Miller's Law (7 plus-or-minus 2)
 
-**When it applies.**
+**Source.** George A. Miller, 1956, "The magical number seven, plus or minus two: Some limits on our capacity for processing information," *Psychological Review*.
 
-- Progress bars, completion meters, "5 of 7 steps complete" indicators.
-- Loyalty programs ("3 more coffees until a free one"). Kivetz et al. showed customers buy coffees faster once they can see the reward approaching.
-- Multi-step forms — completion rates climb sharply between step N-1 and step N.
-- Onboarding checklists — users who complete 60% of the list finish at much higher rates than those at 30%.
-
-**When it does NOT apply / common misuse.**
-
-- The effect requires the user to *see* the goal approaching. Hidden progress doesn't trigger it.
-- Fake progress (starting the bar at 20% to feel "closer") is a common misuse. Users notice and trust collapses on the next interaction.
-- Doesn't work for goals the user doesn't actually want. A progress bar on a feature flow the user is forced through doesn't accelerate completion — it just shows them how much pain remains.
-
-**Web-design example.**
-
-A 5-step checkout. Step 1 shows "Step 1 of 5" with a 20%-filled bar. Step 4 shows "Step 4 of 5" with an 80%-filled bar AND a subtle visual nudge ("Almost done! One more step"). Drop-off between steps 4 and 5 is measurably lower than between steps 1 and 2.
-
-**Related references.**
-
-- `TECH-form-multi-step.md` — multi-step form patterns.
-- [Zeigarnik Effect](#zeigarnik-effect) — the related "open task" pull.
-
----
-
-## Von Restorff Effect (Isolation Effect)
-
-**Source.** Hedwig von Restorff, 1933, "Über die Wirkung von Bereichsbildungen im Spurenfeld" (German psychology journal).
-
-**Statement.** When multiple homogeneous stimuli are present, the one that differs from the rest is more likely to be remembered. Differentiation drives recall.
+**Statement.** The number of objects an average human can hold in working memory is about 7, plus or minus 2. Miller's original paper covered a range of perceptual and memory tasks; the "7+/-2" tagline is a simplification.
 
 **When it applies.**
 
-- Highlighting the "recommended" plan on a pricing page (different color, larger card, "MOST POPULAR" badge).
-- Primary CTA styling — one filled button among ghost buttons gets clicked more often.
-- Search results — making the sponsored result *visually distinct enough to be remembered* but *similar enough to be trusted* is a known dark pattern problem.
-- Notifications — a red badge among gray icons commands attention because of isolation.
+- Phone-number formatting, OTP codes, license plates — anything the user must read, remember briefly, and re-enter.
+- Navigation depth: a deeply nested menu where the user must remember "I went Settings → Account → Privacy → Sharing → Apps" exceeds working memory and the user backs out.
+- Step counts in wizards (best 3–7 steps).
+- Items on a single screen that the user must compare without scrolling.
 
 **When it does NOT apply / common misuse.**
 
-- Doesn't apply when "everything is highlighted" — if every card has a "POPULAR" badge, the isolation evaporates and recall returns to baseline. This is the "every-row-bold" anti-pattern.
-- The differentiated item is more *memorable*, not necessarily more *correct*. Designers sometimes isolate the wrong item (high-margin plan, not the user-fit plan) — that's a dark-pattern application of the law, not a bug in the law.
+- Miller never said "show only 7 items in a menu." He said working memory holds about 7 *chunks*. A list of 50 grouped restaurants ("Italian: 12, Japanese: 8, ...") holds only as many chunks as the user needs to compare at once, not 50.
+- Modern psychometrics revises working memory closer to 4 chunks (Cowan, 2001). The 7+/-2 number is approximate, not precise.
+- "Menu items must be under 7" is the common misreading. The right framing is: **chunk and group so the user never holds more than ~7 items in working memory simultaneously**.
 
 **Web-design example.**
 
-Three pricing plans laid out in a row. Plans A and C use a white card with gray border; plan B uses a navy card with white text and a "Most popular" badge. Click-through rate on B is 2-3x A and C. The effect collapses if a second plan is also highlighted ("Best for teams") — the user is then choosing between TWO differentiated items, which by definition cannot both be differentiated.
+A checkout flow with 5 steps (Cart → Shipping → Payment → Review → Confirmation). Each step shows a step indicator with the current step highlighted; the user does not need to remember which step they're on. Compare to a wizard with 11 unlabeled "Next" steps and no indicator — by step 6 the user has lost track of where they are and how much further to go.
 
 **Related references.**
 
-- `TECH-brand-voltage.md` — visual-weight rules; isolation is one application.
+- `design-heuristics.md` §IV.
+- [Chunking](#chunking) — the technique used to *expand* effective working memory.
 
----
-
-## Tesler's Law (Conservation of Complexity)
-
-**Source.** Larry Tesler, 1984, while at Xerox PARC working on user-friendly software.
-
-**Statement.** For any system, there is a certain amount of complexity that cannot be reduced. The only question is **who bears the burden** — the developer, the system, or the user. Hiding complexity in the UI does not eliminate it; it merely moves it.
-
-**When it applies.**
-
-- Form design: every field a developer omits to "simplify" the form is a piece of information someone (the user, the support team, the data-cleanup script) will pay for later.
-- Settings screens: hiding a setting "to reduce clutter" still leaves the underlying choice somewhere — maybe it's now buried three menus deep, maybe it's a hardcoded default that a fraction of users will hate.
-- Onboarding: skipping a configuration step on signup means the user faces the same configuration the first time they try to do real work, but now without the supportive context of onboarding.
-
-**When it does NOT apply / common misuse.**
-
-- "Adding complexity is fine because someone will pay for it" is a common misreading. The law says complexity cannot be eliminated — it doesn't say complexity is harmless. Pushing it onto users at the wrong moment (mid-task) causes abandonment.
-- Doesn't apply to *artificial* complexity (badly modeled data, unnecessary configuration). Those can be removed entirely. Tesler refers to *essential* complexity.
-
-**Web-design example.**
-
-A photo-upload feature. Naive design: a single "Upload" button. The user uploads a 50-MB file; the server times out; the user retries; same result. Essential complexity (file-size limits, format conversion, progress feedback) was hidden, and the user pays for it in failed uploads. Tesler-aware design: client-side resize/compress for >10 MB, format-conversion hint, chunked upload with progress, "Cancel" button always visible. Complexity is now in the UI where it can be communicated, not in opaque server failures.
-
-**Related references.**
-
-- `TECH-form-async-submit.md` — example of explicitly communicating async complexity.
-
----
-
-## Jakob's Law
-
-**Source.** Jakob Nielsen, 2000, "End of Web Design." Often referenced in Nielsen Norman Group publications.
-
-**Statement.** Users spend most of their time on other sites. This means users prefer your site to work the same way as all the other sites they already know.
-
-**When it applies.**
-
-- Conventional placements: logo top-left, primary nav top, search top-right, footer at bottom. Deviating from these is expensive without strong justification.
-- Form conventions: email first, then password; "Sign in" and "Sign up" as distinct labels; password reset accessible from sign-in.
-- E-commerce patterns: cart icon top-right, product image gallery left, price + CTA on the right, reviews below.
-- Standard icon meanings: hamburger = nav, magnifying-glass = search, gear = settings, person = account.
-
-**When it does NOT apply / common misuse.**
-
-- "Copy everyone else exactly" is the common misreading. The law says users *prefer familiar patterns*, not that no innovation is allowed. The bar for breaking a pattern is "does the new pattern offer enough benefit to overcome the learning cost?"
-- Doesn't apply equally across contexts. A specialized professional tool (Figma, Photoshop) can and must invent patterns its niche audience learns. A mass-market consumer site cannot.
-- New patterns *do* become conventions over time. Hamburger menus were unfamiliar in 2008 and ubiquitous by 2014. Jakob's Law says you don't get to skip the unfamiliarity tax during transition.
-
-**Web-design example.**
-
-A SaaS dashboard places the user account menu at the top-left next to the logo (unconventional — usually top-right). Initial user-test sessions show 8 of 10 testers can't find their account settings. The team moves the menu to top-right; recognition rises to 9 of 10 immediately, no training needed. Jakob's Law cost them one week of redesign because they ignored it.
-
-**Related references.**
-
-- `design-heuristics.md` §V.
-- `TECH-landing-anatomy.md` — conventional landing-page sections.
-
----
-
-## Pareto Principle (80/20)
-
-**Source.** Vilfredo Pareto, 1896, observing land ownership in Italy (20% of the population owned 80% of the land); generalized to many domains thereafter.
-
-**Statement.** Roughly 80% of the effects come from 20% of the causes. In UX: most users use a small fraction of features most of the time; most revenue comes from a small fraction of users.
-
-**When it applies.**
-
-- Feature prioritization: identify the 20% of features that drive 80% of usage; invest disproportionately in their polish.
-- Information architecture: the top 20% of pages are typically the entry point for 80% of sessions — those pages must have flawless first-impression behavior.
-- Customer support tickets: 20% of issue types generate 80% of volume — fix those first to reduce support load.
-- Performance budgets: the 20% of bundles loaded on the critical path matter most.
-
-**When it does NOT apply / common misuse.**
-
-- The numbers are not exact. Sometimes it's 90/10, sometimes 70/30. The principle is "expect heavy skew," not "exactly 80/20."
-- The remaining 80% of features (used by 20% of users) often *justify the product's existence for those users*. Pruning them aggressively can hurt retention of high-value cohorts.
-- Doesn't say "ignore the long tail." Some long-tail features are loved by power users who drive word-of-mouth.
-
-**Web-design example.**
-
-A team analyzes a project-management app's analytics. 80% of user-sessions use 6 features: dashboard, task list, task detail, comments, search, notifications. The team budgets 80% of UI-polish effort on those 6 surfaces — micro-animations, empty-state copy, error recovery, keyboard shortcuts. The remaining 40-some features get adequate, but not premium, treatment. Power-user complaints about the long tail are tracked separately and addressed in a slower cadence.
-
-**Related references.**
-
-- (none specific; informs every prioritization decision)
-
----
-
-## Zeigarnik Effect
-
-**Source.** Bluma Zeigarnik, 1927, studying waiters in a Berlin cafe (they remembered open orders but forgot completed ones).
-
-**Statement.** People remember uncompleted or interrupted tasks better than completed ones. Open loops occupy mental attention until closed.
-
-**When it applies.**
-
-- Onboarding checklists — the visible "open" items pull the user back to complete them.
-- Progress meters with explicit "X of Y done" — the unfinished items are mentally heavier than the finished ones.
-- Save indicators — "Unsaved changes" is a Zeigarnik trigger that motivates saving.
-- Form drafts auto-saved server-side — the user sees the draft on return and feels the pull to finish.
-
-**When it does NOT apply / common misuse.**
-
-- Doesn't apply if the user has emotionally disengaged from the task. A failed onboarding 6 months ago with a half-complete checklist is forgotten, not haunting.
-- Can be weaponized into dark patterns (LinkedIn-style "Your profile is 47% complete" guilt-tripping) — that triggers the effect but corrodes trust.
-- Some tasks *should* be allowed to close-without-completion. A form where the user starts and decides not to continue should not pursue them via email reminders — that crosses into harassment.
-
-**Web-design example.**
-
-A SaaS onboarding shows 5 setup steps in a sidebar: 3 are checked, 2 remain open. On the next session, the user lands on the dashboard and the sidebar still shows "2 of 5 setup steps remaining." Open-loop pull drives ~30% higher completion than a hidden checklist would. The key constraint: the open items must be **actually valuable to the user**, not just engagement-bait.
-
-**Related references.**
-
-- [Goal-Gradient Effect](#goal-gradient-effect) — they often co-occur in checklists.
-
----
-
-## Peak-End Rule
-
-**Source.** Daniel Kahneman, with collaborators, 1993 and later, "Evaluations by Moments: Past and Future" and *Thinking, Fast and Slow* (2011).
-
-**Statement.** People judge an experience largely based on how they felt at its peak (most intense moment) and at its end, rather than on the average or total. The middle is mostly forgotten.
-
-**When it applies.**
-
-- Onboarding finales — the last screen of onboarding sets the user's recall of the whole onboarding.
-- Error handling — a frustrating error mid-session is a "peak" that dominates recall even if the rest of the session was smooth.
-- Checkout completion — a delightful confirmation screen (animation, friendly copy, clear next step) substantially improves post-purchase sentiment.
-- Cancellation flows — make the *cancel* end positive (no guilt-trip, clear data-export, "we'd love feedback") and former users return at a measurably higher rate.
-
-**When it does NOT apply / common misuse.**
-
-- The rule is about *remembered* experience, not *lived* experience. Don't use it to justify a painful middle by promising a great ending — the painful middle still happens.
-- Doesn't apply equally across personality types or cultures; some users are more sensitive to total/average than peak/end.
-
-**Web-design example.**
-
-A multi-step form for opening a bank account. The middle steps are necessarily tedious (identity verification, address, employment). The team focuses energy on (a) the *peak* — making the identity-verification scan moment feel quick and trustworthy with clear progress feedback, and (b) the *end* — a celebratory "Welcome to [bank], your account is open. Here's what to do next" screen with an actionable next step. Post-signup NPS rises sharply with no change to the middle.
-
-**Related references.**
-
-- (none specific in plugin; informs onboarding, error handling, completion flows)
-
----
-
-## Aesthetic-Usability Effect
-
-**Source.** Masaaki Kurosu and Kaori Kashimura, 1995, "Apparent usability vs. inherent usability" (ATM-interface study).
-
-**Statement.** Users perceive aesthetically pleasing designs as more usable than less-pleasing designs, even when the underlying functionality is identical. Beauty creates a halo around perceived ease-of-use.
-
-**When it applies.**
-
-- Visual polish on early product impressions — a beautiful landing page is forgiven minor usability mistakes that an ugly one is not.
-- Investor demos, sales presentations — perceived quality drives perceived usability.
-- A/B testing — variant A may "test better" purely because it looks better, not because it's more usable.
-
-**When it does NOT apply / common misuse.**
-
-- The halo wears off as users encounter actual usability problems. A beautiful app the user can't accomplish their task with becomes a "pretty but broken" app — and the "broken" judgment sticks.
-- Real-world long-term use weighs actual usability heavily. The aesthetic-usability effect is strongest at first impression and weakest after sustained use.
-- "Make it pretty and we don't need usability testing" is the dangerous misreading. Aesthetic is *additive*, not substitutive.
-
-**Web-design example.**
-
-Two checkout flows are A/B tested. Variant A uses default browser controls; variant B uses custom-styled controls with subtle micro-animations and a balanced grid. Variant B wins in initial NPS surveys but conversion rates are similar. Six months later, B's conversion drifts down because a confusing field-grouping (a real usability flaw) finally surfaces — the aesthetic halo no longer masked it.
-
-**Related references.**
-
-- [Halo effects of fully developed visual hierarchies](#) — see `design-heuristics.md` §VI for visual hierarchy.
-
----
-
-## Cognitive Load Theory
+### Cognitive Load Theory
 
 **Source.** John Sweller, 1988, "Cognitive Load During Problem Solving: Effects on Learning," *Cognitive Science*.
 
@@ -413,9 +187,7 @@ A SaaS settings page lists 40 toggles in a single flat list with inconsistent la
 - [Miller's Law](#millers-law-7-plus-or-minus-2) — working memory capacity.
 - [Chunking](#chunking) — extending working memory via grouping.
 
----
-
-## Information Foraging Theory
+### Information Foraging Theory
 
 **Source.** Peter Pirolli and Stuart Card, Xerox PARC, 1995-2007. Inspired by optimal foraging theory in biology.
 
@@ -442,264 +214,7 @@ A documentation portal. Naive navigation: "Getting Started," "Concepts," "Refere
 - `TECH-microcopy-patterns.md` — link and button labels.
 - `TECH-seo-information-architecture.md` (if present) — same logic for SEO snippets.
 
----
-
-## Gestalt: Proximity
-
-**Source.** Max Wertheimer, Kurt Koffka, Wolfgang Köhler — Gestalt psychology, ~1910-1930s.
-
-**Statement.** Elements that are close together are perceived as belonging together. Distance signals grouping.
-
-**When it applies.**
-
-- Form-field labeling (label close to its field, not floating ambiguously).
-- Section separation (large vertical gaps between sections, small gaps within).
-- Card content (title, body, meta tightly grouped inside the card; large gap between cards).
-- Toolbars (related actions clustered, unrelated actions separated).
-
-**When it does NOT apply / common misuse.**
-
-- "Equal spacing everywhere" is the common violation. If gaps within and between groups are identical, proximity stops signaling grouping and the eye must search.
-- Doesn't apply when other Gestalt cues (color, enclosure, common region) override proximity. A red field-label next to a blue field-label far away can group with the blue field by common similarity even though proximity says otherwise.
-
-**Web-design example.**
-
-A product detail page lists 8 specifications in two columns. Naive layout: rows separated by 12 px, columns separated by 12 px. Eye doesn't know whether to read across rows or down columns. Proximity-aware: rows separated by 12 px, columns separated by 32 px. Eye reads down each column naturally.
-
-**Related references.**
-
-- `design-heuristics.md` §I.1.
-- `spacing-rhythm.md` — 8 pt grid that implements proximity.
-
----
-
-## Gestalt: Similarity
-
-**Source.** Same Gestalt school, ~1910-1930s.
-
-**Statement.** Elements that share visual attributes (color, shape, size, texture) are perceived as related. Visual sameness implies functional sameness.
-
-**When it applies.**
-
-- All clickable items share a consistent treatment (one accent color or one icon convention).
-- All "secondary text" shares one muted gray.
-- All form-error states share one red treatment + one icon.
-- Tag/chip systems where category groups are color-coded.
-
-**When it does NOT apply / common misuse.**
-
-- "Make everything look different to be visually interesting" violates similarity and creates a Where's-Waldo screen.
-- Conversely, "make every button look the same so nothing competes" can flatten visual hierarchy. Similarity must be applied per *category*, not globally.
-
-**Web-design example.**
-
-A dashboard has 4 link types: navigation, in-text references, external links, and "buy now" CTAs. Naive design: every link is blue underlined text. Users can't predict which links open new tabs, which scroll the same page, which navigate. Similarity-aware: nav = solid color block, in-text = dark blue with no underline, external = blue with external-link icon, CTA = filled button. Each category is internally similar and externally distinct.
-
-**Related references.**
-
-- `design-heuristics.md` §I.2.
-
----
-
-## Gestalt: Closure
-
-**Source.** Same Gestalt school, ~1910-1930s.
-
-**Statement.** The brain automatically completes incomplete shapes. A partial outline is perceived as a whole.
-
-**When it applies.**
-
-- Card design — three sides of a rectangle plus consistent padding are enough; full borders are not required.
-- Loading skeletons that imply structure without committing to specific content.
-- Icon design — incomplete circles, partial brackets, suggestive shapes.
-- Visual grouping using subtle background tints instead of hard borders.
-
-**When it does NOT apply / common misuse.**
-
-- "Use closure everywhere to reduce visual noise" can backfire when the shape is too incomplete and users can't reconstruct it.
-- High-stakes interactions (delete, irreversible actions) should not rely solely on closure to communicate boundary — make the affordance explicit.
-
-**Web-design example.**
-
-A product card uses no border at all — just a 16 px padding inside, a thin 1 px bottom-line, and a hover state that adds a subtle shadow. The brain reads it as a card; visual noise is much lower than a full-bordered design.
-
-**Related references.**
-
-- `design-heuristics.md` §I.3.
-
----
-
-## Gestalt: Continuity (Good Continuation)
-
-**Source.** Same Gestalt school, ~1910-1930s.
-
-**Statement.** The eye prefers to follow smooth curves and straight lines rather than abrupt direction changes. Aligned elements feel like one group.
-
-**When it applies.**
-
-- Vertical alignment of form labels and inputs.
-- Grid-based layouts where every column edge aligns precisely.
-- Reading flow — text aligned along an invisible vertical line keeps the eye on track.
-- Connecting nodes in a diagram with curves that don't double-back.
-
-**When it does NOT apply / common misuse.**
-
-- Forced alignment of unrelated content creates false grouping.
-- Long lines without visual rest points create monotony.
-
-**Web-design example.**
-
-A 3-column footer with link lists. Naive: each list has a different vertical start due to mismatched header heights. Continuity-aware: all column-header baselines align on the same line; all link-row baselines align too. The footer reads as one band, not three disjointed islands.
-
-**Related references.**
-
-- `design-heuristics.md` §I.4.
-
----
-
-## Gestalt: Common Region
-
-**Source.** Stephen Palmer, 1992, extending the classical Gestalt set.
-
-**Statement.** Elements enclosed within the same boundary (a border, background tint, panel, or card) are perceived as belonging together — even more strongly than proximity alone would suggest.
-
-**When it applies.**
-
-- Cards, panels, sidebars — anything with a visible region boundary.
-- Settings sections with subtle gray backgrounds separating categories.
-- Form fieldsets with `<fieldset>` borders or background tints.
-- Drag-and-drop zones — the highlighted drop region tells the user "everything inside here is part of one operation."
-
-**When it does NOT apply / common misuse.**
-
-- Heavy borders everywhere produce visual clutter; subtle tints or whitespace often serve common region better.
-- A region with mixed content (some related, some not) signals false grouping.
-
-**Web-design example.**
-
-A pricing page groups "What's included" features into a card with a light gray background. Above the card, a section header "Hobby plan includes" sits on the white page background. The card boundary creates common region; the header sits in a different region. Users scan card content as one unit.
-
-**Related references.**
-
-- `design-heuristics.md` §I.5.
-
----
-
-## Gestalt: Common Fate
-
-**Source.** Same Gestalt school + later research on motion perception.
-
-**Statement.** Elements that move together are perceived as belonging together, even if they are otherwise dissimilar.
-
-**When it applies.**
-
-- Staggered list animations — items sliding in together feel like one group.
-- Parallax scrolling — elements moving at the same rate are read as one layer.
-- Drag-select in spreadsheets — items moving with the cursor are grouped by selection.
-- Page transitions — content sliding in unison from the right reads as "one new screen."
-
-**When it does NOT apply / common misuse.**
-
-- Animations that overload common-fate (everything moves all the time) destroy the signal.
-- Doesn't apply to static surfaces.
-
-**Web-design example.**
-
-A "Cookie banner" component slides up from the bottom; the "Accept all" and "Reject all" buttons inside slide up with the banner at the same velocity. Common fate tells the user "these buttons belong to this banner." A buggy version where the buttons fade in 200 ms after the banner is up reads as "two separate things showing up" — slower to parse.
-
-**Related references.**
-
-- `TECH-motion-budgets.md` — animation timings.
-
----
-
-## Gestalt: Figure-Ground
-
-**Source.** Edgar Rubin, 1915, "Synsoplevede Figurer" (the Rubin vase).
-
-**Statement.** The visual field is divided into figure (the focus of attention) and ground (background). The brain assigns figure-ground status automatically; designers must control which element gets figure status.
-
-**When it applies.**
-
-- Modal dialogs (modal is figure, dimmed page is ground).
-- Hero sections (main message is figure, background image is ground).
-- Buttons on textured backgrounds (button surface must be figure even if background is busy).
-- Text-on-image (the text must be figure — backed by overlay or shadow if needed for contrast).
-
-**When it does NOT apply / common misuse.**
-
-- Insufficient contrast between figure and ground makes the figure ambiguous. Decorative backgrounds that compete with content for figure status reduce readability.
-- "Use a faint background pattern to add visual interest" frequently violates figure-ground when the pattern is too strong.
-
-**Web-design example.**
-
-A landing-page hero uses a full-bleed background photo. Naive: white headline text directly on the photo. Some photos have light areas where the headline becomes ground (unreadable). Figure-ground-aware: add a dark gradient overlay over the photo bottom-half so the headline always has contrast; or use a solid color section underneath for the headline. Figure status is now stable across all photo variants.
-
-**Related references.**
-
-- `color-system.md` — contrast ratios that preserve figure-ground.
-
----
-
-## Banner Blindness
-
-**Source.** Jan Panero Benway and David M. Lane, 1998, "Banner Blindness: Web Searchers Often Miss 'Obvious' Links." Confirmed by Nielsen Norman Group multiple times since.
-
-**Statement.** Web users learn to ignore content that looks like advertising, even when it's not. Anything that resembles a banner ad — bright colors, oversized, top-of-page placement, "OFFER!" copy — gets visually filtered out.
-
-**When it applies.**
-
-- Hero sections that look too "promotional" (bright colors + bold CTA + stock photo) can get scanned past.
-- Sidebar promotions, even legitimate ones, are largely ignored.
-- Right-rail content in editorial sites is read at much lower rates than left-side content.
-- Anything with the visual DNA of an ad-tech ad — randomly-placed, attention-stealing, brand-mismatched — is blind-spotted.
-
-**When it does NOT apply / common misuse.**
-
-- Doesn't apply to logged-in users in a familiar app — they're not in "scanning for ads" mode.
-- Doesn't apply to content the user actively searched for.
-- "Make CTAs less prominent" is the wrong fix. The right fix is "make CTAs look like content, not like ads" — integrated into the page rhythm, with editorial typography.
-
-**Web-design example.**
-
-A news site adds an in-article newsletter signup. Variant A: a bright-yellow card with "SUBSCRIBE NOW!" — gets ignored. Variant B: a quiet card with the article's same typography, a "If you liked this, get our weekly digest" headline, and a subtle in-flow input. Variant B converts substantially better because it doesn't read as an ad.
-
-**Related references.**
-
-- `TECH-microcopy-patterns.md` — CTA copy tone.
-
----
-
-## Serial Position Effect
-
-**Source.** Hermann Ebbinghaus, 1885, on memory recall. Combination of **primacy** (first items remembered well) and **recency** (last items remembered well); middle items least remembered.
-
-**Statement.** People are most likely to remember the first and last items in a series. The middle is forgotten.
-
-**When it applies.**
-
-- Navigation order — first and last items in a top nav are most memorable.
-- Tab order — first and last tabs draw most attention.
-- List-based content — the first 2-3 and last 1-2 items dominate recall.
-- Presentations — the first slide and last slide are remembered; the middle blurs.
-
-**When it does NOT apply / common misuse.**
-
-- Doesn't apply to short lists (3 or fewer items — all positions are roughly equal).
-- "Always put the most important thing first" is a useful heuristic but ignores recency. The most important thing in a long list could go first OR last; the worst place is the middle.
-- Doesn't override Von Restorff — an isolated item in the middle still gets remembered.
-
-**Web-design example.**
-
-A 7-item top nav for a SaaS product. Critical items (Dashboard, Settings) are placed first; the most-used utility (Help) is placed last. The middle items (Reports, Integrations, Team, Billing) are accessed via direct deep-linking from elsewhere, so their middle position is acceptable. User-test recall confirms first/last items dominate.
-
-**Related references.**
-
-- [Chunking](#chunking) — used in conjunction to split long lists into segments where serial position resets.
-
----
-
-## Chunking
+### Chunking
 
 **Source.** George A. Miller, 1956, in the same paper as Miller's Law. Further developed in cognitive psychology.
 
@@ -728,7 +243,454 @@ A credit-card input. Naive: a single long text field with no formatting. User re
 
 ---
 
-## Fogg Behavior Model (B = MAT)
+## Motivation and emotion
+
+Laws that govern what pulls users toward completion and how they feel about an experience: Goal-Gradient Effect, Von Restorff Effect, Zeigarnik Effect, Peak-End Rule, Aesthetic-Usability Effect, Jakob's Law, and the Pareto Principle.
+
+### Goal-Gradient Effect
+
+**Source.** Clark L. Hull, 1932, observed in rats running a maze; reformulated for human consumer behavior by Ran Kivetz, Oleg Urminsky, and Yuhuang Zheng, 2006, "The Goal-Gradient Hypothesis Resurrected" (Journal of Marketing Research).
+
+**Statement.** The tendency to approach a goal increases with proximity to the goal. People accelerate as they near completion.
+
+**When it applies.**
+
+- Progress bars, completion meters, "5 of 7 steps complete" indicators.
+- Loyalty programs ("3 more coffees until a free one"). Kivetz et al. showed customers buy coffees faster once they can see the reward approaching.
+- Multi-step forms — completion rates climb sharply between step N-1 and step N.
+- Onboarding checklists — users who complete 60% of the list finish at much higher rates than those at 30%.
+
+**When it does NOT apply / common misuse.**
+
+- The effect requires the user to *see* the goal approaching. Hidden progress doesn't trigger it.
+- Fake progress (starting the bar at 20% to feel "closer") is a common misuse. Users notice and trust collapses on the next interaction.
+- Doesn't work for goals the user doesn't actually want. A progress bar on a feature flow the user is forced through doesn't accelerate completion — it just shows them how much pain remains.
+
+**Web-design example.**
+
+A 5-step checkout. Step 1 shows "Step 1 of 5" with a 20%-filled bar. Step 4 shows "Step 4 of 5" with an 80%-filled bar AND a subtle visual nudge ("Almost done! One more step"). Drop-off between steps 4 and 5 is measurably lower than between steps 1 and 2.
+
+**Related references.**
+
+- `TECH-form-multi-step.md` — multi-step form patterns.
+- [Zeigarnik Effect](#zeigarnik-effect) — the related "open task" pull.
+
+### Von Restorff Effect (Isolation Effect)
+
+**Source.** Hedwig von Restorff, 1933, "Über die Wirkung von Bereichsbildungen im Spurenfeld" (German psychology journal).
+
+**Statement.** When multiple homogeneous stimuli are present, the one that differs from the rest is more likely to be remembered. Differentiation drives recall.
+
+**When it applies.**
+
+- Highlighting the "recommended" plan on a pricing page (different color, larger card, "MOST POPULAR" badge).
+- Primary CTA styling — one filled button among ghost buttons gets clicked more often.
+- Search results — making the sponsored result *visually distinct enough to be remembered* but *similar enough to be trusted* is a known dark pattern problem.
+- Notifications — a red badge among gray icons commands attention because of isolation.
+
+**When it does NOT apply / common misuse.**
+
+- Doesn't apply when "everything is highlighted" — if every card has a "POPULAR" badge, the isolation evaporates and recall returns to baseline. This is the "every-row-bold" anti-pattern.
+- The differentiated item is more *memorable*, not necessarily more *correct*. Designers sometimes isolate the wrong item (high-margin plan, not the user-fit plan) — that's a dark-pattern application of the law, not a bug in the law.
+
+**Web-design example.**
+
+Three pricing plans laid out in a row. Plans A and C use a white card with gray border; plan B uses a navy card with white text and a "Most popular" badge. Click-through rate on B is 2-3x A and C. The effect collapses if a second plan is also highlighted ("Best for teams") — the user is then choosing between TWO differentiated items, which by definition cannot both be differentiated.
+
+**Related references.**
+
+- `TECH-brand-voltage.md` — visual-weight rules; isolation is one application.
+
+### Zeigarnik Effect
+
+**Source.** Bluma Zeigarnik, 1927, studying waiters in a Berlin cafe (they remembered open orders but forgot completed ones).
+
+**Statement.** People remember uncompleted or interrupted tasks better than completed ones. Open loops occupy mental attention until closed.
+
+**When it applies.**
+
+- Onboarding checklists — the visible "open" items pull the user back to complete them.
+- Progress meters with explicit "X of Y done" — the unfinished items are mentally heavier than the finished ones.
+- Save indicators — "Unsaved changes" is a Zeigarnik trigger that motivates saving.
+- Form drafts auto-saved server-side — the user sees the draft on return and feels the pull to finish.
+
+**When it does NOT apply / common misuse.**
+
+- Doesn't apply if the user has emotionally disengaged from the task. A failed onboarding 6 months ago with a half-complete checklist is forgotten, not haunting.
+- Can be weaponized into dark patterns (LinkedIn-style "Your profile is 47% complete" guilt-tripping) — that triggers the effect but corrodes trust.
+- Some tasks *should* be allowed to close-without-completion. A form where the user starts and decides not to continue should not pursue them via email reminders — that crosses into harassment.
+
+**Web-design example.**
+
+A SaaS onboarding shows 5 setup steps in a sidebar: 3 are checked, 2 remain open. On the next session, the user lands on the dashboard and the sidebar still shows "2 of 5 setup steps remaining." Open-loop pull drives ~30% higher completion than a hidden checklist would. The key constraint: the open items must be **actually valuable to the user**, not just engagement-bait.
+
+**Related references.**
+
+- [Goal-Gradient Effect](#goal-gradient-effect) — they often co-occur in checklists.
+
+### Peak-End Rule
+
+**Source.** Daniel Kahneman, with collaborators, 1993 and later, "Evaluations by Moments: Past and Future" and *Thinking, Fast and Slow* (2011).
+
+**Statement.** People judge an experience largely based on how they felt at its peak (most intense moment) and at its end, rather than on the average or total. The middle is mostly forgotten.
+
+**When it applies.**
+
+- Onboarding finales — the last screen of onboarding sets the user's recall of the whole onboarding.
+- Error handling — a frustrating error mid-session is a "peak" that dominates recall even if the rest of the session was smooth.
+- Checkout completion — a delightful confirmation screen (animation, friendly copy, clear next step) substantially improves post-purchase sentiment.
+- Cancellation flows — make the *cancel* end positive (no guilt-trip, clear data-export, "we'd love feedback") and former users return at a measurably higher rate.
+
+**When it does NOT apply / common misuse.**
+
+- The rule is about *remembered* experience, not *lived* experience. Don't use it to justify a painful middle by promising a great ending — the painful middle still happens.
+- Doesn't apply equally across personality types or cultures; some users are more sensitive to total/average than peak/end.
+
+**Web-design example.**
+
+A multi-step form for opening a bank account. The middle steps are necessarily tedious (identity verification, address, employment). The team focuses energy on (a) the *peak* — making the identity-verification scan moment feel quick and trustworthy with clear progress feedback, and (b) the *end* — a celebratory "Welcome to [bank], your account is open. Here's what to do next" screen with an actionable next step. Post-signup NPS rises sharply with no change to the middle.
+
+**Related references.**
+
+- (none specific in plugin; informs onboarding, error handling, completion flows)
+
+### Aesthetic-Usability Effect
+
+**Source.** Masaaki Kurosu and Kaori Kashimura, 1995, "Apparent usability vs. inherent usability" (ATM-interface study).
+
+**Statement.** Users perceive aesthetically pleasing designs as more usable than less-pleasing designs, even when the underlying functionality is identical. Beauty creates a halo around perceived ease-of-use.
+
+**When it applies.**
+
+- Visual polish on early product impressions — a beautiful landing page is forgiven minor usability mistakes that an ugly one is not.
+- Investor demos, sales presentations — perceived quality drives perceived usability.
+- A/B testing — variant A may "test better" purely because it looks better, not because it's more usable.
+
+**When it does NOT apply / common misuse.**
+
+- The halo wears off as users encounter actual usability problems. A beautiful app the user can't accomplish their task with becomes a "pretty but broken" app — and the "broken" judgment sticks.
+- Real-world long-term use weighs actual usability heavily. The aesthetic-usability effect is strongest at first impression and weakest after sustained use.
+- "Make it pretty and we don't need usability testing" is the dangerous misreading. Aesthetic is *additive*, not substitutive.
+
+**Web-design example.**
+
+Two checkout flows are A/B tested. Variant A uses default browser controls; variant B uses custom-styled controls with subtle micro-animations and a balanced grid. Variant B wins in initial NPS surveys but conversion rates are similar. Six months later, B's conversion drifts down because a confusing field-grouping (a real usability flaw) finally surfaces — the aesthetic halo no longer masked it.
+
+**Related references.**
+
+- [Halo effects of fully developed visual hierarchies](#) — see `design-heuristics.md` §VI for visual hierarchy.
+
+### Jakob's Law
+
+**Source.** Jakob Nielsen, 2000, "End of Web Design." Often referenced in Nielsen Norman Group publications.
+
+**Statement.** Users spend most of their time on other sites. This means users prefer your site to work the same way as all the other sites they already know.
+
+**When it applies.**
+
+- Conventional placements: logo top-left, primary nav top, search top-right, footer at bottom. Deviating from these is expensive without strong justification.
+- Form conventions: email first, then password; "Sign in" and "Sign up" as distinct labels; password reset accessible from sign-in.
+- E-commerce patterns: cart icon top-right, product image gallery left, price + CTA on the right, reviews below.
+- Standard icon meanings: hamburger = nav, magnifying-glass = search, gear = settings, person = account.
+
+**When it does NOT apply / common misuse.**
+
+- "Copy everyone else exactly" is the common misreading. The law says users *prefer familiar patterns*, not that no innovation is allowed. The bar for breaking a pattern is "does the new pattern offer enough benefit to overcome the learning cost?"
+- Doesn't apply equally across contexts. A specialized professional tool (Figma, Photoshop) can and must invent patterns its niche audience learns. A mass-market consumer site cannot.
+- New patterns *do* become conventions over time. Hamburger menus were unfamiliar in 2008 and ubiquitous by 2014. Jakob's Law says you don't get to skip the unfamiliarity tax during transition.
+
+**Web-design example.**
+
+A SaaS dashboard places the user account menu at the top-left next to the logo (unconventional — usually top-right). Initial user-test sessions show 8 of 10 testers can't find their account settings. The team moves the menu to top-right; recognition rises to 9 of 10 immediately, no training needed. Jakob's Law cost them one week of redesign because they ignored it.
+
+**Related references.**
+
+- `design-heuristics.md` §V.
+- `TECH-landing-anatomy.md` — conventional landing-page sections.
+
+### Pareto Principle (80/20)
+
+**Source.** Vilfredo Pareto, 1896, observing land ownership in Italy (20% of the population owned 80% of the land); generalized to many domains thereafter.
+
+**Statement.** Roughly 80% of the effects come from 20% of the causes. In UX: most users use a small fraction of features most of the time; most revenue comes from a small fraction of users.
+
+**When it applies.**
+
+- Feature prioritization: identify the 20% of features that drive 80% of usage; invest disproportionately in their polish.
+- Information architecture: the top 20% of pages are typically the entry point for 80% of sessions — those pages must have flawless first-impression behavior.
+- Customer support tickets: 20% of issue types generate 80% of volume — fix those first to reduce support load.
+- Performance budgets: the 20% of bundles loaded on the critical path matter most.
+
+**When it does NOT apply / common misuse.**
+
+- The numbers are not exact. Sometimes it's 90/10, sometimes 70/30. The principle is "expect heavy skew," not "exactly 80/20."
+- The remaining 80% of features (used by 20% of users) often *justify the product's existence for those users*. Pruning them aggressively can hurt retention of high-value cohorts.
+- Doesn't say "ignore the long tail." Some long-tail features are loved by power users who drive word-of-mouth.
+
+**Web-design example.**
+
+A team analyzes a project-management app's analytics. 80% of user-sessions use 6 features: dashboard, task list, task detail, comments, search, notifications. The team budgets 80% of UI-polish effort on those 6 surfaces — micro-animations, empty-state copy, error recovery, keyboard shortcuts. The remaining 40-some features get adequate, but not premium, treatment. Power-user complaints about the long tail are tracked separately and addressed in a slower cadence.
+
+**Related references.**
+
+- (none specific; informs every prioritization decision)
+
+---
+
+## Gestalt perception
+
+The Gestalt grouping principles — how the visual system decides which elements belong together: Proximity, Similarity, Closure, Continuity, Common Region, Common Fate, and Figure-Ground.
+
+### Gestalt: Proximity
+
+**Source.** Max Wertheimer, Kurt Koffka, Wolfgang Köhler — Gestalt psychology, ~1910-1930s.
+
+**Statement.** Elements that are close together are perceived as belonging together. Distance signals grouping.
+
+**When it applies.**
+
+- Form-field labeling (label close to its field, not floating ambiguously).
+- Section separation (large vertical gaps between sections, small gaps within).
+- Card content (title, body, meta tightly grouped inside the card; large gap between cards).
+- Toolbars (related actions clustered, unrelated actions separated).
+
+**When it does NOT apply / common misuse.**
+
+- "Equal spacing everywhere" is the common violation. If gaps within and between groups are identical, proximity stops signaling grouping and the eye must search.
+- Doesn't apply when other Gestalt cues (color, enclosure, common region) override proximity. A red field-label next to a blue field-label far away can group with the blue field by common similarity even though proximity says otherwise.
+
+**Web-design example.**
+
+A product detail page lists 8 specifications in two columns. Naive layout: rows separated by 12 px, columns separated by 12 px. Eye doesn't know whether to read across rows or down columns. Proximity-aware: rows separated by 12 px, columns separated by 32 px. Eye reads down each column naturally.
+
+**Related references.**
+
+- `design-heuristics.md` §I.1.
+- `spacing-rhythm.md` — 8 pt grid that implements proximity.
+
+### Gestalt: Similarity
+
+**Source.** Same Gestalt school, ~1910-1930s.
+
+**Statement.** Elements that share visual attributes (color, shape, size, texture) are perceived as related. Visual sameness implies functional sameness.
+
+**When it applies.**
+
+- All clickable items share a consistent treatment (one accent color or one icon convention).
+- All "secondary text" shares one muted gray.
+- All form-error states share one red treatment + one icon.
+- Tag/chip systems where category groups are color-coded.
+
+**When it does NOT apply / common misuse.**
+
+- "Make everything look different to be visually interesting" violates similarity and creates a Where's-Waldo screen.
+- Conversely, "make every button look the same so nothing competes" can flatten visual hierarchy. Similarity must be applied per *category*, not globally.
+
+**Web-design example.**
+
+A dashboard has 4 link types: navigation, in-text references, external links, and "buy now" CTAs. Naive design: every link is blue underlined text. Users can't predict which links open new tabs, which scroll the same page, which navigate. Similarity-aware: nav = solid color block, in-text = dark blue with no underline, external = blue with external-link icon, CTA = filled button. Each category is internally similar and externally distinct.
+
+**Related references.**
+
+- `design-heuristics.md` §I.2.
+
+### Gestalt: Closure
+
+**Source.** Same Gestalt school, ~1910-1930s.
+
+**Statement.** The brain automatically completes incomplete shapes. A partial outline is perceived as a whole.
+
+**When it applies.**
+
+- Card design — three sides of a rectangle plus consistent padding are enough; full borders are not required.
+- Loading skeletons that imply structure without committing to specific content.
+- Icon design — incomplete circles, partial brackets, suggestive shapes.
+- Visual grouping using subtle background tints instead of hard borders.
+
+**When it does NOT apply / common misuse.**
+
+- "Use closure everywhere to reduce visual noise" can backfire when the shape is too incomplete and users can't reconstruct it.
+- High-stakes interactions (delete, irreversible actions) should not rely solely on closure to communicate boundary — make the affordance explicit.
+
+**Web-design example.**
+
+A product card uses no border at all — just a 16 px padding inside, a thin 1 px bottom-line, and a hover state that adds a subtle shadow. The brain reads it as a card; visual noise is much lower than a full-bordered design.
+
+**Related references.**
+
+- `design-heuristics.md` §I.3.
+
+### Gestalt: Continuity (Good Continuation)
+
+**Source.** Same Gestalt school, ~1910-1930s.
+
+**Statement.** The eye prefers to follow smooth curves and straight lines rather than abrupt direction changes. Aligned elements feel like one group.
+
+**When it applies.**
+
+- Vertical alignment of form labels and inputs.
+- Grid-based layouts where every column edge aligns precisely.
+- Reading flow — text aligned along an invisible vertical line keeps the eye on track.
+- Connecting nodes in a diagram with curves that don't double-back.
+
+**When it does NOT apply / common misuse.**
+
+- Forced alignment of unrelated content creates false grouping.
+- Long lines without visual rest points create monotony.
+
+**Web-design example.**
+
+A 3-column footer with link lists. Naive: each list has a different vertical start due to mismatched header heights. Continuity-aware: all column-header baselines align on the same line; all link-row baselines align too. The footer reads as one band, not three disjointed islands.
+
+**Related references.**
+
+- `design-heuristics.md` §I.4.
+
+### Gestalt: Common Region
+
+**Source.** Stephen Palmer, 1992, extending the classical Gestalt set.
+
+**Statement.** Elements enclosed within the same boundary (a border, background tint, panel, or card) are perceived as belonging together — even more strongly than proximity alone would suggest.
+
+**When it applies.**
+
+- Cards, panels, sidebars — anything with a visible region boundary.
+- Settings sections with subtle gray backgrounds separating categories.
+- Form fieldsets with `<fieldset>` borders or background tints.
+- Drag-and-drop zones — the highlighted drop region tells the user "everything inside here is part of one operation."
+
+**When it does NOT apply / common misuse.**
+
+- Heavy borders everywhere produce visual clutter; subtle tints or whitespace often serve common region better.
+- A region with mixed content (some related, some not) signals false grouping.
+
+**Web-design example.**
+
+A pricing page groups "What's included" features into a card with a light gray background. Above the card, a section header "Hobby plan includes" sits on the white page background. The card boundary creates common region; the header sits in a different region. Users scan card content as one unit.
+
+**Related references.**
+
+- `design-heuristics.md` §I.5.
+
+### Gestalt: Common Fate
+
+**Source.** Same Gestalt school + later research on motion perception.
+
+**Statement.** Elements that move together are perceived as belonging together, even if they are otherwise dissimilar.
+
+**When it applies.**
+
+- Staggered list animations — items sliding in together feel like one group.
+- Parallax scrolling — elements moving at the same rate are read as one layer.
+- Drag-select in spreadsheets — items moving with the cursor are grouped by selection.
+- Page transitions — content sliding in unison from the right reads as "one new screen."
+
+**When it does NOT apply / common misuse.**
+
+- Animations that overload common-fate (everything moves all the time) destroy the signal.
+- Doesn't apply to static surfaces.
+
+**Web-design example.**
+
+A "Cookie banner" component slides up from the bottom; the "Accept all" and "Reject all" buttons inside slide up with the banner at the same velocity. Common fate tells the user "these buttons belong to this banner." A buggy version where the buttons fade in 200 ms after the banner is up reads as "two separate things showing up" — slower to parse.
+
+**Related references.**
+
+- `TECH-motion-budgets.md` — animation timings.
+
+### Gestalt: Figure-Ground
+
+**Source.** Edgar Rubin, 1915, "Synsoplevede Figurer" (the Rubin vase).
+
+**Statement.** The visual field is divided into figure (the focus of attention) and ground (background). The brain assigns figure-ground status automatically; designers must control which element gets figure status.
+
+**When it applies.**
+
+- Modal dialogs (modal is figure, dimmed page is ground).
+- Hero sections (main message is figure, background image is ground).
+- Buttons on textured backgrounds (button surface must be figure even if background is busy).
+- Text-on-image (the text must be figure — backed by overlay or shadow if needed for contrast).
+
+**When it does NOT apply / common misuse.**
+
+- Insufficient contrast between figure and ground makes the figure ambiguous. Decorative backgrounds that compete with content for figure status reduce readability.
+- "Use a faint background pattern to add visual interest" frequently violates figure-ground when the pattern is too strong.
+
+**Web-design example.**
+
+A landing-page hero uses a full-bleed background photo. Naive: white headline text directly on the photo. Some photos have light areas where the headline becomes ground (unreadable). Figure-ground-aware: add a dark gradient overlay over the photo bottom-half so the headline always has contrast; or use a solid color section underneath for the headline. Figure status is now stable across all photo variants.
+
+**Related references.**
+
+- `color-system.md` — contrast ratios that preserve figure-ground.
+
+---
+
+## Attention and habituation
+
+Laws that govern what users notice and what they learn to ignore: Banner Blindness (learned ad-avoidance) and the Serial Position Effect (primacy and recency in a series).
+
+### Banner Blindness
+
+**Source.** Jan Panero Benway and David M. Lane, 1998, "Banner Blindness: Web Searchers Often Miss 'Obvious' Links." Confirmed by Nielsen Norman Group multiple times since.
+
+**Statement.** Web users learn to ignore content that looks like advertising, even when it's not. Anything that resembles a banner ad — bright colors, oversized, top-of-page placement, "OFFER!" copy — gets visually filtered out.
+
+**When it applies.**
+
+- Hero sections that look too "promotional" (bright colors + bold CTA + stock photo) can get scanned past.
+- Sidebar promotions, even legitimate ones, are largely ignored.
+- Right-rail content in editorial sites is read at much lower rates than left-side content.
+- Anything with the visual DNA of an ad-tech ad — randomly-placed, attention-stealing, brand-mismatched — is blind-spotted.
+
+**When it does NOT apply / common misuse.**
+
+- Doesn't apply to logged-in users in a familiar app — they're not in "scanning for ads" mode.
+- Doesn't apply to content the user actively searched for.
+- "Make CTAs less prominent" is the wrong fix. The right fix is "make CTAs look like content, not like ads" — integrated into the page rhythm, with editorial typography.
+
+**Web-design example.**
+
+A news site adds an in-article newsletter signup. Variant A: a bright-yellow card with "SUBSCRIBE NOW!" — gets ignored. Variant B: a quiet card with the article's same typography, a "If you liked this, get our weekly digest" headline, and a subtle in-flow input. Variant B converts substantially better because it doesn't read as an ad.
+
+**Related references.**
+
+- `TECH-microcopy-patterns.md` — CTA copy tone.
+
+### Serial Position Effect
+
+**Source.** Hermann Ebbinghaus, 1885, on memory recall. Combination of **primacy** (first items remembered well) and **recency** (last items remembered well); middle items least remembered.
+
+**Statement.** People are most likely to remember the first and last items in a series. The middle is forgotten.
+
+**When it applies.**
+
+- Navigation order — first and last items in a top nav are most memorable.
+- Tab order — first and last tabs draw most attention.
+- List-based content — the first 2-3 and last 1-2 items dominate recall.
+- Presentations — the first slide and last slide are remembered; the middle blurs.
+
+**When it does NOT apply / common misuse.**
+
+- Doesn't apply to short lists (3 or fewer items — all positions are roughly equal).
+- "Always put the most important thing first" is a useful heuristic but ignores recency. The most important thing in a long list could go first OR last; the worst place is the middle.
+- Doesn't override Von Restorff — an isolated item in the middle still gets remembered.
+
+**Web-design example.**
+
+A 7-item top nav for a SaaS product. Critical items (Dashboard, Settings) are placed first; the most-used utility (Help) is placed last. The middle items (Reports, Integrations, Team, Billing) are accessed via direct deep-linking from elsewhere, so their middle position is acceptable. User-test recall confirms first/last items dominate.
+
+**Related references.**
+
+- [Chunking](#chunking) — used in conjunction to split long lists into segments where serial position resets.
+
+---
+
+## Behavioral models
+
+Models that explain when an action occurs and how a product spreads: the Fogg Behavior Model (B = MAT) and the Sigmoid Adoption Curve (Diffusion of Innovations).
+
+### Fogg Behavior Model (B = MAT)
 
 **Source.** BJ Fogg, Stanford, 2009, "A Behavior Model for Persuasive Design."
 
@@ -754,9 +716,7 @@ A SaaS team wonders why "Invite teammate" usage is low. Diagnosis with Fogg: mot
 
 - [Goal-Gradient Effect](#goal-gradient-effect), [Zeigarnik Effect](#zeigarnik-effect) — motivation-related effects.
 
----
-
-## Sigmoid Adoption Curve (Diffusion of Innovations)
+### Sigmoid Adoption Curve (Diffusion of Innovations)
 
 **Source.** Everett Rogers, 1962, *Diffusion of Innovations*. The "innovators-early adopters-early majority-late majority-laggards" S-curve.
 
@@ -783,7 +743,11 @@ A SaaS launches a major redesign. Rollout strategy: 5% of users get the new vers
 
 ---
 
-## Mental Model
+## Norman's foundational vocabulary
+
+Donald Norman's core HCI concepts for reasoning about how users understand and operate a system: Mental Model, Affordance, Signifier, Mapping, Constraints, and the Feedback Loop.
+
+### Mental Model
 
 **Source.** Kenneth Craik, 1943, *The Nature of Explanation*. Applied to HCI by Donald Norman, *The Design of Everyday Things* (1988, revised 2013).
 
@@ -808,9 +772,7 @@ A cloud-storage app shows a "Folder" hierarchy. Users build a mental model: fold
 
 - [Jakob's Law](#jakobs-law) — users import mental models from other sites.
 
----
-
-## Affordance
+### Affordance
 
 **Source.** James J. Gibson, 1979, *The Ecological Approach to Visual Perception*. Adapted to HCI by Donald Norman.
 
@@ -836,9 +798,7 @@ A flat-design dashboard uses no shadows or borders on buttons; only color signal
 
 - [Signifier](#signifier-norman) — the visual cue that communicates the affordance.
 
----
-
-## Signifier (Norman)
+### Signifier (Norman)
 
 **Source.** Donald Norman, 2008, refining his earlier use of "affordance" in *The Design of Everyday Things*.
 
@@ -865,9 +825,7 @@ A dashboard's "Settings" gear icon has no label and no hover effect. Most new us
 - [Affordance](#affordance) — the property; signifier is the cue.
 - `TECH-microcopy-patterns.md` — labels as verbal signifiers.
 
----
-
-## Mapping
+### Mapping
 
 **Source.** Donald Norman, *The Design of Everyday Things*.
 
@@ -893,9 +851,7 @@ A volume control on a media player uses a vertical slider; "up" is louder. A sec
 
 - (none specific in plugin; informs every control design)
 
----
-
-## Constraints
+### Constraints
 
 **Source.** Donald Norman, *The Design of Everyday Things*. Four types: physical, cultural, semantic, logical.
 
@@ -922,9 +878,7 @@ A booking form for next-day delivery. Past dates and the current date are visual
 
 - `TECH-form-validation-patterns.md` — implementation of constraints in form UX.
 
----
-
-## Feedback Loop
+### Feedback Loop
 
 **Source.** Norbert Wiener, 1948, cybernetics; applied to HCI by Donald Norman.
 
@@ -953,7 +907,36 @@ A "Save changes" button on a settings page. Click → immediate button-press sta
 
 ---
 
-## Postel's Law (Robustness Principle)
+## Meta-laws of software
+
+Laws about software systems and the teams that build them, rather than about the end user's perception: Tesler's Law (conservation of complexity), Postel's Law (robustness), Conway's Law (org structure shapes systems), and Hofstadter's Law (estimation overrun).
+
+### Tesler's Law (Conservation of Complexity)
+
+**Source.** Larry Tesler, 1984, while at Xerox PARC working on user-friendly software.
+
+**Statement.** For any system, there is a certain amount of complexity that cannot be reduced. The only question is **who bears the burden** — the developer, the system, or the user. Hiding complexity in the UI does not eliminate it; it merely moves it.
+
+**When it applies.**
+
+- Form design: every field a developer omits to "simplify" the form is a piece of information someone (the user, the support team, the data-cleanup script) will pay for later.
+- Settings screens: hiding a setting "to reduce clutter" still leaves the underlying choice somewhere — maybe it's now buried three menus deep, maybe it's a hardcoded default that a fraction of users will hate.
+- Onboarding: skipping a configuration step on signup means the user faces the same configuration the first time they try to do real work, but now without the supportive context of onboarding.
+
+**When it does NOT apply / common misuse.**
+
+- "Adding complexity is fine because someone will pay for it" is a common misreading. The law says complexity cannot be eliminated — it doesn't say complexity is harmless. Pushing it onto users at the wrong moment (mid-task) causes abandonment.
+- Doesn't apply to *artificial* complexity (badly modeled data, unnecessary configuration). Those can be removed entirely. Tesler refers to *essential* complexity.
+
+**Web-design example.**
+
+A photo-upload feature. Naive design: a single "Upload" button. The user uploads a 50-MB file; the server times out; the user retries; same result. Essential complexity (file-size limits, format conversion, progress feedback) was hidden, and the user pays for it in failed uploads. Tesler-aware design: client-side resize/compress for >10 MB, format-conversion hint, chunked upload with progress, "Cancel" button always visible. Complexity is now in the UI where it can be communicated, not in opaque server failures.
+
+**Related references.**
+
+- `TECH-form-async-submit.md` — example of explicitly communicating async complexity.
+
+### Postel's Law (Robustness Principle)
 
 **Source.** Jon Postel, 1980, RFC 760 / RFC 793 (TCP specification). Sometimes phrased as "Be conservative in what you send, be liberal in what you accept."
 
@@ -980,9 +963,7 @@ A subscription form accepts `Jane.Doe+newsletter@gmail.com` and stores it as `ja
 
 - `TECH-form-validation-patterns.md`.
 
----
-
-## Conway's Law
+### Conway's Law
 
 **Source.** Melvin E. Conway, 1968, "How Do Committees Invent?"
 
@@ -1008,9 +989,7 @@ A company's marketing site, app dashboard, and help center each look different �
 
 - (none specific in plugin; informs design-system strategy)
 
----
-
-## Hofstadter's Law
+### Hofstadter's Law
 
 **Source.** Douglas Hofstadter, 1979, *Gödel, Escher, Bach*.
 

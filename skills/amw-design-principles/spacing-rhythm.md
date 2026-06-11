@@ -2,31 +2,31 @@
 
 ## Table of Contents
 
-- [I. 8pt grid system](#i-8pt-grid-system)
-- [II. Fibonacci spacing rhythm (large-scale)](#ii-fibonacci-spacing-rhythm-large-scale)
-- [III. Vertical rhythm (baseline grid)](#iii-vertical-rhythm-baseline-grid)
-- [IV. Hit targets (tappable areas)](#iv-hit-targets-tappable-areas)
-- [V. Alignment](#v-alignment)
-- [VI. Three principles of whitespace](#vi-three-principles-of-whitespace)
-- [VII. Border radius](#vii-border-radius)
-- [VIII. Shadow system](#viii-shadow-system)
-- [IX. Self-check](#ix-self-check)
+- [Spacing scales](#spacing-scales)
+- [Vertical rhythm (baseline grid)](#vertical-rhythm-baseline-grid)
+- [Three principles of whitespace](#three-principles-of-whitespace)
+- [Hit targets (tappable areas)](#hit-targets-tappable-areas)
+- [Alignment](#alignment)
+- [Surface style — border radius and shadows](#surface-style--border-radius-and-shadows)
+- [Self-check](#self-check)
 
 > Spacing is not "whatever feels comfortable." You **pick from a fixed set of numbers**. Any spacing value not in the table is forbidden.
 
 ---
 
-## I. 8pt grid system
+## Spacing scales
+
+### I. 8pt grid system
 
 Every spacing value must be a **multiple of 4 or 8**. Pick one cadence and apply it to the whole project.
 
-### Allowed spacing values
+#### Allowed spacing values
 
 ```
 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128, 160, 192, 256
 ```
 
-### T-shirt naming (use tokens)
+#### T-shirt naming (use tokens)
 
 ```css
 :root {
@@ -42,15 +42,13 @@ Every spacing value must be a **multiple of 4 or 8**. Pick one cadence and apply
 }
 ```
 
-### Forbidden
+#### Forbidden
 
 - `padding: 13px`, `margin: 7px` (off-grid values)
 - Mixing values inside one component like `padding: 16px 17px` (breaks symmetry)
 - Inventing new spacing values (reach for an existing token first)
 
----
-
-## II. Fibonacci spacing rhythm (large-scale)
+### II. Fibonacci spacing rhythm (large-scale)
 
 For large compositions — slides, posters, hero sections — use Fibonacci:
 
@@ -68,7 +66,7 @@ Where it fits:
 
 ---
 
-## III. Vertical rhythm (baseline grid)
+## Vertical rhythm (baseline grid)
 
 ### Core rule
 
@@ -90,39 +88,7 @@ Every line of text on the page **baseline-aligns to the same invisible grid**. T
 
 ---
 
-## IV. Hit targets (tappable areas)
-
-| Platform | Minimum | Recommended |
-|------|------|------|
-| Mobile | **44 × 44 px** | 48 × 48 px |
-| Desktop | **32 × 32 px** | 40 × 40 px |
-| Dense toolbar | 24 × 24 px | 28 × 28 px |
-
-**Rule:** the visible icon can be ≤ 24px, but the **hit target (icon plus padding) must meet the minimum**.
-
----
-
-## V. Alignment
-
-### Left vs centered vs justified
-
-| Case | Choice |
-|------|------|
-| Body paragraphs | **Left-aligned** |
-| Title (≤ 2 lines) | Center is OK |
-| Title (> 2 lines) | **Left-aligned** |
-| Number columns / prices | Right-aligned |
-| Tables | Per column type: text left, numbers right |
-| Mixed Latin + CJK body copy | **Left-aligned**, never justified (width mismatch between scripts produces ugly gaps) |
-
-### Forbidden
-
-- Centered multi-line titles (eye has to jump)
-- Justified short body copy (creates white rivers)
-
----
-
-## VI. Three principles of whitespace
+## Three principles of whitespace
 
 ### 1. The most important element gets the most whitespace around it
 
@@ -162,7 +128,41 @@ Space between cards should be **larger** than the padding inside each card. Othe
 
 ---
 
-## VII. Border radius
+## Hit targets (tappable areas)
+
+| Platform | Minimum | Recommended |
+|------|------|------|
+| Mobile | **44 × 44 px** | 48 × 48 px |
+| Desktop | **32 × 32 px** | 40 × 40 px |
+| Dense toolbar | 24 × 24 px | 28 × 28 px |
+
+**Rule:** the visible icon can be ≤ 24px, but the **hit target (icon plus padding) must meet the minimum**.
+
+---
+
+## Alignment
+
+### Left vs centered vs justified
+
+| Case | Choice |
+|------|------|
+| Body paragraphs | **Left-aligned** |
+| Title (≤ 2 lines) | Center is OK |
+| Title (> 2 lines) | **Left-aligned** |
+| Number columns / prices | Right-aligned |
+| Tables | Per column type: text left, numbers right |
+| Mixed Latin + CJK body copy | **Left-aligned**, never justified (width mismatch between scripts produces ugly gaps) |
+
+### Forbidden
+
+- Centered multi-line titles (eye has to jump)
+- Justified short body copy (creates white rivers)
+
+---
+
+## Surface style — border radius and shadows
+
+### VII. Border radius
 
 One scale across the whole project. Do not invent a new radius per component.
 
@@ -176,16 +176,14 @@ One scale across the whole project. Do not invent a new radius per component.
 }
 ```
 
-### Rules
+#### Rules
 
 - **Same hierarchy level → same radius** (every card is 12px)
 - Nesting: **inner < outer** (outer card 12px → inner badge 6px)
 - Minimalist style: **all 0 or all 8px**, never mix
 - Forbidden: asymmetric corners like `border-radius: 16px 4px 16px 4px` (a 2010-era tic)
 
----
-
-## VIII. Shadow system
+### VIII. Shadow system
 
 Three tiers at most. Do not mint a new shadow per element.
 
@@ -198,7 +196,7 @@ Three tiers at most. Do not mint a new shadow per element.
 }
 ```
 
-### Rules
+#### Rules
 
 - Shadows are **always multi-layer** (a single hard shadow looks cheap)
 - `rgba` alpha ≤ 0.12, otherwise too heavy
@@ -206,7 +204,7 @@ Three tiers at most. Do not mint a new shadow per element.
 
 ---
 
-## IX. Self-check
+## Self-check
 
 - [ ] Every padding/margin is a multiple of 4 or 8
 - [ ] 3-5 spacing tokens defined; no inline magic numbers

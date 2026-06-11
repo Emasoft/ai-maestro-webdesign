@@ -1,14 +1,10 @@
 ## Table of Contents
 
-- [1. Format definition](#1-format-definition)
-- [2. Structural primitives (diagram-grade usage)](#2-structural-primitives-diagram-grade-usage)
-- [3. Viewport rules](#3-viewport-rules)
-- [4. Text rendering rules](#4-text-rendering-rules)
-- [5. Rasterization path](#5-rasterization-path)
-- [6. Validation](#6-validation)
-- [7. Per-source breakdown of the technique catalog](#7-per-source-breakdown-of-the-technique-catalog)
-- [8. Technique catalog](#8-technique-catalog)
-- [9. Failure modes](#9-failure-modes)
+- [Format definition](#format-definition)
+- [Authoring rules — structure, viewport, text](#authoring-rules--structure-viewport-text)
+- [Rasterization and validation](#rasterization-and-validation)
+- [Technique catalog](#technique-catalog)
+- [Failure modes](#failure-modes)
 
 ## Overview — canonical format reference
 
@@ -34,7 +30,7 @@ This file is the single authoritative spec for SVG within the `ai-maestro-webdes
 
 ---
 
-## 1. Format definition
+## Format definition
 
 SVG in this plugin is **XML markup, one root `<svg>` element, self-contained, valid XML**.
 
@@ -53,18 +49,18 @@ SVG in this plugin is **XML markup, one root `<svg>` element, self-contained, va
 </svg>
 ```
 
-### 1.1 Non-negotiables
+### Non-negotiables
 
 - `xmlns="http://www.w3.org/2000/svg"` on the root element — always
 - All tags closed, all `&` escaped as `&amp;`
 - **No remote resources**: no `<script>`, no external CSS `<link>`, no `<image href="http...">` to remote URLs, no `@import url(...)` to external stylesheets
 - Exception: `mermaid-render` output emits exactly one `@import url('https://fonts.googleapis.com/...Inter...')` for font rendering, documented and strippable for CSP-locked deployment (see `../../skills/amw-mermaid-render/SKILL.md`)
 
-### 1.2 Allowed primitives
+### Allowed primitives
 
 `<rect>`, `<circle>`, `<ellipse>`, `<polygon>`, `<polyline>`, `<line>`, `<path>`, `<text>`, `<tspan>`, `<g>`, `<defs>`, `<filter>`, `<linearGradient>`, `<radialGradient>`, `<pattern>`, `<marker>`, `<symbol>`, `<use>`, `<clipPath>`, `<mask>`, `<animate>`, `<animateTransform>`, `<animateMotion>`, `<mpath>`, `<title>`, `<desc>`, `<style>`.
 
-### 1.3 Forbidden primitives
+### Forbidden primitives
 
 - `<script>` — zero JavaScript in SVG output
 - `<foreignObject>` with HTML content — breaks cairosvg rasterization
@@ -73,9 +69,13 @@ SVG in this plugin is **XML markup, one root `<svg>` element, self-contained, va
 
 ---
 
-## 2. Structural primitives (diagram-grade usage)
+## Authoring rules — structure, viewport, text
 
-### 2.1 Node shapes by type
+These three groups — structural primitives, viewport rules, and text rendering — are the diagram-grade authoring rules for building SVG: how nodes and edges are shaped, how the canvas is sized, and how labels are placed.
+
+### Structural primitives (diagram-grade usage)
+
+#### Node shapes by type
 
 | Node type | Shape | Notes |
 |---|---|---|
@@ -86,7 +86,7 @@ SVG in this plugin is **XML markup, one root `<svg>` element, self-contained, va
 | External system | `<rect>` with dashed stroke `stroke-dasharray="8 4"` | TECH-SV-09 |
 | Queue | `<rect>` with squiggle / wavy overlay | TECH-SV-10 |
 
-### 2.2 Edges
+#### Edges
 
 ```xml
 <defs>
@@ -104,9 +104,9 @@ SVG in this plugin is **XML markup, one root `<svg>` element, self-contained, va
 
 ---
 
-## 3. Viewport rules
+### Viewport rules
 
-### 3.1 Canonical viewBoxes
+#### Canonical viewBoxes
 
 | Use | viewBox | Coordinate center |
 |---|---|---|
@@ -116,13 +116,13 @@ SVG in this plugin is **XML markup, one root `<svg>` element, self-contained, va
 | Architecture (`diagram-architecture`) | `0 0 1200 800` | `(600, 400)` |
 | Editorial / print (`diagram-editorial`) | `0 0 1920 1080` | `(960, 540)` |
 
-### 3.2 `preserveAspectRatio`
+#### `preserveAspectRatio`
 
 Default `xMidYMid meet` works for 95% of cases. Change only if the SVG must crop or stretch:
 - `xMidYMid slice` — fill container, crop overflow (full-width hero only)
 - `none` — stretch, preserve no aspect (NEVER for diagrams)
 
-### 3.3 Responsive sizing
+#### Responsive sizing
 
 ```xml
 <svg viewBox="0 0 1000 1000" width="100%" height="auto"
@@ -131,15 +131,15 @@ Default `xMidYMid meet` works for 95% of cases. Change only if the SVG must crop
 
 Drop explicit `width="800"` in favor of `viewBox` + CSS `max-width`. Let the container drive.
 
-### 3.4 Margin reserves
+#### Margin reserves
 
 Every diagram reserves ≥ 40 units on all sides. No node touches the canvas edge. Minimum internal node spacing = 120 units on the active axis (120 × 120 for grid layouts).
 
 ---
 
-## 4. Text rendering rules
+### Text rendering rules
 
-### 4.1 Font stack
+#### Font stack
 
 ```css
 font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -147,7 +147,7 @@ font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
 
 For `<pre><code>` content inside SVG: `ui-monospace, SFMono-Regular, Menlo, monospace`.
 
-### 4.2 Centering
+#### Centering
 
 ```xml
 <text x="500" y="500" text-anchor="middle" dominant-baseline="central"
@@ -158,7 +158,7 @@ For `<pre><code>` content inside SVG: `ui-monospace, SFMono-Regular, Menlo, mono
 - `dominant-baseline="central"` — vertical centering (more reliable than `alignment-baseline`)
 - Font size in viewBox units; at 1920×1080 with viewBox 1000×1000, `font-size=18` renders ≈ 35px (above the 24px slide floor)
 
-### 4.3 Long labels
+#### Long labels
 
 Split into `<tspan>` lines:
 
@@ -173,9 +173,13 @@ Truncate labels > 20 characters with `...` (TECH-SV-22).
 
 ---
 
-## 5. Rasterization path
+## Rasterization and validation
 
-### 5.1 SVG → PNG via cairosvg
+This chapter covers the output side of SVG: rasterizing to PNG (the cairosvg path, filter and SMIL caveats) and validating the markup (well-formedness, namespace, no-remote-resources, and the mandatory render-verify gate).
+
+### Rasterization path
+
+#### SVG → PNG via cairosvg
 
 ```python
 import cairosvg
@@ -189,7 +193,7 @@ cairosvg.svg2png(url="diagram.svg", write_to="diagram.png",
 - `status` — show current iteration count
 - `reset` — clear state dir
 
-### 5.2 Filter compatibility with cairosvg
+#### Filter compatibility with cairosvg
 
 cairosvg supports most filter primitives but with caveats:
 - `feTurbulence` — supported
@@ -200,15 +204,15 @@ cairosvg supports most filter primitives but with caveats:
 - `feSpecularLighting` / `feDiffuseLighting` — partially supported (may differ from browser)
 - `feConvolveMatrix` — supported
 
-### 5.3 SMIL in rasterized output
+#### SMIL in rasterized output
 
 cairosvg rasterizes the first frame. SMIL animations (`<animate>` / `<animateMotion>` / `<animateTransform>`) resolve to their initial state. For animated PNG output, use browser-based renderer (Playwright) via `../../bin/amw-html-export.py` after wrapping the SVG in `<html><body>`.
 
 ---
 
-## 6. Validation
+### Validation
 
-### 6.1 Check list
+#### Check list
 
 1. **Well-formed XML** — `xmllint --noout --nonet diagram.svg`
 2. **SVG namespace** — root element has `xmlns="http://www.w3.org/2000/svg"`
@@ -216,7 +220,7 @@ cairosvg rasterizes the first frame. SMIL animations (`<animate>` / `<animateMot
 4. **No `<script>`** — grep for `<script` (fail)
 5. **All tags closed** — covered by well-formed check
 
-### 6.2 Output contract
+#### Output contract
 
 Per [validation-dispatcher](./validation-dispatcher.md): `PASS|FAIL: line: message [FIX: hint]`. Example:
 > [validation-dispatcher.md] Unified output contract · Dispatch algorithm · PNG refusal message (fixed) · Per-format validator specs · Caller integration patterns · Known limitations (Phase 0) · Related references
@@ -227,13 +231,17 @@ FAIL: 18: missing xmlns. FIX: add xmlns="http://www.w3.org/2000/svg" to <svg>
 PASS
 ```
 
-### 6.3 Render-verify as final gate
+#### Render-verify as final gate
 
 `svg-creator` and `diagram-svg` both run `bin/amw-svg-render.py render → view PNG → finish` as mandatory — passing the XML validator is not enough; Claude must visually inspect the PNG before shipping.
 
 ---
 
-## 7. Per-source breakdown of the technique catalog
+## Technique catalog
+
+The catalog is **54 techniques** drawn from **6 sources**. It opens with a per-source breakdown (which source contributes which `TECH-SV-NN` range and focus), followed by the full catalog grouped by source (S1–S6).
+
+### Per-source breakdown
 
 | Src | Source material | TECH range | Focus |
 |---|---|---|---|
@@ -246,13 +254,11 @@ PASS
 
 Total: **54 techniques**, 6 sources.
 
----
-
-## 8. Technique catalog
+### Catalog entries
 
 Format: `TECH-SV-NN <name>: <description> | source: <path>:<section> | applies-to: <use-case>`
 
-### S1 — svg-creator filter cookbook
+#### S1 — svg-creator filter cookbook
 
 TECH-SV-01 drop-shadow-filter: `feGaussianBlur → feOffset → feFlood → feComposite → feMerge`; `color-interpolation-filters="linearRGB"` on `<filter>` | source: svg-creator/references/advanced-techniques.md:28-38 | applies-to: card / chrome / hero shadow
 TECH-SV-02 inner-shadow-filter: `feComponentTransfer type="table" tableValues="1 0"` to invert alpha, then blur+offset, composite `in` | source: advanced-techniques.md:62-76 | applies-to: inset effects, pressed-button look
@@ -269,7 +275,7 @@ TECH-SV-12 feturbulence-stitch: always `stitchTiles="stitch"` for pattern fills 
 TECH-SV-13 duotone-component-transfer: `feColorMatrix saturate 0` + `feFuncR/G/B type="table"` with 2-value tables | source: advanced-techniques.md:252-260 | applies-to: editorial duotone photos, brand-tinted images
 TECH-SV-14 gamma-curve: `feFuncR/G/B type="gamma" amplitude="1" exponent="0.7"` to lighten midtones | source: advanced-techniques.md:263-268 | applies-to: shadow lifting, brightness correction
 
-### S2 — diagram-svg + baybee-diagram
+#### S2 — diagram-svg + baybee-diagram
 
 TECH-SV-15 rect-rounded-process: `<rect rx="20" ry="20">` for Process/Service nodes, stroke 4, flat fill | source: diagram-svg/SKILL.md:60-66 | applies-to: any Process/Service node
 TECH-SV-16 cylinder-database: `<ellipse>` top + `<rect>` body + `<ellipse>` bottom for DB nodes | source: diagram-svg/SKILL.md:63 | applies-to: any Database node
@@ -280,7 +286,7 @@ TECH-SV-20 arrow-marker-defs: `<marker id="arrow" refX="8" refY="3" orient="auto
 TECH-SV-21 minimum-spacing-120: minimum 120-unit spacing on the active axis, 40-unit margin reserve | source: diagram-svg/SKILL.md:108-116 | applies-to: every multi-node layout
 TECH-SV-22 label-truncate-20: labels > 20 chars truncate with `...`, or split with `<tspan>` | source: baybee-diagram/SKILL.md:259-261 | applies-to: long node names, endpoint URLs
 
-### S3 — animations (SMIL + CSS)
+#### S3 — animations (SMIL + CSS)
 
 TECH-SV-23 animate-motion-on-path: `<circle><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#flow-a-b"/></animateMotion></circle>` | source: diagram-svg/SKILL.md:140-148 | applies-to: data-flow pulse on connector
 TECH-SV-24 animate-opacity-pulse: `<animate attributeName="opacity" values="1;0.4;1" dur="1.5s" repeatCount="indefinite"/>` | source: diagram-svg/SKILL.md:155-158 | applies-to: gentle pulse on focal node
@@ -290,7 +296,7 @@ TECH-SV-27 stroke-dasharray-draw: `stroke-dasharray: 1; stroke-dashoffset: 1; an
 TECH-SV-28 staggered-entrance: `:nth-child(N) { animation-delay: N*0.15s; }` with fadeUp keyframes | source: advanced-techniques.md:616-628 | applies-to: staggered reveals, multi-node entrances
 TECH-SV-29 animation-timing: pulses 1.2-1.8s; spinners 0.8-1.2s; progress fills 0.4-0.8s; walk 1-1.2s; run 0.5-0.7s | source: svg-creator/SKILL.md:85 + advanced-techniques.md:872-874 | applies-to: duration selection per motion type
 
-### S4 — diagram-design-editorial
+#### S4 — diagram-design-editorial
 
 TECH-SV-30 editorial-13-archetypes: Architecture / Flowchart / Sequence / StateMachine / ER / Timeline / Swimlane / Quadrant / Nested / Tree / Layer-stack / Venn / Pyramid — pick one | source: diagram-design-editorial/SKILL.md:45-60 | applies-to: editorial diagram type selection
 TECH-SV-31 no-build-inline-only: emit single-file with inline CSS+SVG, no CDN CSS, no npm | source: diagram-design-editorial/SKILL.md:18 | applies-to: every editorial SVG output
@@ -300,7 +306,7 @@ TECH-SV-34 reader-value-test: "would a reader learn more than from a paragraph?"
 TECH-SV-35 4px-grid-align: every coordinate divisible by 4 prevents AI-jitter | source: diagram-design-editorial/SKILL.md:139 | applies-to: node positioning / grid layouts
 TECH-SV-36 one-accent-rule: exactly 1 accent node per diagram, rest neutral | source: diagram-design-editorial/SKILL.md:152-154 | applies-to: highlighting discipline
 
-### S5 — architecture-canvas (layered arch patterns)
+#### S5 — architecture-canvas (layered arch patterns)
 
 TECH-SV-37 layered-zones: horizontal bands (frontend / backend / data) with `<rect>` zone backgrounds at low opacity | source: SKILLS-TO-INTEGRATE/diagrams-skills/architecture-canvas (inferred from layout) | applies-to: tiered architecture diagrams
 TECH-SV-38 zone-label-left: zone names right-justified in 120px left gutter, vertical center of the band | source: architecture-canvas patterns | applies-to: layered system naming
@@ -308,7 +314,7 @@ TECH-SV-39 component-stack: multiple `<rect>` nodes horizontally inside a zone b
 TECH-SV-40 external-zone-dashed: outer `<rect stroke-dasharray="8 4">` around external systems on the canvas | source: ASCII-STYLES.md analog + architecture-canvas | applies-to: 3rd-party integration zones
 TECH-SV-41 cross-zone-edge-markers: edges crossing zone boundaries get `marker-start` + `marker-end` both set for clarity | source: architecture-canvas patterns | applies-to: inter-zone flow
 
-### S6 — advanced cookbook (materials / icons / logos / data-vis / patterns / power)
+#### S6 — advanced cookbook (materials / icons / logos / data-vis / patterns / power)
 
 TECH-SV-42 metal-gradient-7-stops: `<linearGradient>` with 7 stops `#e8e8e8 #6b6b6b #d4d4d4 #888 #e0e0e0 #555 #b0b0b0`; `spreadMethod="reflect"` for brushed repeat | source: advanced-techniques.md:278-287 | applies-to: metallic logos, chrome surfaces
 TECH-SV-43 glass-layers: low-opacity base (0.12) + highlight streak (0.5 angled linear) + dark stroke (0.3) + bottom reflected ellipse | source: advanced-techniques.md:297-308 | applies-to: transparent UI elements
@@ -326,7 +332,7 @@ TECH-SV-54 path-length-normalize: `pathLength="1"` + `stroke-dasharray="0.5 0.5"
 
 ---
 
-## 9. Failure modes
+## Failure modes
 
 | Symptom | Cause | Fix |
 |---|---|---|

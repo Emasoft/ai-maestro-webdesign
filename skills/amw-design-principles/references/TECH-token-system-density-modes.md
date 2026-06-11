@@ -16,14 +16,11 @@ also-in: TECH-token-system-spacing-and-grid.md (the 10-step spacing scale this d
 ## Table of Contents
 
 - [What this is](#what-this-is)
-- [The three density modes](#the-three-density-modes)
-- [The multiplier table — how density scales each token family](#the-multiplier-table--how-density-scales-each-token-family)
-- [Density and type-scale interaction](#density-and-type-scale-interaction)
+- [Density modes and the multiplier system](#density-modes-and-the-multiplier-system)
 - [Responsive density vs user-toggle density](#responsive-density-vs-user-toggle-density)
 - [Token block — canonical declaration](#token-block--canonical-declaration)
 - [Breaks if](#breaks-if)
-- [Component example A — data table at three densities](#component-example-a--data-table-at-three-densities)
-- [Component example B — responsive density on a sidebar](#component-example-b--responsive-density-on-a-sidebar)
+- [Component examples](#component-examples)
 - [Cross-references](#cross-references)
 
 ## What this is
@@ -34,7 +31,9 @@ Crucially, density is a **multiplier over spacing only**. Radii, elevations, typ
 
 This file gives the three modes, the multiplier table, the responsive vs user-toggle decision, the canonical token block, and the breaks-if invariants.
 
-## The three density modes
+## Density modes and the multiplier system
+
+### The three density modes
 
 | Mode | Spacing multiplier | Typical use |
 |---|---|---|
@@ -53,7 +52,7 @@ This file gives the three modes, the multiplier table, the responsive vs user-to
 
 **There is no "extra compact" or "extra spacious."** Stretching the multiplier beyond ×0.75 / ×1.25 breaks the type-scale relationship (see below). Products that legitimately need denser-than-compact (Bloomberg terminal, trading screens) are a specialist tier and not in the standard density set.
 
-## The multiplier table — how density scales each token family
+### The multiplier table — how density scales each token family
 
 Density acts on the 10-step spacing scale by **multiplying each step's value**. Every step is multiplied by the same factor; the scale stays internally proportional. The resulting spacing values are still on the 4pt grid because each step's baseline value is a multiple of 4 and the multipliers 0.75 / 1.0 / 1.25 keep things 4pt-aligned for most steps (1px sub-grid drift is tolerated for the smallest tokens).
 
@@ -87,7 +86,7 @@ Density acts on the 10-step spacing scale by **multiplying each step's value**. 
 
 *`--space-1` floors at 4 px in every mode — it would round below the 4pt grid at ×0.75 (3 px) and look out of grid; same logic applies in reverse if 5 px came up at ×1.25, so 4 stays 4 in both directions. This floor is intentional — the smallest spacing step is the "we can't shrink any further" floor.
 
-## Density and type-scale interaction
+### Density and type-scale interaction
 
 Type does NOT scale with density. This is the most counter-intuitive rule of the density system and the most important.
 
@@ -247,7 +246,9 @@ The auditor and wireframe builder reject the density block when any of the follo
 - Spacious density is used on a data table (wastes vertical real estate).
 - Density mode changes mid-scroll (a single page can have only ONE density mode active at a time across its body; transient density shifts on scroll break visual stability).
 
-## Component example A — data table at three densities
+## Component examples
+
+### Component example A — data table at three densities
 
 The same table renders at three densities by switching `data-density` on the root. Markup is identical; only the spacing tokens resolve differently.
 
@@ -298,7 +299,7 @@ The same table renders at three densities by switching `data-density` on the roo
 
 A data-dense admin console picks `<html data-density="compact">`; the same markup in a marketing-style "see your customers" page picks `<html data-density="comfortable">`; an accessibility-first product picks `<html data-density="spacious">`. The badge radius stays 4 px in all three.
 
-## Component example B — responsive density on a sidebar
+### Component example B — responsive density on a sidebar
 
 A sidebar that auto-densifies on mobile (more content visible) and auto-spacifies on huge desktops (more breathing room):
 

@@ -8,15 +8,11 @@ component-spec (MIT, SKILL.md anatomy/variants/states schema). 2026-05-27.
 
 ## Table of Contents
 
-- [When the extractor runs component detection](#when-the-extractor-runs-component-detection)
-- [Codebase detection — five patterns, in priority order](#codebase-detection-five-patterns-in-priority-order)
-- [URL detection — DOM landmarks + ARIA roles](#url-detection-dom-landmarks-aria-roles)
+- [When component detection runs](#when-component-detection-runs)
+- [Detecting component shapes](#detecting-component-shapes)
 - [State detection (T-094)](#state-detection-t-094)
-- [shadcn / Radix specific signals](#shadcn-radix-specific-signals)
-- [What the extractor skips](#what-the-extractor-skips)
-- [Confidence and fallbacks](#confidence-and-fallbacks)
-- [Output — what lands in DESIGN.md](#output-what-lands-in-designmd)
-- [Validation gate](#validation-gate)
+- [Skips, confidence, and fallbacks](#skips-confidence-and-fallbacks)
+- [Output and validation](#output-and-validation)
 - [Cross-references](#cross-references)
 
 How the codebase extractor (`bin/amw-design-md-from-codebase.py`) and the URL extractor
@@ -25,7 +21,7 @@ modals, navigation, badges) AND **state variants** (default, hover, focus, activ
 disabled, loading, error, selected). Activated by `--extract-components` and reused
 implicitly when a DESIGN.md emits non-empty `## 4. Component Stylings`.
 
-## When the extractor runs component detection
+## When component detection runs
 
 - `--extract-components` was passed to `bin/amw-design-md-from-codebase.py` or
   `bin/amw-design-md-from-url.sh`.
@@ -38,14 +34,20 @@ When the flag is absent and the source has no component signal, the extractor
 emits a one-line `# TODO: component-spec` placeholder for each canonical entry
 (button-primary, button-secondary, card, input) rather than fabricating tokens.
 
-## Codebase detection — five patterns, in priority order
+## Detecting component shapes
+
+Component shapes are detected from up to three sources: a five-pattern codebase
+scan, live-page DOM landmarks for URL extraction, and shadcn / Radix-specific
+signals. Each subsection below covers one source.
+
+### Codebase detection — five patterns, in priority order
 
 The codebase scanner reads each component file (`components/**/*.{tsx,jsx,vue,svelte}`)
 and tries patterns in this fixed priority order. The first pattern that resolves
 non-empty variant + state lists is the one whose output is recorded; later patterns
 augment only the lists the prior pattern left empty.
 
-### Pattern 1 — `cva()` call with `variants` object (class-variance-authority)
+#### Pattern 1 — `cva()` call with `variants` object (class-variance-authority)
 
 ```tsx
 const buttonVariants = cva('base-classes', {
@@ -71,7 +73,7 @@ const buttonVariants = cva('base-classes', {
 `sizes = [sm, default, lg, icon]`. Strongest signal — `cva()` is the
 shadcn/Radix idiom and the variant list is the source of truth.
 
-### Pattern 2 — TypeScript union type
+#### Pattern 2 — TypeScript union type
 
 ```tsx
 type ButtonVariant = 'default' | 'secondary' | 'outline' | 'ghost' | 'destructive'
@@ -81,7 +83,7 @@ type ButtonSize = 'sm' | 'default' | 'lg'
 **Extract:** variant and size union members. Used when `cva()` is absent but
 the component is typed strictly.
 
-### Pattern 3 — Prop interface
+#### Pattern 3 — Prop interface
 
 ```tsx
 interface ButtonProps {
@@ -98,7 +100,7 @@ interface ButtonProps {
 Pattern 3 is the primary path for surfacing **state variants** (see §State
 detection below).
 
-### Pattern 4 — Switch statement
+#### Pattern 4 — Switch statement
 
 ```tsx
 switch (variant) {
@@ -110,7 +112,7 @@ switch (variant) {
 
 **Extract:** variant list from `case` literals.
 
-### Pattern 5 — Object map
+#### Pattern 5 — Object map
 
 ```tsx
 const variantStyles = {
@@ -123,7 +125,7 @@ const variantStyles = {
 **Extract:** `variants = Object.keys(variantStyles)`. Weakest signal — only
 used when Patterns 1–4 returned empty.
 
-## URL detection — DOM landmarks + ARIA roles
+### URL detection — DOM landmarks + ARIA roles
 
 The URL extractor delegates to `amw-dev-browser` (see
 [TECH-07-url-extraction](TECH-07-url-extraction.md)) and asks the live page
@@ -152,6 +154,19 @@ Confidence is computed per-entry: number of matching DOM nodes × 1.0 +
 ARIA role presence × 0.5 + variant token resolution × 0.3. Entries with
 confidence < 1.0 are emitted with a `# UNCERTAIN:` comment rather than as
 canonical tokens.
+
+### shadcn / Radix specific signals
+
+For shadcn components found at `components/ui/`:
+
+- The `cn()` utility merges classes — variants are in `cva()` or inline
+  objects (Pattern 1 / Pattern 5).
+- `asChild` prop uses Radix `Slot` — the component renders as whatever child
+  is passed. Record `asChild: true` in the component-spec metadata so the
+  downstream wireframe-builder knows it is polymorphic.
+- Most components have `className` prop forwarded — extracted variants
+  apply to the BASE class set, but consumer-passed `className` overrides
+  win at render time. The extractor still records the base variants.
 
 ## State detection (T-094)
 
@@ -209,20 +224,9 @@ These ALWAYS emit the corresponding state regardless of Source 1/2 signal.
 The extractor records `state_via=variant_enum` in extraction-notes so the
 auditor knows the state is structural, not derived.
 
-## shadcn / Radix specific signals
+## Skips, confidence, and fallbacks
 
-For shadcn components found at `components/ui/`:
-
-- The `cn()` utility merges classes — variants are in `cva()` or inline
-  objects (Pattern 1 / Pattern 5).
-- `asChild` prop uses Radix `Slot` — the component renders as whatever child
-  is passed. Record `asChild: true` in the component-spec metadata so the
-  downstream wireframe-builder knows it is polymorphic.
-- Most components have `className` prop forwarded — extracted variants
-  apply to the BASE class set, but consumer-passed `className` overrides
-  win at render time. The extractor still records the base variants.
-
-## What the extractor skips
+### What the extractor skips
 
 Per claude-skill-design-system's contract, skip these even when present:
 
@@ -236,7 +240,7 @@ Per claude-skill-design-system's contract, skip these even when present:
 Skipping rationale is logged in extraction-notes so an auditor in Mode B
 can re-include a skipped file if it does carry design intent.
 
-## Confidence and fallbacks
+### Confidence and fallbacks
 
 When variants cannot be enumerated from any of the five patterns:
 
@@ -249,7 +253,9 @@ When variants cannot be enumerated from any of the five patterns:
 3. If still empty, the extractor emits ONLY `default` and `disabled` for
    variants and notes `confidence=low` in extraction-notes.
 
-## Output — what lands in DESIGN.md
+## Output and validation
+
+### What lands in DESIGN.md
 
 ```yaml
 components:
@@ -280,7 +286,7 @@ The `# UNCERTAIN:` and `# TODO:` markers stay in the YAML when the
 extractor couldn't resolve a token — they are the explicit gap signal for
 the auditor and the wireframe-builder.
 
-## Validation gate
+### Validation gate
 
 After component detection runs, the extractor:
 

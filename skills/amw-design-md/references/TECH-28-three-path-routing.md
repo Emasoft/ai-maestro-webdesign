@@ -11,33 +11,23 @@ status: stable
 
 ## Table of Contents
 
-- [What it does](#what-it-does)
-- [The three paths](#the-three-paths)
+- [Overview](#overview)
 - [Path A — DESIGN.md exists](#path-a--designmd-exists)
-  - [Detection](#detection)
-  - [Workflow](#workflow)
-  - [Token enforcement](#token-enforcement)
-  - [When the existing DESIGN.md is invalid](#when-the-existing-designmd-is-invalid)
 - [Path B — No DESIGN.md, project-setup mode](#path-b--no-designmd-project-setup-mode)
-  - [Detection](#detection-1)
-  - [The 4-item interview](#the-4-item-interview)
-  - [Variant generation](#variant-generation)
-  - [Writing the DESIGN.md after approval](#writing-the-designmd-after-approval)
 - [Path C — No DESIGN.md, one-off task](#path-c--no-designmd-one-off-task)
-  - [Detection](#detection-2)
-  - [Workflow](#workflow-1)
-  - [The one-time DESIGN.md mention](#the-one-time-designmd-mention)
 - [Routing decision tree](#routing-decision-tree)
 - [Why three paths and not two or four](#why-three-paths-and-not-two-or-four)
 - [Cross-references](#cross-references)
 
-## What it does
+## Overview
+
+### What it does
 
 Documents the three-path routing pattern that determines whether the orchestrator builds against an existing DESIGN.md, conducts a discovery interview to create one, or proceeds without one. The routing is applied at the start of every main-agent session and re-applied whenever the project context changes (new directory, new repo).
 
 This routing is the entry point for the design-md skill family. It precedes any token authoring, extraction, or linting.
 
-## The three paths
+### The three paths
 
 - **Path A** — A `DESIGN.md` file exists in the project. Build using its tokens; treat the file as canonical.
 - **Path B** — No `DESIGN.md` exists, and the user is in project-setup mode (new project, fresh visual identity, multi-task engagement). Conduct a 4-item interview, generate variants, get approval, then write the DESIGN.md.
@@ -47,7 +37,7 @@ The decision is binary at the first split (DESIGN.md exists or not) and based on
 
 ## Path A — DESIGN.md exists
 
-### Detection
+#### Detection
 
 The orchestrator scans the project root and one level deep for a `DESIGN.md` file:
 
@@ -57,7 +47,7 @@ find . -maxdepth 2 -name 'DESIGN.md' -type f
 
 If exactly one match, Path A. If multiple matches, the orchestrator prompts the user to select one. If zero matches, fall through to Path B/C detection.
 
-### Workflow
+#### Workflow
 
 1. Read the DESIGN.md.
 2. Run `bin/amw-design-md-lint.sh <DESIGN.md>` to confirm the file is structurally valid.
@@ -66,7 +56,7 @@ If exactly one match, Path A. If multiple matches, the orchestrator prompts the 
 5. On success, treat the DESIGN.md tokens as canonical for the entire session. Any agent the orchestrator delegates to receives the validated DESIGN.md path as input.
 6. If the user requests an artifact (HTML, SVG, infographic, etc.), pass the DESIGN.md path to the appropriate Phase B agent (typically `amw-wireframe-builder-agent`).
 
-### Token enforcement
+#### Token enforcement
 
 In Path A, the orchestrator and all sub-agents must:
 
@@ -80,7 +70,7 @@ When the user explicitly asks for a deviation ("can we try this with a different
 2. Generates the variant with the new value.
 3. Suggests adding the new value to the DESIGN.md (or splitting into a new DESIGN.md) if the deviation is intended to persist.
 
-### When the existing DESIGN.md is invalid
+#### When the existing DESIGN.md is invalid
 
 If lint or validation fails, the orchestrator presents the user with three options:
 
@@ -92,7 +82,7 @@ The orchestrator does NOT silently auto-repair. Each option requires explicit us
 
 ## Path B — No DESIGN.md, project-setup mode
 
-### Detection
+#### Detection
 
 Path B is detected when ALL of the following are true:
 
@@ -104,7 +94,7 @@ Phrases that signal Path B intent: "design a brand for", "create a design system
 
 Detection is heuristic — the orchestrator may ask a clarifying question if the signal is ambiguous: "Are we establishing a design system for the whole project, or is this a one-off task?"
 
-### The 4-item interview
+#### The 4-item interview
 
 Path B opens with a structured 4-item interview. The user answers each item; the orchestrator does not proceed until all four are filled.
 
@@ -122,7 +112,7 @@ Path B opens with a structured 4-item interview. The user answers each item; the
 
 The 4-item interview is the minimum. The orchestrator may ask follow-up questions if any item is too vague (e.g. "Linear's website" → "Which Linear page specifically?").
 
-### Variant generation
+#### Variant generation
 
 After the 4-item interview, the orchestrator generates 3 variants:
 
@@ -134,7 +124,7 @@ All three variants are presented in ASCII or low-fi form per `skills/amw-design-
 
 The user picks ONE variant or asks for a fourth that combines elements. The orchestrator iterates until satisfaction tokens are received (`yes`, `ship it`, `that's the one`, `perfect`, `done`, `approved`).
 
-### Writing the DESIGN.md after approval
+#### Writing the DESIGN.md after approval
 
 After approval:
 
@@ -149,7 +139,7 @@ From this point forward, the project is in Path A.
 
 ## Path C — No DESIGN.md, one-off task
 
-### Detection
+#### Detection
 
 Path C is detected when:
 
@@ -157,7 +147,7 @@ Path C is detected when:
 - The user's intent is a SINGLE artifact (one component, one page, one email, one screenshot).
 - The user uses a phrase indicating one-off intent ("just this", "quick", "for now", "single", "one-off", "throwaway").
 
-### Workflow
+#### Workflow
 
 1. Acknowledge no DESIGN.md exists.
 2. Do the task. Apply reasonable defaults from `skills/amw-design-principles/SKILL.md` and the appropriate executor skill.
@@ -165,7 +155,7 @@ Path C is detected when:
 4. The artifact may go through normal Phase A ASCII iteration (per `amw-design-principles`), but that iteration is about THIS artifact's layout, not about establishing a design system.
 5. Deliver the artifact.
 
-### The one-time DESIGN.md mention
+#### The one-time DESIGN.md mention
 
 At the end of the Path C task (after the artifact is delivered, NOT before), the orchestrator mentions the DESIGN.md opportunity ONCE:
 

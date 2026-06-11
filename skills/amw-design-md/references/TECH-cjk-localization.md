@@ -8,23 +8,16 @@ status: stable
 
 ## Table of Contents
 
-- [What it does](#what-it-does)
-- [When to use](#when-to-use)
+- [Overview](#overview)
 - [How it works](#how-it-works)
-  - [1. Typography (per language)](#1-typography-per-language)
-  - [2. Layout](#2-layout)
-  - [3. Punctuation + line breaking](#3-punctuation-line-breaking)
-  - [4. Cultural symbolism](#4-cultural-symbolism)
-  - [5. Microcopy patterns](#5-microcopy-patterns)
-  - [6. Locale machinery](#6-locale-machinery)
-  - [7. SEO impacts](#7-seo-impacts)
-  - [8. Performance](#8-performance)
 - [Minimal example](#minimal-example)
 - [Gotchas](#gotchas)
 - [Cross-references](#cross-references)
 - [Source attribution](#source-attribution)
 
-## What it does
+## Overview
+
+### What it does
 
 Provides a single reference for localizing webpages into Japanese, Chinese
 (Simplified or Traditional), and Korean. Documents font fallback chains,
@@ -36,7 +29,7 @@ shipping CJK websites (Apple JP, MUJI, note, WIRED.jp, Cookpad, Toyota,
 SmartHR, freee, Rakuten, Mercari, ABEMA, pixiv, Toss, Naver, Coupang,
 Daangn, Baemin, Kakao, plus Sanity, BMW, Spotify Chinese variants).
 
-## When to use
+### When to use
 
 Trigger this TECH file whenever the user requests:
 

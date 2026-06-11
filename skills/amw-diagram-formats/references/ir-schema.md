@@ -1,22 +1,21 @@
-## Table of Contents
-
-- [1. Top-level shape](#1-top-level-shape)
-- [2. `nodes`](#2-nodes)
-- [3. Well-known annotations](#3-well-known-annotations)
-- [4. Raw-source fast path (MVP)](#4-raw-source-fast-path-mvp)
-- [5. Lossy-conversion matrix](#5-lossy-conversion-matrix)
-- [6. Versioning policy](#6-versioning-policy)
-- [7. Example IRs](#7-example-irs)
-- [8. Validation](#8-validation)
-- [9. Consumers](#9-consumers)
-
 # IR Schema — `diagram-ir/1.0`
 
-**Authoritative spec for the plugin's Intermediate Representation.** Pair this prose with the machine-readable `../schema.json`; they describe the same shape. Changes to either MUST change both together, and MUST be gated by an ADR + explicit version bump (§6 below).
+## Table of Contents
 
-The IR is the pivot format used by `bin/amw-diagram-ir.py`, by every `amw-convert-any-diagram-format` dispatch, by `/amw-compare-diagrams`, and by the 4 `wd-create-or-modify-*-diagram` modify-flows. It is intentionally **lossy** (§5) — the goal is structural preservation, not byte-perfect round-trip.
+- [Schema definition](#schema-definition)
+- [Conversion semantics](#conversion-semantics)
+- [Versioning policy](#versioning-policy)
+- [Example IRs](#example-irs)
+- [Validation](#validation)
+- [Consumers](#consumers)
 
-## 1. Top-level shape
+**Authoritative spec for the plugin's Intermediate Representation.** Pair this prose with the machine-readable `../schema.json`; they describe the same shape. Changes to either MUST change both together, and MUST be gated by an ADR + explicit version bump (see [Versioning policy](#versioning-policy)).
+
+The IR is the pivot format used by `bin/amw-diagram-ir.py`, by every `amw-convert-any-diagram-format` dispatch, by `/amw-compare-diagrams`, and by the 4 `wd-create-or-modify-*-diagram` modify-flows. It is intentionally **lossy** (see [Conversion semantics](#conversion-semantics)) — the goal is structural preservation, not byte-perfect round-trip.
+
+## Schema definition
+
+### 1. Top-level shape
 
 ```json
 {
@@ -40,20 +39,20 @@ Required fields: `format`, `source_format`, `kind`, `layout`, `nodes`, `edges`. 
 
 `layout` is the visual placement intent. `freeform` means "the source did not dictate a layout"; `layered` / `grid` / `sequence` each map to specific emitter templates.
 
-## 2. `nodes`
+### 2. `nodes`
 
 Every node has:
 
 | Field | Required | Notes |
 |---|---|---|
 | `id` | Y | Stable identifier. `^[A-Za-z0-9_\-]+$`. Used as match key for IR-diff. |
-| `label` | Y | Human-readable label. Emitted verbatim. For freeform raw-source IR (see §4), `label` carries the entire source text. |
+| `label` | Y | Human-readable label. Emitted verbatim. For freeform raw-source IR (see [Raw-source fast path (MVP)](#raw-source-fast-path-mvp)), `label` carries the entire source text. |
 | `bbox` | N | Absolute `{x,y,w,h}`. Lossy through ASCII round-trips. |
 | `rank` | N | Layer index for layered diagrams (0 = top / leftmost). |
 | `style` | N | `{shape, fill, stroke, corner}`. All free-form strings. |
-| `annotations` | N | Free-form tag list (see §3). |
+| `annotations` | N | Free-form tag list (see [Well-known annotations](#well-known-annotations)). |
 
-## 3. Well-known annotations
+### 3. Well-known annotations
 
 `annotations` is a tag array with a small vocabulary of well-known values. Parsers and emitters MUST preserve unknown tags verbatim (additive is fine; destructive is not).
 
@@ -65,7 +64,9 @@ Every node has:
 | `terminal` | End / terminal node. |
 | `raw-source` | The node carries a verbatim copy of the source document in its `label`. Emitters for the matching `source_format` MUST round-trip the label byte-for-byte. Used by the MVP parser for HTML / SVG / Mermaid until Phase 1 format-native parsers land. |
 
-## 4. Raw-source fast path (MVP)
+## Conversion semantics
+
+### Raw-source fast path (MVP)
 
 Until Phase 1 ships native parsers for HTML / SVG / Mermaid, the MVP parser emits a stub IR of the form:
 
@@ -84,7 +85,7 @@ Emitters inspect `annotations` and — when the target format matches `source_fo
 
 When the native parsers land in Phase 1, these stubs become structured IRs and `annotations: ["raw-source"]` disappears from the emitted documents — the schema does not change.
 
-## 5. Lossy-conversion matrix
+### Lossy-conversion matrix
 
 Every parse-to-IR is lossy. Downstream emitters cannot reconstruct the lost information from the IR alone. The table below names what each format LOSES on parse.
 
@@ -98,10 +99,10 @@ Every parse-to-IR is lossy. Downstream emitters cannot reconstruct the lost info
 
 Round-trip guidance:
 
-- **Same-format round-trip** (e.g. SVG → IR → SVG) preserves structure but drops styling / filters / gradients per the table. If a skill needs byte-perfect round-trip, it must take the raw-source fast path (§4) and NOT route through a structured IR.
+- **Same-format round-trip** (e.g. SVG → IR → SVG) preserves structure but drops styling / filters / gradients per the table. If a skill needs byte-perfect round-trip, it must take the raw-source fast path (see [Raw-source fast path (MVP)](#raw-source-fast-path-mvp)) and NOT route through a structured IR.
 - **Cross-format round-trip** loses BOTH the source-format styling AND the target format's native idioms. Emission should re-add the target format's chrome (e.g. starter-components for HTML, themes for Mermaid).
 
-## 6. Versioning policy
+## Versioning policy
 
 - `format: "diagram-ir/1.0"` is LOCKED for Phase 0. No silent schema drift.
 - Backwards-incompatible changes require:
@@ -111,7 +112,7 @@ Round-trip guidance:
   4. Parsers accept old versions for a deprecation window; emitters always emit the latest.
 - Additive changes (new optional field, new well-known annotation tag) are still minor-version bumps — consumers that rely on `additionalProperties: false` will break if we don't bump.
 
-## 7. Example IRs
+## Example IRs
 
 ### Minimal flowchart (3 nodes, 2 edges)
 
@@ -185,7 +186,7 @@ Round-trip guidance:
 }
 ```
 
-## 8. Validation
+## Validation
 
 Validation is enforced by `bin/amw-diagram-ir.py validate` and by `../schema.json` (the machine-readable mirror of this document). Both must agree.
 
@@ -196,7 +197,7 @@ Beyond pure schema validation, the validator enforces two semantic invariants:
 
 Both checks are present in `bin/amw-diagram-ir.py::validate`.
 
-## 9. Consumers
+## Consumers
 
 - `bin/amw-diagram-ir.py` (library + CLI).
 - `bin/amw-diagram-ir-diff.py` (Task 3c — future; consumes the `diff` op list specified in [diff-algorithm](./diff-algorithm.md)).

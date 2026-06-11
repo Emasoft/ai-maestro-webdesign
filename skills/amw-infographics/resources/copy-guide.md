@@ -4,12 +4,9 @@
 
 - [The Core Rule](#the-core-rule)
 - [Stat Formatting Rules](#stat-formatting-rules)
-- [Headline Formulas](#headline-formulas)
-- [Per-Component Word Budgets](#per-component-word-budgets)
-- [Color-Coded Keyword Highlighting](#color-coded-keyword-highlighting)
-- [Disclaimers & Source Citations](#disclaimers-source-citations)
-- [Badge & Tag Copy](#badge-tag-copy)
-- [Body Copy Rules — Bullets Over Paragraphs](#body-copy-rules-bullets-over-paragraphs)
+- [Headlines & Word Budgets](#headlines--word-budgets)
+- [Body Copy & Keyword Highlighting](#body-copy--keyword-highlighting)
+- [Badges, Disclaimers & Source Citations](#badges-disclaimers--source-citations)
 - [Common Mistakes to Avoid](#common-mistakes-to-avoid)
 
 > Last updated: March 2026
@@ -54,9 +51,9 @@ Always format large numbers for scannability. Never show raw unformatted digits.
 
 ---
 
-## Headline Formulas
+## Headlines & Word Budgets
 
-### Rule: UPPERCASE + Verb-First or Noun-Phrase
+### Headline Formulas — UPPERCASE + Verb-First or Noun-Phrase
 Your signature is ALL-CAPS headlines. Structure matters too:
 
 **Type A — Verb-first (action, how-it-works, airdrop)**
@@ -95,9 +92,7 @@ THE FUTURE OF [CATEGORY]
    Subtitle: THE BYBIT AND AVAIL INTEGRATION IS NOW LIVE  ← redundant + wrong case
 ```
 
----
-
-## Per-Component Word Budgets
+### Per-Component Word Budgets
 
 Strict limits. Exceed these and the infographic becomes a document.
 
@@ -118,7 +113,9 @@ Strict limits. Exceed these and the infographic becomes a document.
 
 ---
 
-## Color-Coded Keyword Highlighting
+## Body Copy & Keyword Highlighting
+
+### Color-Coded Keyword Highlighting
 
 One of your signature techniques (from airdrop-guide layout patterns):
 
@@ -150,9 +147,69 @@ Key terms within body text should be wrapped in a colored `<span>`:
 
 Limit: **max 2 highlights per paragraph**. More than that loses the emphasis effect.
 
+### Body Copy Rules — Bullets Over Paragraphs
+
+#### Rule: Bullet points, not paragraphs
+Body text inside any card, panel, or callout box must be bullet points — never prose paragraphs. The only paragraph allowed in an entire infographic is 1–2 sentences in the hero intro.
+
+```
+✅ Inside a card:
+• Earns 8% APY on staked tokens
+• 30-day lock period after deposit
+• Compounding every 24 hours
+
+❌ Inside a card:
+"Users who stake their tokens will earn an 8% annual percentage yield
+on their deposited assets, with a 30-day lock period that applies
+after each deposit, and rewards that compound every 24 hours."
+```
+
+#### Rule: One fact per line
+Never wrap explanations into multi-sentence bullet points. Each bullet = one fact, one condition, one number.
+
+```
+✅ One fact per bullet:
+• Min stake: 500 $TKN
+• Lock period: 30 days
+• APY: 8% (compounding daily)
+
+❌ Multi-sentence bullet:
+• Users must stake at least 500 $TKN tokens and maintain the lock
+  for 30 days to earn the 8% APY, which compounds every day.
+```
+
+#### Rule: Sentence fragments, not full sentences
+Use the shortest phrase that conveys the fact. Drop articles ("the", "a"), drop "users can", drop "this allows":
+
+```
+✅ Fragment style:
+• Daily rate based on Temperature factor
+• 3 egg types: Common, Rare, Legendary
+• Snapshot: March 31, 2026
+
+❌ Full sentence style:
+• The daily rate is calculated based on the Temperature nurturing factor.
+• There are 3 types of eggs available: Common, Rare, and Legendary.
+• The snapshot will take place on March 31, 2026.
+```
+
+#### Rule: Inline token coloring — always color `$TOKEN` names
+Token names mentioned inline in any body text must be wrapped in an accent `<span>`. This is a core signature of the designer's style.
+
+```html
+✅ Colored token reference:
+<li>Hold <span class="highlight">500 $TKN</span> before snapshot</li>
+<li>Earn <span class="highlight">$ARENA</span> + <span class="highlight">$ENERGY</span> daily</li>
+
+❌ Uncolored token reference:
+<li>Hold 500 $TKN before snapshot</li>
+```
+
+Limit: max 2 highlights per bullet. Token names always get colored — limit other highlights to key numbers only.
+
 ---
 
-## Disclaimers & Source Citations
+## Badges, Disclaimers & Source Citations
 
 ### Footer Disclaimer (Always Include)
 ```
@@ -182,9 +239,7 @@ CSS treatment:
 }
 ```
 
----
-
-## Badge & Tag Copy
+### Badge & Tag Copy
 
 Badges create urgency and context. Rules:
 - **1–2 words maximum**
@@ -197,68 +252,6 @@ Badges create urgency and context. Rules:
 ❌ NOW AVAILABLE TO USERS
 ❌ Currently in beta testing
 ```
-
----
-
-## Body Copy Rules — Bullets Over Paragraphs
-
-### Rule: Bullet points, not paragraphs
-Body text inside any card, panel, or callout box must be bullet points — never prose paragraphs. The only paragraph allowed in an entire infographic is 1–2 sentences in the hero intro.
-
-```
-✅ Inside a card:
-• Earns 8% APY on staked tokens
-• 30-day lock period after deposit
-• Compounding every 24 hours
-
-❌ Inside a card:
-"Users who stake their tokens will earn an 8% annual percentage yield
-on their deposited assets, with a 30-day lock period that applies
-after each deposit, and rewards that compound every 24 hours."
-```
-
-### Rule: One fact per line
-Never wrap explanations into multi-sentence bullet points. Each bullet = one fact, one condition, one number.
-
-```
-✅ One fact per bullet:
-• Min stake: 500 $TKN
-• Lock period: 30 days
-• APY: 8% (compounding daily)
-
-❌ Multi-sentence bullet:
-• Users must stake at least 500 $TKN tokens and maintain the lock
-  for 30 days to earn the 8% APY, which compounds every day.
-```
-
-### Rule: Sentence fragments, not full sentences
-Use the shortest phrase that conveys the fact. Drop articles ("the", "a"), drop "users can", drop "this allows":
-
-```
-✅ Fragment style:
-• Daily rate based on Temperature factor
-• 3 egg types: Common, Rare, Legendary
-• Snapshot: March 31, 2026
-
-❌ Full sentence style:
-• The daily rate is calculated based on the Temperature nurturing factor.
-• There are 3 types of eggs available: Common, Rare, and Legendary.
-• The snapshot will take place on March 31, 2026.
-```
-
-### Rule: Inline token coloring — always color `$TOKEN` names
-Token names mentioned inline in any body text must be wrapped in an accent `<span>`. This is a core signature of the designer's style.
-
-```html
-✅ Colored token reference:
-<li>Hold <span class="highlight">500 $TKN</span> before snapshot</li>
-<li>Earn <span class="highlight">$ARENA</span> + <span class="highlight">$ENERGY</span> daily</li>
-
-❌ Uncolored token reference:
-<li>Hold 500 $TKN before snapshot</li>
-```
-
-Limit: max 2 highlights per bullet. Token names always get colored — limit other highlights to key numbers only.
 
 ---
 

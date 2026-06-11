@@ -1,17 +1,12 @@
+# DESIGN.md review rubric
+
 ## Table of Contents
 
 - [Output schema](#output-schema)
-- [Structural checks (must-pass)](#structural-checks-must-pass)
-- [Token-quality checks (must-pass — both variants)](#token-quality-checks-must-pass-both-variants)
-- [Sync checks (must-pass — when companion files exist)](#sync-checks-must-pass-when-companion-files-exist)
-- [Content-integrity checks (soft — affects score)](#content-integrity-checks-soft-affects-score)
-- [A11y checks (must-pass — both variants)](#a11y-checks-must-pass-both-variants)
+- [Checks](#checks)
 - [Scoring](#scoring)
-- [What the rubric does NOT do](#what-the-rubric-does-not-do)
-- [How `amw-design-md-author-agent` uses the rubric on its own output](#how-amw-design-md-author-agent-uses-the-rubric-on-its-own-output)
+- [Scope and self-use](#scope-and-self-use)
 - [Cross-references](#cross-references)
-
-# DESIGN.md review rubric
 
 **Adapted from:** `docs_dev/extracted/google-labs/design-md-builder-main/design-md-builder-main/references/review-rubric.md` (Apache-2.0 / MIT, attributed to design-md-builder).
 
@@ -42,9 +37,13 @@ The auditor produces this JSON object (no markdown fences in the actual output):
 
 ---
 
-## Structural checks (must-pass)
+## Checks
 
-### Variant 1 (canonical)
+The rubric is organized into five check families. **Structural**, **Token-quality**, **Sync**, and **A11y** are must-pass families; **Content-integrity** is soft (affects score only). The auditor runs the appropriate subset per detected variant.
+
+### Structural checks (must-pass)
+
+#### Variant 1 (canonical)
 
 | id | check |
 |---|---|
@@ -55,7 +54,7 @@ The auditor produces this JSON object (no markdown fences in the actual output):
 | `S5.V1` | No duplicate section heading |
 | `S6.V1` | At least the `colors.primary` token defined OR a `## Colors` section present |
 
-### Variant 2 (community)
+#### Variant 2 (community)
 
 | id | check |
 |---|---|
@@ -66,9 +65,7 @@ The auditor produces this JSON object (no markdown fences in the actual output):
 | `S5.V2` | At least one fenced ```mermaid``` code block present |
 | `S6.V2` | Mermaid block parses: starts with valid diagram type, has nodes and edges |
 
----
-
-## Token-quality checks (must-pass — both variants)
+### Token-quality checks (must-pass — both variants)
 
 | id | check |
 |---|---|
@@ -81,9 +78,7 @@ The auditor produces this JSON object (no markdown fences in the actual output):
 | `T7` | Quick color reference present (V2 §9, V1 may live in `## Colors` prose) — explicit hex values |
 | `T8` | `fontWeight` values are integers 100-900, not "bold"/"regular"/"light" strings |
 
----
-
-## Sync checks (must-pass — when companion files exist)
+### Sync checks (must-pass — when companion files exist)
 
 | id | check |
 |---|---|
@@ -96,9 +91,7 @@ The auditor produces this JSON object (no markdown fences in the actual output):
 
 `n/a` if companion files do not exist. Only fails if files exist AND values drifted.
 
----
-
-## Content-integrity checks (soft — affects score)
+### Content-integrity checks (soft — affects score)
 
 | id | check | weight |
 |---|---|---|
@@ -111,9 +104,7 @@ The auditor produces this JSON object (no markdown fences in the actual output):
 | `C7` | At least one paragraph of prose under each section heading (no empty `## Foo` followed immediately by next `## Bar`) | -3 |
 | `C8` | Section ordering matches canonical (V1: 8 sections; V2: 9 numbered) | -3 |
 
----
-
-## A11y checks (must-pass — both variants)
+### A11y checks (must-pass — both variants)
 
 | id | check |
 |---|---|
@@ -152,16 +143,16 @@ P2 (warn only, doesn't block):
 
 ---
 
-## What the rubric does NOT do
+## Scope and self-use
+
+### What the rubric does NOT do
 
 - **Never rewrites the file.** Audit-only.
 - **Never invents new tokens.** Suggested fixes can rephrase or restructure but cannot fabricate hex values.
 - **Never marks PASS if any P0 or P1 failure remains.** A score of 99 with one `T1` failure is still `REVISE`.
 - **Does not score stylistic preferences.** "I'd prefer #3B82F6 over #4F46E5" is not a check.
 
----
-
-## How `amw-design-md-author-agent` uses the rubric on its own output
+### How `amw-design-md-author-agent` uses the rubric on its own output
 
 After authoring a draft DESIGN.md, the author agent:
 

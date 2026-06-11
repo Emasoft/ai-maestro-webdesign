@@ -10,25 +10,16 @@ status: stable
 
 ## Table of Contents
 
-- [What it does](#what-it-does)
-- [Why a cross-project library](#why-a-cross-project-library)
+- [Overview](#overview)
 - [Library layout on disk](#library-layout-on-disk)
-- [Proposed CLI surface](#proposed-cli-surface)
-  - [`amw-design-library list`](#amw-design-library-list)
-  - [`amw-design-library use <name>`](#amw-design-library-use-name)
-  - [`amw-design-library show <name>`](#amw-design-library-show-name)
-  - [`amw-design-library remove <name>`](#amw-design-library-remove-name)
-  - [`amw-design-library diff <name-a> <name-b>`](#amw-design-library-diff-name-a-name-b)
-  - [`amw-design-library preview <name>`](#amw-design-library-preview-name)
-  - [`amw-design-library add <name>`](#amw-design-library-add-name)
-- [Naming convention](#naming-convention)
-- [Workflow — "build this in the Linear style"](#workflow-build-this-in-the-linear-style)
-- [Integration with existing skills](#integration-with-existing-skills)
-- [Security and privacy](#security-and-privacy)
-- [Limitations](#limitations)
+- [CLI surface](#cli-surface)
+- [Naming and workflow](#naming-and-workflow)
+- [Security, privacy, and limitations](#security-privacy-and-limitations)
 - [Cross-references](#cross-references)
 
-## What it does
+## Overview
+
+### What it does
 
 Documents the **cross-project DESIGN.md library** — a global, user-owned directory of named DESIGN.md files that can be reused across multiple plugin invocations. A user maintains DESIGN.md files for the brands / systems they regularly work with (their own product, a client's site, a public reference like Linear or Stripe) and selects one by name when starting a new design task.
 
@@ -36,7 +27,7 @@ The library is purely user-local. No cloud sync, no centralized registry, no tel
 
 NOTE: The bin script `amw-design-library` is **proposed** — the CLI surface below is the contract. The actual implementation arrives in a later batch.
 
-## Why a cross-project library
+### Why a cross-project library
 
 Real-world design work is rarely one-off. A studio working with multiple clients has 5-20 active design systems, each represented by a DESIGN.md. A solo product designer has 1-2 systems (their own product + the design system they're inspired by). A consultant rebuilding sites for clients needs to switch between client A's tokens and client B's tokens within a single day.
 
@@ -69,9 +60,9 @@ Layout invariants:
 - `source/` is a snapshot of the artifact the DESIGN.md was built from. Optional but recommended for round-trip integrity.
 - The library is gitignorable by the user — most users will NOT commit it because it may contain client-confidential token surfaces.
 
-## Proposed CLI surface
+## CLI surface
 
-The script lives at `<plugin-root>/bin/amw-design-library` (no extension; portable shell shim that dispatches to Python). All verbs are read-only by default; the only mutating verbs are `add` and `remove`.
+The script lives at `<plugin-root>/bin/amw-design-library` (no extension; portable shell shim that dispatches to Python). All verbs are read-only by default; the only mutating verbs are `add` and `remove`. Each verb is documented below as a sub-section.
 
 ### `amw-design-library list`
 
@@ -152,7 +143,9 @@ Mode B dispatches to `bin/amw-figma-tokens-import.py` (see [TECH-18-figma-input-
 
 After a successful add, the script optionally emits companions (`tokens.css`, `tokens.json`, `tokens.dtcg.json`, `component-inventory.md`, `usage-prompt.md`) when `--with-companions` is passed.
 
-## Naming convention
+## Naming and workflow
+
+### Naming convention
 
 Library names follow these rules:
 
@@ -161,7 +154,7 @@ Library names follow these rules:
 - Reserved name `_default` — when the user types `"use the default style"` without specifying a name, the library resolves to `_default/DESIGN.md` if present, else to the ships-with-plugin reference systems indexed by `references/brand-catalog.md`.
 - Reserved prefix `_` — for special entries (`_default`, `_demo`, `_template`). User-added entries MUST NOT start with `_`.
 
-## Workflow — "build this in the Linear style"
+### Workflow — "build this in the Linear style"
 
 The high-level user intent → agent action chain:
 
@@ -182,7 +175,7 @@ Main-agent:
 
 The agent never re-extracts from the live Linear site. The DESIGN.md is the single source of truth. If the user wants to refresh the Linear tokens, they re-run `amw-design-library add linear --from-url https://linear.app --force`.
 
-## Integration with existing skills
+### Integration with existing skills
 
 | Skill / agent | How it uses the library |
 |---|---|
@@ -192,14 +185,16 @@ The agent never re-extracts from the live Linear site. The DESIGN.md is the sing
 | `amw-brand-researcher-agent` | When the brief mentions a brand name that matches a library entry, prefers the library entry over re-extraction. |
 | Main-agent (Phase A) | When the user types a style reference (*"like Stripe"*, *"in the Linear style"*), checks the library first; falls back to live extraction only if no match. |
 
-## Security and privacy
+## Security, privacy, and limitations
+
+### Security and privacy
 
 - The library lives under `~/.config/ai-maestro/` — outside any project tree by default. It is never committed by accident.
 - The library MAY contain client-confidential token surfaces. Treat the library root as PRIVATE data — do not include its contents in agent reports unless the user explicitly asks.
 - The optional `source/` subdirectory may contain Figma tokens, Tailwind configs, or URLs that reveal client identity. The library file structure is designed so that `meta.yaml` does NOT reference `source/` paths externally — the link is implicit (same parent directory).
 - No part of the library is uploaded anywhere. No telemetry. The plugin makes zero network calls when reading the library.
 
-## Limitations
+### Limitations
 
 - The library is single-user. Sharing a library between collaborators requires manual `rsync` or a user-side git repo at `~/.config/ai-maestro/design-library/`.
 - The library is single-machine. Syncing across machines is the user's responsibility (e.g. via Mackup, chezmoi, or a dotfiles repo).

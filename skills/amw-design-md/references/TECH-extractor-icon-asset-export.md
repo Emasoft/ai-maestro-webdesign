@@ -9,13 +9,8 @@ intelligence/extract-design-md + design-systems/component-spec asset patterns). 
 ## Table of Contents
 
 - [When this runs](#when-this-runs)
-- [Phase A — Discovery](#phase-a-discovery)
-- [Phase B — Role assignment (T-093 + T-095)](#phase-b-role-assignment-t-093-t-095)
-- [Phase C — Alt-text inference (T-095, raster only)](#phase-c-alt-text-inference-t-095-raster-only)
-- [Phase D — Export](#phase-d-export)
-- [License + provenance](#license-provenance)
-- [Privacy + robots compliance](#privacy-robots-compliance)
-- [What the extractor refuses to do](#what-the-extractor-refuses-to-do)
+- [Extraction pipeline — Phases A through D](#extraction-pipeline--phases-a-through-d)
+- [Provenance, privacy, and refusals](#provenance-privacy-and-refusals)
 - [Cross-references](#cross-references)
 
 How the URL extractor (`bin/amw-design-md-from-url.sh`) and the codebase
@@ -39,9 +34,16 @@ When the flag is absent the extractor emits one `# TODO: icon-{role}` line
 per referenced icon and one `# TODO: asset-logo` for the brand mark, rather
 than fabricating placeholder paths.
 
-## Phase A — Discovery
+## Extraction pipeline — Phases A through D
 
-### Inline SVG discovery (URL)
+The extractor runs four sequential phases: **A — Discovery** (find every
+candidate icon/asset), **B — Role assignment** (classify each candidate),
+**C — Alt-text inference** (raster only), and **D — Export** (write files +
+manifest). Each phase is documented in its own subsection below.
+
+### Phase A — Discovery
+
+#### Inline SVG discovery (URL)
 
 The URL extractor delegates to `amw-dev-browser` and asks the page to return
 every reachable `<svg>` node. For each node it records:
@@ -63,7 +65,7 @@ The DOM-traversal evaluation runs ONCE per page (see
 [TECH-07-url-extraction](TECH-07-url-extraction.md) for the `dev-browser eval`
 contract).
 
-### Inline SVG discovery (codebase)
+#### Inline SVG discovery (codebase)
 
 The codebase scanner reads every `*.svg` file and every JSX/TSX/Vue/Svelte
 file that contains an inline `<svg>` literal. For each it records the same
@@ -75,7 +77,7 @@ fields as above plus:
 | `export_name` | the named export (e.g. `IconSearch`, `MenuIcon`) |
 | `import_count` | number of files that import this SVG (computed via cross-file grep) |
 
-### Raster asset discovery (URL)
+#### Raster asset discovery (URL)
 
 For every `<img>`, `<picture><source>`, and `background-image: url(...)`
 the extractor records:
@@ -92,19 +94,19 @@ the extractor records:
 | `loading` | `lazy` / `eager` / `auto` (`loading=` attribute) |
 | `mime_type` | server-reported `Content-Type` (followed via head request) |
 
-### Raster asset discovery (codebase)
+#### Raster asset discovery (codebase)
 
 The codebase scanner walks `public/`, `static/`, `assets/`, `src/assets/`,
 `src/images/` and records every `*.{png,jpg,jpeg,webp,avif,gif,ico}` plus
 every `import` of those files from a TS/JS file. The import count and the
 referencing file paths become provenance metadata.
 
-## Phase B — Role assignment (T-093 + T-095)
+### Phase B — Role assignment (T-093 + T-095)
 
 Each candidate is assigned a **role** via this priority cascade. The first
 rule that fires wins; later rules append metadata only.
 
-### Role priority for SVGs
+#### Role priority for SVGs
 
 1. **`aria-label` / `<title>` provides the role.** If the label is a
    well-known UI verb (`search`, `close`, `menu`, `chevron-down`, `arrow-right`,
@@ -141,7 +143,7 @@ If none of rules 1-4 fire, the SVG is recorded as `icon-unknown-N` with
 confidence=low. The auditor / wireframe-builder can promote it to a real
 role later.
 
-### Role priority for raster assets
+#### Role priority for raster assets
 
 1. **`alt` text provides the role.** Non-empty `alt` is normalized to
    kebab-case and prefixed with a category:
@@ -164,7 +166,7 @@ role later.
    `pixel.gif`, `transparent.png`) are skipped. SVG-as-img is rerouted to
    the inline-SVG pipeline.
 
-### Logo detection (special case)
+#### Logo detection (special case)
 
 A candidate is promoted to role `logo-primary` when ALL of the following
 hold:
@@ -182,7 +184,7 @@ If all conditions hold the entry is recorded with role `logo-primary` and
 its provenance is logged in extraction-notes. A second matching candidate
 becomes `logo-secondary` (often used for footer / mark-only variant).
 
-## Phase C — Alt-text inference (T-095, raster only)
+### Phase C — Alt-text inference (T-095, raster only)
 
 When a raster asset has an empty `alt` attribute, the extractor infers a
 candidate alt-text from these signals, in priority order:
@@ -199,14 +201,14 @@ as a canonical `alt:` field). The wireframe-builder treats the suggestion
 as advisory; the auditor flags assets that still lack canonical alt-text
 after extraction.
 
-### When the source is intentionally decorative
+#### When the source is intentionally decorative
 
 If the asset's parent has `role="presentation"`, `aria-hidden="true"`, or
 the `alt=""` is explicit (NOT missing), the extractor records
 `decorative: true` and skips alt-text inference. This is the only correct
 output for purely decorative chrome — see WCAG 2.1 H67.
 
-## Phase D — Export
+### Phase D — Export
 
 Output files are written next to the DESIGN.md (or to a directory passed
 via `--icon-out` / `--asset-out`):
@@ -227,7 +229,7 @@ DESIGN.assets/
 └── PROVENANCE.md                # one entry per asset — source URL or file path
 ```
 
-### `DESIGN.assets.json` schema
+#### `DESIGN.assets.json` schema
 
 ```json
 {
@@ -278,7 +280,7 @@ DESIGN.assets/
 }
 ```
 
-### Component-token wiring
+#### Component-token wiring
 
 When a role is `icon-*` and the icon is referenced by an entry in
 `components:` (e.g. `button.icon: {icons.icon-search}`), the extractor
@@ -288,7 +290,13 @@ builder reads the path from `DESIGN.assets.json` at render time.
 For raster assets, `components:` references stay path-based:
 `hero.background: "DESIGN.assets/raster/hero-image.webp"`.
 
-## License + provenance
+## Provenance, privacy, and refusals
+
+This chapter covers the post-export policy layer: how license/provenance is
+recorded, how the downloader respects privacy/robots rules, and the hard list
+of operations the extractor refuses to perform.
+
+### License + provenance
 
 `PROVENANCE.md` contains one entry per asset capturing:
 
@@ -302,7 +310,7 @@ For raster assets, `components:` references stay path-based:
 The extractor never strips license headers from SVG content. Inline SVGs
 with embedded `<!-- license: ... -->` comments are preserved verbatim.
 
-## Privacy + robots compliance
+### Privacy + robots compliance
 
 The asset downloader respects the SAME `robots.txt` and `X-Robots-Tag`
 checks as the parent URL extractor (per §Hard Rule 3 of the extractor agent).
@@ -313,7 +321,7 @@ page is skipped and recorded as `# SKIPPED: robots-disallow` in
 Assets behind a login wall fail the parent extraction (status=failed) and
 no asset download is attempted.
 
-## What the extractor refuses to do
+### What the extractor refuses to do
 
 - Generate alt-text via an LLM. The inference rules in Phase C are
   deterministic; nothing is invented.

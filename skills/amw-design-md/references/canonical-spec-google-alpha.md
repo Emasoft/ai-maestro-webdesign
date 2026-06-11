@@ -1,15 +1,12 @@
+# Canonical DESIGN.md spec — Variant 1 (official `@google/design.md` alpha)
+
 ## Table of Contents
 
-- [File structure (spec.md L6-L8)](#file-structure-specmd-l6-l8)
-- [YAML frontmatter schema (spec.md L17-L40, L43-L58)](#yaml-frontmatter-schema-specmd-l17-l40-l43-l58)
-- [Markdown body — the 8 fixed sections (spec.md L82-L92)](#markdown-body-the-8-fixed-sections-specmd-l82-l92)
-- [Recommended token names (non-normative) (spec.md L334-L342)](#recommended-token-names-non-normative-specmd-l334-l342)
-- [Consumer behavior for unknown content (spec.md L344-L356)](#consumer-behavior-for-unknown-content-specmd-l344-l356)
-- [Validation rules (per the official linter)](#validation-rules-per-the-official-linter)
+- [Spec structure and YAML frontmatter schema](#spec-structure-and-yaml-frontmatter-schema)
+- [Markdown body and token-name conventions](#markdown-body-and-token-name-conventions)
+- [Validation rules and consumer behavior](#validation-rules-and-consumer-behavior)
 - [Worked example (full file)](#worked-example-full-file)
 - [Cross-references](#cross-references)
-
-# Canonical DESIGN.md spec — Variant 1 (official `@google/design.md` alpha)
 
 **Source:** `docs_dev/extracted/google-labs/design.md-main/design.md-main/docs/spec.md` (Google Labs `design.md` repository, v0.1.1, version literal `alpha`).
 
@@ -20,7 +17,9 @@ This is the **PRIMARY** format for the plugin. New DESIGN.md files authored by `
 
 ---
 
-## File structure (spec.md L6-L8)
+## Spec structure and YAML frontmatter schema
+
+### File structure (spec.md L6-L8)
 
 > "A DESIGN.md file contains two parts: An optional YAML frontmatter, and a markdown body. The YAML front matter contains machine-readable design tokens. The markdown body sections provide human-readable design rationale and guidance."
 
@@ -29,13 +28,11 @@ A complete DESIGN.md is therefore:
 1. YAML frontmatter (delimited by exactly `---` lines at top and bottom of the block)
 2. Markdown body with `<h2>` sections in fixed order (L82-L92 of spec.md)
 
----
-
-## YAML frontmatter schema (spec.md L17-L40, L43-L58)
+### YAML frontmatter schema (spec.md L17-L40, L43-L58)
 
 The frontmatter MUST start at line 1 with exactly `---` and end with a line containing exactly `---`. Content between is parsed as YAML.
 
-### Top-level fields
+#### Top-level fields
 
 ```yaml
 version: <string>          # optional, current literal: "alpha"
@@ -56,7 +53,7 @@ components:                # optional
 
 `<scale-level>` (spec.md L60): "represents a named level in a sizing or spacing scale. Common level names include `xs`, `sm`, `md`, `lg`, `xl`, and `full`. Any descriptive string key is valid."
 
-### Type definitions
+#### Type definitions
 
 **Color** (spec.md L62):
 > "A color value must start with `#` followed by a hex color code in the SRGB color space."
@@ -76,7 +73,7 @@ components:                # optional
 **Token References** (spec.md L76):
 > "A token reference must be wrapped in curly braces, and contain an object path to another value in the YAML tree. For most token groups, the reference must point to a primitive value (e.g., `colors.primary-60`), not a group (e.g., `colors`). Within the `components` section, references to composite values (e.g., `{typography.label-md}`) are permitted."
 
-### Component property tokens (spec.md L312-L319)
+#### Component property tokens (spec.md L312-L319)
 
 Each `components.<name>.<property>` may be one of:
 
@@ -104,7 +101,9 @@ components:
 
 ---
 
-## Markdown body — the 8 fixed sections (spec.md L82-L92)
+## Markdown body and token-name conventions
+
+### Markdown body — the 8 fixed sections (spec.md L82-L92)
 
 Sections may be omitted if not relevant. Sections present MUST appear in this order. All section headers are `<h2>` (`##`). An optional `<h1>` may appear for document title (NOT parsed as a section).
 
@@ -119,7 +118,7 @@ Sections may be omitted if not relevant. Sections present MUST appear in this or
 8. Do's and Don'ts
 ```
 
-### Section content guidance
+#### Section content guidance
 
 **1. Overview** (spec.md L97-L99):
 > "A holistic description of a product's look and feel. It defines the brand personality, target audience, and the emotional response the UI should evoke, such as whether it should feel playful or professional, dense or spacious. It serves as foundational context for guiding the agent's high-level stylistic decisions when a specific rule or token isn't explicitly defined."
@@ -162,9 +161,7 @@ Practical guidelines. Concrete rules. Example from spec:
 - "Do maintain WCAG AA contrast ratios (4.5:1 for normal text)"
 - "Don't use more than two font weights on a single screen"
 
----
-
-## Recommended token names (non-normative) (spec.md L334-L342)
+### Recommended token names (non-normative) (spec.md L334-L342)
 
 These names are not required but are commonly used:
 
@@ -178,7 +175,9 @@ A DESIGN.md is free to use other names. The official linter does NOT reject cust
 
 ---
 
-## Consumer behavior for unknown content (spec.md L344-L356)
+## Validation rules and consumer behavior
+
+### Consumer behavior for unknown content (spec.md L344-L356)
 
 | Scenario | Behavior | Example |
 |---|---|---|
@@ -191,9 +190,7 @@ A DESIGN.md is free to use other names. The official linter does NOT reject cust
 
 **The single hard validation failure is duplicate section heading.** All other unknowns are tolerated.
 
----
-
-## Validation rules (per the official linter)
+### Validation rules (per the official linter)
 
 The `npx @google/design.md lint` CLI enforces:
 

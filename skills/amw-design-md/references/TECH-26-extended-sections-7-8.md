@@ -11,35 +11,27 @@ status: stable
 
 ## Table of Contents
 
-- [What it does](#what-it-does)
-- [Why these are "extended"](#why-these-are-extended)
-- [When to include](#when-to-include)
+- [Overview — what, why, and when to include](#overview--what-why-and-when-to-include)
 - [§7-ext Motion (extended)](#7-ext-motion-extended)
-  - [Animation Principles](#animation-principles)
-  - [Transition Tokens](#transition-tokens)
-  - [Micro-interactions](#micro-interactions)
-  - [Reduced-motion compliance](#reduced-motion-compliance)
 - [§8-ext Accessibility (extended)](#8-ext-accessibility-extended)
-  - [Focus States](#focus-states)
-  - [Color Contrast](#color-contrast)
-  - [Interactive States](#interactive-states)
 - [Numbering convention](#numbering-convention)
-- [Linting the extended sections](#linting-the-extended-sections)
-- [Cross-references](#cross-references)
+- [Linting and cross-references](#linting-and-cross-references)
 
-## What it does
+## Overview — what, why, and when to include
+
+### What it does
 
 Documents two OPTIONAL extended sections that augment the canonical Variant 1 DESIGN.md when the brand has motion-heavy or accessibility-heavy characteristics. These extensions are NOT replacements for the mandatory §7 Motion or §8 Do's and Don'ts — they are additional detail layers that sit alongside them.
 
 The naming convention `§7-ext` and `§8-ext` is used in tooling and documentation; in the actual DESIGN.md they appear with descriptive headings (e.g. `## 7.1 Animation Principles`) rather than the `-ext` suffix.
 
-## Why these are "extended"
+### Why these are "extended"
 
 The canonical 9-section Variant 1 keeps each section concise — typically 10-30 lines. Motion-heavy brands (animation showcases, brand-experience sites, scroll-driven storytelling) need 50-100 lines of motion detail to capture the design system fully. Accessibility-heavy brands (government, health, finance with WCAG-AAA mandates) need similarly extended treatment of focus, contrast, and interactive states.
 
 Rather than bloat the canonical §7 and §8 to handle these cases, the spec allows extended sub-sections. The canonical §7 contains the essential motion tokens; §7-ext contains the philosophy, the specific micro-interaction patterns, and the reduced-motion fallbacks.
 
-## When to include
+### When to include
 
 Include §7-ext (Motion extended) when:
 - The brand uses scroll-driven animations, parallax, or page-transition effects.
@@ -60,7 +52,7 @@ Omit both when:
 
 ## §7-ext Motion (extended)
 
-### Animation Principles
+### 7.1 Animation Principles
 
 A short prose section stating the brand's stance on motion. Two to four paragraphs.
 
@@ -80,7 +72,7 @@ When in doubt, halve the duration. Restraint is the brand voice in motion as
 much as in typography.
 ```
 
-### Transition Tokens
+### 7.2 Transition Tokens
 
 A markdown table declaring named transition presets. Each preset declares duration, easing curve, and intended use.
 
@@ -97,7 +89,7 @@ A markdown table declaring named transition presets. Each preset declares durati
 
 The token names follow the same `--kebab-case` convention as color and spacing tokens. They are emitted into `tokens.css` by the companion-file emitter.
 
-### Micro-interactions
+### 7.3 Micro-interactions
 
 A bulleted list of specific UI patterns and their motion treatment.
 
@@ -114,7 +106,7 @@ A bulleted list of specific UI patterns and their motion treatment.
 
 Each bullet identifies one component or state and specifies WHICH transition token applies.
 
-### Reduced-motion compliance
+### 7.4 Reduced-motion compliance
 
 A mandatory subsection when §7-ext is included. States how the design system responds to `prefers-reduced-motion: reduce`.
 
@@ -146,7 +138,7 @@ Reduced-motion compliance is non-optional when §7-ext is present. Skipping it i
 
 ## §8-ext Accessibility (extended)
 
-### Focus States
+### 8.1 Focus States
 
 A markdown table declaring focus-state treatments. Multiple focus types may exist; each gets a row.
 
@@ -163,7 +155,7 @@ A markdown table declaring focus-state treatments. Multiple focus types may exis
 
 The distinction between `:focus` and `:focus-visible` is critical: keyboard users see strong focus rings; mouse users do not (per WCAG 2.4.7 / 2.4.11 guidance).
 
-### Color Contrast
+### 8.2 Color Contrast
 
 A markdown table of every color PAIR in the design system with measured WCAG contrast ratios. This is a separate, more thorough version of the contrast table in the canonical §2 Color.
 
@@ -185,7 +177,7 @@ The table covers every legal color combination (every `text-color × background-
 
 Run `bin/amw-design-md-contrast.py <DESIGN.md>` to auto-populate this table.
 
-### Interactive States
+### 8.3 Interactive States
 
 A markdown table specifying the visual treatment of every interactive-element state. Goes beyond the canonical §6 Components by enumerating disabled, loading, error, and read-only states.
 
@@ -237,7 +229,9 @@ A DESIGN.md with extended motion looks like:
 [extended state-coverage table]
 ```
 
-## Linting the extended sections
+## Linting and cross-references
+
+### Linting the extended sections
 
 The official linter does NOT enforce §7-ext or §8-ext presence. The validator (`bin/amw-design-md-validate.py`) checks:
 
@@ -246,7 +240,7 @@ The official linter does NOT enforce §7-ext or §8-ext presence. The validator 
 - If `### 8.3` (Interactive States) is present, every component in §6 must have a corresponding row — partial coverage is a P1 warning.
 - Sub-sections must appear in numeric order (7.1 before 7.2 before 7.3).
 
-## Cross-references
+### Cross-references
 
 - [TECH-22-section-10-11-extended](TECH-22-section-10-11-extended.md) — sister optional sections §10 and §11
 - [TECH-24-authoring-rules-spec](TECH-24-authoring-rules-spec.md) — Rule 1 (mandatory §7 Motion); extended sections augment but do not replace it

@@ -17,20 +17,10 @@ also-in: TECH-named-color-shadow-techniques.md (Wu-Xing maps to perceptual hue f
 - [What it does](#what-it-does)
 - [When this file fires](#when-this-file-fires)
 - [Wu-Xing five-phase palette framework](#wu-xing-five-phase-palette-framework)
-  - [The five phases and their hue families](#the-five-phases-and-their-hue-families)
-  - [The 5 × 8 = 40-shade palette](#the-5--8--40-shade-palette)
-  - [Cultural pairings — when to use, when to skip](#cultural-pairings--when-to-use-when-to-skip)
 - [Fibonacci spacing scale](#fibonacci-spacing-scale)
-  - [The values](#the-values)
-  - [Why Fibonacci over 4 / 8 px linear scales](#why-fibonacci-over-4--8-px-linear-scales)
-  - [Implementation as CSS variables](#implementation-as-css-variables)
 - [Typographic waterfall scale](#typographic-waterfall-scale)
-  - [The 0.75× ratio](#the-075-ratio)
-  - [The reference waterfall](#the-reference-waterfall)
-  - [Swiss 12 / 16-column grid pairing](#swiss-12--16-column-grid-pairing)
 - [Worked example — Asian-market editorial site](#worked-example--asian-market-editorial-site)
-- [Breaks if](#breaks-if)
-- [Cross-references](#cross-references)
+- [Breaks if, and cross-references](#breaks-if-and-cross-references)
 
 ## What it does
 
@@ -221,7 +211,9 @@ Brief: A Hong Kong design studio's portfolio. Audience: international + East Asi
 
 The page reads simultaneously as "international design studio" and "East Asian craft tradition" without explicit cultural ornament. That is the goal of using this file's three systems together.
 
-## Breaks if
+## Breaks if, and cross-references
+
+### Breaks if
 
 - The team picks two adjacent Wu-Xing phases (e.g. Wood + Water) without a neutral between them. Adjacent phases in the Five-Phase cycle have a "destruction" relationship (相剋); the eye reads the pair as competing. Pair non-adjacent phases or use a strong neutral.
 - Fibonacci spacing is applied to a component library that expects 4 / 8 px grids (shadcn, Material, IBM Carbon). Components break because their internal padding / line-height tables assume a linear scale.
@@ -229,7 +221,7 @@ The page reads simultaneously as "international design studio" and "East Asian c
 - Wu-Xing is used decoratively as "Asian flavor" without understanding the cultural pairings table above. The classical pairings carry meaning; combining them randomly reads as kitsch in the target market.
 - The team treats this file as the *default*. It is not — the plugin defaults (Tailwind tokens, 8 px spacing, 1.25× type scale) cover most projects. Reach for Wu-Xing / Fibonacci / waterfall only when the brief explicitly calls for a culturally-grounded or Swiss-modernist aesthetic.
 
-## Cross-references
+### Cross-references
 
 - [color-system.md](../color-system.md) — the default palette tokens this file's Wu-Xing palette replaces.
 - [spacing-rhythm.md](../spacing-rhythm.md) — the default 4 / 8 px spacing scale this file's Fibonacci replaces.

@@ -10,41 +10,21 @@ also-in: TECH-css-variable-discipline.md (how tokens layer with these features);
 
 ## Table of contents
 
-- [What it does](#what-it-does)
-- [When this file fires](#when-this-file-fires)
-- [Baseline-availability summary](#baseline-availability-summary)
+- [Overview & baseline availability](#overview--baseline-availability)
 - [Color features](#color-features)
-  - [`oklch()` and `oklab()` — perceptual color spaces](#oklch-and-oklab--perceptual-color-spaces)
-  - [`color-mix()` — programmatic tinting / shading](#color-mix--programmatic-tinting--shading)
-  - [`light-dark()` — automatic dark-mode pairs](#light-dark--automatic-dark-mode-pairs)
-  - [Relative color syntax — derive from a base](#relative-color-syntax--derive-from-a-base)
 - [Container queries](#container-queries)
-  - [`@container` — query the parent's size](#container--query-the-parents-size)
-  - [Container query units (`cqw`, `cqh`, `cqi`, `cqb`)](#container-query-units-cqw-cqh-cqi-cqb)
-- [Scoping and cascade control](#scoping-and-cascade-control)
-  - [`@layer` — explicit cascade ordering](#layer--explicit-cascade-ordering)
-  - [`@scope` — bounded style application](#scope--bounded-style-application)
-  - [Native CSS nesting](#native-css-nesting)
-- [Selector ergonomics](#selector-ergonomics)
-  - [`:has()` — parent / sibling-aware selectors](#has--parent--sibling-aware-selectors)
-  - [`:is()` and `:where()`](#is-and-where)
-- [Transitions and motion](#transitions-and-motion)
-  - [`@starting-style` — first-paint transitions](#starting-style--first-paint-transitions)
-  - [View Transitions API](#view-transitions-api)
-- [Anchor positioning](#anchor-positioning)
-- [Tailwind v4 native-CSS features](#tailwind-v4-native-css-features)
-- [Layout & viewport correctness](#layout--viewport-correctness)
-  - [Dynamic viewport units — `100dvh`, never `100vh`](#dynamic-viewport-units--100dvh-never-100vh)
-  - [CSS Grid for structure — not flexbox percentage math](#css-grid-for-structure--not-flexbox-percentage-math)
-- [Fallback strategies](#fallback-strategies)
-- [Breaks if](#breaks-if)
-- [Cross-references](#cross-references)
+- [Scoping, cascade control & selector ergonomics](#scoping-cascade-control--selector-ergonomics)
+- [Transitions, motion & anchor positioning](#transitions-motion--anchor-positioning)
+- [Tailwind v4 features & layout / viewport correctness](#tailwind-v4-features--layout--viewport-correctness)
+- [Fallback strategies, breaks-if & cross-references](#fallback-strategies-breaks-if--cross-references)
 
-## What it does
+## Overview & baseline availability
+
+### What it does
 
 Catalogues modern CSS features the plugin treats as **default-on** for any project targeting recent evergreen browsers (Chrome / Edge 120+, Firefox 121+, Safari 17.4+). Each entry includes baseline-availability status, the syntax, what it replaces, and a fallback strategy for older browsers when required.
 
-## When this file fires
+### When this file fires
 
 Read this file when:
 - Writing any CSS that exceeds the basics — anything involving theming, dynamic color, container-sized components, scoped styles, or first-paint animation.
@@ -53,7 +33,7 @@ Read this file when:
 
 Do NOT use this file for legacy IE-11 or pre-2023 browser targets — none of these features will work.
 
-## Baseline-availability summary
+### Baseline-availability summary
 
 Status as of late 2025. **Verify with caniuse.com or MDN for the project's specific target matrix before shipping** — this is a snapshot, not a contract.
 
@@ -193,7 +173,7 @@ Sized relative to the container, not the viewport:
 
 Use `cqi` instead of `cqw` when authoring in a multilingual project — `cqi` adapts to the writing mode automatically (vertical for Japanese / Mongolian; horizontal otherwise).
 
-## Scoping and cascade control
+## Scoping, cascade control & selector ergonomics
 
 ### `@layer` — explicit cascade ordering
 
@@ -256,8 +236,6 @@ Nesting is now part of CSS itself — no SCSS / PostCSS needed.
 
 The `&` is required (unlike SCSS, which makes it optional). The plugin's house style: always use `&` even when SCSS would let you omit it, for clarity.
 
-## Selector ergonomics
-
 ### `:has()` — parent / sibling-aware selectors
 
 `:has()` selects elements based on what they *contain* or follow. This is the long-awaited "parent selector" plus much more.
@@ -301,7 +279,7 @@ Both group selectors. The difference: `:is()` takes the **highest specificity** 
 
 Use `:where()` for design-system *defaults* the consumer should override without specificity battles. Use `:is()` for terse selector grouping.
 
-## Transitions and motion
+## Transitions, motion & anchor positioning
 
 ### `@starting-style` — first-paint transitions
 
@@ -347,7 +325,7 @@ The browser captures before / after snapshots and cross-fades automatically. Ele
 
 Plus `view-transition-name` on shared elements (e.g. a hero image present on both pages). Browser support is rolling out; gate with `@supports (view-transition-name: x)` for now.
 
-## Anchor positioning
+### Anchor positioning
 
 `anchor-name` + `position-anchor` lets an element position itself relative to another, declaratively. Replaces a lot of "popper.js" use cases.
 
@@ -367,7 +345,9 @@ Plus `view-transition-name` on shared elements (e.g. a hero image present on bot
 
 The tooltip is anchored to the button without JS. Chromium ships it; Firefox / Safari are catching up. Provide JS fallback for non-Chromium until late 2026.
 
-## Tailwind v4 native-CSS features
+## Tailwind v4 features & layout / viewport correctness
+
+### Tailwind v4 native-CSS features
 
 Tailwind v4 exposes several of the features above directly as utilities:
 
@@ -394,11 +374,11 @@ When the project uses Tailwind v4, prefer the utility syntax for legibility; rea
 
 `text-balance` is the most impactful per character of code — every heading on a marketing page benefits, costs nothing.
 
-## Layout & viewport correctness
+### Layout & viewport correctness
 
 Two construction defaults that prevent a recurring class of layout bugs. Both are "Widely available" — no `@supports` gate needed.
 
-### Dynamic viewport units — `100dvh`, never `100vh`
+#### Dynamic viewport units — `100dvh`, never `100vh`
 
 For full-height heroes and sections, use `min-height: 100dvh`, not `height: 100vh`. On mobile Safari (and Chrome Android) the URL bar collapses and expands as the user scrolls, which changes what `100vh` resolves to *mid-scroll* — the layout jumps and the bottom of a `100vh` hero is clipped behind the address bar on first paint. `dvh` tracks the **dynamic** viewport, so the box stays stable across the bar's collapse/expand. Use `svh` / `lvh` only when you specifically want the small / large extreme locked. Pair with `min-height` (not `height`) so content taller than the viewport can still grow.
 
@@ -408,7 +388,7 @@ For full-height heroes and sections, use `min-height: 100dvh`, not `height: 100v
 
 This is why every starter-component in `starter-components/` already uses `100dvh`; fresh HTML must match.
 
-### CSS Grid for structure — not flexbox percentage math
+#### CSS Grid for structure — not flexbox percentage math
 
 Build multi-column page structure with CSS Grid, not flexbox + percentage widths. `calc(33% - 1rem)` column math drifts: the per-item gap subtraction is approximate, the last item wraps or overflows at certain widths, and changing the gap means editing every width. Let the grid own the gaps:
 
@@ -422,7 +402,9 @@ Build multi-column page structure with CSS Grid, not flexbox + percentage widths
 
 Flexbox is the right tool for *one-dimensional* content flow (a toolbar, a tag row, a wrapping button cluster) — not for the page's column skeleton. (The "three equal cards" layout itself is separately constrained by [ai-slop-avoid](../ai-slop-avoid.md) § III — Grid is *how* you build whatever asymmetric layout you choose, not a license for the 3-equal-card cliché.)
 
-## Fallback strategies
+## Fallback strategies, breaks-if & cross-references
+
+### Fallback strategies
 
 For features that haven't reached "Widely available" yet, the plugin's pattern is **progressive enhancement with `@supports`**:
 
@@ -444,7 +426,7 @@ The fallback declares the value as a fixed sRGB color; the `@supports` block ove
 
 **Do not** detect features in JS and toggle CSS — `@supports` is faster, more reliable, and doesn't block render.
 
-## Breaks if
+### Breaks if
 
 - The team uses `oklch()` for fixed brand colors without an `@supports` fallback. Older browsers show the default `currentColor` or the previous declaration, which can be invisible or completely wrong.
 - `color-mix()` is used without specifying the color space. The default is `srgb` interpolation, which produces dingy intermediates for highly-saturated brand colors — always specify `in oklch`.
@@ -453,7 +435,7 @@ The fallback declares the value as a fixed sRGB color; the `@supports` block ove
 - View Transitions are used for cross-document navigation without an `@supports` gate. Browsers that don't ship cross-document VT show no transition (acceptable) but the *declaration* itself may break older Safari parsers (unacceptable).
 - The team uses `light-dark()` without setting `color-scheme: light dark` on `:root`. The function returns the *light* value unconditionally because the document's color scheme is unset.
 
-## Cross-references
+### Cross-references
 
 - [color-system.md](../color-system.md) — plugin default palette tokens, expressed in `oklch()`.
 - [TECH-css-variable-discipline.md](TECH-css-variable-discipline.md) — how the 3-tier token system layers with the features above.

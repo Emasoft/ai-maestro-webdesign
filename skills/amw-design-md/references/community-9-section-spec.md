@@ -1,24 +1,11 @@
+# Community 9-section DESIGN.md spec — Variant 2 (VoltAgent / getdesign.md style)
+
 ## Table of Contents
 
-- [Document head (DESIGN_MD_SPEC L13-L17)](#document-head-design_md_spec-l13-l17)
-- [Section count and order (DESIGN_MD_SPEC L25-L36)](#section-count-and-order-design_md_spec-l25-l36)
-- [No YAML frontmatter](#no-yaml-frontmatter)
+- [Document structure](#document-structure)
 - [Section specifications](#section-specifications)
-  - [Section 1 — Visual Theme & Atmosphere (DESIGN_MD_SPEC L43-L67)](#section-1-visual-theme-atmosphere-design_md_spec-l43-l67)
-  - [Section 2 — Color Palette & Roles (DESIGN_MD_SPEC L72-L106)](#section-2-color-palette-roles-design_md_spec-l72-l106)
-  - [Section 3 — Typography Rules (DESIGN_MD_SPEC L108-L166)](#section-3-typography-rules-design_md_spec-l108-l166)
-  - [Section 4 — Component Stylings (DESIGN_MD_SPEC L169-L216)](#section-4-component-stylings-design_md_spec-l169-l216)
-  - [Section 5 — Layout Principles (DESIGN_MD_SPEC L219-L246)](#section-5-layout-principles-design_md_spec-l219-l246)
-  - [Section 6 — Depth & Elevation](#section-6-depth-elevation)
-  - [Section 7 — Do's and Don'ts](#section-7-dos-and-donts)
-  - [Section 8 — Responsive Behavior](#section-8-responsive-behavior)
-  - [Section 9 — Agent Prompt Guide](#section-9-agent-prompt-guide)
-- [XML boundary tags (Variant 2 enhancement)](#xml-boundary-tags-variant-2-enhancement)
-- [Mermaid component-state diagram](#mermaid-component-state-diagram)
-- [Comparison vs Variant 1](#comparison-vs-variant-1)
+- [Variant 2 enhancements and comparison](#variant-2-enhancements-and-comparison)
 - [Cross-references](#cross-references)
-
-# Community 9-section DESIGN.md spec — Variant 2 (VoltAgent / getdesign.md style)
 
 **Source:** `docs_dev/extracted/google-labs/design-md-creator-skill-main/design-md-creator-skill-main/.claude/skills/design-md-creator/DESIGN_MD_SPEC.md`. The author of that skill reverse-engineered the format from analysis of 58 brand DESIGN.md files in the public corpus (`docs_dev/extracted/google-labs/awesome-design-md-pre-paywall-main/`).
 
@@ -28,7 +15,9 @@ When the user explicitly asks for Variant 2 output (because they are matching an
 
 ---
 
-## Document head (DESIGN_MD_SPEC L13-L17)
+## Document structure
+
+### Document head (DESIGN_MD_SPEC L13-L17)
 
 Every Variant 2 file begins with a single H1 on line 1:
 
@@ -38,7 +27,7 @@ Every Variant 2 file begins with a single H1 on line 1:
 
 `{BrandName}` is the brand's common name (e.g., "Stripe", "Apple", "Wise"), not a slug.
 
-## Section count and order (DESIGN_MD_SPEC L25-L36)
+### Section count and order (DESIGN_MD_SPEC L25-L36)
 
 Exactly 9 numbered sections, all `##` headings, pattern `## N. Section Name`:
 
@@ -56,7 +45,7 @@ Exactly 9 numbered sections, all `##` headings, pattern `## N. Section Name`:
 
 Three exceptional files in the corpus contain a 10th section. Plugin treats those as accepted-but-non-standard.
 
-## No YAML frontmatter
+### No YAML frontmatter
 
 Variant 2 has NO YAML frontmatter. All tokens are encoded in prose and tables in the body. This is the primary distinction from Variant 1 and the reason the converter must extract tokens from prose patterns.
 
@@ -251,7 +240,9 @@ The Variant 2 format puts these LAST because LLMs attend strongly to recent cont
 
 ---
 
-## XML boundary tags (Variant 2 enhancement)
+## Variant 2 enhancements and comparison
+
+### XML boundary tags (Variant 2 enhancement)
 
 The `design-md-builder` skill's 9-section template wraps the 9 sections with three XML boundary tags:
 
@@ -261,15 +252,11 @@ The `design-md-builder` skill's 9-section template wraps the 9 sections with thr
 
 This is a Variant 2 enhancement, not in the original 58-file corpus but recommended by the design-md-builder critic rubric (`S2`–`S4`). The plugin's Variant 2 template includes it for quality-gate compliance; the converter strips it when going Variant 2 → Variant 1.
 
----
-
-## Mermaid component-state diagram
+### Mermaid component-state diagram
 
 The 9-section template includes a `mermaid` block under Section 4 (Component Stylings) showing the state machine: `Default / Hover / Focus / Active / Disabled / Loading / Error`. Reviewers expect at least one valid Mermaid block per the rubric (`S5/S6`).
 
----
-
-## Comparison vs Variant 1
+### Comparison vs Variant 1
 
 | Aspect | Variant 1 (canonical) | Variant 2 (community) |
 |---|---|---|

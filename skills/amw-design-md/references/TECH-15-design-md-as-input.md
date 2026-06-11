@@ -10,21 +10,17 @@ status: stable
 
 ## Table of Contents
 
-- [What it does](#what-it-does)
-- [When this TECH applies](#when-this-tech-applies)
+- [Overview and scope](#overview-and-scope)
 - [The wireframe-builder's flow when DESIGN.md is the input](#the-wireframe-builders-flow-when-designmd-is-the-input)
-- [Token mapping — DESIGN.md to wireframe-builder's `brand_tokens` shape](#token-mapping-designmd-to-wireframe-builders-brand_tokens-shape)
-- [Component tokens — direct passthrough](#component-tokens-direct-passthrough)
+- [Token mapping](#token-mapping)
 - [Failure paths](#failure-paths)
-  - [DESIGN.md fails lint](#designmd-fails-lint)
-  - [DESIGN.md is Variant 2](#designmd-is-variant-2)
-  - [DESIGN.md missing required fields](#designmd-missing-required-fields)
-- [CLAUDE.md-coupled projects](#claudemd-coupled-projects)
-- [Companion-file consumption](#companion-file-consumption)
+- [Coupled inputs and companion files](#coupled-inputs-and-companion-files)
 - [Symmetry with non-DESIGN.md inputs](#symmetry-with-non-designmd-inputs)
 - [Cross-references](#cross-references)
 
-## What it does
+## Overview and scope
+
+### What it does
 
 Documents how the plugin's downstream Phase B agents — chiefly `amw-wireframe-builder-agent` — consume a DESIGN.md as their canonical token source. This is the LAST step in the DESIGN.md lifecycle: after authoring / extraction / validation, the DESIGN.md drives actual UI generation.
 
@@ -39,7 +35,7 @@ The flow is symmetric with the plugin's other input formats. DESIGN.md is ONE OF
 
 When the input is a DESIGN.md, the wireframe-builder treats its tokens as canonical. When the input is one of the other 5, the wireframe-builder gets tokens from a different source (brand-researcher, design-extract, or design-principles defaults).
 
-## When this TECH applies
+### When this TECH applies
 
 - A user provided a DESIGN.md and the orchestrator is now in Phase B (rendering HTML).
 - A user wants the wireframe-builder to use a recently authored / extracted DESIGN.md as the token source.
@@ -103,7 +99,9 @@ When the input is a DESIGN.md, the wireframe-builder treats its tokens as canoni
                 └───────────────────────────────────────┘
 ```
 
-## Token mapping — DESIGN.md to wireframe-builder's `brand_tokens` shape
+## Token mapping
+
+### DESIGN.md to wireframe-builder's `brand_tokens` shape
 
 Wireframe-builder's input contract uses this `brand_tokens` shape:
 
@@ -149,7 +147,7 @@ warnings:
   - "DESIGN.md has both 'secondary' (#6c7278) and 'tertiary' (#b8422e). Mapped 'tertiary' to brand_tokens.accent (referenced by button-primary). Mapped 'secondary' to brand_tokens.muted."
 ```
 
-## Component tokens — direct passthrough
+### Component tokens — direct passthrough
 
 When DESIGN.md declares `components.*` entries, the wireframe-builder consumes them directly. For example, a `components.button-primary.padding: "12px"` is rendered as a CSS `padding: 12px` declaration on the button element. The wireframe-builder does NOT re-derive button styles from base brand tokens when the DESIGN.md gave explicit component specs.
 
@@ -196,7 +194,9 @@ warnings:
 
 The user accepts the fallback or provides a corrected DESIGN.md.
 
-## CLAUDE.md-coupled projects
+## Coupled inputs and companion files
+
+### CLAUDE.md-coupled projects
 
 When a project uses DESIGN.md AND has `CLAUDE.md` snippet from [claude-md-snippet](claude-md-snippet.md), the wireframe-builder reads BOTH:
 
@@ -205,7 +205,7 @@ When a project uses DESIGN.md AND has `CLAUDE.md` snippet from [claude-md-snippe
 
 If CLAUDE.md states "always use the primary color sparingly", that becomes a rendering constraint. The wireframe-builder's `## Do's and Don'ts` integration step (existing) checks against both sources.
 
-## Companion-file consumption
+### Companion-file consumption
 
 If `tokens.css` and `tokens.json` companion files exist alongside DESIGN.md (in the same directory), the wireframe-builder MAY use `tokens.css` directly via a `<style>` import in the rendered HTML. This is preferred for projects with a strict design-system vs ad-hoc inline styles. The agent's choice is documented in `warnings`.
 

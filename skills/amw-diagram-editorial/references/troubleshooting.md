@@ -1,15 +1,6 @@
 ## Table of Contents
 
 - [Symptom-to-fix table](#symptom-to-fix-table)
-  - [Diagrams look generic / AI-generated](#diagrams-look-generic-ai-generated)
-  - [Colours don't match the user's site](#colours-dont-match-the-users-site)
-  - [Fonts fall back to Times / Arial](#fonts-fall-back-to-times-arial)
-  - [WCAG contrast fails on brand colour](#wcag-contrast-fails-on-brand-colour)
-  - [Diagram is too dense / cluttered](#diagram-is-too-dense-cluttered)
-  - [Wrong type chosen](#wrong-type-chosen)
-  - [`bin/amw-svg-render.py` render check fails](#binamw-svg-renderpy-render-check-fails)
-  - [Brand onboarding fetched the wrong palette](#brand-onboarding-fetched-the-wrong-palette)
-  - [Diagram output opens blank](#diagram-output-opens-blank)
 - [When NOT to use this skill](#when-not-to-use-this-skill)
 
 # Troubleshooting — editorial diagrams
@@ -20,7 +11,7 @@ Symptom-to-fix table for the most common failure modes, plus the "when NOT to us
 
 ## Symptom-to-fix table
 
-### Diagrams look generic / AI-generated
+**Diagrams look generic / AI-generated**
 
 Most common tell. Usually one of three causes:
 
@@ -37,7 +28,7 @@ Fix:
 3. Count total nodes. If > 8 for non-nested/tree/layer types, split or switch type.
 ```
 
-### Colours don't match the user's site
+**Colours don't match the user's site**
 
 Brand onboarding never ran, or the user's palette has drifted from what's in [style-guide](style-guide.md).
 
@@ -61,7 +52,7 @@ Fix:
 
 Never invent a palette without the user's input. The default stone + rust is only for first-run pending onboarding.
 
-### Fonts fall back to Times / Arial
+**Fonts fall back to Times / Arial**
 
 Geist and Instrument Serif load only if the host has them. For exact editorial rendering, add to the output HTML's `<head>`:
 
@@ -73,7 +64,7 @@ Geist and Instrument Serif load only if the host has them. For exact editorial r
 
 System-font fallbacks are tolerated — the diagram still works — but they lose the editorial tone. Bunny Fonts is preferred over Google Fonts for privacy (GDPR-compliant, no tracking).
 
-### WCAG contrast fails on brand colour
+**WCAG contrast fails on brand colour**
 
 Brand onboarding's contrast check flagged `ink`-vs-`paper` or `accent-fg`-vs-`accent` below 4.5:1 at 12px.
 
@@ -85,7 +76,7 @@ Fix:
 
 Onboarding auto-proposes the adjustment; the user confirms before write. Never silently override the user's colour — surface the problem.
 
-### Diagram is too dense / cluttered
+**Diagram is too dense / cluttered**
 
 Density above 6/10. Delete nodes until it hurts, then delete one more.
 
@@ -95,7 +86,7 @@ Escape hatches:
 - Switch to a `nested` or `layer stack` type — both tolerate higher logical density by using containment instead of lines.
 - If the user insists on showing every node, it's probably not an editorial diagram. Route to `../amw-diagram-architecture/` for a graph-style output.
 
-### Wrong type chosen
+**Wrong type chosen**
 
 The user's intent mapped better to a different type.
 
@@ -105,14 +96,14 @@ Fix:
 - Do not silently switch types — the user may have reasons.
 - Show the 13-type table from SKILL.md if the user doesn't know which type fits.
 
-### `bin/amw-svg-render.py` render check fails
+**`bin/amw-svg-render.py` render check fails**
 
 Optional render-verify-finish loop. Usually means:
 
 - CairoSVG isn't installed → run `/amw-init` to install Python packages.
 - The SVG references a CSS variable outside the inline `<style>` — CairoSVG can't resolve it. Move the `:root { --* }` block inline to the SVG itself, or set the variables as attributes on the SVG root.
 
-### Brand onboarding fetched the wrong palette
+**Brand onboarding fetched the wrong palette**
 
 Common when the user's site uses utility CSS (Tailwind) with hundreds of accent-adjacent shades, or when the homepage is mostly hero imagery.
 
@@ -122,7 +113,7 @@ Fix:
 - Or have the user paste the 6 tokens directly into [style-guide](style-guide.md) and skip onboarding.
   > Semantic color tokens (oklch) · Font stack · Grid + line rules · Brand onboarding flow
 
-### Diagram output opens blank
+**Diagram output opens blank**
 
 HTML file opened via `file://` on macOS sometimes blocks inline SVGs with CSS variables.
 

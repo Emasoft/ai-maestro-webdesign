@@ -11,26 +11,19 @@ status: stable
 
 ## Table of Contents
 
-- [What it does](#what-it-does)
-- [Why a separate file](#why-a-separate-file)
+- [Overview and rationale](#overview-and-rationale)
 - [The six mandatory sections](#the-six-mandatory-sections)
-  - [1. Design Lineage](#1-design-lineage)
-  - [2. Peer References](#2-peer-references)
-  - [3. Anti-References](#3-anti-references)
-  - [4. Extended Component Gallery](#4-extended-component-gallery)
-  - [5. Style Vocabulary](#5-style-vocabulary)
-  - [6. Cross-Medium Guide](#6-cross-medium-guide)
-- [Emission contract](#emission-contract)
-- [How agents consume it](#how-agents-consume-it)
-- [Linting STYLE-REFERENCES.md](#linting-style-referencesmd)
-- [Synchronization with DESIGN.md](#synchronization-with-designmd)
+- [Emission and agent consumption](#emission-and-agent-consumption)
+- [Linting and synchronization](#linting-and-synchronization)
 - [Cross-references](#cross-references)
 
-## What it does
+## Overview and rationale
+
+### What it does
 
 Documents the optional `STYLE-REFERENCES.md` companion that ships alongside `DESIGN.md`. While `DESIGN.md` describes WHAT the design system is (tokens, rules, do/don'ts), `STYLE-REFERENCES.md` describes WHERE the design system came from and how it relates to its peers and rivals. The companion is consumed by `amw-wireframe-builder-agent`, `amw-brand-researcher-agent`, and the design-md-extractor pipeline as a secondary input layer.
 
-## Why a separate file
+### Why a separate file
 
 Three reasons the lineage / references content lives outside `DESIGN.md`:
 
@@ -146,7 +139,9 @@ Translations of the design system into non-web mediums. Used when the brand need
 
 This section is consumed when the orchestrator delegates to `amw-email-designer-agent`, the presentation skill, or any non-web output path.
 
-## Emission contract
+## Emission and agent consumption
+
+### Emission contract
 
 The companion is emitted by `bin/amw-design-md-emit-companions.py` when invoked with the `--style-references` flag. When the flag is absent (default), only the four core companions emit (`tokens.css`, `tokens.json`, `component-inventory.md`, `usage-prompt.md`).
 
@@ -156,7 +151,7 @@ When `--style-references` is set:
 - Sections it cannot populate from the source receive a stub header with the marker `<!-- TODO: populate -->`. This signals the human author to fill those sections.
 - All section headers are emitted unconditionally — the structural shape is preserved even when content is empty.
 
-## How agents consume it
+### How agents consume it
 
 `amw-wireframe-builder-agent` reads `STYLE-REFERENCES.md` AFTER reading `DESIGN.md` and treats it as a secondary input layer. Concretely:
 
@@ -165,14 +160,16 @@ When `--style-references` is set:
 3. Microcopy strings are filtered through the §5 Style Vocabulary lists.
 4. When delegating to a non-web sub-agent, the orchestrator passes the relevant §6 Cross-Medium Guide row as additional context.
 
-## Linting STYLE-REFERENCES.md
+## Linting and synchronization
+
+### Linting STYLE-REFERENCES.md
 
 The companion is plain Markdown; no machine-readable schema. The validator (`bin/amw-design-md-validate.py`) does NOT validate it. Two soft checks the human author should run manually:
 
 1. Every URL in §2 Peer References, §3 Anti-References, and §4 Extended Component Gallery should resolve (HTTP 200). Dead links signal the file is stale.
 2. The §5 Style Vocabulary "we never sound like" list should not duplicate the "we sound like" list. Contradiction means the brand voice is unresolved.
 
-## Synchronization with DESIGN.md
+### Synchronization with DESIGN.md
 
 When `DESIGN.md` is regenerated (e.g. via re-extraction from a refreshed URL), `STYLE-REFERENCES.md` is NOT regenerated automatically — the lineage and references are stable across token refreshes. The companion is only regenerated when the emitter is invoked with `--style-references --force-regenerate`. Otherwise the existing file is left untouched.
 

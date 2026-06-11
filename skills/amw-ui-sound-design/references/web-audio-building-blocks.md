@@ -2,26 +2,23 @@
 
 ## Table of Contents
 
-- [AudioContext Setup](#audiocontext-setup)
-- [Oscillator Types](#oscillator-types)
-- [Gain Envelopes (ADSR)](#gain-envelopes-adsr)
-- [White Noise Generation](#white-noise-generation)
-- [Filter Types (BiquadFilterNode)](#filter-types-biquadfilternode)
-- [Frequency Sweeps](#frequency-sweeps)
-- [Layering Oscillators](#layering-oscillators)
-- [FM Synthesis (Bell/Metallic Tones)](#fm-synthesis-bellmetallic-tones)
-- [Reusable Factory Pattern](#reusable-factory-pattern)
+- [AudioContext Setup & Sound Sources](#audiocontext-setup--sound-sources)
+- [Shaping Sound — Envelopes, Filters & Sweeps](#shaping-sound--envelopes-filters--sweeps)
+- [Advanced Synthesis — Layering, FM & the Factory Pattern](#advanced-synthesis--layering-fm--the-factory-pattern)
 - [Common Mistakes](#common-mistakes)
-- [Per-Sound-Type Parameter Bounds](#per-sound-type-parameter-bounds)
-- [Validation Checklist](#validation-checklist)
-- Appendix — Tone.js abstractions: Setup, Synth Types, Recipes, Effects, Volume in Tone.js, Converting Tone.js to Vanilla Web Audio, When to Use Tone.js vs Vanilla
+- [Parameter Bounds & Validation Checklist](#parameter-bounds--validation-checklist)
+- [Appendix — Tone.js abstractions](#appendix--tonejs-abstractions)
 
 <!-- Direct-port from dannyjpwilliams/ui-sound-design-skill — MIT, © 2026 Danny Williams. -->
 <!-- Combines: web-audio-api.md (low-level building blocks) + tone-js.md (high-level abstractions appendix). -->
 
 Reference for programmatic UI sound synthesis. All examples use vanilla Web Audio API with no dependencies.
 
-## AudioContext Setup
+## AudioContext Setup & Sound Sources
+
+This chapter covers the three primitives every UI sound is built from: the shared **AudioContext**, the **oscillator** (tonal sources), and the **noise buffer** (percussive/transient sources).
+
+### AudioContext Setup
 
 A single AudioContext should be shared across all sounds. Browsers require a user gesture before audio can play.
 
@@ -43,7 +40,7 @@ function getAudioContext() {
 
 **User gesture requirement:** Call `getAudioContext()` inside a click/touch/keydown handler the first time. After that, it works anywhere.
 
-## Oscillator Types
+### Oscillator Types
 
 The oscillator is the primary sound source. Each waveform has a distinct character.
 
@@ -73,7 +70,44 @@ function playTone(frequency, type, duration) {
 }
 ```
 
-## Gain Envelopes (ADSR)
+### White Noise Generation
+
+White noise is essential for click, whoosh, and percussion sounds.
+
+```javascript
+function createNoiseBuffer(duration = 1) {
+  const ctx = getAudioContext();
+  const sampleRate = ctx.sampleRate;
+  const length = sampleRate * duration;
+  const buffer = ctx.createBuffer(1, length, sampleRate);
+  const data = buffer.getChannelData(0);
+
+  for (let i = 0; i < length; i++) {
+    data[i] = Math.random() * 2 - 1;
+  }
+  return buffer;
+}
+
+function playNoise(duration = 0.1) {
+  const ctx = getAudioContext();
+  const source = ctx.createBufferSource();
+  const gain = ctx.createGain();
+
+  source.buffer = createNoiseBuffer(duration);
+  gain.gain.setValueAtTime(0.3, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+
+  source.connect(gain);
+  gain.connect(ctx.destination);
+  source.start(ctx.currentTime);
+}
+```
+
+## Shaping Sound — Envelopes, Filters & Sweeps
+
+Once you have a sound source, these three techniques shape it: the **gain envelope (ADSR)** controls how volume evolves over time, **filters** sculpt frequency content, and **frequency sweeps** add pitched movement.
+
+### Gain Envelopes (ADSR)
 
 The **envelope** shapes how a sound's volume changes over time. This is the single most important pattern for making sounds feel natural.
 
@@ -113,40 +147,7 @@ function playWithEnvelope(frequency, { attack = 0.01, decay = 0.1, sustain = 0.3
 
 **Critical:** `exponentialRampToValueAtTime` cannot ramp to 0 — it throws an error. Always ramp to `0.001` instead.
 
-## White Noise Generation
-
-White noise is essential for click, whoosh, and percussion sounds.
-
-```javascript
-function createNoiseBuffer(duration = 1) {
-  const ctx = getAudioContext();
-  const sampleRate = ctx.sampleRate;
-  const length = sampleRate * duration;
-  const buffer = ctx.createBuffer(1, length, sampleRate);
-  const data = buffer.getChannelData(0);
-
-  for (let i = 0; i < length; i++) {
-    data[i] = Math.random() * 2 - 1;
-  }
-  return buffer;
-}
-
-function playNoise(duration = 0.1) {
-  const ctx = getAudioContext();
-  const source = ctx.createBufferSource();
-  const gain = ctx.createGain();
-
-  source.buffer = createNoiseBuffer(duration);
-  gain.gain.setValueAtTime(0.3, ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
-
-  source.connect(gain);
-  gain.connect(ctx.destination);
-  source.start(ctx.currentTime);
-}
-```
-
-## Filter Types (BiquadFilterNode)
+### Filter Types (BiquadFilterNode)
 
 Filters shape the frequency content of a sound, making it brighter, darker, or more focused.
 
@@ -185,7 +186,7 @@ function playFilteredNoise(filterType, frequency, Q, duration) {
 - 5–15: Sharp resonance, pronounced peak
 - 15+: Ringing, almost self-oscillating
 
-## Frequency Sweeps
+### Frequency Sweeps
 
 Sweeping frequency over time creates movement — rising for positive actions, falling for negative.
 
@@ -223,7 +224,11 @@ function frequencySweep(startFreq, endFreq, duration, type = 'sine') {
 - `exponentialRampToValueAtTime`: Proportional change. Sounds natural. **Use this by default.**
 - Linear is only better for very short sweeps (<50ms) where the difference is inaudible.
 
-## Layering Oscillators
+## Advanced Synthesis — Layering, FM & the Factory Pattern
+
+Richer sounds and reusable code: **layering** stacks oscillators for depth, **FM synthesis** produces inharmonic bell/metallic tones, and the **factory pattern** packages any of these into a tidy, parameterized play function.
+
+### Layering Oscillators
 
 Combining multiple oscillators creates richer, more complex sounds.
 
@@ -267,7 +272,7 @@ function playRichTone(frequency, duration = 0.3) {
 - 10-25 cents: Noticeable thickening
 - 50+ cents: Dissonant, unsettling (use for error sounds)
 
-## FM Synthesis (Bell/Metallic Tones)
+### FM Synthesis (Bell/Metallic Tones)
 
 Frequency Modulation creates complex, inharmonic tones — perfect for bells, chimes, and notification sounds.
 
@@ -311,7 +316,7 @@ function playBellTone(frequency = 880, duration = 0.6) {
 - Higher modulation depth: More overtones, brighter/harsher
 - Decaying modulation: Sound starts bright, becomes pure
 
-## Reusable Factory Pattern
+### Reusable Factory Pattern
 
 Wrap sound generation in a factory that returns a play function.
 
@@ -400,7 +405,11 @@ This prevents filter and gain nodes from accumulating in memory across repeated 
 **Problem:** Using `ctx.currentTime` across multiple lines — time advances between reads.
 **Fix:** Capture `const now = ctx.currentTime;` once at the start and derive all times from `now`.
 
-## Per-Sound-Type Parameter Bounds
+## Parameter Bounds & Validation Checklist
+
+This chapter is the pre-ship reference: the **per-sound-type parameter bounds** table (safe ranges for every category) followed by the **validation checklist** (a self-check for generated code).
+
+### Per-Sound-Type Parameter Bounds
 
 Quick reference for safe parameter ranges across all 9 UI sound categories. Values outside these ranges are almost always wrong. See `references/web-audio-safety.md` for the full rule definitions.
 
@@ -416,7 +425,7 @@ Quick reference for safe parameter ranges across all 9 UI sound categories. Valu
 | Whoosh | 100–400ms | 0.1–0.4 | 0.5–5 | — | Noise + filter sweep |
 | Pop | 30–80ms | 0.15–0.5 | — | 0ms | Rapid pitch drop |
 
-## Validation Checklist
+### Validation Checklist
 
 Self-check for generated Web Audio code. Every item should pass before shipping.
 
@@ -437,19 +446,19 @@ Self-check for generated Web Audio code. Every item should pass before shipping.
 
 Tone.js wraps the Web Audio API with higher-level abstractions. Use it for faster prototyping when vanilla Web Audio feels verbose. Convert to vanilla Web Audio for production if bundle size matters.
 
-## Setup
+### Setup
 
-### CDN (quick prototyping)
+#### CDN (quick prototyping)
 ```html
 <script src="https://unpkg.com/tone"></script>
 ```
 
-### npm (production)
+#### npm (production)
 ```bash
 npm install tone
 ```
 
-### User gesture requirement
+#### User gesture requirement
 
 Same as vanilla Web Audio — must start audio from a user interaction:
 
@@ -460,7 +469,7 @@ document.addEventListener('click', async () => {
 }, { once: true });
 ```
 
-## Synth Types
+### Synth Types
 
 | Synth | Character | Best For | Key Parameters |
 |-------|-----------|----------|----------------|
@@ -470,9 +479,9 @@ document.addEventListener('click', async () => {
 | `Tone.NoiseSynth` | Noise-based, percussive | Clicks, whooshes, transitions | `noise.type`, `envelope` |
 | `Tone.PluckSynth` | String-pluck, natural | Gentle feedback, organic sounds | `attackNoise`, `resonance` |
 
-## Recipes
+### Recipes
 
-### Click
+#### Click
 
 ```javascript
 const clickSynth = new Tone.NoiseSynth({
@@ -490,7 +499,7 @@ function playClick() {
 - Softer: `volume: -26`, `decay: 0.08`
 - Sharper: `noise.type: 'pink'`, `decay: 0.03`, add highpass filter at 2000Hz
 
-### Toggle
+#### Toggle
 
 ```javascript
 const toggleSynth = new Tone.Synth({
@@ -504,7 +513,7 @@ function playToggle(isOn) {
 }
 ```
 
-### Success
+#### Success
 
 ```javascript
 const successSynth = new Tone.Synth({
@@ -530,7 +539,7 @@ function playTriumph() {
 }
 ```
 
-### Error
+#### Error
 
 ```javascript
 const errorSynth = new Tone.Synth({
@@ -548,7 +557,7 @@ function playError() {
 }
 ```
 
-### Notification (Bell)
+#### Notification (Bell)
 
 ```javascript
 const bellSynth = new Tone.MetalSynth({
@@ -577,7 +586,7 @@ function playChime() {
 }
 ```
 
-### Whoosh
+#### Whoosh
 
 ```javascript
 const whooshSynth = new Tone.NoiseSynth({
@@ -600,7 +609,7 @@ function playWhoosh() {
 }
 ```
 
-### Pop
+#### Pop
 
 ```javascript
 const popSynth = new Tone.MembraneSynth({
@@ -620,11 +629,11 @@ function playPop() {
 - Bubble: `octaves: 6`, `pitchDecay: 0.05`, trigger at `C5`
 - Deep thunk: `octaves: 2`, `pitchDecay: 0.08`, trigger at `C2`
 
-## Effects
+### Effects
 
 Keep effects subtle for UI sounds — they should enhance, not dominate.
 
-### Reverb (adds space/depth)
+#### Reverb (adds space/depth)
 
 ```javascript
 const reverb = new Tone.Reverb({ decay: 0.5, wet: 0.15 }).toDestination();
@@ -634,7 +643,7 @@ synth.connect(reverb);
 - `decay`: 0.3–1.0 for UI sounds (longer = more ambient)
 - `wet`: 0.1–0.25 (keep low — UI sounds should feel immediate)
 
-### Delay (adds rhythm/echo)
+#### Delay (adds rhythm/echo)
 
 ```javascript
 const delay = new Tone.FeedbackDelay({
@@ -647,7 +656,7 @@ synth.connect(delay);
 
 Use sparingly — delay on frequent interactions (clicks, hovers) becomes distracting.
 
-### Filter (shapes tone)
+#### Filter (shapes tone)
 
 ```javascript
 const filter = new Tone.Filter({
@@ -658,7 +667,7 @@ const filter = new Tone.Filter({
 synth.connect(filter);
 ```
 
-## Volume in Tone.js
+### Volume in Tone.js
 
 Tone.js uses **decibels** (dB), not 0–1 linear values:
 
@@ -674,7 +683,7 @@ Tone.js uses **decibels** (dB), not 0–1 linear values:
 synth.volume.value = -18;  // Set volume in dB
 ```
 
-## Converting Tone.js to Vanilla Web Audio
+### Converting Tone.js to Vanilla Web Audio
 
 When you need to remove the Tone.js dependency for production:
 
@@ -696,7 +705,7 @@ When you need to remove the Tone.js dependency for production:
 3. Convert to vanilla Web Audio using patterns in this file
 4. The `UISoundLibrary` class in `references/sound-recipes.md` is already vanilla
 
-## When to Use Tone.js vs Vanilla
+### When to Use Tone.js vs Vanilla
 
 | Scenario | Recommendation |
 |----------|---------------|

@@ -2,20 +2,16 @@
 
 ## Table of Contents
 
-- [I. Modular type scale](#i-modular-type-scale)
-- [II. Font-weight hierarchy (only 2–3 levels)](#ii-font-weight-hierarchy-only-23-levels)
-- [III. Line-height](#iii-line-height)
-- [IV. Letter-spacing](#iv-letter-spacing)
-- [V. Font-pairing rules](#v-font-pairing-rules)
-- [VI. Recommended font stacks (avoiding AI slop)](#vi-recommended-font-stacks-avoiding-ai-slop)
-- [VII. Fallback-stack syntax](#vii-fallback-stack-syntax)
-- [VIII. Forbidden AI-giveaway fonts (T-043)](#viii-forbidden-ai-giveaway-fonts-t-043)
+- [Type scale & metrics (size, weight, line-height, letter-spacing)](#type-scale--metrics-size-weight-line-height-letter-spacing)
+- [Font selection (pairing, stacks, fallbacks, forbidden fonts)](#font-selection-pairing-stacks-fallbacks-forbidden-fonts)
 
 > Font size, weight, line-height, and letter-spacing are all numbers — there is no "aesthetic debate," only **scale selection**.
 
 ---
 
-## I. Modular type scale
+## Type scale & metrics (size, weight, line-height, letter-spacing)
+
+### I. Modular type scale
 
 Every type size is derived from **one base** value using a fixed ratio. No improvising on the fly.
 
@@ -48,9 +44,7 @@ Every type size is derived from **one base** value using a fixed ratio. No impro
 
 > Pick one ratio and **use it for the entire project**. Do not mix 1.2 and 1.5.
 
----
-
-## II. Font-weight hierarchy (only 2–3 levels)
+### II. Font-weight hierarchy (only 2–3 levels)
 
 | Role | Recommended weight |
 |------|---------|
@@ -61,9 +55,7 @@ Every type size is derived from **one base** value using a fixed ratio. No impro
 
 **Forbidden**: shipping 300 / 400 / 500 / 600 / 700 all on the same page — visual control collapses.
 
----
-
-## III. Line-height
+### III. Line-height
 
 | Context | Recommended line-height |
 |------|---------|
@@ -75,9 +67,7 @@ Every type size is derived from **one base** value using a fixed ratio. No impro
 
 Rule: **the smaller the type, the taller the line; the larger the type, the tighter the line.**
 
----
-
-## IV. Letter-spacing
+### IV. Letter-spacing
 
 | Context | Recommended |
 |------|------|
@@ -88,9 +78,11 @@ Rule: **the smaller the type, the taller the line; the larger the type, the tigh
 
 ---
 
-## V. Font-pairing rules
+## Font selection (pairing, stacks, fallbacks, forbidden fonts)
 
-### Successful combinations
+### V. Font-pairing rules
+
+#### Successful combinations
 
 | Body | Heading | Effect |
 |------|------|------|
@@ -100,17 +92,15 @@ Rule: **the smaller the type, the taller the line; the larger the type, the tigh
 | Serif | Bold weight of same family | Literary texture |
 | Two weights of one family | Two weights of one family | Content-driven, disciplined |
 
-### Failure modes
+#### Failure modes
 
 - Serif + another Serif (visual conflict)
 - Sans + another Sans (unless they are display variants from the same family)
 - Three or more type families in one design — anything past two starts to smear
 
----
+### VI. Recommended font stacks (avoiding AI slop)
 
-## VI. Recommended font stacks (avoiding AI slop)
-
-### Latin
+#### Latin
 
 | Context | Recommended |
 |------|-----|
@@ -119,11 +109,11 @@ Rule: **the smaller the type, the taller the line; the larger the type, the tigh
 | Art / mood-driven | PP Editorial New, Reckless, Authentic Sans |
 | Monospace accents | JetBrains Mono, Berkeley Mono, IBM Plex Mono |
 
-### CJK / other scripts
+#### CJK / other scripts
 
 Chinese-language fonts out of scope for this English-only plugin; keep your project's existing CJK stack.
 
-### Banned list (AI slop)
+#### Banned list (AI slop)
 
 - Inter (overused)
 - Roboto (Android default)
@@ -131,9 +121,7 @@ Chinese-language fonts out of scope for this English-only plugin; keep your proj
 - system-ui (unless deliberately chosen)
 - Pacifico / Comic Sans (childish)
 
----
-
-## VII. Fallback-stack syntax
+### VII. Fallback-stack syntax
 
 ```css
 font-family:
@@ -146,9 +134,7 @@ font-family:
 
 Rule: **paid font → free font → system font → generic sans/serif.**
 
----
-
-## VIII. Forbidden AI-giveaway fonts (T-043)
+### VIII. Forbidden AI-giveaway fonts (T-043)
 
 > Ledger T-043. Source: atelier-main (MIT). Complements the "Banned list" in Section VI above — do not duplicate entries, this section extends it with the full consolidated list and the detection heuristic.
 

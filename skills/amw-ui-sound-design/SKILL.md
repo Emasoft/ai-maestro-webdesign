@@ -73,7 +73,7 @@ If the user gives a vague request like "make a click sound", use sensible defaul
 > [sound-recipes.md] Click · Toggle · Hover · Success · Error · Warning · Notification · Whoosh · Pop · Complete Sound Library
 3. Apply the **vocabulary bridge** to translate adjectives into parameter changes
 4. For novel sounds not covered by recipes, compose from building blocks in [web-audio-building-blocks](references/web-audio-building-blocks.md)
-> [web-audio-building-blocks.md] AudioContext Setup · Oscillator Types · Gain Envelopes (ADSR) · White Noise Generation · Filter Types (BiquadFilterNode) · Frequency Sweeps · Layering Oscillators · FM Synthesis (Bell/Metallic Tones) · Reusable Factory Pattern · Common Mistakes · Per-Sound-Type Parameter Bounds · Validation Checklist · Appendix — Tone.js abstractions: Setup, Synth Types, Recipes, Effects, Volume in Tone.js, Converting Tone.js to Vanilla Web Audio, When to Use Tone.js vs Vanilla
+> [web-audio-building-blocks.md] AudioContext Setup & Sound Sources · Shaping Sound — Envelopes, Filters & Sweeps · Advanced Synthesis — Layering, FM & the Factory Pattern · Common Mistakes · Parameter Bounds & Validation Checklist · Appendix — Tone.js abstractions
 5. Output format: **HTML preview** by default (adapt `assets/sound-preview.html`), or ES module / React hook / class if requested
 
 > NOTE: The HTML preview template is not yet ported. Use the source path `reports_dev/batch9/extracted/ui-sound-design-skill-main/skills/ui-sound-design/assets/sound-preview.html` for now; T-001b will port it under `skills/amw-ui-sound-design/assets/` in a follow-up.
@@ -149,6 +149,7 @@ This is the core translation layer. When the user uses subjective language, map 
 
 ### AudioContext user-gesture requirement
 Browsers block audio until a user interaction (click, tap, keydown). Always initialize or resume the AudioContext inside an event handler. The singleton pattern in [web-audio-building-blocks](references/web-audio-building-blocks.md) handles this.
+> [web-audio-building-blocks.md] AudioContext Setup & Sound Sources · Shaping Sound — Envelopes, Filters & Sweeps · Advanced Synthesis — Layering, FM & the Factory Pattern · Common Mistakes · Parameter Bounds & Validation Checklist · Appendix — Tone.js abstractions
 
 ### Never ramp gain to zero
 `exponentialRampToValueAtTime(0, ...)` throws an error. Always ramp to `0.001` — it's inaudible but mathematically valid. This applies to every sound. No exceptions.
@@ -199,6 +200,7 @@ Use the `UISoundLibrary` class from [sound-recipes](references/sound-recipes.md)
 
 ### Tone.js abstractions
 For faster prototyping, Tone.js wraps the Web Audio API with higher-level synth types (`Tone.Synth`, `Tone.MetalSynth`, `Tone.NoiseSynth`, `Tone.MembraneSynth`). See the Tone.js appendix in [web-audio-building-blocks](references/web-audio-building-blocks.md) for recipe equivalents and a conversion guide back to vanilla Web Audio.
+> [web-audio-building-blocks.md] AudioContext Setup & Sound Sources · Shaping Sound — Envelopes, Filters & Sweeps · Advanced Synthesis — Layering, FM & the Factory Pattern · Common Mistakes · Parameter Bounds & Validation Checklist · Appendix — Tone.js abstractions
 
 ## Resources
 

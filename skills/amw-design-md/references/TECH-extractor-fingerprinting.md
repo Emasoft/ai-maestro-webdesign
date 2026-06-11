@@ -8,14 +8,13 @@ DESIGN.md token schema from this repo. 2026-05-27.
 
 ## Table of Contents
 
-- [Goal](#goal)
-- [Algorithm](#algorithm)
-- [Concrete recipe (pure-Python, no extra deps)](#concrete-recipe-pure-python-no-extra-deps)
-- [Interpretation guide](#interpretation-guide)
-- [Non-goals (what fingerprinting is NOT)](#non-goals-what-fingerprinting-is-not)
-- [Versioning the algorithm](#versioning-the-algorithm)
-- [Validation gate](#validation-gate)
+- [Overview and goal](#overview-and-goal)
+- [Algorithm and implementation](#algorithm-and-implementation)
+- [Interpretation and boundaries](#interpretation-and-boundaries)
+- [Versioning and validation](#versioning-and-validation)
 - [Cross-references](#cross-references)
+
+## Overview and goal
 
 How the extractors compute a **deterministic content hash** of a DESIGN.md's
 canonical token set so that two pages, two codebases, or two captures of the
@@ -25,7 +24,7 @@ of a token value tweak). Activated by `--fingerprint`; the value is also
 written to `DESIGN.assets.json#fingerprint_hash` when asset export is
 running in the same pass.
 
-## Goal
+### Goal
 
 Two artifacts SHOULD have the same fingerprint when:
 
@@ -45,9 +44,11 @@ The fingerprint is **content-defined**, not byte-defined: comments,
 ordering, whitespace, key casing, and prose section content do NOT affect
 it.
 
-## Algorithm
+## Algorithm and implementation
 
-### Step 1 — Extract the canonical token block
+### Algorithm
+
+#### Step 1 — Extract the canonical token block
 
 From the produced DESIGN.md, the fingerprinter reads ONLY these YAML frontmatter
 keys (everything else, including all 8 prose sections, is ignored):
@@ -69,7 +70,7 @@ Excluded: `frameworks`, the `## Overview` paragraph, `## Voice & Tone`,
 sidecar, the `warnings` list, the `_meta` block (which itself contains
 the fingerprint, so it would be circular).
 
-### Step 2 — Canonicalize
+#### Step 2 — Canonicalize
 
 The block is transformed into a deterministic JSON form by:
 
@@ -93,7 +94,7 @@ The block is transformed into a deterministic JSON form by:
    list an empty `states` field hash identically.
 7. **Encode as UTF-8 JSON with no spaces.** `json.dumps(canonical, sort_keys=True, separators=(",", ":"))`.
 
-### Step 3 — Hash
+#### Step 3 — Hash
 
 ```
 fingerprint = sha256(canonical_json_utf8_bytes).hexdigest()
@@ -102,7 +103,7 @@ fingerprint = sha256(canonical_json_utf8_bytes).hexdigest()
 The output is written as `sha256:<64-char-hex>` (the `sha256:` prefix is
 mandatory — it allows future algorithm migration without ambiguity).
 
-### Step 4 — Persist
+#### Step 4 — Persist
 
 The fingerprint is written to THREE places in priority order:
 
@@ -114,7 +115,7 @@ The fingerprint is written to THREE places in priority order:
 3. **`DESIGN.assets.json#fingerprint_hash`** — convenience for asset-pipeline
    consumers (see [TECH-extractor-icon-asset-export](TECH-extractor-icon-asset-export.md)).
 
-## Concrete recipe (pure-Python, no extra deps)
+### Concrete recipe (pure-Python, no extra deps)
 
 ```python
 import hashlib
@@ -203,7 +204,9 @@ def fingerprint_design_md(parsed_frontmatter: dict) -> str:
     return f"sha256:{digest}"
 ```
 
-## Interpretation guide
+## Interpretation and boundaries
+
+### Interpretation guide
 
 | Comparison | Interpretation |
 |---|---|
@@ -213,7 +216,7 @@ def fingerprint_design_md(parsed_frontmatter: dict) -> str:
 | Same URL extracted twice, different fingerprint | Source changed between runs OR extractor non-determinism. Inspect extraction-notes sidecars to see which tokens differ. |
 | Fingerprint matches an entry in `~/.config/ai-maestro/design-library/` (cross-project DESIGN.md library, see [TECH-20-design-library](TECH-20-design-library.md)) | This is a known design system. The library entry's prose / brand-archetype labels can be reused. |
 
-## Non-goals (what fingerprinting is NOT)
+### Non-goals (what fingerprinting is NOT)
 
 - **Not a similarity score.** A 1-character change in a hex color flips the
   hash. Use `bin/amw-design-md-diff.sh` for human-readable diffs and the
@@ -231,7 +234,9 @@ def fingerprint_design_md(parsed_frontmatter: dict) -> str:
   may still produce a stable fingerprint. Lint MUST pass before the
   fingerprint is recorded as canonical.
 
-## Versioning the algorithm
+## Versioning and validation
+
+### Versioning the algorithm
 
 The `sha256:` prefix exists exactly so a future version can introduce
 `sha256-v2:`, `blake3:`, or `sha512:` without ambiguity. When the algorithm
@@ -244,7 +249,7 @@ changes, the extractor:
 The current canonical algorithm is `sha256`. No legacy fingerprint is
 shipped today because this is the first version.
 
-## Validation gate
+### Validation gate
 
 After the fingerprint is computed:
 

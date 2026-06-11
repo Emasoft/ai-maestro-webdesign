@@ -3,11 +3,7 @@
 ## Table of Contents
 
 - [Overview](#overview)
-- [Section 10 — Naming Convention (Page > Section > Block > Element)](#section-10-naming-convention-page-section-block-element)
-- [Section 11 — Page Specifications](#section-11-page-specifications)
-- [Section 12 — Composite Components](#section-12-composite-components)
-- [Section 13 — Token Mapping](#section-13-token-mapping)
-- [Section 14 — i18n References](#section-14-i18n-references)
+- [Extension sections 10-14 (full reference)](#extension-sections-10-14-full-reference)
 - [When to use these extensions](#when-to-use-these-extensions)
 - [Cross-references](#cross-references)
 
@@ -25,7 +21,11 @@ Extensions 10-14 fill those gaps. Use them only when the user explicitly asks fo
 
 ---
 
-## Section 10 — Naming Convention (Page > Section > Block > Element)
+## Extension sections 10-14 (full reference)
+
+Each of the five optional extension sections is documented below — purpose, author rules, and the section template to paste into a Variant 2 DESIGN.md. They appear in document order (Section 10 → Section 14).
+
+### Section 10 — Naming Convention (Page > Section > Block > Element)
 
 **Purpose:** Provide a tool-neutral hierarchical naming for everything in the design. The same name is used in Figma layers, in React components, and in requirements docs.
 
@@ -76,9 +76,7 @@ All UI elements follow `Page > Section > Block > Element` four-level naming.
 | RememberCheckbox | input[type=checkbox] | Checkbox.tsx |
 ```
 
----
-
-## Section 11 — Page Specifications
+### Section 11 — Page Specifications
 
 **Purpose:** For each Page named in Section 10, declare its layout variant, requirements, and supported state set.
 
@@ -110,9 +108,7 @@ All UI elements follow `Page > Section > Block > Element` four-level naming.
 
 **Variants** (page / modal / bottom-sheet) are how the same Page Template is reused across project contexts. The plugin's Variant 1 spec has no equivalent — page-level reuse is outside its scope.
 
----
-
-## Section 12 — Composite Components
+### Section 12 — Composite Components
 
 **Purpose:** Declare composite components that are reusable units larger than primitives but smaller than full Pages. These are the "Block" level from Section 10.
 
@@ -148,9 +144,7 @@ Composes: `EmailInput + PasswordInput + RememberCheckbox + SubmitButton`.
 
 This section gives the AI agent enough to render the composite without re-deriving structure from primitives every time.
 
----
-
-## Section 13 — Token Mapping
+### Section 13 — Token Mapping
 
 **Purpose:** Single table mapping each design token across the four namespaces it appears in: descriptive name, hex/value, CSS custom property, Tailwind class.
 
@@ -198,9 +192,7 @@ This section gives the AI agent enough to render the composite without re-derivi
 
 This section is hugely valuable for AI agents that need to translate between three or four token namespaces. Without it, agents reverse-engineer the mapping every time, often inconsistently.
 
----
-
-## Section 14 — i18n References
+### Section 14 — i18n References
 
 **Purpose:** Declare every user-facing string in the design with stable i18n keys, so locale-specific copy can be dropped in without touching the design system.
 

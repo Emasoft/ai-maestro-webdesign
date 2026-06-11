@@ -11,30 +11,33 @@ status: stable
 
 ## Table of Contents
 
-- [What it does](#what-it-does)
-- [Why §9 exists](#why-9-exists)
+- [Overview](#overview)
 - [The four required subsections](#the-four-required-subsections)
-  - [1. CSS snippets (3-5)](#1-css-snippets-3-5)
-  - [2. Component-authoring instruction sentence](#2-component-authoring-instruction-sentence)
-  - [3. "Do not use" clause](#3-do-not-use-clause)
-  - [4. Voice descriptor](#4-voice-descriptor)
-- [Why copy-paste-ready matters](#why-copy-paste-ready-matters)
+- [Authoring and consume contract](#authoring-and-consume-contract)
 - [Worked example](#worked-example)
-- [What §9 is NOT](#what-9-is-not)
 - [Linting §9](#linting-9)
 - [Cross-references](#cross-references)
 
-## What it does
+## Overview
+
+### What it does
 
 Documents the OPTIONAL Variant 1 §9 "Agent Prompt Guide" — a copy-paste-ready block the human author writes as a high-density design brief that a coding agent reads as guidance. It is NOT a duplicate of `usage-prompt.md` (the auto-emitted companion); it is the human-authored counterpart that lives INSIDE DESIGN.md and reflects judgments the author wants surfaced to every agent that reads the file.
 
 Mixed-license origin: the four-subsection structure is a clean-room re-derivation of the GPL-licensed `design-extractor` agent-prompt convention; the specific subsection content patterns and the voice-descriptor format are direct-ported from the MIT-licensed `design-swatches` §9 template.
 
-## Why §9 exists
+### Why §9 exists
 
 The DESIGN.md token table answers WHAT to use. The do/don't list answers what to AVOID. Neither answers HOW to use them when authoring a component from scratch in a session that may only briefly touch the DESIGN.md. §9 is the high-density distillation an agent reads at the start of every session before scanning the full DESIGN.md.
 
 Practical use: when a sub-agent is delegated a small task (e.g. "build a single contact form") and reading the full 200-line DESIGN.md is overkill, the orchestrator may pass only the §9 block as context. The §9 block is small enough to fit in a delegation message and dense enough to constrain the build.
+
+### What §9 is NOT
+
+- NOT the `usage-prompt.md` companion. That file is auto-emitted by `bin/amw-design-md-emit-companions.py`. §9 is HAND-AUTHORED and may contain judgments the emitter cannot derive.
+- NOT a token table. Tokens live in §2-§6 and the YAML frontmatter.
+- NOT a place for examples beyond the four required subsections. Worked examples belong in the body of the DESIGN.md or in `STYLE-REFERENCES.md §4 Extended Component Gallery`.
+- NOT a Variant 2 concept. Variant 2 has no agent-prompt section.
 
 ## The four required subsections
 
@@ -136,7 +139,9 @@ Rules:
 - Common adjectives: editorial, restrained, playful, technical, exuberant, considered, terse, conversational.
 - The sentence must imply how a microcopy string changes between voices (lowercase, exclamation marks, hedge words, etc.).
 
-## Why copy-paste-ready matters
+## Authoring and consume contract
+
+### Why copy-paste-ready matters
 
 Section 9's value depends entirely on its lift-and-drop usability. When a sub-agent is delegated a narrow task, the orchestrator extracts §9 verbatim and prepends it to the delegation message. If §9 contains TODO markers, placeholders, or generic patterns that aren't specific to this brand, the agent operates without effective constraints. The author MUST tune §9 to this brand's specific decisions — never copy a §9 from a different DESIGN.md.
 
@@ -189,13 +194,6 @@ Restrained.
 
 The brand sounds like an engineer writing release notes — short, specific, all lowercase headings, never exclamatory.
 ```
-
-## What §9 is NOT
-
-- NOT the `usage-prompt.md` companion. That file is auto-emitted by `bin/amw-design-md-emit-companions.py`. §9 is HAND-AUTHORED and may contain judgments the emitter cannot derive.
-- NOT a token table. Tokens live in §2-§6 and the YAML frontmatter.
-- NOT a place for examples beyond the four required subsections. Worked examples belong in the body of the DESIGN.md or in `STYLE-REFERENCES.md §4 Extended Component Gallery`.
-- NOT a Variant 2 concept. Variant 2 has no agent-prompt section.
 
 ## Linting §9
 

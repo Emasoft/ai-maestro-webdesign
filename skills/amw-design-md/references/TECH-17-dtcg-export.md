@@ -10,24 +10,16 @@ status: stable
 
 ## Table of Contents
 
-- [What it does](#what-it-does)
-- [Why a dedicated DTCG exporter](#why-a-dedicated-dtcg-exporter)
+- [Overview](#overview)
 - [DTCG schema mapping](#dtcg-schema-mapping)
-  - [Leaf shape](#leaf-shape)
-  - [Group shape and `$type` inheritance](#group-shape-and-type-inheritance)
-  - [Alias syntax](#alias-syntax)
-  - [Composite typography tokens](#composite-typography-tokens)
-- [Source coverage](#source-coverage)
 - [Harmonize mode](#harmonize-mode)
-  - [Bare-key rewrite](#bare-key-rewrite)
-  - [Type inference for unlabelled leaves](#type-inference-for-unlabelled-leaves)
-  - [Idempotence](#idempotence)
-- [Validation contract](#validation-contract)
-- [Round-trip contract with `amw-design-md-emit-companions.py`](#round-trip-contract-with-amw-design-md-emit-companionspy)
+- [Validation and round-trip contracts](#validation-and-round-trip-contracts)
 - [CLI reference](#cli-reference)
 - [Cross-references](#cross-references)
 
-## What it does
+## Overview
+
+### What it does
 
 `bin/amw-dtcg-export.py` exports a [DTCG](https://design-tokens.github.io/community-group/format/)-conformant token JSON from a DESIGN.md (Variant 1) or from a Figma-Tokens-style nested-group JSON. Compared to the partial DTCG output emitted by `bin/amw-design-md-emit-companions.py --targets json`, this script:
 
@@ -36,7 +28,7 @@ status: stable
 - Preserves alias references verbatim as the leaf's `$value` string. DTCG consumers (Style Dictionary, Tokens Studio, Specify, etc.) resolve them at consumption time.
 - With `--harmonize`, accepts non-canonical input that uses bare `value`/`type`/`description` keys and arbitrary nesting (typical Figma Tokens / Tokens Studio shape) and rewrites it to canonical DTCG with `$`-prefixed keys.
 
-## Why a dedicated DTCG exporter
+### Why a dedicated DTCG exporter
 
 The four companions emitted by `amw-design-md-emit-companions.py` target four different audiences:
 
@@ -137,7 +129,7 @@ DTCG's `typography` is a composite type whose `$value` is an object of sub-prope
 
 The leaf keeps its own `$type` even though the group declares one — this is intentional for composite types, where some consumers (notably Style Dictionary v4) require the explicit per-leaf type.
 
-## Source coverage
+### Source coverage
 
 The exporter recognises the following DESIGN.md frontmatter groups:
 
@@ -202,7 +194,9 @@ Inferred types are conservative: a string like `"Inter"` won't be auto-typed as 
 
 Running `--harmonize` on an already-DTCG tree returns an equal tree. The script never doubles `$$value` or leaves stale bare keys behind.
 
-## Validation contract
+## Validation and round-trip contracts
+
+### Validation contract
 
 After emission (and before writing output), the script walks the DTCG and asserts:
 
@@ -213,7 +207,7 @@ After emission (and before writing output), the script walks the DTCG and assert
 
 Validation failure exits with code 3. To bypass (for debugging only) use `--no-validate`.
 
-## Round-trip contract with `amw-design-md-emit-companions.py`
+### Round-trip contract with `amw-design-md-emit-companions.py`
 
 The two emitters share the same source-of-truth: the DESIGN.md frontmatter parsed by both scripts via the same code path. Their outputs differ only in shape, not in content:
 

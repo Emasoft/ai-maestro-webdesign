@@ -11,24 +11,19 @@ status: stable
 
 ## Table of Contents
 
-- [What it does](#what-it-does)
-- [Why archetypes accelerate extraction](#why-archetypes-accelerate-extraction)
+- [Overview](#overview)
 - [The five archetypes](#the-five-archetypes)
-  - [Archetype 1 — Dark Technical](#archetype-1--dark-technical)
-  - [Archetype 2 — Luxury Automotive](#archetype-2--luxury-automotive)
-  - [Archetype 3 — Fintech / Crypto](#archetype-3--fintech--crypto)
-  - [Archetype 4 — Developer Platform](#archetype-4--developer-platform)
-  - [Archetype 5 — AI / ML Product](#archetype-5--ai--ml-product)
-- [How to detect an archetype](#how-to-detect-an-archetype)
-- [Pre-fill workflow](#pre-fill-workflow)
+- [Detection and pre-fill workflow](#detection-and-pre-fill-workflow)
 - [Cautions](#cautions)
 - [Cross-references](#cross-references)
 
-## What it does
+## Overview
+
+### What it does
 
 Documents five recurring brand archetypes observed across the 58 pre-paywall awesome-design-md examples. Each archetype carries structural tendencies — likely color palette range, type pairing, spacing rhythm, elevation choice, motion vocabulary, and microcopy voice. An extractor that detects the archetype before extracting tokens can pre-fill the DESIGN.md scaffold with archetype defaults, then refine those defaults from the actual source. This shortens extraction time and reduces hallucination on sections where the source provides ambiguous signal.
 
-## Why archetypes accelerate extraction
+### Why archetypes accelerate extraction
 
 Token extraction from a live URL recovers about 60% of the eventual DESIGN.md content directly: colors, typography roles, spacing values, component shapes. The remaining 40% — voice, anti-references, do/don't rules, iteration guide — must be inferred from the source's overall character. The five archetypes give the extractor structural defaults for that inferential 40%, derived from the patterns observed across 58 real-world examples.
 
@@ -36,7 +31,7 @@ Concretely: if the extractor detects "this is a Developer Platform archetype", i
 
 ## The five archetypes
 
-### Archetype 1 — Dark Technical
+#### Archetype 1 — Dark Technical
 
 Examples observed: Anthropic, Linear (some pages), Vercel docs, Stripe Workbench, Replicate, Modal.
 
@@ -68,7 +63,7 @@ Microcopy voice:
 - Sounds like an engineer documenting a tool.
 - Avoids "we", "you", marketing-y verbs.
 
-### Archetype 2 — Luxury Automotive
+#### Archetype 2 — Luxury Automotive
 
 Examples observed: Porsche, Aston Martin, Bentley, Polestar, Lucid.
 
@@ -100,7 +95,7 @@ Microcopy voice:
 - Long-form prose with semicolons and em-dashes.
 - Headings are noun phrases ("The new 911. Engineered for tomorrow.").
 
-### Archetype 3 — Fintech / Crypto
+#### Archetype 3 — Fintech / Crypto
 
 Examples observed: Stripe (some surfaces), Plaid, Mercury, Ramp, Bridge, Privy.
 
@@ -132,7 +127,7 @@ Microcopy voice:
 - Numeric precision ("99.99% uptime", "$0.30 per transaction").
 - CTA copy is verb-first ("Get started", "Open account", "Read the docs").
 
-### Archetype 4 — Developer Platform
+#### Archetype 4 — Developer Platform
 
 Examples observed: GitHub, GitLab, Vercel, Netlify, PlanetScale, Fly.io, Supabase.
 
@@ -165,7 +160,7 @@ Microcopy voice:
 - Code-embedded prose ("Run `npm install`", "Set the `DATABASE_URL` env var").
 - CTA copy is technical ("Deploy", "Connect", "Configure", "Run").
 
-### Archetype 5 — AI / ML Product
+#### Archetype 5 — AI / ML Product
 
 Examples observed: Anthropic Claude.ai, OpenAI ChatGPT, Cohere, Replicate, Together AI, Modal, Pinecone.
 
@@ -198,7 +193,9 @@ Microcopy voice:
 - Avoids hype words ("revolutionary", "10x", "game-changing").
 - CTA copy is direct but warm ("Try Claude", "Start chatting", "Run a model").
 
-## How to detect an archetype
+## Detection and pre-fill workflow
+
+### How to detect an archetype
 
 The extractor applies a simple decision tree on the source URL:
 
@@ -211,7 +208,7 @@ The extractor applies a simple decision tree on the source URL:
 
 The detection is heuristic, not authoritative. The author overrides the detected archetype when wrong.
 
-## Pre-fill workflow
+### Pre-fill workflow
 
 Once an archetype is detected, the extractor:
 

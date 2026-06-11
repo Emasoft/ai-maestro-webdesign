@@ -2,20 +2,17 @@
 
 ## Table of Contents
 
-- [Key Statistics](#key-statistics)
-- [Per-Type Signature Palettes](#per-type-signature-palettes)
-- [Brand Distinction Strategy](#brand-distinction-strategy)
-- [Your Signature Background Colors](#your-signature-background-colors)
-- [Your Most-Used Accent Colors (Primary)](#your-most-used-accent-colors-primary)
-- [Palette Recipes (Named Collections)](#palette-recipes-named-collections)
-- [Standout / High-Contrast Palettes](#standout-high-contrast-palettes)
-- [Glow Color Reference (Top confirmed glow colors)](#glow-color-reference-top-confirmed-glow-colors)
-- [Light Mode Palettes (When background: "light")](#light-mode-palettes-when-background-light)
+- [Statistics & Strategy](#statistics--strategy)
+- [Signature Color Tokens](#signature-color-tokens)
+- [Dark Mode Palette Recipes](#dark-mode-palette-recipes)
+- [Light Mode Palettes](#light-mode-palettes)
 
 > Extracted from 175 real infographics — cross-validated by Claude Vision + GPT-5.4
 > Last updated: March 2026
 
-## Key Statistics
+## Statistics & Strategy
+
+### Key Statistics
 - **99% dark mode** (173/175 infographics)
 - **90% vibrant saturation** — muted is the exception
 - **51% cool temperature**, 34% warm, 14% mixed
@@ -25,9 +22,7 @@
 
 > ℹ️ Stats cross-validated by Claude Opus + GPT-5.4 on all 175 infographics. GPT-5.4 is the primary source (avg quality score 8.6).
 
----
-
-## Per-Type Signature Palettes
+### Per-Type Signature Palettes
 
 When the content type is known, use this as your starting palette before any brand extraction:
 
@@ -41,9 +36,7 @@ When the content type is known, use this as your starting palette before any bra
 
 Brand colors override these defaults — extract from the project logo first. Use the type palette only when the brand provides no strong color direction.
 
----
-
-## Brand Distinction Strategy
+### Brand Distinction Strategy
 
 To make an infographic stand out, **prioritize brand identity over industry norms**.
 
@@ -53,9 +46,9 @@ To make an infographic stand out, **prioritize brand identity over industry norm
 
 ---
 
----
+## Signature Color Tokens
 
-## Your Signature Background Colors
+### Your Signature Background Colors
 
 These backgrounds dominate your work — use them as defaults:
 
@@ -68,9 +61,7 @@ These backgrounds dominate your work — use them as defaults:
 #0A1628  — Deep navy (7 infographics) ← for crypto/gaming feel
 ```
 
----
-
-## Your Most-Used Accent Colors (Primary)
+### Your Most-Used Accent Colors (Primary)
 
 These are YOUR go-to accent colors, ranked by frequency:
 
@@ -92,7 +83,9 @@ These are YOUR go-to accent colors, ranked by frequency:
 
 ---
 
-## Palette Recipes (Named Collections)
+## Dark Mode Palette Recipes
+
+#### Named Collections
 
 ### 1. AMBER DARK (YOUR SIGNATURE — most used)
 ```
@@ -248,7 +241,7 @@ glow:       #BFFF00
 
 ---
 
-## Standout / High-Contrast Palettes
+#### Standout / High-Contrast Palettes
 
 Use these when you want to break the mold or when the brand needs a highly specific, memorable identity.
 
@@ -297,7 +290,7 @@ border:     #1E201A
 
 ---
 
-## Glow Color Reference (Top confirmed glow colors)
+### Glow Color Reference (Top confirmed glow colors)
 ```
 #E99A00  — canonical amber (most used glow)
 #00E88A  — neon mint (Abstract, gaming ecosystem)
@@ -315,7 +308,7 @@ border:     #1E201A
 
 ---
 
-## Light Mode Palettes (When background: "light")
+## Light Mode Palettes
 
 Only use when the client explicitly requests light/white output. These are rare in your work (< 1%) but defined here for completeness and client requests.
 

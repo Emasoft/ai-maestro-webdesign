@@ -1,16 +1,11 @@
+# 5-pass DESIGN.md audit
+
 ## Table of Contents
 
-- [Pass 1 — Structural](#pass-1-structural)
-- [Pass 2 — Drift](#pass-2-drift)
-- [Pass 3 — Accessibility](#pass-3-accessibility)
-- [Pass 4 — Completeness](#pass-4-completeness)
-- [Pass 5 — Consistency](#pass-5-consistency)
+- [The 5 audit passes](#the-5-audit-passes)
 - [Output file format](#output-file-format)
-- [What the auditor does NOT do](#what-the-auditor-does-not-do)
-- [Pre-flight checks](#pre-flight-checks)
+- [Auditor operating rules](#auditor-operating-rules)
 - [Cross-references](#cross-references)
-
-# 5-pass DESIGN.md audit
 
 **Adapted from:** `docs_dev/extracted/google-labs/MDDesign-main/MDDesign-main/commands/critique.md` (Apache-2.0). The MDDesign skill defines a 5-pass audit; this file ports the audit dimensions to the plugin's `amw-design-md-auditor-agent` and the `bin/amw-design-md-validate.py` offline validator.
 
@@ -21,7 +16,11 @@ The auditor produces `<DESIGN.md>.critique.md` adjacent to the input, listing fi
 
 ---
 
-## Pass 1 — Structural
+## The 5 audit passes
+
+The auditor runs five passes in order. Each pass has a goal, a checklist, the tools it delegates to, and a findings format.
+
+### Pass 1 — Structural
 
 **Goal:** Verify the file is structurally valid against the relevant spec.
 
@@ -49,9 +48,7 @@ F<n>: [Pass 1 / structural / P<0|1|2>]
   Slash: /amw-design-md-lint
 ```
 
----
-
-## Pass 2 — Drift
+### Pass 2 — Drift
 
 **Goal:** Detect divergence between DESIGN.md tokens and the actual code in the project that uses them.
 
@@ -75,9 +72,7 @@ F<n>: [Pass 2 / drift / P1]
   Slash: /amw-design-md-audit (will not auto-fix)
 ```
 
----
-
-## Pass 3 — Accessibility
+### Pass 3 — Accessibility
 
 **Goal:** Verify the design system meets WCAG-AA at minimum on declared color pairs.
 
@@ -103,9 +98,7 @@ F<n>: [Pass 3 / accessibility / P0]
   Slash: (no auto-fix; requires design decision)
 ```
 
----
-
-## Pass 4 — Completeness
+### Pass 4 — Completeness
 
 **Goal:** Verify the design system covers the surfaces the project actually uses.
 
@@ -125,9 +118,7 @@ F<n>: [Pass 4 / completeness / P1]
   Slash: (no auto-fix; the fix is a token-authoring decision)
 ```
 
----
-
-## Pass 5 — Consistency
+### Pass 5 — Consistency
 
 **Goal:** Verify the declared scales are mathematically consistent (geometric or arithmetic progression).
 
@@ -203,7 +194,9 @@ The auditor also appends a one-line summary to `progress.md` (if present at proj
 
 ---
 
-## What the auditor does NOT do
+## Auditor operating rules
+
+### Boundaries — what the auditor does NOT do
 
 - **Never edits DESIGN.md.** Read-only on the input file.
 - **Never edits source code.** Read-only on the project tree.
@@ -211,7 +204,7 @@ The auditor also appends a one-line summary to `progress.md` (if present at proj
 - **Never marks PASS with any P0 finding outstanding.**
 - **Never invents WCAG numbers** — every contrast ratio comes from `bin/amw-design-md-contrast.py`.
 
-## Pre-flight checks
+### Pre-flight checks
 
 Before starting Pass 1:
 

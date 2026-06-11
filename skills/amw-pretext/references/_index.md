@@ -5,20 +5,17 @@ purpose: Full per-technique catalog for amw-pretext. Read this when you need the
 
 # Pretext — Full Technique Catalog (80 entries)
 
-> **Routing back:** [SKILL](../SKILL.md) · [Decision guide TECH-72](TECH-72-use-pretext-decision-guide.md)
-
 ## Table of Contents
 
-- API functions (TECH-01 — TECH-13)
-- Measurement prerequisites (TECH-14 — TECH-18)
-- Layout patterns / obstacle routing (TECH-19 — TECH-31)
-- Typography techniques (TECH-32 — TECH-44)
-- Motion / interactive demos (TECH-45 — TECH-55)
-- Tables (TECH-56 — TECH-58)
-- Integration patterns (TECH-59 — TECH-66)
-- Workflow assemblies (TECH-67 — TECH-71)
-- Consult / decision-routing (TECH-72 — TECH-78)
-- Cross-references
+- [Pretext API & measurement (TECH-01 — TECH-18)](#pretext-api--measurement-tech-01--tech-18)
+- [Layout & obstacle routing (TECH-19 — TECH-31)](#layout--obstacle-routing-tech-19--tech-31)
+- [Typography & CJK (TECH-32 — TECH-44, TECH-80 — TECH-81)](#typography--cjk-tech-32--tech-44-tech-80--tech-81)
+- [Motion, interactive demos & tables (TECH-45 — TECH-58)](#motion-interactive-demos--tables-tech-45--tech-58)
+- [Integration & workflow assemblies (TECH-59 — TECH-71)](#integration--workflow-assemblies-tech-59--tech-71)
+- [Consult & decision-routing (TECH-72 — TECH-78)](#consult--decision-routing-tech-72--tech-78)
+- [Cross-references](#cross-references)
+
+> **Routing back:** [SKILL](../SKILL.md) · [Decision guide TECH-72](TECH-72-use-pretext-decision-guide.md)
 
 This catalog mirrors every `TECH-NN-<slug>.md` file in `./` with its
 one-line description and shared TOC fingerprint. Use the decision tree in
@@ -28,7 +25,9 @@ direct lookup when you already know the technique number or slug.
 All TECH files share the same TOC structure unless noted:
 > What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 
-## API functions (TECH-01 — TECH-13)
+## Pretext API & measurement (TECH-01 — TECH-18)
+
+### API functions (TECH-01 — TECH-13)
 
 - [TECH-01-prepare-basics.md](TECH-01-prepare-basics.md) — `prepare()` — one-time text analysis (TOC adds: Configuration options · source: pretext-skill-master/SKILL.md)
 - [TECH-02-prepare-with-segments.md](TECH-02-prepare-with-segments.md) — `prepareWithSegments()` — richer handle for line-level access (TOC adds: TypeScript types)
@@ -44,7 +43,7 @@ All TECH files share the same TOC structure unless noted:
 - [TECH-12-profile-prepare.md](TECH-12-profile-prepare.md) — `profilePrepare()` — diagnostic timing breakdown
 - [TECH-13-rich-inline.md](TECH-13-rich-inline.md) — `prepareRichInline()` — mixed-font inline flow (chips, mentions, code spans)
 
-## Measurement prerequisites (TECH-14 — TECH-18)
+### Measurement prerequisites (TECH-14 — TECH-18)
 
 - [TECH-14-dom-free-height.md](TECH-14-dom-free-height.md) — DOM-free paragraph height (the core pretext win)
 - [TECH-15-textarea-prewrap.md](TECH-15-textarea-prewrap.md) — Textarea-compatible measurement (`whiteSpace: pre-wrap`)
@@ -52,7 +51,7 @@ All TECH files share the same TOC structure unless noted:
 - [TECH-17-font-loading-sync.md](TECH-17-font-loading-sync.md) — Font-loading sync point before `prepare()`
 - [TECH-18-font-string-parity.md](TECH-18-font-string-parity.md) — Font-string parity between pretext and renderer
 
-## Layout patterns / obstacle routing (TECH-19 — TECH-31)
+## Layout & obstacle routing (TECH-19 — TECH-31)
 
 - [TECH-19-shaped-container.md](TECH-19-shaped-container.md) — Shaped container (text inside a circle / polygon / outline)
 - [TECH-20-polygon-obstacle-mask.md](TECH-20-polygon-obstacle-mask.md) — Polygon / obstacle mask routing
@@ -68,7 +67,9 @@ All TECH files share the same TOC structure unless noted:
 - [TECH-30-layout-shift-prevention.md](TECH-30-layout-shift-prevention.md) — Prevent layout shift (CLS) on dynamic content
 - [TECH-31-overflow-prediction.md](TECH-31-overflow-prediction.md) — Overflow prediction (will this button's label wrap?)
 
-## Typography techniques (TECH-32 — TECH-44)
+## Typography & CJK (TECH-32 — TECH-44, TECH-80 — TECH-81)
+
+### Typography techniques (TECH-32 — TECH-44)
 
 - [TECH-32-multilingual-bidi.md](TECH-32-multilingual-bidi.md) — Multilingual / bidi / emoji measurement (TOC adds: Recommended practices · QA checklist)
 - [TECH-33-kinetic-width-animation.md](TECH-33-kinetic-width-animation.md) — Kinetic typography (text reflows as width animates)
@@ -84,7 +85,14 @@ All TECH files share the same TOC structure unless noted:
 - [TECH-43-glyph-morphing.md](TECH-43-glyph-morphing.md) — Glyph morphing (interpolate letterforms A → Z)
 - [TECH-44-outline-calligram.md](TECH-44-outline-calligram.md) — Outline calligram (text fills the exact contour of a glyph)
 
-## Motion / interactive demos (TECH-45 — TECH-55)
+### CJK typography (TECH-80 — TECH-81)
+
+- [TECH-80-ja-typography.md](TECH-80-ja-typography.md) — Japanese web typography: kinsoku, BudouX `<wbr>` insertion, `word-break:auto-phrase` engine matrix, `font-feature-settings:"palt"`, `text-align:justify` suppression on mobile cards (the #1 JP mobile bug), card-density budget formula, quoted-phrase `「…」` protection. MIT-attributed direct-port from yusuke-hanaue/ja-webtypo-skill.
+- [TECH-81-zh-typography.md](TECH-81-zh-typography.md) — Chinese web typography (placeholder stub). BudouX `loadDefaultSimplifiedChineseParser()` / `loadDefaultTraditionalChineseParser()`, Simplified vs Traditional font stacks, shared kinsoku and justify-suppression rules. Forward-references TECH-80 for shared CJK behaviours.
+
+## Motion, interactive demos & tables (TECH-45 — TECH-58)
+
+### Motion / interactive demos (TECH-45 — TECH-55)
 
 - [TECH-45-accordion-heights.md](TECH-45-accordion-heights.md) — Accordion panel height (expand/collapse with known height)
 - [TECH-46-chat-bubbles.md](TECH-46-chat-bubbles.md) — Tight multiline chat bubbles (Bubbles demo family)
@@ -98,13 +106,15 @@ All TECH files share the same TOC structure unless noted:
 - [TECH-54-splat-editor.md](TECH-54-splat-editor.md) — Splat editor — text wrapping around Gaussian splats in real time
 - [TECH-55-variable-ascii-canvas.md](TECH-55-variable-ascii-canvas.md) — Variable Typographic ASCII (Canvas glyph field anchored to measured lines)
 
-## Tables (TECH-56 — TECH-58)
+### Tables (TECH-56 — TECH-58)
 
 - [TECH-56-pretext-tables-virtualized.md](TECH-56-pretext-tables-virtualized.md) — Virtualized table with pretext-measured row heights
 - [TECH-57-pretext-tables-resizable.md](TECH-57-pretext-tables-resizable.md) — Resizable table (column + row resize with scroll anchor)
 - [TECH-58-pretext-tables-grid.md](TECH-58-pretext-tables-grid.md) — Grid table (CSS Grid layout with sticky headers)
 
-## Integration patterns (TECH-59 — TECH-66)
+## Integration & workflow assemblies (TECH-59 — TECH-71)
+
+### Integration patterns (TECH-59 — TECH-66)
 
 - [TECH-59-react-hooks-integration.md](TECH-59-react-hooks-integration.md) — React hook integration (`useMemo` prepared handles)
 - [TECH-60-svelte-islands-integration.md](TECH-60-svelte-islands-integration.md) — Svelte / Astro islands integration (`client:load`)
@@ -115,7 +125,7 @@ All TECH files share the same TOC structure unless noted:
 - [TECH-65-vendoring-esm.md](TECH-65-vendoring-esm.md) — Vendoring pretext as a single ESM file (no build step)
 - [TECH-66-resize-observer-pattern.md](TECH-66-resize-observer-pattern.md) — ResizeObserver pattern (re-layout, not re-prepare)
 
-## Workflow assemblies (TECH-67 — TECH-71)
+### Workflow assemblies (TECH-67 — TECH-71)
 
 - [TECH-67-masonry-grid.md](TECH-67-masonry-grid.md) — Masonry grid (Pinterest-style variable card heights)
 - [TECH-68-virtualized-list.md](TECH-68-virtualized-list.md) — Virtualized list with variable-height text rows
@@ -123,7 +133,7 @@ All TECH files share the same TOC structure unless noted:
 - [TECH-70-streaming-ai-chat.md](TECH-70-streaming-ai-chat.md) — Streaming AI chat (measure tokens as they arrive)
 - [TECH-71-auto-height-textarea.md](TECH-71-auto-height-textarea.md) — Auto-height textarea (pre-wrap, no scroll bar)
 
-## Consult / decision-routing (TECH-72 — TECH-78)
+## Consult & decision-routing (TECH-72 — TECH-78)
 
 - [TECH-72-use-pretext-decision-guide.md](TECH-72-use-pretext-decision-guide.md) — **Read first.** Decision guide — when to use pretext (and when NOT)
 - [TECH-73-design-consultation-route.md](TECH-73-design-consultation-route.md) — Full-pipeline design consultation (gstack design-html)
@@ -132,11 +142,6 @@ All TECH files share the same TOC structure unless noted:
 - [TECH-76-postext-mobile-port.md](TECH-76-postext-mobile-port.md) — postext — pretext port for React Native / mobile runtimes (TOC adds: Suggested font pairings by mood)
 - [TECH-77-font-strategy.md](TECH-77-font-strategy.md) — Font strategy for pretext (named families, load order, fallbacks)
 - [TECH-78-style-profiles.md](TECH-78-style-profiles.md) — Style profiles (pick ONE aesthetic per pretext output)
-
-## CJK typography (TECH-80 — TECH-81)
-
-- [TECH-80-ja-typography.md](TECH-80-ja-typography.md) — Japanese web typography: kinsoku, BudouX `<wbr>` insertion, `word-break:auto-phrase` engine matrix, `font-feature-settings:"palt"`, `text-align:justify` suppression on mobile cards (the #1 JP mobile bug), card-density budget formula, quoted-phrase `「…」` protection. MIT-attributed direct-port from yusuke-hanaue/ja-webtypo-skill.
-- [TECH-81-zh-typography.md](TECH-81-zh-typography.md) — Chinese web typography (placeholder stub). BudouX `loadDefaultSimplifiedChineseParser()` / `loadDefaultTraditionalChineseParser()`, Simplified vs Traditional font stacks, shared kinsoku and justify-suppression rules. Forward-references TECH-80 for shared CJK behaviours.
 
 ## Cross-references
 
