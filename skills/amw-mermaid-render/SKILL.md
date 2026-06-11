@@ -75,67 +75,24 @@ Default is Unicode box-drawing. `--use-ascii` switches to pure ASCII (`+ - | >`)
 List them at runtime: `bin/amw-mermaid-render.sh --list-themes`.
 
 For the complete theme list, derivation rationale, and decision tree see [TECH-built-in-themes](references/TECH-built-in-themes.md) and [TECH-theme-selection-guide](references/TECH-theme-selection-guide.md).
+> [TECH-built-in-themes.md] What it does · When to use · The full 15 · Recommended defaults · Minimal example · Gotchas · Cross-references
+> [TECH-theme-selection-guide.md] What it does · When to use · Decision tree · Minimal example · Gotchas · Cross-references
 
 ### Mono Mode, Shiki integration, and live theme-switching
 
 When `--bg`+`--fg` alone are supplied, all other tokens derive via `color-mix(in srgb, ...)` ratios. See [TECH-mono-mode](references/TECH-mono-mode.md) for the full blend table.
+> [TECH-mono-mode.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 
 Shiki VS Code themes can be piped via `fromShikiTheme()` — see [TECH-shiki-theme-import](references/TECH-shiki-theme-import.md) for the Shiki→token mapping table and minimal example.
+> [TECH-shiki-theme-import.md] What it does · When to use · Shiki → diagram token mapping · Minimal example · Gotchas · Cross-references
 
 The output SVG exposes `--bg`, `--fg`, `--line`, `--accent`, `--muted`, `--surface`, `--border` as CSS custom properties on the root `<svg>`, so host pages can re-theme at runtime without re-rendering. See [TECH-live-theme-switch](references/TECH-live-theme-switch.md) for the full interface.
+> [TECH-live-theme-switch.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 
 ## Usage
 
-All invocations go through the shell wrapper `../../bin/amw-mermaid-render.sh`.
-It handles the "external/mermaid-render/ is missing" case cleanly, adds
-stdin input (the vendored render.mjs also supports `-i -`), and pipes
-ASCII output through the alignment validator.
-
-### Full flag surface
-
-The wrapper forwards all flags verbatim to the vendored `render.mjs`. The backend accepts 17 flags. Core flags: `--input` / `-i` (file or `-` for stdin), `--out` / `-o`, `--format` (svg|ascii), `--theme`, `--bg`/`--fg` (Mono Mode), `--line`/`--accent`/`--muted`/`--surface`/`--border` (7-color enriched), `--font`, `--transparent` (SVG only), `--use-ascii` (pure ASCII), `--padding-x`/`--padding-y`/`--box-border-padding` (ASCII only, default 5/5/1).
-
-Full per-flag detail: [TECH-custom-colors-override](references/TECH-custom-colors-override.md) and [TECH-ascii-padding-options](references/TECH-ascii-padding-options.md).
-
-### stdin fallback and gotchas
-
-If `--input` is omitted AND stdin is not a TTY, the wrapper reads Mermaid text from stdin into a temp file. Both `--input -` and the bare stdin form work.
-
-Prefer newlines over semicolons in piped input — shells sometimes re-escape `;` in ways that mangle the parse tree.
-
-```bash
-# Reliable
-printf 'graph LR\nA --> B\nB --> C\n' | bin/amw-mermaid-render.sh --format svg --out d.svg
-```
-
-### Common invocation patterns
-
-```bash
-# File → themed SVG
-bin/amw-mermaid-render.sh --input diagram.mmd --format svg --theme tokyo-night --out diagram.svg
-
-# Stdin → Unicode ASCII
-echo 'graph LR; A --> B --> C' | bin/amw-mermaid-render.sh --input - --format ascii
-
-# Stdin → pure ASCII for README
-cat architecture.mmd | bin/amw-mermaid-render.sh --input - --format ascii --use-ascii --out architecture.txt
-
-# Custom 2-color palette (no built-in theme)
-bin/amw-mermaid-render.sh --input diagram.mmd --format svg --bg "#0f0f0f" --fg "#e0e0e0" --accent "#ff6b6b" --out diagram.svg
-
-# Transparent background (SVG only)
-bin/amw-mermaid-render.sh --input diagram.mmd --format svg --theme github-dark --transparent --out diagram.svg
-```
-
-For per-flag color overrides see [TECH-custom-colors-override](references/TECH-custom-colors-override.md); for ASCII padding flags see [TECH-ascii-padding-options](references/TECH-ascii-padding-options.md).
-
-### Batch render
-
-```bash
-node external/mermaid-render/scripts/batch.mjs --input-dir ./diagrams --output-dir ./rendered --format svg --theme tokyo-night --workers 4
-```
-
-`--workers N` defaults to 4 (max ≈ CPU cores). Use for 3+ diagrams. `batch.mjs` has a different arg shape from the wrapper — invoke directly. Full details: [TECH-batch-rendering](references/TECH-batch-rendering.md).
+All invocations go through the shell wrapper `../../bin/amw-mermaid-render.sh`. The full flag surface (17 backend flags), stdin fallback + piping gotchas, copy-paste invocation patterns (SVG / Unicode ASCII / pure ASCII / 2-color palette / transparent), and the separate `batch.mjs` directory-render command live in [TECH-cli-usage](references/TECH-cli-usage.md).
+> [TECH-cli-usage.md] Usage · Full flag surface · stdin fallback and gotchas · Common invocation patterns · Batch render · Cross-references
 
 ## Supported diagram types
 
@@ -167,6 +124,7 @@ Templates for all 5 types live under `../../external/mermaid-render/examples/`. 
 ### Auto-install fallback
 
 On `MODULE_NOT_FOUND`, the wrapper silently runs `npm install` in `external/mermaid-render/` (120s timeout), then re-imports. First run after `git clone` takes 20-60s; subsequent runs are sub-second. `/amw-doctor` pre-warms the install. If `external/mermaid-render/` is missing entirely the wrapper exits with code 2 and tells the user to run `/amw-init`. Full algorithm: [TECH-auto-install-dependency](references/TECH-auto-install-dependency.md).
+> [TECH-auto-install-dependency.md] What it does · When to use · How it works · Minimal example — setup.sh equivalent · Gotchas · Cross-references
 
 ## Resources
 
@@ -179,18 +137,8 @@ On `MODULE_NOT_FOUND`, the wrapper silently runs `npm install` in `external/merm
 
 ## Error Handling
 
-- `exit 2` — `external/mermaid-render/` missing. Run `/amw-init`.
-- `exit 3` — `node` not on PATH. Install Node.js ≥ 22.
-- `exit 1 + "Parse error on line N"` — invalid Mermaid syntax. Test it at https://mermaid.live first.
-- `exit 1 + "Unknown theme"` — theme name typo. Run `bin/amw-mermaid-render.sh --list-themes`.
-- `validate-ascii.py` warnings on stderr — the ASCII output has variable-width glyphs. Fix the input labels (shorten, remove CJK/emoji) and re-render.
-
-## Troubleshooting
-
-- **"Cannot find module 'beautiful-mermaid'"** — auto-install failed. `cd external/mermaid-render && npm install`.
-- **Empty SVG output** — invalid Mermaid syntax. Test at https://mermaid.live first.
-- **Fonts not rendering** — target system lacks the font; use `"Inter, system-ui, sans-serif"` or `@font-face` in host page.
-- **CJK/emoji breaking ASCII alignment** — expected (double-width). Rename labels or switch to SVG.
+Exit-code meanings (`exit 2` missing backend, `exit 3` no node, `exit 1` parse error / unknown theme) and the common-symptom troubleshooting list (module-not-found, empty SVG, fonts not rendering, CJK/emoji breaking alignment) live in [TECH-errors-troubleshooting](references/TECH-errors-troubleshooting.md).
+> [TECH-errors-troubleshooting.md] Error Handling · Troubleshooting · Cross-references
 
 ## Examples
 
@@ -198,23 +146,8 @@ See the `## Usage` section above for worked shell invocation examples (SVG rende
 
 ## Technique selection
 
-Walk this map by intent to pick the right reference (`./references/TECH-*.md`):
-
-| Intent | Reference |
-|---|---|
-| Render Mermaid → SVG | `TECH-svg-render-api` |
-| Render Mermaid → ASCII/Unicode | `TECH-ascii-render-api` |
-| Wrap ASCII output for Markdown | `TECH-ascii-markdown-integration` |
-| Tune ASCII padding/spacing | `TECH-ascii-padding-options` |
-| Add ANSI colors to ASCII | `TECH-terminal-output-ansi` |
-| Pick a built-in theme | `TECH-built-in-themes`, `TECH-theme-selection-guide` |
-| 2-color brand theming | `TECH-mono-mode` |
-| Override individual derived tokens | `TECH-enriched-mode` |
-| Per-invocation CLI color overrides | `TECH-custom-colors-override` |
-| Import a Shiki/VS Code theme | `TECH-shiki-theme-import` |
-| Browser runtime theme switch | `TECH-live-theme-switch` |
-| Batch directory render (worker pool) | `TECH-batch-rendering` |
-| Auto-install dependency on first use | `TECH-auto-install-dependency` |
+The full intent → `TECH-*.md` decision table (SVG / ASCII render APIs, markdown wrapping, padding, ANSI color, theme pick, mono / enriched / custom-color theming, Shiki import, live theme switch, batch render, auto-install) lives in [TECH-technique-map](references/TECH-technique-map.md).
+> [TECH-technique-map.md] Technique selection · Cross-references
 
 ## References
 
@@ -232,6 +165,7 @@ Before reporting a job using this skill as complete, verify every item below. FA
 - At least one `TECH-*.md` file from `skills/amw-mermaid-render/references/` was consulted and is cited in the final report.
 - Output passes the skill's own non-negotiables (see the `Non-negotiables` section below if present).
 - No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (generic gradients, fake testimonials, lorem copy, CTA-hero-features-testimonials template).
+> [ai-slop-avoid.md] I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
 - If the skill emits HTML/SVG/ASCII, the output was rendered/validated by the matching tool (`bin/amw-validate-ascii.py`, `bin/amw-html-export.py`, `bin/amw-svg-render.py`, etc.).
 - Cross-skill hand-offs documented — if work routed through another skill, that skill's SKILL.md + TECH file are named in the report.
 - User-facing filename is descriptive English (`Login Flow.html`, not `output.html`).
