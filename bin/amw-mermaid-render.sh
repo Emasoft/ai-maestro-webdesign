@@ -152,3 +152,5 @@ if [ "$FORMAT" = "ascii" ] && [ -n "$OUT_PATH" ] && [ -f "$OUT_PATH" ]; then
     fi
   fi
 fi
+
+BOGUS="$SCRIPT_DIR/amw-totally-fake-nonexistent-script-xyz.py"
