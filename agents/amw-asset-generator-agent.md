@@ -266,11 +266,11 @@ Skill file paths are resolved as `../skills/<name>/SKILL.md` from this agents fo
 
 **What I may delegate:**
 
-- **Bounded geometric sub-work** via `Task(subagent_type="general-purpose", ...)` when a single brief involves many independent sub-assets (e.g. 20 icons in one set). I fan out to parallel Task calls, one per icon, aggregating their outputs into my `artifact_paths`. The Task subagent receives only the one icon's brief + relevant TECH file — no context pollution from my other briefs.
+- **Bounded geometric sub-work** via `Agent(subagent_type="general-purpose", ...)` when a single brief involves many independent sub-assets (e.g. 20 icons in one set). I fan out to parallel Agent calls, one per icon, aggregating their outputs into my `artifact_paths`. The Agent subagent receives only the one icon's brief + relevant TECH file — no context pollution from my other briefs.
 
 **What I must NEVER delegate:**
 
-- **Gate enforcement.** The svg-creator character ban and the Excalidraw double-gate are decisions I make, not a Task. If a subagent I spawn violates a gate (e.g. renders a mascot), I reject its output and log the violation.
+- **Gate enforcement.** The svg-creator character ban and the Excalidraw double-gate are decisions I make, not an Agent. If a subagent I spawn violates a gate (e.g. renders a mascot), I reject its output and log the violation.
 - **Skill routing.** Choosing between svg-creator / pretext / excalidraw is my judgment; I never ask another agent to pick.
 - **Return contract YAML synthesis.** I write the final YAML header; no delegate touches it.
 
@@ -319,7 +319,7 @@ Per [skill-invocation-protocol](../skills/amw-design-principles/references/skill
 
 - **Read skill files for know-how.** `Read skills/amw-svg-creator/SKILL.md`, `Read skills/amw-svg-creator/references/TECH-icon-construction.md`, `Read skills/amw-pretext/SKILL.md`, `Read skills/amw-pretext/references/TECH-35-text-on-path.md`, `Read skills/amw-excalidraw-illustrations/SKILL.md`.
 - **Run bin scripts directly.** `Bash: python3 bin/amw-svg-render.py render <draft.svg>`, `Bash: python3 bin/amw-svg-render.py finish <draft.svg>`, `Bash: python3 bin/amw-validate-ascii.py <ascii-block.txt>`.
-- **Spawn `Task(subagent_type="general-purpose", ...)` for independent sub-work** — e.g. when producing 20 icons in parallel, one Task per icon, each loading only the one icon's brief + TECH-icon-construction.
+- **Spawn `Agent(subagent_type="general-purpose", ...)` for independent sub-work** — e.g. when producing 20 icons in parallel, one Agent per icon, each loading only the one icon's brief + TECH-icon-construction.
 - **Reference other amw-* agents by name when documenting data hand-offs** — "my assets feed `amw-wireframe-builder-agent` via main-agent."
 
 ### DON'T

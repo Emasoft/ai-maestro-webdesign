@@ -45,7 +45,7 @@ Key consequences of this framing:
 - The three hard rules `design-principles` enforces (gather context, 3 variants minimum, reject AI-slop patterns per [ai-slop-avoid](../skills/amw-design-principles/ai-slop-avoid.md)).
   > I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
   > I. Visual style · Purple-blue / pink-purple gradient backgrounds · Rounded card + 4 px colored left-accent · AI-drawn SVG illustrations / mascots / scenes · Emoji overuse · Unrestrained glassmorphism · Cool-but-meaningless 3D decor · II. Typography · Default-font trap · Weight soup · Excessive script / handwriting fonts · III. Layout · Hero → 3-column features → CTA → footer, universal template · Alternating white / pale-gray section backgrounds · One icon per feature · Trust-marker carpet · Every card the same size · IV. Content and copy · Placeholder names / testimonials / numbers · Invented statistics · Filler paragraphs · Meaningless subtitles · Exclamation / question-mark fever · V. Interaction and motion · First-viewport blanket fade-in + Y-translate · Everything `hover: scale(1.05) + shadow` · Parallax everywhere · VI. Color · Saturation at the ceiling · Infinitely expanding palette · …(+8)
-- How to spawn `Task(subagent_type=<agent-name>, ...)` and how to read the YAML header in the return contract.
+- How to spawn `Agent(subagent_type=<agent-name>, ...)` and how to read the YAML header in the return contract.
 - The plugin's skill inventory at a routing level — enough to pick the right skill or sub-agent for a given Phase A artifact type.
 
 ### What the main-agent explicitly does NOT know
@@ -459,7 +459,7 @@ Main-agent follows [skill-invocation-protocol](../skills/amw-design-principles/r
 
 - **Read skill files for know-how** — `Read skills/amw-ascii-sketch/SKILL.md` and its `references/*.md`.
 - **Run bin scripts directly** — `python3 bin/amw-validate-ascii.py`, `python3 bin/amw-ascii-render.py`, `bash bin/amw-validate-diagram.sh`.
-- **Spawn `Task(subagent_type="general-purpose", ...)` for bounded internal work** when a chunk would otherwise flood the main-agent's context.
+- **Spawn `Agent(subagent_type="general-purpose", ...)` for bounded internal work** when a chunk would otherwise flood the main-agent's context.
 - **Reference other `amw-*` agents by name in data hand-off documentation** — the actual spawning happens from the main-agent's own context (one-way tree).
 
 ### DON'T

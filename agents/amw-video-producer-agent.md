@@ -370,7 +370,7 @@ There is no alternative renderer. The single-skill nature of this agent is a fea
 
 **What I may delegate:**
 
-- **Nothing useful.** Rendering is a single long-running shell-out; there is no parallelizable sub-work. I do not spawn Task subagents for this.
+- **Nothing useful.** Rendering is a single long-running shell-out; there is no parallelizable sub-work. I do not spawn Agent subagents for this.
 
 **What I must NEVER delegate:**
 

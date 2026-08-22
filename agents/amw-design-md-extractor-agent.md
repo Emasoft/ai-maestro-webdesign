@@ -70,7 +70,7 @@ I activate on **narrow, DESIGN.md-extraction** phrases from main-agent only.
 - "extract DESIGN.md from this Tailwind config" / "build a DESIGN.md from our Tailwind config"
 - "extract DESIGN.md from this codebase" / "scan codebase into DESIGN.md"
 - "convert this Tailwind setup to DESIGN.md"
-- `amw-design-md-extractor-agent` named in a `Task(subagent_type=...)` call
+- `amw-design-md-extractor-agent` named in a `Agent(subagent_type=...)` call
 
 ### Triggers I do NOT respond to
 
@@ -375,7 +375,7 @@ I do NOT invoke: `<amw-design-principles/SKILL.md>` (orchestrator), `amw-ascii-s
 
 ## 10. Delegation Rules *(judgment)*
 
-### What I can delegate to an internal `Task(subagent_type="general-purpose", ...)` call
+### What I can delegate to an internal `Agent(subagent_type="general-purpose", ...)` call
 
 - Running `bin/amw-design-md-from-codebase.py` on a very large codebase (>2000 files) and returning just the JSON extraction summary, to avoid flooding my context with the intermediate file-listing output.
 - Reading and summarizing a long `<output>.extraction-notes.md` sidecar (>1000 lines) when the codebase has many style-system signals.
@@ -445,7 +445,7 @@ Per [skill-invocation-protocol](../skills/amw-design-principles/references/skill
   python3 bin/amw-design-md-contrast.py "<out>"
   python3 bin/amw-design-md-emit-companions.py "<out>" --targets css,json
   ```
-- **Spawn `Task(subagent_type="general-purpose", ...)` for bounded internal sub-work** per §10.
+- **Spawn `Agent(subagent_type="general-purpose", ...)` for bounded internal sub-work** per §10.
 
 ### DON'T
 

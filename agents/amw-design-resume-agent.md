@@ -79,7 +79,7 @@ I activate on **narrow, resume-specific** phrases from main-agent only.
 - "rehydrate the design contract"
 - "resume Phase A iteration"
 - "resume Phase B fan-out"
-- `amw-design-resume-agent` named in a `Task(subagent_type=...)` call
+- `amw-design-resume-agent` named in a `Agent(subagent_type=...)` call
 - Main-agent's own startup heuristic when a `.amw-design-contract/contract.json` is detected and the chat lacks any in-memory state
 
 ### Triggers I do NOT respond to
@@ -233,7 +233,7 @@ I do NOT invoke: `<amw-design-principles/SKILL.md>` (orchestrator), `amw-legal-e
 
 ## 10. Delegation Rules *(judgment)*
 
-### What I can delegate to an internal `Task(subagent_type="general-purpose", ...)` call
+### What I can delegate to an internal `Agent(subagent_type="general-purpose", ...)` call
 
 - Nothing routine. The contract is small (<500 lines of JSON), the report directory is small (typically <30 files). I read everything myself.
 

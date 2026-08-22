@@ -70,7 +70,7 @@ I activate on **narrow, contract-validation-specific** phrases from main-agent o
 - "session contract audit"
 - "run the contract validator"
 - "verify the contract before fan-out"
-- `amw-design-contract-validator-agent` named in a `Task(subagent_type=...)` call
+- `amw-design-contract-validator-agent` named in a `Agent(subagent_type=...)` call
 
 ### Triggers I do NOT respond to
 
@@ -204,7 +204,7 @@ I do NOT invoke: `<amw-design-principles/SKILL.md>` (orchestrator), `amw-legal-e
 
 ## 10. Delegation Rules *(judgment)*
 
-### What I can delegate to an internal `Task(subagent_type="general-purpose", ...)` call
+### What I can delegate to an internal `Agent(subagent_type="general-purpose", ...)` call
 
 - Nothing routine. The contract is small (typically <500 lines of JSON). I can read it in one go and run the semantic checks myself. Delegating would add latency without saving context.
 

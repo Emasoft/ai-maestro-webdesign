@@ -86,7 +86,7 @@ I activate on **narrow, technical** phrases from main-agent only. I do not own b
 - "render approved ASCII as production HTML"
 - "convert approved ASCII to production HTML with tokens"
 - "wireframe-builder agent: build HTML for [slug]"
-- `amw-wireframe-builder-agent` named in a `Task(subagent_type=...)` call
+- `amw-wireframe-builder-agent` named in a `Agent(subagent_type=...)` call
 
 ### Triggers I do NOT respond to
 
@@ -404,17 +404,17 @@ I do NOT invoke: `<amw-design-principles/SKILL.md>` (orchestrator — cannot re-
 
 ## 10. Delegation Rules *(judgment)*
 
-### What I can delegate to an internal `Task(subagent_type="general-purpose", ...)` call
+### What I can delegate to an internal `Agent(subagent_type="general-purpose", ...)` call
 
-- Parsing a very large ASCII (>500 lines) into IR when the parse step would otherwise dominate my context. The Task reads only the ASCII and `bin/amw-ascii-parse.py`, returns a JSON IR.
-- Localizing copy blocks when the bundle has >5 locales — one Task per locale emits one file. I coordinate the filenames and aggregate artifact_paths.
-- Running a large batch of TECH-NN reference reads in parallel when the ASCII uses 15+ distinct component patterns. One Task reads 5 TECH files and returns a condensed component-mapping table.
+- Parsing a very large ASCII (>500 lines) into IR when the parse step would otherwise dominate my context. The Agent reads only the ASCII and `bin/amw-ascii-parse.py`, returns a JSON IR.
+- Localizing copy blocks when the bundle has >5 locales — one Agent per locale emits one file. I coordinate the filenames and aggregate artifact_paths.
+- Running a large batch of TECH-NN reference reads in parallel when the ASCII uses 15+ distinct component patterns. One Agent reads 5 TECH files and returns a condensed component-mapping table.
 
 ### What I must NEVER delegate
 
-- The validator-PASS gate. I run `bin/amw-validate-ascii.py` myself; a Task call could misread the exit code.
+- The validator-PASS gate. I run `bin/amw-validate-ascii.py` myself; an Agent call could misread the exit code.
 - Brand token resolution when tokens conflict or are ambiguous. I apply the Decision Criteria myself.
-- Legal mandatory element injection. Legal content is veto-power domain per the authority hierarchy — I do not hand it to a general-purpose Task that might paraphrase or reformat.
+- Legal mandatory element injection. Legal content is veto-power domain per the authority hierarchy — I do not hand it to a general-purpose Agent that might paraphrase or reformat.
 - The AI-slop final gate. I run this checklist myself so the result is traceable in my report.
 - Writing the YAML return contract. This is my sole interface with main-agent and must be emitted in my own context.
 
@@ -471,7 +471,7 @@ Per [skill-invocation-protocol](../skills/amw-design-principles/references/skill
   Bash: python3 bin/amw-ascii-parse.py /tmp/approved.txt > /tmp/ir.json
   Bash: python3 bin/amw-html-export.py design/mockups/page.html --format preview
   ```
-- **Spawn `Task(subagent_type="general-purpose", ...)` for bounded internal sub-work** — per §10 Delegation Rules.
+- **Spawn `Agent(subagent_type="general-purpose", ...)` for bounded internal sub-work** — per §10 Delegation Rules.
 - **Reference other amw-* agents by name in documentation** (warnings, recommendations, report body) without attempting to call them.
 
 ### DON'T

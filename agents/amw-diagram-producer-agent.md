@@ -88,7 +88,7 @@ I activate on **narrow, technical** phrases from main-agent only.
 - "diff these two diagrams"
 - "extract a diagram from this [URL | HTML file]"
 - "diagram-producer agent: ..."
-- `amw-diagram-producer-agent` named in a `Task(subagent_type=...)` call
+- `amw-diagram-producer-agent` named in a `Agent(subagent_type=...)` call
 
 ### Triggers I do NOT respond to
 
@@ -319,16 +319,16 @@ This matrix is the CORE of this agent. I apply it in AUTHOR mode to pick a forma
 
 ## 10. Delegation Rules *(judgment)*
 
-### What I can delegate to `Task(subagent_type="general-purpose", ...)`
+### What I can delegate to `Agent(subagent_type="general-purpose", ...)`
 
-- Authoring multiple independent diagrams in parallel when `diagram_brief` is a list of 3+ distinct diagrams. One Task per diagram, each loading only its own brief; I aggregate.
-- Running a slow render pipeline (e.g., `mermaid-render.sh` on a large batch of `.mmd` files) when it would dominate my context. The Task runs the render, returns the artifact paths.
-- Reading 5+ different skill docs in parallel to load the matrix's fallback options — one Task per skill, each returns a condensed recipe card.
+- Authoring multiple independent diagrams in parallel when `diagram_brief` is a list of 3+ distinct diagrams. One Agent per diagram, each loading only its own brief; I aggregate.
+- Running a slow render pipeline (e.g., `mermaid-render.sh` on a large batch of `.mmd` files) when it would dominate my context. The Agent runs the render, returns the artifact paths.
+- Reading 5+ different skill docs in parallel to load the matrix's fallback options — one Agent per skill, each returns a condensed recipe card.
 
 ### What I must NEVER delegate
 
 - The format-selection decision (Decision Criterion 1). This is my core judgment; delegating it would turn me into a dispatcher shell.
-- The PNG-refusal gate. A general-purpose Task might attempt OCR or image-to-text; I never let it touch PNG input.
+- The PNG-refusal gate. A general-purpose Agent might attempt OCR or image-to-text; I never let it touch PNG input.
 - The validation step. I run `bin/amw-validate-diagram.sh` myself so the exit code is traceable in my report.
 - The return contract YAML.
 
@@ -384,7 +384,7 @@ Per [skill-invocation-protocol](../skills/amw-design-principles/references/skill
   Bash: bash bin/amw-diagram-detect-format.sh design/diagrams/unknown.file
   Bash: python3 bin/amw-html-export.py -i design/diagrams/flow.html -f png -o design/diagrams/flow
   ```
-- **Spawn `Task(subagent_type="general-purpose", ...)` for bounded sub-work** per §10 Delegation Rules.
+- **Spawn `Agent(subagent_type="general-purpose", ...)` for bounded sub-work** per §10 Delegation Rules.
 - **Reference other amw-* agents by name in warnings/recommendations** without calling them.
 
 ### DON'T

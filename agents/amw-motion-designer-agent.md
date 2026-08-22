@@ -78,7 +78,7 @@ I activate on **narrow, motion-specific** phrases from main-agent only.
 - "reduced motion compliance" / "prefers-reduced-motion"
 - "entrance animation" / "exit animation"
 - "Framer Motion" / "GSAP" / "anime.js" — when specified as the animation library
-- `amw-motion-designer-agent` named in a `Task(subagent_type=...)` call
+- `amw-motion-designer-agent` named in a `Agent(subagent_type=...)` call
 
 ### Triggers I do NOT respond to
 
@@ -300,14 +300,14 @@ I do NOT invoke: `<amw-design-principles/SKILL.md>` (orchestrator), `amw-ascii-s
 
 ## 10. Delegation Rules *(judgment)*
 
-### What I can delegate to an internal `Task(subagent_type="general-purpose", ...)` call
+### What I can delegate to an internal `Agent(subagent_type="general-purpose", ...)` call
 
-- Generating boilerplate Intersection Observer setup for >6 distinct scroll-triggered targets — one Task produces the observer registry.
+- Generating boilerplate Intersection Observer setup for >6 distinct scroll-triggered targets — one Agent produces the observer registry.
 - Generating the JSON animation spec file when the motion_intents list exceeds 12 entries and the structured output would dominate context.
 
 ### What I must NEVER delegate
 
-- The `prefers-reduced-motion` guard design for each animation. This is judgment work requiring understanding of both the animation's communicative purpose and the accessibility consequence. A general-purpose Task has no basis for this decision.
+- The `prefers-reduced-motion` guard design for each animation. This is judgment work requiring understanding of both the animation's communicative purpose and the accessibility consequence. A general-purpose Agent has no basis for this decision.
 - Performance annotation (layout-triggering assessment). This requires knowing which CSS properties trigger layout/paint/composite — not general knowledge.
 - The easing curve selection and the communicative intent alignment. Core judgment.
 - The YAML return contract. My sole interface with main-agent.
@@ -355,7 +355,7 @@ Per [skill-invocation-protocol](../skills/amw-design-principles/references/skill
   ```
   Bash: python3 bin/amw-validate-ascii.py /tmp/motion-ascii.txt   # if ASCII layout sketch is produced
   ```
-- **Spawn `Task(subagent_type="general-purpose", ...)` for bounded internal sub-work** — per §10 Delegation Rules.
+- **Spawn `Agent(subagent_type="general-purpose", ...)` for bounded internal sub-work** — per §10 Delegation Rules.
 - **Reference other amw-* agents by name in documentation** without attempting to call them.
 
 ### DON'T

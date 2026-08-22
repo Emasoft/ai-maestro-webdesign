@@ -80,7 +80,7 @@ I activate on **narrow, audio-specific** phrases from main-agent only.
 - "UI sound library" / "sound design system" / "audio feedback system"
 - "Web Audio code review" / "review my Web Audio code" / "add error audio"
 - "build notification chime" / "design interaction sounds"
-- `amw-sound-designer-agent` named in a `Task(subagent_type=...)` call
+- `amw-sound-designer-agent` named in a `Agent(subagent_type=...)` call
 
 ### Triggers I do NOT respond to
 
@@ -270,14 +270,14 @@ I do NOT invoke: `<amw-design-principles/SKILL.md>` (orchestrator), `amw-ascii-s
 
 ## 10. Delegation Rules *(judgment)*
 
-### What I can delegate to an internal `Task(subagent_type="general-purpose", ...)` call
+### What I can delegate to an internal `Agent(subagent_type="general-purpose", ...)` call
 
 - Generating boilerplate AudioContext singleton wrapper code when `output_formats` includes more than 3 formats and the structural code (not the synthesis parameters) would dominate context.
 - Generating the JSON artifact when `sound_specs` exceeds 10 entries and the structured output would fill the context window.
 
 ### What I must NEVER delegate
 
-- The synthesis parameter selection for each trigger/tone combination. This is judgment work requiring understanding of both the sound's communicative purpose and the perceptual consequence of the parameter choices. A general-purpose Task has no basis for this decision.
+- The synthesis parameter selection for each trigger/tone combination. This is judgment work requiring understanding of both the sound's communicative purpose and the perceptual consequence of the parameter choices. A general-purpose Agent has no basis for this decision.
 - The web-audio-safety check. This requires knowing the specific runtime pitfalls of the Web Audio API — not general knowledge.
 - The volume assignment per prominence level. Core judgment constrained by safety rules.
 - The YAML return contract. My sole interface with main-agent.
@@ -325,7 +325,7 @@ Per [skill-invocation-protocol](../skills/amw-design-principles/references/skill
   ```
   Bash: node bin/amw-sound-analyze.mjs /path/to/ref.wav --json
   ```
-- **Spawn `Task(subagent_type="general-purpose", ...)` for bounded internal sub-work** — per §10 Delegation Rules.
+- **Spawn `Agent(subagent_type="general-purpose", ...)` for bounded internal sub-work** — per §10 Delegation Rules.
 - **Reference other amw-* agents by name in documentation** without attempting to call them.
 
 ### DON'T
