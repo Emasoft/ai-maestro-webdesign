@@ -1,12 +1,11 @@
 ---
 trdd-id: EY2UT2IN
 title: the GitHub config of Emasoft/ai-maestro-webdesign is off-baseline — NO_PR_REVIEW
-column: blocked
-pre-block-column: proposal
-blocked-by: [janitor#283]
+column: superseded
+superseded-by: [janitor#283]
 external-refs: [https://github.com/Emasoft/ai-maestro-janitor/issues/283]
 created: 2026-08-20T01:50:33+0200
-updated: 2026-08-20T08:59:00+0200
+updated: 2026-08-25T13:57:20+0200
 current-owner: janitor
 task-type: bugfix
 severity: medium
@@ -19,7 +18,19 @@ ticket-origin: fleet-github-config
 
 # the GitHub config of Emasoft/ai-maestro-webdesign is off-baseline — NO_PR_REVIEW
 
-## ⏵ STATE — READ THIS FIRST ON RESUME (authoritative; supersedes the body) — 2026-08-20
+## ⏵ STATE — READ THIS FIRST ON RESUME (authoritative; supersedes the body) — 2026-08-25
+
+**CLOSED — SUPERSEDED by the upstream detector fix (janitor#283, CLOSED/COMPLETED 2026-08-20T06:56:51Z).**
+Verified first-hand 2026-08-25 before archiving: (1) janitor#283 state CLOSED, reason COMPLETED;
+(2) the installed janitor 3.3.26 carries the fix — `lib/github_config_audit.py:218` now gates
+NO_PR_REVIEW on `facts.pr_review_expected` (the builder's own conditional predicate) instead of
+firing unconditionally; (3) the repo's three baseline rulesets (`baseline-history-protect`
+18894431, `baseline-pr-and-checks` 18863945, `baseline-tag-protect` 18894433) are all
+`enforcement: active` — the correct solo-owner shape. The finding self-cleared as the hub ruling
+predicted; no repo change was ever needed or made. Archived per that ruling
+(superseded-by-upstream-fix), decision delegated by USER 2026-08-25.
+
+Original held state (historical):
 
 **HELD — blocked-by janitor#283 (detector false positive). DO NOT APPROVE, DO NOT APPLY.**
 
@@ -73,5 +84,9 @@ path, and closes the ticket with an explicit status.
 
 - 2026-08-20T08:59:00+0200 — HELD by webdesign main Claude on hub ruling (ai-maestro-e7):
   DO NOT APPLY — false positive of janitor#283; blocked-by set, awaiting upstream detector fix.
+- 2026-08-25T13:57:20+0200 — SUPERSEDED by webdesign main Claude (decision delegated by USER).
+  janitor#283 verified CLOSED/COMPLETED; fix verified present in installed janitor 3.3.26
+  (audit gates NO_PR_REVIEW on pr_review_expected); repo rulesets verified correct and active.
+  Archived as superseded-by-upstream-fix per the 2026-08-20 hub ruling. No repo change made.
 
 ## Notes and lessons learned
