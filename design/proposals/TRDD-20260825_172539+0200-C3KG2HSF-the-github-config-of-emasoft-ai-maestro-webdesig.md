@@ -6,7 +6,7 @@ pre-block-column: proposal
 blocked-by: [janitor-v3.3.27-release]
 external-refs: [https://github.com/Emasoft/ai-maestro-janitor/issues/283]
 created: 2026-08-25T17:25:39+0200
-updated: 2026-08-25T17:50:00+0200
+updated: 2026-08-26T16:46:25+0200
 current-owner: janitor
 task-type: bugfix
 severity: medium
@@ -19,7 +19,7 @@ ticket-origin: fleet-github-config
 
 # the GitHub config of Emasoft/ai-maestro-webdesign is off-baseline — NO_PR_REVIEW
 
-## ⏵ STATE — READ THIS FIRST ON RESUME (authoritative; supersedes the body) — 2026-08-25
+## ⏵ STATE — READ THIS FIRST ON RESUME (authoritative; supersedes the body) — 2026-08-26
 
 **HELD — DO NOT APPROVE, DO NOT REFUSE YET. Blocked on the janitor v3.3.27 release.**
 
@@ -37,6 +37,14 @@ carries NO `require-pull-request:` field (grep 0 hits), so under the NEW resolut
 
 Card kept OPEN as `blocked` (not refused) deliberately: the open card's dedupe-key
 `GHCFG-001:Emasoft/ai-maestro-webdesign` suppresses further re-mints while 3.3.26 keeps running.
+
+**GOTCHA — do NOT re-verify the root cause with a bare subprocess call to
+`require_pull_request_for()`.** Outside the ai-maestro harness it returns False, the finding looks
+spurious, and the card looks refusable. Someone already ran that check and drew the wrong
+conclusion from it. The predicate is harness-context-dependent by construction, so any check that
+does not run inside the harness is measuring a different thing. Verify against the release
+evidence in NEXT ACTION instead. (Added 2026-08-26 — this guardrail had been living only in an
+ephemeral gitignored handoff.)
 
 **NEXT ACTION:** when janitor v3.3.27 is verifiably released AND installed (release visible via
 `gh release view --repo Emasoft/ai-maestro-janitor`, cache dir 3.3.27 present, harness branch
