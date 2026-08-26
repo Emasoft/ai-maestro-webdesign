@@ -38,13 +38,22 @@ carries NO `require-pull-request:` field (grep 0 hits), so under the NEW resolut
 Card kept OPEN as `blocked` (not refused) deliberately: the open card's dedupe-key
 `GHCFG-001:Emasoft/ai-maestro-webdesign` suppresses further re-mints while 3.3.26 keeps running.
 
+That suppression is CODE-VERIFIED, not assumed (checked 2026-08-26 against installed 3.3.26).
+`ticket_proposal.propose()` (`scripts/lib/ticket_proposal.py:226-236`) scans `design/proposals/`
+for a matching `ticket-dedupe-key` and returns the existing card with `is_new=False`. The match is
+key-based and does NOT care that the column is `blocked`, so holding the card here really does
+suppress re-mints — moving or archiving it would let them resume while 3.3.26 runs. Two
+INDEPENDENT layers, easy to conflate: `fleet-github-config-seen.txt` is a seen-HASH that dedupes
+only the printed drift LINE, never card minting. And `clear_issue("GHCFG-001")` auto-withdraws
+this card once the finding stops firing, so no manual cleanup is owed after v3.3.27 lands.
+
 **GOTCHA — do NOT re-verify the root cause with a bare subprocess call to
 `require_pull_request_for()`.** Outside the ai-maestro harness it returns False, the finding looks
 spurious, and the card looks refusable. Someone already ran that check and drew the wrong
 conclusion from it. The predicate is harness-context-dependent by construction, so any check that
 does not run inside the harness is measuring a different thing. Verify against the release
-evidence in NEXT ACTION instead. (Added 2026-08-26 — this guardrail had been living only in an
-ephemeral gitignored handoff.)
+evidence in NEXT ACTION instead. (Added here 2026-08-26; it already existed in LOCAL memory as
+`ATOM-AQX5-MJBV`, but had no git-tracked home.)
 
 **NEXT ACTION:** when janitor v3.3.27 is verifiably released AND installed (release visible via
 `gh release view --repo Emasoft/ai-maestro-janitor`, cache dir 3.3.27 present, harness branch
@@ -94,5 +103,12 @@ path, and closes the ticket with an explicit status.
   latest release still v3.3.26, so holding blocked-by the v3.3.27 release rather than refusing on
   an unverifiable citation. PRRD verified: no `require-pull-request:` field ⇒ no rule owed under
   the new semantics.
+- 2026-08-26T16:46:25+0200 — STATE block EXTENDED by webdesign main Claude (same delegated
+  authority; `current-owner:` remains `janitor`). No decision changed and the hold is unaltered —
+  latest release and installed cache are both still v3.3.26. Added two things that had been living
+  only in an ephemeral gitignored session handoff: the GOTCHA against re-verifying the root cause
+  via a bare subprocess call, and the code-verification of the dedupe-key suppression. `updated:`
+  and the STATE heading date bumped for these additions only; the PRRD zero-hit grep and the
+  1eeb3fed 404 both date from 2026-08-25 and were NOT re-checked today.
 
 ## Notes and lessons learned
