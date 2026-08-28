@@ -165,6 +165,8 @@ if yaml_header.status == "ok":
     proceed_with_next_step()
 ```
 
+Note there is no fourth branch, and that is deliberate only for the three values this contract defines. If `parse_yaml_frontmatter(result)` fails, or the tool result is marked **partial by the harness** rather than by the sub-agent (a `maxTurns`-truncated run, Claude Code 2.1.247), main-agent MUST treat it as `status: failed` and retry or escalate — never fall through the three `if`s and proceed as if the step succeeded. A harness-marked partial run is not the same thing as `status: partial`: `partial` is a sub-agent's deliberate self-report of incomplete work, whereas the harness flag means the sub-agent was stopped at its turn limit before it chose to stop. The changelog says the result is *marked* partial; it does not say whether the text is also cut mid-header. Treat both readings the same way — that is why the rule above is a disjunction (parse failed **or** flagged partial) rather than a test for malformed YAML.
+
 In practice main-agent is a language model, not a parser — but it treats the YAML header as structured data and the markdown body as supplementary detail. Sub-agents that skip the YAML header force main-agent to read the entire body, which is what the contract is designed to prevent.
 
 ## Contract invariants (enforced by smoke tests)
