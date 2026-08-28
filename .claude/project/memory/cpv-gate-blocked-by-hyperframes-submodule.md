@@ -8,6 +8,7 @@ metadata:
   type: project
   tier: component
   globs: ["external/hyperframes/**", ".claude-plugin/plugin.json"]
+publish-globally: false
 ---
 
 **Don't panic — webdesign's own code is NOT the problem.** When `cpv ... plugin .` reports **INVALID** with ~20 CRITICAL security findings, **all 20/20 CRITICAL are inside the vendored `external/hyperframes/` git submodule** (gitlink, mode 160000, v0.4.30) — upstream heygen-com code (Dockerfiles, TS source, ffmpeg/browser-manager, package.json) that webdesign neither owns nor may edit (RULE 0 + the cross-project rule). webdesign's OWN code has **0 CRITICAL**; only a few MAJOR/MINOR/NIT. All but one were the skillaudit doc-content false-positive category tracked in cpv#83 (PATH_TRAVERSAL / CRED_ENV_SAFE / REGEX_DOS / CMD_INJECTION matching reference/example prose) — but **one was a REAL command injection** in `bin/amw-sound-analyze.mjs` (execSync interpolating `process.argv[2]` into a shell string), now FIXED (commit a5d3e11, switched to `execFileSync` arg-array).[^1]

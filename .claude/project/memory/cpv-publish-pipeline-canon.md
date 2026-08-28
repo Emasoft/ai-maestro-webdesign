@@ -8,6 +8,7 @@ metadata:
   type: project
   tier: component
   globs: ["scripts/publish.py", ".github/workflows/**", ".jscpd.json"]
+publish-globally: false
 ---
 
 webdesign publishes ONLY through `scripts/publish.py` — never a bare `git push` (a

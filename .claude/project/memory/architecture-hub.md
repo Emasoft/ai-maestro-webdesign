@@ -8,6 +8,7 @@ metadata:
   type: project
   tier: hub
   globs: ["skills/**", "agents/**", "bin/**", "commands/**", "hooks/**"]
+publish-globally: false
 ---
 
 PROJECT-scope wiki-memory hub for the **ai-maestro-webdesign** plugin (git-tracked + shared). This is the landing page for contributor-facing knowledge that is NOT derivable from the code or `CLAUDE.md` — add PROJECT-scope notes here and link them from this hub.
