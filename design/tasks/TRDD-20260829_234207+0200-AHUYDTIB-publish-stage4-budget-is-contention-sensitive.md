@@ -35,6 +35,14 @@ the budget question is genuinely open — reopen this card then, with that measu
 The ratio needs no baseline, which is the point: it is the one reading that stays true as the
 tree changes.
 
+**This invocation has been executed, not merely prescribed** (2026-08-29): it returns
+`real 403.93 / user 212.87 / sys 32.79` and exit 0. Two things that matters for — `time` DOES
+account for `uvx`'s children (a `user` near zero would have meant the test could only ever say
+"contention", i.e. a check incapable of returning the other answer), and the reading was **mixed**,
+not a clean contention verdict: 246s CPU inside 404s wall. So expect a judgement call, not a
+verdict. **Run it at least twice** — two runs 40 minutes apart on this same commit differed by
+54% (262s and 404s wall), so one draw decides nothing.
+
 ## What was measured (2026-08-29, first-hand)
 
 | run | context | elapsed | verdict |
@@ -51,13 +59,24 @@ tree changes.
 is a statement about the machine, not about this repo. The validator also printed `✓ All checks
 passed` inside the run its wrapper killed — the content was clean; only the clock ran out.
 
-*Standalone vs "normal" — UNVERIFIED.* The 262s figure is measured; the 67-123s it is being
-compared against is **not** — it is prose from the call-site comment, introduced by `9abf7d4` on
-2026-08-08. Fifteen commits of documentation have landed since, and markdown is precisely the
-surface that dominates this stage, so the tree that produced those numbers is not this tree. The
-ratio "2-4x slower" therefore has a measured numerator and an inherited denominator, and if the
-true current baseline were nearer 200s the contention reading would weaken sharply. Anyone
-reopening this must re-measure rather than trust the table's third row.
+*Standalone vs "normal" — UNVERIFIED, and the earlier reason given here was wrong.* The 262s
+figure is measured; the 67-123s it is compared against is **not** — it is prose from the call-site
+comment, introduced by `9abf7d4` on 2026-08-08. An earlier revision of this card justified
+distrusting it by claiming the tree had grown since; that claim was itself unmeasured and is
+FALSE. Measured: 945 tracked `.md` files at `9abf7d4` against 958 now, +1.4% over 43 commits. The
+tree that produced the baseline is, to within noise, this tree.
+
+The denominator therefore stays suspect for a *different* and better reason — **variance**. Two
+standalone runs of the identical command on the identical commit, roughly 40 minutes apart,
+returned **262s and 404s**: a 54% spread. Any single timing here, including both of those and
+whatever three runs produced the 67-123s figure, is one draw from a wide distribution. Do not
+build a ratio out of two single draws.
+
+The 403.93s run was taken under `/usr/bin/time -p`: `user 212.87` + `sys 32.79` = 245.7s of real
+CPU against 403.9s wall. Two things follow, and they point in opposite directions — hold both.
+Contention is real (39% of wall is not CPU). But the work is also genuinely heavy: ~246s of CPU
+is a large fraction of a 600s budget on its own, so a quiet host is not unlimited headroom, and
+further growth in this tree will blow the budget with no contention at all.
 
 ## Why the decision is "do not raise it"
 
@@ -88,6 +107,16 @@ release from a loaded machine will meet this.
     and above all DO NOT copy that number into a card's NEXT ACTION, BECAUSE a measured numerator
     over an inherited denominator is not a measurement, and a threshold written into a durable
     artifact gets acted on months later as though it were one — here the number came from
-    `9abf7d4` (2026-08-08), 15 doc commits before the tree it was being applied to. DO measure a
-    ratio that carries its own reference instead: `user`+`sys` against `real` answers "is the
-    machine busy" with no historical figure at all, and stays true as the repo grows.
+    `9abf7d4` (2026-08-08). DO measure a ratio that carries its own reference instead: `user`+`sys`
+    against `real` answers "is the machine busy" with no historical figure at all, and stays true
+    as the repo grows.
+
+[^2]: [id=ATOM-AHUY-PRESCRIBE status=active keywords="prescribed a command without running it,
+    untested procedure in a document, wrote a recipe I never executed, fix that repeats the bug it
+    fixes, single timing run, timing variance" ocd=2026-08-29 lmd=2026-08-29]
+    DO NOT write a diagnostic command into a durable artifact without EXECUTING it first, BECAUSE
+    replacing an untested number with an untested command is the same defect with a wider blast
+    radius — a wrong threshold yields a wrong conclusion, a wrong command yields none and the
+    reader improvises. Running it here changed the finding twice over: it disproved that the metric
+    might ignore `uvx`'s children, and it exposed a 54% spread between two runs of the same command
+    on the same commit. DO run it, at least twice, and record the spread beside the figure.
