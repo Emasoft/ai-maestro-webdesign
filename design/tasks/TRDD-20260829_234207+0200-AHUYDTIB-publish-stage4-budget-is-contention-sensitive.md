@@ -42,17 +42,30 @@ sysctl -n hw.ncpu   # cores
 uptime              # 1/5/15-minute load averages
 ```
 
-Load average meaningfully above the core count means the machine is oversubscribed and any
-wall-clock timing taken on it is inflated by an unknown factor: wait, do not touch the timeout.
-Load at or below the core count means the timing is trustworthy — and if stage 4 still approaches
-600s under those conditions, the budget question is genuinely open and this card should be
-reopened with that measurement attached.
+**Sample load AFTER the timed run, and read the 5- and 15-minute columns, not the 1-minute one.**
+A stage-4 run lasts several minutes, so the 1-minute average taken afterwards describes only the
+minute after the work finished; sampling beforehand describes a window that predates it. Only the
+longer averages provably span the run. This is not pedantry — the first version of this card cited
+the 1-minute figure, which was both the wrong window and the largest of the three on offer.
+
+Load meaningfully above the core count means the machine is oversubscribed and any wall-clock
+timing taken on it is inflated by an unknown factor: wait, do not touch the timeout. Load at or
+below the core count means the timing is trustworthy — and if stage 4 still approaches 600s under
+those conditions, the budget question is genuinely open and this card should be reopened with that
+measurement attached.
 
 **Executed, not merely prescribed** (2026-08-29): `real 403.93 / user 212.87 / sys 32.79`, exit 0,
-on a box reporting **14 cores at load average 88.31** — 6.3x oversubscribed. That load figure, not
-the CPU ratio, is what makes the contention reading solid. **Run any timing at least twice**: two
-runs 40 minutes apart on this same commit returned 262s and 404s, so a single draw decides nothing
-(and two do not make a distribution either).
+on a 14-core box whose 15-minute load average over the run window was **74.89 — 5.3x
+oversubscribed** (a later sample read 83.88, and the 1-minute figure spiked to 127.85; saturation
+was continuous, not a blip). That load reading, not any CPU ratio, is what makes the contention
+half solid.
+
+Observed average concurrency during that run was `(user+sys)/real` = **0.61x** — under one core.
+Whatever stage 4 does, on that occasion it was not spreading across the 14 available; it was
+starved, serial, or I/O-blocked. This is a further reason the idle-machine cost stays unknown.
+
+**Run any timing at least twice**: two runs 40 minutes apart on this same commit returned 262s and
+404s, so a single draw decides nothing (and two do not make a distribution either).
 
 ## What was measured (2026-08-29, first-hand)
 
@@ -90,9 +103,10 @@ withdrawn.** `user` aggregates across cores; this host has 14, so 245.7 CPU-seco
 little as ~18s of wall at full parallelism. Nothing here establishes how long stage 4 takes on an
 idle machine, and CPV's 15-language lint over 1151 files is exactly the shape that parallelizes.
 
-What the same run DID establish, correctly and without arithmetic: the host reported **load average
-88.31 across 14 cores**, 6.3x oversubscribed. That is direct evidence for the contention half and
-is stronger than the ratio it replaces.
+What was established correctly and without arithmetic: the host's **15-minute load average over the
+run window was 74.89 across 14 cores**, 5.3x oversubscribed. That is direct evidence for the
+contention half and is stronger than the ratio it replaces. (An earlier revision cited 88.31 here —
+the 1-minute average, sampled after the run had already finished. See [^4].)
 
 ## Why the decision is "do not raise it"
 
@@ -147,3 +161,14 @@ release from a loaded machine will meet this.
     into a committed card and inverted its conclusion from "contention" to "the work is heavy". DO
     read saturation directly instead: `sysctl -n hw.ncpu` against `uptime`'s load average answers
     "is this machine oversubscribed" with no division and no assumption about parallelism.
+
+[^4]: [id=ATOM-AHUY-WINDOW status=active keywords="load average which column, 1-minute vs 15-minute,
+    sampled after the run, attributed a reading to the wrong moment, picked the number that helped,
+    measurement window does not cover the event" ocd=2026-08-29 lmd=2026-08-29]
+    DO NOT quote a 1-minute load average for a job that ran for minutes and had already finished
+    when you sampled, BECAUSE that window describes the time AFTER the work, not during it — and
+    when three figures are on offer, reaching for the largest is how a moment-substitution turns
+    into a thumb on the scale. Here 88.31 (1-min, post-run) was cited where 74.89 (15-min, spanning
+    the run) was the only defensible figure; the conclusion held at 5.3x instead of 6.3x, but the
+    error favoured the argument being made. DO sample AFTER the run and read the 5- or 15-minute
+    column, and say which column and which moment the number came from.
