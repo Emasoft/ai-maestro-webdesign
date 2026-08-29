@@ -29,19 +29,30 @@ machine" with "bigger repo". Run the validator under `/usr/bin/time` and read th
   --with pyyaml cpv-remote-validate plugin . --strict
 ```
 
-If `user` + `sys` is a small fraction of `real`, the machine is the bottleneck: wait for it to
-quiet down, do not touch the timeout. If `user` approaches `real`, the work itself has grown and
-the budget question is genuinely open — reopen this card then, with that measurement attached.
-The ratio needs no baseline, which is the point: it is the one reading that stays true as the
-tree changes.
+**Do NOT reason from `user`/`real` as if it were a contention fraction.** `user` aggregates CPU
+across every core; `real` is wall on one clock. Dividing them is only meaningful on a single-core
+box, and this fleet is not — an earlier revision of this card made exactly that error (see [^3]).
+`/usr/bin/time` still earns its place for one narrow thing: a `user` far above zero proves the
+accounting includes `uvx`'s children, so the run really was measured.
 
-**This invocation has been executed, not merely prescribed** (2026-08-29): it returns
-`real 403.93 / user 212.87 / sys 32.79` and exit 0. Two things that matters for — `time` DOES
-account for `uvx`'s children (a `user` near zero would have meant the test could only ever say
-"contention", i.e. a check incapable of returning the other answer), and the reading was **mixed**,
-not a clean contention verdict: 246s CPU inside 404s wall. So expect a judgement call, not a
-verdict. **Run it at least twice** — two runs 40 minutes apart on this same commit differed by
-54% (262s and 404s wall), so one draw decides nothing.
+**Read saturation directly instead — it needs no baseline and no ratio:**
+
+```bash
+sysctl -n hw.ncpu   # cores
+uptime              # 1/5/15-minute load averages
+```
+
+Load average meaningfully above the core count means the machine is oversubscribed and any
+wall-clock timing taken on it is inflated by an unknown factor: wait, do not touch the timeout.
+Load at or below the core count means the timing is trustworthy — and if stage 4 still approaches
+600s under those conditions, the budget question is genuinely open and this card should be
+reopened with that measurement attached.
+
+**Executed, not merely prescribed** (2026-08-29): `real 403.93 / user 212.87 / sys 32.79`, exit 0,
+on a box reporting **14 cores at load average 88.31** — 6.3x oversubscribed. That load figure, not
+the CPU ratio, is what makes the contention reading solid. **Run any timing at least twice**: two
+runs 40 minutes apart on this same commit returned 262s and 404s, so a single draw decides nothing
+(and two do not make a distribution either).
 
 ## What was measured (2026-08-29, first-hand)
 
@@ -72,11 +83,16 @@ returned **262s and 404s**: a 54% spread. Any single timing here, including both
 whatever three runs produced the 67-123s figure, is one draw from a wide distribution. Do not
 build a ratio out of two single draws.
 
-The 403.93s run was taken under `/usr/bin/time -p`: `user 212.87` + `sys 32.79` = 245.7s of real
-CPU against 403.9s wall. Two things follow, and they point in opposite directions — hold both.
-Contention is real (39% of wall is not CPU). But the work is also genuinely heavy: ~246s of CPU
-is a large fraction of a 600s budget on its own, so a quiet host is not unlimited headroom, and
-further growth in this tree will blow the budget with no contention at all.
+*Is the work itself heavy? — STILL UNKNOWN, and an earlier revision of this card wrongly said it
+was.* That revision divided 245.7s of `user`+`sys` by 403.9s of `real` and concluded the work was
+"genuinely heavy" at ~246s of CPU against a 600s budget. **That is a units error and the claim is
+withdrawn.** `user` aggregates across cores; this host has 14, so 245.7 CPU-seconds could be as
+little as ~18s of wall at full parallelism. Nothing here establishes how long stage 4 takes on an
+idle machine, and CPV's 15-language lint over 1151 files is exactly the shape that parallelizes.
+
+What the same run DID establish, correctly and without arithmetic: the host reported **load average
+88.31 across 14 cores**, 6.3x oversubscribed. That is direct evidence for the contention half and
+is stronger than the ratio it replaces.
 
 ## Why the decision is "do not raise it"
 
@@ -120,3 +136,14 @@ release from a loaded machine will meet this.
     reader improvises. Running it here changed the finding twice over: it disproved that the metric
     might ignore `uvx`'s children, and it exposed a 54% spread between two runs of the same command
     on the same commit. DO run it, at least twice, and record the spread beside the figure.
+
+[^3]: [id=ATOM-AHUY-CORES status=active keywords="user time divided by real time, CPU percentage
+    from time output, is the work heavy or the machine busy, contention fraction, multi-core time
+    accounting, units error in a ratio" ocd=2026-08-29 lmd=2026-08-29]
+    DO NOT divide `user`+`sys` by `real` and read the result as a contention fraction, BECAUSE
+    `user` sums CPU across every core while `real` is a single wall clock — the quotient is only
+    meaningful on a one-core machine, and on this 14-core host it made 245.7 CPU-seconds look like
+    "61% of 404s wall" when full parallelism would put the same work near 18s. That error survived
+    into a committed card and inverted its conclusion from "contention" to "the work is heavy". DO
+    read saturation directly instead: `sysctl -n hw.ncpu` against `uptime`'s load average answers
+    "is this machine oversubscribed" with no division and no assumption about parallelism.
