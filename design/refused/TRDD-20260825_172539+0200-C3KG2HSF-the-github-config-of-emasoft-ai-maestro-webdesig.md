@@ -1,12 +1,11 @@
 ---
 trdd-id: C3KG2HSF
 title: the GitHub config of Emasoft/ai-maestro-webdesign is off-baseline — NO_PR_REVIEW
-column: blocked
-pre-block-column: proposal
-blocked-by: [janitor-v3.3.27-release]
+column: refused
+blocked-by: []
 external-refs: [https://github.com/Emasoft/ai-maestro-janitor/issues/283]
 created: 2026-08-25T17:25:39+0200
-updated: 2026-08-26T16:46:25+0200
+updated: 2026-08-29T22:50:40+0200
 current-owner: janitor
 task-type: bugfix
 severity: medium
@@ -19,9 +18,16 @@ ticket-origin: fleet-github-config
 
 # the GitHub config of Emasoft/ai-maestro-webdesign is off-baseline — NO_PR_REVIEW
 
-## ⏵ STATE — READ THIS FIRST ON RESUME (authoritative; supersedes the body) — 2026-08-26
+## ⏵ STATE — READ THIS FIRST ON RESUME (authoritative; supersedes the body) — 2026-08-29
 
-**HELD — DO NOT APPROVE, DO NOT REFUSE YET. Blocked on the janitor v3.3.27 release.**
+**CLOSED — REFUSED. The hold below is DISCHARGED; the upstream fix shipped.** The finding was a
+false positive and is now structurally impossible: janitor **v3.4.1** is released and installed,
+and `grep -n 'BACKEND_AIMAESTRO|AIMAESTRO' scripts/lib/branch_protection_lib.py` on that build
+returns ZERO hits — the harness branch is gone (its `require_pull_request_for` docstring, line 208,
+says that removal IS the fix). This repo's PRRD still has no `require-pull-request:` field, so
+resolution lands on step 3 → False → no `pull_request` rule is owed. Everything below is the
+historical record of the hold; **do not act on it.** The GOTCHA against re-verifying via a bare
+subprocess call remains true and is worth keeping.
 
 This is a RE-FIRE of the GHCFG-001 finding previously held/archived as TRDD-EY2UT2IN. Root cause
 verified first-hand 2026-08-25: deployed janitor 3.3.26's `branch_protection_lib.py:150` makes
@@ -61,7 +67,9 @@ gone from `branch_protection_lib.py`), archive this card as superseded-by-upstre
 EY2UT2IN. If instead the PRRD ever sets `require-pull-request: true`, APPROVE the ticket — the
 finding would then be genuinely correct.
 
-**PROPOSED BY THE JANITOR — awaiting approval. NOT authorized to execute.**
+**WITHDRAWN BY THE JANITOR — the finding is GONE. No human declined this.**
+
+The condition this proposal described is no longer detectable as of 2026-08-29 (fixed by hand, or it was transient). It is kept as a record, never deleted. If the same condition reappears, the janitor proposes it again with a NEW id — this one is closed.
 
 The janitor detected this in code the **USER owns**, so it may only propose. It has NOT touched
 anything and will not, until a human or the main Claude approves by running:
@@ -110,5 +118,23 @@ path, and closes the ticket with an explicit status.
   via a bare subprocess call, and the code-verification of the dedupe-key suppression. `updated:`
   and the STATE heading date bumped for these additions only; the PRRD zero-hit grep and the
   1eeb3fed 404 both date from 2026-08-25 and were NOT re-checked today.
+- 2026-08-29T22:50:40+0200 — REFUSED by webdesign main Claude (same delegated USER authority).
+  The hold's own NEXT ACTION conditions were re-measured first-hand today and all three now hold:
+  latest release is **v3.4.1** (`gh api repos/Emasoft/ai-maestro-janitor/releases/latest`), 3.4.0
+  and 3.4.1 are both in the plugin cache with 3.4.1 loaded, and the harness branch is GONE from
+  `scripts/lib/branch_protection_lib.py` (grep for `BACKEND_AIMAESTRO|AIMAESTRO` exits 1, zero
+  hits). The PRRD zero-hit grep for `require-pull-request:` was RE-RUN today, not carried over.
+  Per the GOTCHA, the predicate was NOT called in a subprocess — this is source inspection, which
+  is what NEXT ACTION specified. The janitor had already withdrawn the finding and moved the file
+  to `design/refused/`, but with a raw move that left `column: blocked` contradicting the folder;
+  this edit reconciles the frontmatter and records the rename in git. Refused, not archived,
+  because it was never approved.
+  **Evidence classes, kept distinct (peer review by ai-maestro-d7, same date):** the zero-hit grep
+  proves the harness branch STRING is absent from the installed build — it is not by itself proof
+  of BEHAVIOUR, since `require_pull_request_for` decides per repo at apply time. The behavioural
+  evidence is separate and first-hand: the running applier's own guard line tonight read
+  `baseline-pr-and-checks (no pull_request rule (single-party repo — see require_pull_request_for)`,
+  which is the deployed code reporting its own decision for THIS repo, and the janitor withdrew
+  the finding on its own. Do not read this refusal as behaviour-verified by the grep alone.
 
 ## Notes and lessons learned
