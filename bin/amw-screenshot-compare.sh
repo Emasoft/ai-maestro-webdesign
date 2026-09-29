@@ -45,57 +45,84 @@ REF=""
 DIST=""
 
 usage() {
-  sed -n '2,30p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+	sed -n '2,30p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 
 while [[ $# -gt 0 ]]; do
-  case "$1" in
-    --threshold) THRESHOLD="${2:?--threshold needs a value}"; shift 2 ;;
-    --model|-m)  MODEL="${2:?--model needs a value}"; shift 2 ;;
-    --out)       OUT_DIR="${2:?--out needs a value}"; shift 2 ;;
-    -h|--help)   usage; exit 0 ;;
-    -*)          echo "ERROR: unknown option: $1" >&2; exit 2 ;;
-    *)
-      if [[ -z "$REF" ]]; then REF="$1"
-      elif [[ -z "$DIST" ]]; then DIST="$1"
-      else echo "ERROR: too many positional args" >&2; exit 2; fi
-      shift ;;
-  esac
+	case "$1" in
+	--threshold)
+		THRESHOLD="${2:?--threshold needs a value}"
+		shift 2
+		;;
+	--model | -m)
+		MODEL="${2:?--model needs a value}"
+		shift 2
+		;;
+	--out)
+		OUT_DIR="${2:?--out needs a value}"
+		shift 2
+		;;
+	-h | --help)
+		usage
+		exit 0
+		;;
+	-*)
+		echo "ERROR: unknown option: $1" >&2
+		exit 2
+		;;
+	*)
+		if [[ -z "$REF" ]]; then
+			REF="$1"
+		elif [[ -z "$DIST" ]]; then
+			DIST="$1"
+		else
+			echo "ERROR: too many positional args" >&2
+			exit 2
+		fi
+		shift
+		;;
+	esac
 done
 
-[[ -n "$REF" && -n "$DIST" ]] || { usage; exit 2; }
+[[ -n "$REF" && -n "$DIST" ]] || {
+	usage
+	exit 2
+}
 
 if [[ ! -x "$FCVVDP" ]]; then
-  cat >&2 <<EOF
+	cat >&2 <<EOF
 ERROR: fcvvdp binary not found at: $FCVVDP
 Build it (Apache-2.0, requires Zig 0.16.x):
   git clone --depth 1 --branch 0.3.0 https://github.com/halidecx/fcvvdp.git "$REPO_ROOT/libs_dev/fcvvdp"
   ( cd "$REPO_ROOT/libs_dev/fcvvdp" && zig build --release=fast )
 Or point AMW_FCVVDP_BIN at an existing fcvvdp binary.
 EOF
-  exit 3
+	exit 3
 fi
 
 for f in "$REF" "$DIST"; do
-  [[ -f "$f" ]] || { echo "ERROR: file not found: $f" >&2; exit 2; }
+	[[ -f "$f" ]] || {
+		echo "ERROR: file not found: $f" >&2
+		exit 2
+	}
 done
 
 # fcvvdp writes the banner AND the -j JSON to stderr; merge and isolate the JSON.
 raw="$("$FCVVDP" -j -m "$MODEL" "$REF" "$DIST" 2>&1)" || {
-  printf '%s\n' "$raw" >&2
-  echo "ERROR: fcvvdp failed (dimension mismatch is the usual cause)." >&2
-  exit 4
+	printf '%s\n' "$raw" >&2
+	echo "ERROR: fcvvdp failed (dimension mismatch is the usual cause)." >&2
+	exit 4
 }
 
 jod="$(printf '%s' "$raw" | python3 -c "import sys,json,re; t=sys.stdin.read(); m=re.search(r'\{.*\}', t, re.S); print(json.loads(m.group(0))['jod'])")" || {
-  echo "ERROR: could not parse fcvvdp output:" >&2
-  printf '%s\n' "$raw" >&2
-  exit 4
+	echo "ERROR: could not parse fcvvdp output:" >&2
+	printf '%s\n' "$raw" >&2
+	exit 4
 }
 
 if [[ -n "$OUT_DIR" ]]; then
-  mkdir -p "$OUT_DIR"
-  printf '%s' "$raw" | python3 -c "import sys,re; t=sys.stdin.read(); m=re.search(r'\{.*\}', t, re.S); sys.stdout.write(m.group(0) if m else '{}')" > "$OUT_DIR/score.json"
+	mkdir -p "$OUT_DIR"
+	printf '%s' "$raw" | python3 -c "import sys,re; t=sys.stdin.read(); m=re.search(r'\{.*\}', t, re.S); sys.stdout.write(m.group(0) if m else '{}')" >"$OUT_DIR/score.json"
 fi
 
 verdict="$(awk -v j="$jod" -v t="$THRESHOLD" 'BEGIN{print (j>=t)?"PASS":"FAIL"}')"

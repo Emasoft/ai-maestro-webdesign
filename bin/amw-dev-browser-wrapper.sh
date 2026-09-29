@@ -45,43 +45,44 @@ mkdir -p "$OUT_DIR"
 
 # Preflight
 if ! command -v dev-browser >/dev/null 2>&1; then
-  cat >&2 <<EOF
+	cat >&2 <<EOF
 ERROR: dev-browser CLI not found on PATH.
   Install with:   /amw-init
   Or manually:    a global npm install of the dev-browser package, then its
                   one-time install sub-command.
 EOF
-  exit 1
+	exit 1
 fi
 
 # Headless by default; HEADFUL=1 opts into a visible browser (per the
 # always-headless test rule). Script-execution cap = page timeout + 30s.
 HEADLESS_FLAGS=(--headless)
 [[ "${HEADFUL:-}" == "1" ]] && HEADLESS_FLAGS=()
-SCRIPT_TIMEOUT_S=$(( TIMEOUT_MS / 1000 + 30 ))
+SCRIPT_TIMEOUT_S=$((TIMEOUT_MS / 1000 + 30))
 
 slugify() {
-  echo "$1" | sed -E 's#^https?://##; s#[^a-zA-Z0-9._-]+#-#g; s#^-+|-+$##g' | cut -c1-60
+	echo "$1" | sed -E 's#^https?://##; s#[^a-zA-Z0-9._-]+#-#g; s#^-+|-+$##g' | cut -c1-60
 }
 
 # Run a generated dev-browser script file; stdout flows to the caller.
 run_db_script() { # script_text
-  local script; script="$(mktemp "$OUT_DIR/db-script-XXXXXX.js")"
-  printf '%s' "$1" > "$script"
-  local rc=0
-  # ${HEADLESS_FLAGS[@]+…}: HEADFUL=1 empties the array, and empty-array
-  # "${arr[@]}" is "unbound variable" under set -u on /bin/bash 3.2.
-  dev-browser ${HEADLESS_FLAGS[@]+"${HEADLESS_FLAGS[@]}"} --timeout "$SCRIPT_TIMEOUT_S" run "$script" || rc=$?
-  rm -f "$script"
-  return "$rc"
+	local script
+	script="$(mktemp "$OUT_DIR/db-script-XXXXXX.js")"
+	printf '%s' "$1" >"$script"
+	local rc=0
+	# ${HEADLESS_FLAGS[@]+…}: HEADFUL=1 empties the array, and empty-array
+	# "${arr[@]}" is "unbound variable" under set -u on /bin/bash 3.2.
+	dev-browser ${HEADLESS_FLAGS[@]+"${HEADLESS_FLAGS[@]}"} --timeout "$SCRIPT_TIMEOUT_S" run "$script" || rc=$?
+	rm -f "$script"
+	return "$rc"
 }
 
 # Screenshot helper shared by shot/mobile. page.screenshot({fullPage:true})
 # preserves the documented full-page semantics. (The parity harness renders
 # fixed-viewport via its own bin/amw-verify-parity.sh, not this path.)
 capture_shot() { # url, w, h, out
-  local url="$1" w="$2" h="$3" out="$4" saved
-  saved="$(run_db_script "
+	local url="$1" w="$2" h="$3" out="$4" saved
+	saved="$(run_db_script "
 const page = await browser.newPage();
 await page.setViewportSize({ width: $w, height: $h });
 await page.goto(\"$url\", { waitUntil: \"networkidle\", timeout: $TIMEOUT_MS });
@@ -90,13 +91,16 @@ await new Promise((r) => setTimeout(r, 500));
 const p = await saveScreenshot(await page.screenshot({ fullPage: true }), \"amw-shot-$$.png\");
 console.log(p);
 " 2>/dev/null | tail -1)"
-  [[ -n "$saved" && -f "$saved" ]] || { echo "ERROR: screenshot failed for $url" >&2; exit 2; }
-  cp "$saved" "$out"
+	[[ -n "$saved" && -f "$saved" ]] || {
+		echo "ERROR: screenshot failed for $url" >&2
+		exit 2
+	}
+	cp "$saved" "$out"
 }
 
 cmd="${1:-}"
 if [[ -z "$cmd" ]]; then
-  cat <<EOF
+	cat <<EOF
 Usage:
   $0 shot    <url> [out.png]
   $0 mobile  <url> [out.png]
@@ -104,34 +108,35 @@ Usage:
   $0 open    <url>
   $0 <raw dev-browser args...>
 EOF
-  exit 0
+	exit 0
 fi
 shift
 
 case "$cmd" in
-  shot)
-    url="${1:?URL required}"
-    out="${2:-$OUT_DIR/$(slugify "$url")-desktop.png}"
-    VP_W="${VIEWPORT%x*}"; VP_H="${VIEWPORT#*x}"
-    echo "→ screenshot  $url  @  ${VP_W}x${VP_H} (full-page)  →  $out" >&2
-    capture_shot "$url" "$VP_W" "$VP_H" "$out"
-    echo "$out"
-    ;;
+shot)
+	url="${1:?URL required}"
+	out="${2:-$OUT_DIR/$(slugify "$url")-desktop.png}"
+	VP_W="${VIEWPORT%x*}"
+	VP_H="${VIEWPORT#*x}"
+	echo "→ screenshot  $url  @  ${VP_W}x${VP_H} (full-page)  →  $out" >&2
+	capture_shot "$url" "$VP_W" "$VP_H" "$out"
+	echo "$out"
+	;;
 
-  mobile)
-    url="${1:?URL required}"
-    out="${2:-$OUT_DIR/$(slugify "$url")-mobile.png}"
-    echo "→ mobile screenshot  $url  @  375x812 (full-page)  →  $out" >&2
-    capture_shot "$url" 375 812 "$out"
-    echo "$out"
-    ;;
+mobile)
+	url="${1:?URL required}"
+	out="${2:-$OUT_DIR/$(slugify "$url")-mobile.png}"
+	echo "→ mobile screenshot  $url  @  375x812 (full-page)  →  $out" >&2
+	capture_shot "$url" 375 812 "$out"
+	echo "$out"
+	;;
 
-  dom)
-    url="${1:?URL required}"
-    out="${2:-$OUT_DIR/$(slugify "$url")-dom.json}"
-    echo "→ capture DOM + computed styles  $url  →  $out" >&2
-    # The capture callback runs in the browser (page.evaluate) as plain JS.
-    saved="$(run_db_script "
+dom)
+	url="${1:?URL required}"
+	out="${2:-$OUT_DIR/$(slugify "$url")-dom.json}"
+	echo "→ capture DOM + computed styles  $url  →  $out" >&2
+	# The capture callback runs in the browser (page.evaluate) as plain JS.
+	saved="$(run_db_script "
 const page = await browser.newPage();
 await page.goto(\"$url\", { waitUntil: \"networkidle\", timeout: $TIMEOUT_MS });
 try { await page.evaluate(() => document.fonts && document.fonts.ready); } catch (e) {}
@@ -165,23 +170,26 @@ const data = await page.evaluate(() => {
 const p = await writeFile(\"amw-dom-$$.json\", JSON.stringify(data, null, 2));
 console.log(p);
 " 2>/dev/null | tail -1)"
-    [[ -n "$saved" && -f "$saved" ]] || { echo "ERROR: DOM capture failed for $url" >&2; exit 2; }
-    cp "$saved" "$out"
-    echo "$out"
-    ;;
+	[[ -n "$saved" && -f "$saved" ]] || {
+		echo "ERROR: DOM capture failed for $url" >&2
+		exit 2
+	}
+	cp "$saved" "$out"
+	echo "$out"
+	;;
 
-  open)
-    url="${1:?URL required}"
-    echo "→ open persistent page 'amw-open'  $url" >&2
-    run_db_script "
+open)
+	url="${1:?URL required}"
+	echo "→ open persistent page 'amw-open'  $url" >&2
+	run_db_script "
 const page = await browser.getPage(\"amw-open\");
 await page.goto(\"$url\", { waitUntil: \"networkidle\", timeout: $TIMEOUT_MS });
 console.log(\"opened: \" + page.url());
 "
-    ;;
+	;;
 
-  *)
-    # Pass-through to raw dev-browser (run/status/browsers/stop/…)
-    exec dev-browser "$cmd" "$@"
-    ;;
+*)
+	# Pass-through to raw dev-browser (run/status/browsers/stop/…)
+	exec dev-browser "$cmd" "$@"
+	;;
 esac

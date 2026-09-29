@@ -37,30 +37,52 @@ JSON=0
 PATHS=()
 
 usage() {
-  sed -n '4,33p' "$0" >&2
+	sed -n '4,33p' "$0" >&2
 }
 
 while [ "$#" -gt 0 ]; do
-  case "$1" in
-    --strict) STRICT=1; shift ;;
-    --json)   JSON=1; shift ;;
-    -h|--help) usage; exit 2 ;;
-    --) shift; while [ "$#" -gt 0 ]; do PATHS+=("$1"); shift; done ;;
-    -*) printf 'Unknown flag: %s\n' "$1" >&2; usage; exit 2 ;;
-    *)  PATHS+=("$1"); shift ;;
-  esac
+	case "$1" in
+	--strict)
+		STRICT=1
+		shift
+		;;
+	--json)
+		JSON=1
+		shift
+		;;
+	-h | --help)
+		usage
+		exit 2
+		;;
+	--)
+		shift
+		while [ "$#" -gt 0 ]; do
+			PATHS+=("$1")
+			shift
+		done
+		;;
+	-*)
+		printf 'Unknown flag: %s\n' "$1" >&2
+		usage
+		exit 2
+		;;
+	*)
+		PATHS+=("$1")
+		shift
+		;;
+	esac
 done
 
 # Auto-detect default scan paths if none supplied.
 if [ "${#PATHS[@]}" -eq 0 ]; then
-  for d in src app components; do
-    if [ -d "$d" ]; then PATHS+=("$d"); fi
-  done
+	for d in src app components; do
+		if [ -d "$d" ]; then PATHS+=("$d"); fi
+	done
 fi
 
 if [ "${#PATHS[@]}" -eq 0 ]; then
-  printf 'No scan paths and no src/, app/, or components/ directory found.\n' >&2
-  exit 2
+	printf 'No scan paths and no src/, app/, or components/ directory found.\n' >&2
+	exit 2
 fi
 
 # Patterns to catch. Each line is: <regex>|<dimension>|<unit>|<suggestion>
@@ -81,28 +103,28 @@ trap 'rm -f "$TMP"' EXIT
 
 # Helper: emit one finding line.
 emit() {
-  # args: file line pattern suggestion
-  if [ "$JSON" -eq 1 ]; then
-    printf '{"file":"%s","line":%s,"pattern":"%s","suggestion":"%s"}\n' \
-      "$1" "$2" "$3" "$4" >>"$TMP"
-  else
-    printf '%s:%s — %s (suggested fix: %s)\n' "$1" "$2" "$3" "$4" >>"$TMP"
-  fi
-  VIOLATIONS=$((VIOLATIONS + 1))
+	# args: file line pattern suggestion
+	if [ "$JSON" -eq 1 ]; then
+		printf '{"file":"%s","line":%s,"pattern":"%s","suggestion":"%s"}\n' \
+			"$1" "$2" "$3" "$4" >>"$TMP"
+	else
+		printf '%s:%s — %s (suggested fix: %s)\n' "$1" "$2" "$3" "$4" >>"$TMP"
+	fi
+	VIOLATIONS=$((VIOLATIONS + 1))
 }
 
 # Scan for inline-style width:Npx or height:Npx where N < 44.
 # Limitation: pure grep cannot evaluate "N < 44" numerically; we use awk on
 # the matched lines and extract the value.
 scan_inline_px() {
-  local file="$1"
-  # Use grep to find candidate lines (faster than reading the whole file in awk).
-  # Match: width:Npx, width: Npx, height:Npx, height: Npx (case-insensitive).
-  grep -nE '(width|height)[[:space:]]*:[[:space:]]*[0-9]+px' "$file" 2>/dev/null \
-    | while IFS=: read -r linenum rest; do
-        # Extract every "(width|height): Npx" occurrence in the line.
-        # Use awk to evaluate the numeric value.
-        echo "$rest" | awk -v F="$file" -v L="$linenum" '
+	local file="$1"
+	# Use grep to find candidate lines (faster than reading the whole file in awk).
+	# Match: width:Npx, width: Npx, height:Npx, height: Npx (case-insensitive).
+	grep -nE '(width|height)[[:space:]]*:[[:space:]]*[0-9]+px' "$file" 2>/dev/null |
+		while IFS=: read -r linenum rest; do
+			# Extract every "(width|height): Npx" occurrence in the line.
+			# Use awk to evaluate the numeric value.
+			echo "$rest" | awk -v F="$file" -v L="$linenum" '
           {
             # Walk the line and find all width/height:Npx occurrences.
             # Use a regex sub-loop via match() with a saved index.
@@ -131,81 +153,81 @@ scan_inline_px() {
             }
           }
         '
-      done
+		done
 }
 
 # Scan for Tailwind w-N / h-N classes where N corresponds to < 11 (= 44px).
 # Tailwind unit: 1 = 4px, 2 = 8px, ... 10 = 40px, 11 = 44px, 12 = 48px.
 # We flag w-1..w-10 and h-1..h-10 occurring on the same line as button|link|onClick|role=button.
 scan_tailwind() {
-  local file="$1"
-  # Find lines containing both an interactive element and a small w-N/h-N class.
-  grep -nE 'w-([1-9]|10)[^0-9]|h-([1-9]|10)[^0-9]' "$file" 2>/dev/null \
-    | while IFS=: read -r linenum rest; do
-        # Check if the line also looks interactive.
-        if echo "$rest" | grep -qiE '(<button|<a |role=("|.)button|onClick|<input|<select|<textarea)'; then
-          # Extract the offending class.
-          match="$(echo "$rest" | grep -oE '[wh]-([1-9]|10)' | head -n1)"
-          if [ -z "$match" ]; then match="w-?"; fi
-          # Compute pixel size for the suggestion.
-          n="$(echo "$match" | grep -oE '[0-9]+')"
-          px=$((n * 4))
-          # printf with %s placeholders (not echo interpolation): each scanner-derived
-          # value is its own quoted argument, so it can never be word-split, glob-
-          # expanded, or misread as an echo flag/escape — same output, safer plumbing.
-          if [ "$px" -lt 24 ]; then
-            printf 'EMIT|%s|%s|tailwind %s (= %spx) on interactive element|use w-11/h-11 (44px) minimum; WCAG 2.5.8 24px hard floor\n' "$file" "$linenum" "$match" "$px"
-          else
-            printf 'EMIT|%s|%s|tailwind %s (= %spx) on interactive element|use w-11/h-11 (44px) minimum; iOS HIG / WCAG 2.5.5 AAA\n' "$file" "$linenum" "$match" "$px"
-          fi
-        fi
-      done
+	local file="$1"
+	# Find lines containing both an interactive element and a small w-N/h-N class.
+	grep -nE 'w-([1-9]|10)[^0-9]|h-([1-9]|10)[^0-9]' "$file" 2>/dev/null |
+		while IFS=: read -r linenum rest; do
+			# Check if the line also looks interactive.
+			if echo "$rest" | grep -qiE '(<button|<a |role=("|.)button|onClick|<input|<select|<textarea)'; then
+				# Extract the offending class.
+				match="$(echo "$rest" | grep -oE '[wh]-([1-9]|10)' | head -n1)"
+				if [ -z "$match" ]; then match="w-?"; fi
+				# Compute pixel size for the suggestion.
+				n="$(echo "$match" | grep -oE '[0-9]+')"
+				px=$((n * 4))
+				# printf with %s placeholders (not echo interpolation): each scanner-derived
+				# value is its own quoted argument, so it can never be word-split, glob-
+				# expanded, or misread as an echo flag/escape — same output, safer plumbing.
+				if [ "$px" -lt 24 ]; then
+					printf 'EMIT|%s|%s|tailwind %s (= %spx) on interactive element|use w-11/h-11 (44px) minimum; WCAG 2.5.8 24px hard floor\n' "$file" "$linenum" "$match" "$px"
+				else
+					printf 'EMIT|%s|%s|tailwind %s (= %spx) on interactive element|use w-11/h-11 (44px) minimum; iOS HIG / WCAG 2.5.5 AAA\n' "$file" "$linenum" "$match" "$px"
+				fi
+			fi
+		done
 }
 
 # Walk the scan paths.
 # ${PATHS[@]+…}: PATHS stays empty when the default dir is absent; empty-array
 # "${arr[@]}" is "unbound variable" under set -u on /bin/bash 3.2.
 for p in ${PATHS[@]+"${PATHS[@]}"}; do
-  if [ ! -e "$p" ]; then
-    printf 'Path does not exist, skipping: %s\n' "$p" >&2
-    continue
-  fi
-  # Find candidate files.
-  while IFS= read -r -d '' f; do
-    # Inline px scan.
-    while IFS='|' read -r tag fname fline fpat fsugg; do
-      [ "$tag" = "EMIT" ] || continue
-      emit "$fname" "$fline" "$fpat" "$fsugg"
-      if [ "$STRICT" -eq 1 ]; then break 3; fi
-    done < <(scan_inline_px "$f")
-    # Tailwind class scan.
-    while IFS='|' read -r tag fname fline fpat fsugg; do
-      [ "$tag" = "EMIT" ] || continue
-      emit "$fname" "$fline" "$fpat" "$fsugg"
-      if [ "$STRICT" -eq 1 ]; then break 3; fi
-    done < <(scan_tailwind "$f")
-  done < <(find "$p" \( -name '*.tsx' -o -name '*.jsx' -o -name '*.ts' -o -name '*.js' \) -type f -print0 2>/dev/null)
+	if [ ! -e "$p" ]; then
+		printf 'Path does not exist, skipping: %s\n' "$p" >&2
+		continue
+	fi
+	# Find candidate files.
+	while IFS= read -r -d '' f; do
+		# Inline px scan.
+		while IFS='|' read -r tag fname fline fpat fsugg; do
+			[ "$tag" = "EMIT" ] || continue
+			emit "$fname" "$fline" "$fpat" "$fsugg"
+			if [ "$STRICT" -eq 1 ]; then break 3; fi
+		done < <(scan_inline_px "$f")
+		# Tailwind class scan.
+		while IFS='|' read -r tag fname fline fpat fsugg; do
+			[ "$tag" = "EMIT" ] || continue
+			emit "$fname" "$fline" "$fpat" "$fsugg"
+			if [ "$STRICT" -eq 1 ]; then break 3; fi
+		done < <(scan_tailwind "$f")
+	done < <(find "$p" \( -name '*.tsx' -o -name '*.jsx' -o -name '*.ts' -o -name '*.js' \) -type f -print0 2>/dev/null)
 done
 
 # Emit findings.
 if [ "$JSON" -eq 1 ]; then
-  printf '[\n'
-  if [ -s "$TMP" ]; then
-    # Comma-separate the JSON lines (each is a complete object).
-    awk 'NR>1{printf ",\n"} {printf "  %s", $0}' "$TMP"
-    printf '\n'
-  fi
-  printf ']\n'
+	printf '[\n'
+	if [ -s "$TMP" ]; then
+		# Comma-separate the JSON lines (each is a complete object).
+		awk 'NR>1{printf ",\n"} {printf "  %s", $0}' "$TMP"
+		printf '\n'
+	fi
+	printf ']\n'
 else
-  if [ "$VIOLATIONS" -gt 0 ]; then
-    cat "$TMP"
-    printf '\n%d touch-target violation(s) found.\n' "$VIOLATIONS" >&2
-  else
-    printf 'OK: zero touch-target violations across %d scan path(s).\n' "${#PATHS[@]}" >&2
-  fi
+	if [ "$VIOLATIONS" -gt 0 ]; then
+		cat "$TMP"
+		printf '\n%d touch-target violation(s) found.\n' "$VIOLATIONS" >&2
+	else
+		printf 'OK: zero touch-target violations across %d scan path(s).\n' "${#PATHS[@]}" >&2
+	fi
 fi
 
 if [ "$VIOLATIONS" -gt 0 ]; then
-  exit 1
+	exit 1
 fi
 exit 0

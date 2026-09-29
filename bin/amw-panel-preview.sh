@@ -39,41 +39,48 @@ set -euo pipefail
 
 PANEL_CLI="$(command -v aimaestro-panel.sh || true)"
 if [ -z "$PANEL_CLI" ]; then
-  echo "amw-panel-preview: aimaestro-panel.sh not found on PATH — not an AI Maestro" >&2
-  echo "environment (or the server CLIs are not installed). Fall back to /amw-preview's" >&2
-  echo "dev-browser flow instead." >&2
-  exit 3
+	echo "amw-panel-preview: aimaestro-panel.sh not found on PATH — not an AI Maestro" >&2
+	echo "environment (or the server CLIs are not installed). Fall back to /amw-preview's" >&2
+	echo "dev-browser flow instead." >&2
+	exit 3
 fi
 
-verb="${1:-}"; shift || true
+verb="${1:-}"
+shift || true
 agent="${AIMAESTRO_AGENT:-${AID:-}}"
 args=()
 while [ $# -gt 0 ]; do
-  case "$1" in
-    --agent) agent="$2"; shift 2 ;;
-    *) args+=("$1"); shift ;;
-  esac
+	case "$1" in
+	--agent)
+		agent="$2"
+		shift 2
+		;;
+	*)
+		args+=("$1")
+		shift
+		;;
+	esac
 done
 
 if [ -z "$agent" ]; then
-  echo "amw-panel-preview: no agent id — pass --agent or export AIMAESTRO_AGENT / AID" >&2
-  exit 2
+	echo "amw-panel-preview: no agent id — pass --agent or export AIMAESTRO_AGENT / AID" >&2
+	exit 2
 fi
 
 case "$verb" in
-  show)
-    # set the content, then open the panel so the human actually sees it.
-    # ${args[@]+…} not "${args[@]}": under `set -u` on the system /bin/bash
-    # (3.2.57) an EMPTY array expansion is "unbound variable" — every no-flag
-    # verb died before reaching the CLI (hub e2e report 20260819_150341).
-    "$PANEL_CLI" set "$agent" ${args[@]+"${args[@]}"}
-    "$PANEL_CLI" open "$agent"
-    ;;
-  refresh|close|status|feedback)
-    "$PANEL_CLI" "$verb" "$agent" ${args[@]+"${args[@]}"}
-    ;;
-  *)
-    echo "amw-panel-preview: unknown verb '$verb' (show|refresh|close|status|feedback)" >&2
-    exit 2
-    ;;
+show)
+	# set the content, then open the panel so the human actually sees it.
+	# ${args[@]+…} not "${args[@]}": under `set -u` on the system /bin/bash
+	# (3.2.57) an EMPTY array expansion is "unbound variable" — every no-flag
+	# verb died before reaching the CLI (hub e2e report 20260819_150341).
+	"$PANEL_CLI" set "$agent" ${args[@]+"${args[@]}"}
+	"$PANEL_CLI" open "$agent"
+	;;
+refresh | close | status | feedback)
+	"$PANEL_CLI" "$verb" "$agent" ${args[@]+"${args[@]}"}
+	;;
+*)
+	echo "amw-panel-preview: unknown verb '$verb' (show|refresh|close|status|feedback)" >&2
+	exit 2
+	;;
 esac
