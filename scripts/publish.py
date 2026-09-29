@@ -2,34 +2,59 @@
 """Unified publish pipeline: bypass-guard -> lint -> validate (remote CPV) -> test -> bump -> badge -> changelog -> commit -> push -> release.
 
 Modes:
-  --gate                  Pre-push gate: orchestrator check + lint (ruff/jscpd/
-                          actionlint/mypy) + validate + tests only (no bump/push).
-                          Called by git-hooks/pre-push automatically.
+  --gate                  Quality gate, no bump/push. Runs, in order: ruff (G2),
+                          jscpd (G2b), actionlint (G2c), mypy (G2d), the compiled
+                          build gates (G2e), shellcheck (G2f), the remote CPV
+                          validate (G3), the trufflehog secret scan (G3s), the
+                          test suite (G4) and the Linux fork-parity probe (G4b).
+                          Runs STANDALONE for a local pre-release check. When
+                          invoked by the pre-push hook it ALSO enforces that the
+                          push was started by this script (G0) and that the
+                          version was bumped (G1) — those two protect a push, so
+                          they only apply while one is in flight (issue cpv#192).
+  --print-gates           Print the numbered pipeline stage list and exit 0.
+                          Pure information: no side effects, no repo lookup.
   --install-hook          Install git-hooks/pre-push into .git/hooks/ and set core.hooksPath.
   --install-branch-rules  Apply the cpv-branch-rules GitHub ruleset to the origin
                           (server-side CI enforcement — run once after first push).
-  (no flag)               Full release pipeline (11 stages, fail-fast). The bump type
+  (no flag)               Full release pipeline (15 stages, fail-fast). The bump type
                           is AUTO-DETECTED via `git-cliff --bumped-version` from the
                           conventional commits on HEAD.
   --patch/--minor/--major Force a specific bump type (overrides auto-detection).
 
-Pipeline stages (all fail-fast — any non-zero exit aborts):
-   0. Bypass guard — reject CPV_SKIP_*, SKIP_*, NO_VERIFY env vars
-   1. Check working tree is clean
-   2. Lint files (ruff)
-   3. Validate plugin (uvx cpv-remote-validate plugin . --strict — fetches
+Pipeline stages (all fail-fast — any non-zero exit aborts). The list below,
+`_PIPELINE_STAGES`, the `[N/M]` progress labels and `--print-gates` are ONE
+source of truth — the count is derived, never retyped (audit row 31):
+   1. Bypass guard — reject CPV_SKIP_*, SKIP_*, NO_VERIFY env vars
+   2. Check working tree is clean
+   3. Lint + type-check (ruff + mypy)
+   4. Run tests (pytest)
+   5. Validate plugin (uvx cpv-remote-validate plugin . --strict — fetches
       the canonical CPV validator from GitHub so this plugin never vendors
       a local copy and never drifts from upstream rules)
-   4. Run tests (pytest)
-   5. Marketplace-registration check (Layout A: notify workflow + PAT secret +
+   6. Secret scan (trufflehog). A pipeline stage as well as a gate stage: a
+      plugin whose hooks were never installed would otherwise publish having
+      scanned nothing.
+   7. Linux fork-parity probe. Same reason — with hooks uninstalled the gate
+      copy never runs.
+   8. CI-parity preflight (uvx cpv-remote-validate ci-preflight . — the
+      jscpd / actionlint / mypy / uv-sync-dev / Mega-Linter / static-CIP gates
+      that CI's Lint job runs but `validate_plugin --strict` does NOT). Runs
+      BEFORE the bump/commit/tag/push, so a pipeline defect can never leave a
+      half-published state. A MISSING local tool degrades to a WARNING and never
+      blocks the publish.
+   9. Marketplace-registration check (Layout A: notify workflow + PAT secret +
       remote marketplace.json registration + remote receiver workflow;
       Layout B: must run from marketplace root + nested plugin must be listed)
-   6. Check version consistency across all sources
-   7. Bump version in plugin.json, pyproject.toml, and __version__ vars
-   8. Update README version badge
-   9. Generate changelog (git-cliff)
-  10. Commit, tag, push
-  11. Create GitHub release (gh CLI)
+  10. Check version consistency across all sources
+  11. Bump version in plugin.json, pyproject.toml, and __version__ vars
+  12. Update README version badge
+  13. Generate changelog (git-cliff)
+  14. Commit, tag, push
+  15. Create GitHub release (gh CLI)
+
+Post-release stages (deliberately UNNUMBERED — they run after the release is
+public and can never abort it): verify CI is green, prove the release installs.
 
 Gate stages (--gate mode, called by pre-push hook):
    G0. Orchestrator check — direct `git push` is blocked; only publish.py
@@ -42,8 +67,21 @@ Gate stages (--gate mode, called by pre-push hook):
         actionlint unavailable so a push is never false-blocked)
    G2d. Type-check (mypy scripts/ --ignore-missing-imports, parity with ci.yml
         Lint job; WARNs+skips if mypy unavailable so a push is never false-blocked)
+   G2e. Compiled-component build gates (cargo clippy+test / go vet+build+test /
+        dotnet build / swift build / zig build), each self-detecting; WARNs+skips
+        if the toolchain is unavailable so a push is never false-blocked. C/C++ is
+        detected + noted (built in CI; no false-block-safe local command) (issue #175)
+   G2f. Shell lint (shellcheck, parity with ci.yml Mega-Linter BASH_SHELLCHECK;
+        WARNs+skips if shellcheck unavailable so a push is never false-blocked)
    G3. Validate (uvx cpv-remote-validate plugin . --strict)
+   G3s. Secret scan (trufflehog; installed on demand — a FAILED install blocks,
+        because "we never looked" is not "we looked and found nothing")
    G4. Tests (pytest)
+   G4b. Linux fork-parity probe — re-runs the suite with multiprocessing forced
+        to fork, the way Linux does it, so a fork-from-multithreaded-process
+        deadlock cannot hide behind macOS's spawn default. Self-detecting (only
+        when the plugin creates process pools); skips on Linux; WARNs where fork
+        is unavailable
 
 Usage:
     uv run python scripts/publish.py                      # auto-bump from git-cliff
@@ -69,6 +107,8 @@ import shutil
 import stat
 import subprocess
 import sys
+import tempfile
+import time
 from pathlib import Path
 
 # Load gh / git retry wrappers from the sibling module so every push +
@@ -139,16 +179,125 @@ NC     = "\033[0m" if _C else ""
 def cprint(msg: str) -> None:
     print(msg, flush=True)
 
+# Wall-clock bound for the TEST SUITE specifically (issue #179). `run()`'s 300s
+# default is sized for a lint/scan invocation; a real suite is minutes, so
+# inheriting that default made gate G4 UNSATISFIABLE for any plugin whose tests
+# run longer — a 13,618-test suite reached 47% at the cap and the gate killed its
+# own run. A cap the suite cannot finish inside does not make the gate stricter,
+# it makes it unprovable, and a timeout is indistinguishable from a hang. The
+# bound is overridable so the NEXT larger suite does not have to patch the
+# template — a fixed bound is exactly the defect being fixed here, and replacing
+# 300 with a bigger constant would only move the cliff.
+_TEST_SUITE_TIMEOUT_ENV = "PLUGIN_TEST_SUITE_TIMEOUT"
+_DEFAULT_TEST_SUITE_TIMEOUT = 1800.0
+
+# Wall-clock bound for the RELEASE PUSH (issue #224). The push is not a bare
+# network transfer: the branch-aware pre-push hook runs the whole gate — remote
+# CPV validate plus the full test suite — INSIDE the push's own clock. Inheriting
+# cpv_network_resilience's 600s network default killed every attempt mid-gate and
+# retried it 60 times (a 4-second bare push's budget), orphaning a gate subtree
+# each round. Size it to the gate's own work plus 30 min of slack, and drop the
+# attempt budget to 3: enough to absorb a real transfer hiccup AFTER a green gate.
+#
+# _CPV_TIMEOUT_SEC is ALSO the single budget for every `uvx cpv-remote-validate`
+# invocation — gate G3, stage_validate and stage_ci_preflight all pass it
+# (audit row 4). Three different budgets for one command is a defect on its own:
+# the tightest one silently sits on the publish path. A cold `uvx` build + a full
+# remote validate was measured at ~76s, so 600s is ample headroom, not a stall.
+_CPV_TIMEOUT_SEC = 600.0
+# The suite is budgeted TWICE: the branch-aware pre-push hook runs the full test
+# suite at G4 and again at G4b (the fork-parity probe re-runs it under a forced
+# `fork` start method), both inside the push's own clock. Budgeting one suite run
+# killed the push mid-G4b on a slow tree.
+_PUSH_TIMEOUT_SEC = _CPV_TIMEOUT_SEC + 2 * _DEFAULT_TEST_SUITE_TIMEOUT + 1800.0
+_PUSH_MAX_ATTEMPTS = 3
+
+# The numbered pipeline stages, in the order main() runs them. SINGLE SOURCE OF
+# TRUTH for the `[N/M]` progress labels, the module docstring and --print-gates:
+# a hand-typed total is what let the docstring claim 11 while main() ran more
+# (audit row 31). Post-release stages are listed separately because they run
+# after the release is public and can never abort it, so numbering them would
+# misrepresent them as gates the publish is conditional on.
+_PIPELINE_STAGES = [
+    "Bypass guard",
+    "Check working tree is clean",
+    "Lint + type-check (ruff + mypy)",
+    "Run tests (pytest)",
+    "Validate plugin (remote CPV)",
+    "Secret scan (trufflehog)",
+    "Linux fork-parity probe",
+    "CI-parity preflight (remote CPV)",
+    "Marketplace-registration check",
+    "Check version consistency",
+    "Bump version",
+    "Update README version badge",
+    "Generate changelog (git-cliff)",
+    "Commit, tag, push",
+    "Create GitHub release",
+]
+_POST_RELEASE_STAGES = [
+    "Verify CI is green on the released commit",
+    "Prove the release installs",
+]
+_TOTAL_PIPELINE_STAGES = len(_PIPELINE_STAGES)
+
+
+def print_gates() -> int:
+    """Print the numbered stage list and return 0. No side effects whatsoever.
+
+    Deliberately runs BEFORE the repo lookup and every gate: it answers "what
+    does this pipeline do?", a question that must be answerable from a dirty
+    tree, outside a git repo, and offline.
+    """
+    print(f"Publish pipeline stages ({_TOTAL_PIPELINE_STAGES}):")
+    for _i, _name in enumerate(_PIPELINE_STAGES, start=1):
+        print(f"  {_i:>2}/{_TOTAL_PIPELINE_STAGES}. {_name}")
+    print()
+    print("Post-release stages (unnumbered — never abort the publish):")
+    for _name in _POST_RELEASE_STAGES:
+        print(f"      - {_name}")
+    return 0
+
+
+def _test_suite_timeout() -> float:
+    """Seconds allowed for the pytest gate; the env override wins when positive.
+
+    An empty, zero, negative, or unparseable value falls back to the default.
+    That asymmetry is deliberate: a typo must never SHORTEN the bound, because a
+    near-zero ceiling would re-create the unsatisfiable gate this constant exists
+    to remove.
+    """
+    raw = os.environ.get(_TEST_SUITE_TIMEOUT_ENV, "").strip()
+    if not raw:
+        return _DEFAULT_TEST_SUITE_TIMEOUT
+    try:
+        override = float(raw)
+    except ValueError:
+        return _DEFAULT_TEST_SUITE_TIMEOUT
+    return override if override > 0 else _DEFAULT_TEST_SUITE_TIMEOUT
+
+
+def _fork_parity_timeout() -> float:
+    """Budget for the fork-parity probe — the SAME one the test gate uses.
+
+    The probe re-runs the SAME suite, so it gets the SAME bound. A named alias
+    rather than a second env lookup: two parsers of one variable drift, and the
+    drifted one is the bound nobody notices. It also keeps every resolution of
+    this budget in one region of the file, beside the constants it derives from.
+    """
+    return _test_suite_timeout()
+
+
 def run(
     cmd: list[str], cwd: Path | None = None, *, check: bool = True, capture: bool = False,
-    timeout: int = 300,
+    timeout: float = 300,
 ) -> subprocess.CompletedProcess[str]:
     """Run a command, stream output, fail-fast on error.
 
-    `timeout` is per-call because 300s does not fit every gate. The remote-CPV
-    step in particular needs longer (see its call site), and the gate-mode copy
-    of that same command already hardcodes 600s — this parameter is what lets
-    the publish path match it instead of silently disagreeing.
+    `timeout` stays at 300s by default — the right bound for the lint/scan steps
+    that make up almost every call site, and the reason a hung one fails fast.
+    Callers whose work is legitimately longer pass their own; see
+    `_test_suite_timeout` for the test gate.
     """
     cprint(f"  {BLUE}$ {' '.join(cmd)}{NC}")
     # A subprocess exceeding `timeout` raises TimeoutExpired; without this it
@@ -158,7 +307,9 @@ def run(
         result = subprocess.run(cmd, cwd=str(cwd) if cwd else None, text=True,
                                 capture_output=capture, timeout=timeout)
     except subprocess.TimeoutExpired:
-        cprint(f"  {RED}Command timed out after {timeout}s: {' '.join(cmd)}{NC}")
+        # Report the ACTUAL bound: a hardcoded "300s" starts lying the moment any
+        # caller overrides it, and a wrong number here sends triage the wrong way.
+        cprint(f"  {RED}Command timed out after {timeout:g}s: {' '.join(cmd)}{NC}")
         sys.exit(1)
     if check and result.returncode != 0:
         cprint(f"  {RED}Command failed (exit {result.returncode}){NC}")
@@ -543,7 +694,7 @@ def do_bump(root: Path, new_ver: str, dry_run: bool = False) -> bool:
 
 def install_hook(root: Path) -> int:
     """Copy git-hooks/pre-push to .git/hooks/pre-push and set core.hooksPath."""
-    cprint(f"\\n{BOLD}Installing git hooks...{NC}")
+    cprint(f"\n{BOLD}Installing git hooks...{NC}")
     source = root / "git-hooks" / "pre-push"
     if not source.is_file():
         cprint(f"  {RED}git-hooks/pre-push not found{NC}")
@@ -558,9 +709,19 @@ def install_hook(root: Path) -> int:
     shutil.copy2(source, dest)
     dest.chmod(dest.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
     cprint(f"  {GREEN}Installed: git-hooks/pre-push -> .git/hooks/pre-push{NC}")
-    # Also set core.hooksPath so git finds hooks in git-hooks/ directly
-    subprocess.run(["git", "config", "core.hooksPath", "git-hooks"],
-                   cwd=str(root), check=False)
+    # Also set core.hooksPath so git finds hooks in git-hooks/ directly.
+    # The return code IS checked (audit row 15): the old code printed success
+    # unconditionally, so a failed config write reported "installed" and every
+    # later push was silently ungated — the worst possible thing to be wrong
+    # about, because the whole point of this command is that pushes ARE gated.
+    cfg = subprocess.run(["git", "config", "core.hooksPath", "git-hooks"],
+                         cwd=str(root), check=False)
+    if cfg.returncode != 0:
+        cprint(f"  {RED}FAILED to set git config core.hooksPath = git-hooks "
+               f"(exit {cfg.returncode}).{NC}")
+        cprint(f"  {RED}The hook file was copied, but git may not run it. Set it by hand:{NC}")
+        cprint(f"  {RED}  git config core.hooksPath git-hooks{NC}")
+        return 1
     cprint(f"  {GREEN}Set git config core.hooksPath = git-hooks{NC}")
     return 0
 
@@ -569,8 +730,11 @@ def _get_origin_slug(root: Path) -> str | None:
     """Return OWNER/REPO parsed from the current repo's origin remote, or None."""
     try:
         r = subprocess.run(
+            # timeout= for consistency with every sibling git helper in this
+            # file (audit row 18): a bare `git config` read is instant, and a
+            # hang here would stall the branch-rules install with no bound.
             ["git", "config", "--get", "remote.origin.url"],
-            capture_output=True, text=True, cwd=str(root), check=False,
+            capture_output=True, text=True, cwd=str(root), check=False, timeout=10,
         )
     except (OSError, subprocess.SubprocessError):
         return None
@@ -594,29 +758,6 @@ def _get_origin_slug(root: Path) -> str | None:
     return f"{parts[0]}/{parts[1]}"
 
 
-def _ratified_baseline_rulesets(slug: str) -> list[str] | None:
-    """Names of ratified `baseline-*` rulesets on the origin, or None if unknown.
-
-    None means the query itself failed — the caller MUST treat that as "cannot
-    prove it is safe" and refuse, not as "none present". See the guard in
-    install_branch_rules for why the distinction is load-bearing.
-    """
-    try:
-        r = subprocess.run(
-            ["gh", "api", f"repos/{slug}/rulesets", "--jq", "[.[].name]"],
-            capture_output=True, text=True, check=False,
-        )
-    except (OSError, subprocess.SubprocessError):
-        return None
-    if r.returncode != 0:
-        return None
-    try:
-        names = json.loads(r.stdout or "[]")
-    except json.JSONDecodeError:
-        return None
-    return [n for n in names if isinstance(n, str) and n.startswith("baseline-")]
-
-
 def install_branch_rules(root: Path) -> int:
     """Apply the cpv-branch-rules ruleset to the repo's GitHub origin.
 
@@ -626,53 +767,20 @@ def install_branch_rules(root: Path) -> int:
     gate that enforces CI as a required status check — the local pre-push
     hook alone is bypassable with `git push --no-verify`, but a ruleset is
     enforced by GitHub itself.
-
-    REFUSES on a repo already carrying the ratified `baseline-*` pair. Verified
-    against cpv-setup-branch-rules at v2.153.4: that script contains ZERO
-    occurrences of "baseline-", hardcodes RULESET_NAME = "cpv-branch-rules",
-    and classifies any ruleset carrying pull_request / required_status_checks /
-    required_signatures / code_quality as "legacy" — then prints
-    `gh api --method DELETE .../rulesets/<id>` for each. `baseline-pr-and-checks`
-    matches that shape exactly (pull_request + required_status_checks), so
-    running this on a baseline repo hands the operator a command that deletes
-    the ratified PR-and-checks gate. `baseline-history-protect` does NOT match
-    (deletion + non_fast_forward only), which is what makes the failure
-    partial and easy to miss: the loud rule survives, the gating one is named
-    for deletion. Removing a baseline ruleset is a Tier-2 governance change
-    that requires MANAGER approval, so this path must never make it a
-    copy-paste away. Upstream: claude-plugins-validation#203.
     """
-    cprint(f"\\n{BOLD}Installing branch-protection ruleset...{NC}")
+    cprint(f"\n{BOLD}Installing branch-protection ruleset...{NC}")
     slug = _get_origin_slug(root)
     if slug is None:
         cprint(f"  {RED}Could not read origin remote URL — skipping.{NC}")
         cprint(f"  {YELLOW}Set `git remote add origin <url>` first, then retry.{NC}")
         return 1
     cprint(f"  Target repo: {slug}")
-
-    # Fail CLOSED: an unreadable ruleset list cannot prove the baseline is
-    # absent, and the cost of a false refusal (re-run after fixing gh auth) is
-    # trivial next to the cost of a false proceed (a deleted protection gate).
-    baseline = _ratified_baseline_rulesets(slug)
-    if baseline is None:
-        cprint(f"  {RED}Could not read the ruleset list for {slug} — refusing.{NC}")
-        cprint(f"  {YELLOW}Check `gh auth status`, then retry.{NC}")
-        return 1
-    if baseline:
-        cprint(f"  {RED}REFUSED — {slug} already carries the ratified baseline:{NC}")
-        for name in baseline:
-            cprint(f"    - {name}")
-        cprint(f"  {YELLOW}cpv-setup-branch-rules knows nothing about `baseline-*`. It would{NC}")
-        cprint(f"  {YELLOW}install `cpv-branch-rules` alongside them and print a DELETE for{NC}")
-        cprint(f"  {YELLOW}`baseline-pr-and-checks` as a 'legacy' ruleset. Deleting it is a{NC}")
-        cprint(f"  {YELLOW}Tier-2 governance change and is not this script's to propose.{NC}")
-        return 1
     try:
         r = subprocess.run(
             [
                 "uvx",
                 "--from",
-                "git+https://github.com/Emasoft/claude-plugins-validation@v2.153.4",
+                "git+https://github.com/Emasoft/claude-plugins-validation@v5.21.1",
                 "--with",
                 "pyyaml",
                 "cpv-setup-branch-rules",
@@ -680,7 +788,14 @@ def install_branch_rules(root: Path) -> int:
             ],
             cwd=str(root),
             check=False,
+            # Audit row 12: a cold uvx build or a network stall would otherwise
+            # hang this command forever. Same budget as every other uvx CPV call.
+            timeout=_CPV_TIMEOUT_SEC,
         )
+    except subprocess.TimeoutExpired:
+        cprint(f"  {RED}cpv-setup-branch-rules timed out after {_CPV_TIMEOUT_SEC:g}s "
+               f"— branch rules NOT applied.{NC}")
+        return 1
     except (OSError, subprocess.SubprocessError) as exc:
         cprint(f"  {RED}uvx call failed: {exc}{NC}")
         return 1
@@ -735,7 +850,7 @@ def _get_process_ancestry(max_depth: int = 30) -> list[tuple[int, str]]:
     return ancestry
 
 
-def _called_by_publish_orchestrator(root: Path) -> bool:
+def _called_by_publish_orchestrator(root: Path, ancestry: list | None = None) -> bool:
     """Verify that scripts/publish.py (in publish mode, NOT --gate) is an ancestor.
 
     Expected chain for an orchestrated push:
@@ -748,10 +863,14 @@ def _called_by_publish_orchestrator(root: Path) -> bool:
     Walk the parent chain. At least one ancestor must be scripts/publish.py
     WITHOUT the --gate flag (that is, a publish orchestrator — not our own
     gate-mode re-entry).
+
+    `ancestry` is passed in by callers that already walked it, so the gate does
+    ONE walk instead of two (audit row 30 — the walk costs up to 30 `ps`
+    subprocesses at 5s apiece and both predicates used to do it separately).
     """
     expected_abs = str((root / "scripts" / "publish.py").resolve())
     expected_rel = "scripts/publish.py"
-    for _pid, cmdline in _get_process_ancestry():
+    for _pid, cmdline in (_get_process_ancestry() if ancestry is None else ancestry):
         if "publish.py" not in cmdline:
             continue
         if "--gate" in cmdline:
@@ -761,28 +880,431 @@ def _called_by_publish_orchestrator(root: Path) -> bool:
     return False
 
 
+def _push_in_flight(ancestry: list | None = None) -> bool | None:
+    """Is a `git push` actually being attempted right now? (issue cpv#192)
+
+    Three-valued on purpose:
+
+    * ``True``  — a ``git … push`` (or the pre-push hook itself) is an
+      ancestor: we are running INSIDE a push. G0/G1 must be enforced.
+    * ``False`` — ancestry is visible and carries no push: a developer ran
+      ``publish.py --gate`` standalone. No push exists for G0/G1 to protect,
+      so the quality gates run and nothing is blocked.
+    * ``None``  — ancestry could not be determined (``ps`` failed). Callers
+      MUST fail closed and treat this like ``True``: an undetectable ancestry
+      must never become the bypass G0 exists to prevent.
+
+    The regex deliberately also matches the hook script's own path
+    (``.git/hooks/pre-push``) — that process IS push context. A false
+    positive (e.g. a wrapper shell whose cmdline mentions ``git push``)
+    degrades to enforcing G0, i.e. fails closed.
+
+    `ancestry` is passed in by a caller that already walked it (audit row 30);
+    None means "walk it here".
+    """
+    if ancestry is None:
+        ancestry = _get_process_ancestry()
+    if not ancestry:
+        return None
+    return any(re.search(r"\bgit\b.*\bpush\b", cmdline) for _pid, cmdline in ancestry)
+
+
+# Directories no tree walk in this file should ever descend into: build output,
+# vendored deps and VCS internals. One constant, used by the compiled-build gate,
+# the shell lint and the fork-parity probe.
+_SCAN_SKIP_DIRS = {"target", ".git", "node_modules", ".venv", "vendor",
+                   "dist", "build", "obj", "zig-out", "zig-cache", ".zig-cache"}
+
+
+# A workflow line that INVOKES Mega-Linter (CPV issue #228). `.mega-linter.yml`
+# alone is not proof: a repo can keep the config after dropping the workflow step,
+# and then "CI's Mega-Linter WILL enforce it" names a backstop that does not
+# exist. Rendered from the same constant CPV's ci-preflight uses.
+_MEGALINTER_WORKFLOW_RE = re.compile('(?im)^[^#\\n]*(?:\\buses:[ \\t]*[\'\\"]?[^\\s\'\\"#]*mega-?linter|mega-linter-runner|(?:oxsecurity|megalinter|nvuillam)/mega-?linter)')
+_MEGALINTER_NOT_WIRED = ("This check was NOT run, and no .github/workflows/ file runs"
+                         " Mega-Linter — it enforces it only in repos that run one.")
+
+
+def _megalinter_workflow_wired(root: Path) -> bool:
+    """True when any .github/workflows/*.yml|*.yaml invokes Mega-Linter.
+
+    An unreadable workflow is skipped, never counted as a match — this
+    function decides whether a CI backstop claim is TRUE, and a file that
+    could not be read is not evidence a backstop exists (fail toward "not
+    wired" rather than toward over-claiming a CI enforcement that may not
+    be there).
+    """
+    wf_dir = root / ".github" / "workflows"
+    if not wf_dir.is_dir():
+        return False
+    for wf in sorted(wf_dir.iterdir()):
+        if not (wf.is_file() and wf.suffix in (".yml", ".yaml")):
+            continue
+        try:
+            if _MEGALINTER_WORKFLOW_RE.search(wf.read_text(encoding="utf-8")):
+                return True
+        except (OSError, UnicodeDecodeError):
+            continue
+    return False
+
+
+# w9-followups #3 (#228 follow-up): the same unconditional-backstop shape
+# remained in the G2c/G2d skip lines below — rendered from the SAME constants
+# cpv_ci_preflight uses, so the local gate and the preflight can never drift.
+_ACTIONLINT_WORKFLOW_RE = re.compile('(?im)^[^#\\n]*(?:rhysd/actionlint|\\bactionlint\\b)')
+_ACTIONLINT_NOT_WIRED = ("This check was NOT run, and no .github/workflows/ file runs"
+                         " actionlint — it cannot be a CI backstop for a repo whose CI"
+                         " never invokes it.")
+
+
+def _actionlint_workflow_wired(root: Path) -> bool:
+    """True when a workflow itself runs actionlint (a dedicated step, or the
+    rhysd/actionlint action) — Mega-Linter's own YAML sub-linter is a
+    DIFFERENT tool and does not count."""
+    wf_dir = root / ".github" / "workflows"
+    if not wf_dir.is_dir():
+        return False
+    for wf in sorted(wf_dir.iterdir()):
+        if not (wf.is_file() and wf.suffix in (".yml", ".yaml")):
+            continue
+        try:
+            if _ACTIONLINT_WORKFLOW_RE.search(wf.read_text(encoding="utf-8")):
+                return True
+        except (OSError, UnicodeDecodeError):
+            continue
+    return False
+
+
+_MYPY_WORKFLOW_RUN_RE = re.compile('(?im)^[^#\\n]*\\bmypy\\b')
+_MYPY_NOT_WIRED = ("This check was NOT run, and CI does not run mypy — no workflow runs"
+                   " it directly and Mega-Linter is either not wired or does not enable"
+                   " PYTHON_MYPY.")
+
+
+def _mypy_workflow_wired(root: Path) -> bool:
+    """True when CI actually runs mypy: Mega-Linter is wired and would run
+    PYTHON_MYPY (explicitly enabled, OR no explicit ENABLE/ENABLE_LINTERS list
+    at all -- Mega-Linter's own default is to run every linter it supports --
+    and not explicitly disabled), OR a workflow directly invokes the mypy CLI.
+
+    Mirrors cpv_ci_preflight._mypy_workflow_wired's enable/disable precedence
+    (issue #228 follow-up); kept self-contained (no new top-level name) so the
+    parity test's fixed 6-node extraction still holds.
+    """
+    if _megalinter_workflow_wired(root):
+        cfg = root / ".mega-linter.yml"
+        cfg_text: str | None = None
+        if cfg.is_file():
+            try:
+                cfg_text = cfg.read_text(encoding="utf-8")
+            except (OSError, UnicodeDecodeError):
+                cfg_text = None
+        if cfg_text is not None:
+            enable_key_re = re.compile(r"^(ENABLE_LINTERS|ENABLE)\s*:(.*)$")
+            disable_key_re = re.compile(r"^(DISABLE_LINTERS|DISABLE)\s*:(.*)$")
+            item_re = re.compile(r"^\s*-\s*([A-Za-z0-9_]+)\s*$")
+            lines = cfg_text.splitlines()
+
+            def _ids(key_re: "re.Pattern[str]") -> set[str]:
+                ids: set[str] = set()
+                i, n = 0, len(lines)
+                while i < n:
+                    m = key_re.match(lines[i])
+                    if not m:
+                        i += 1
+                        continue
+                    inline = m.group(2).strip()
+                    if inline.startswith("[") and inline.endswith("]"):
+                        for tok in inline[1:-1].split(","):
+                            tok = tok.strip().strip("'\"")
+                            if tok:
+                                ids.add(tok)
+                        i += 1
+                        continue
+                    if inline and not inline.startswith("#"):
+                        ids.add(inline.strip("'\""))
+                        i += 1
+                        continue
+                    i += 1
+                    while i < n:
+                        line = lines[i]
+                        stripped = line.strip()
+                        if not stripped or stripped.startswith("#"):
+                            i += 1
+                            continue
+                        item = item_re.match(line)
+                        if item:
+                            ids.add(item.group(1))
+                            i += 1
+                            continue
+                        break
+                return ids
+
+            enabled = _ids(enable_key_re)
+            explicit_enable = any(enable_key_re.match(x) for x in lines)
+            would_run = "PYTHON_MYPY" in enabled or not explicit_enable
+            if would_run:
+                disabled = _ids(disable_key_re)
+                if "PYTHON_MYPY" not in disabled and "PYTHON" not in disabled:
+                    return True
+    wf_dir = root / ".github" / "workflows"
+    if wf_dir.is_dir():
+        for wf in sorted(wf_dir.iterdir()):
+            if not (wf.is_file() and wf.suffix in (".yml", ".yaml")):
+                continue
+            try:
+                if _MYPY_WORKFLOW_RUN_RE.search(wf.read_text(encoding="utf-8")):
+                    return True
+            except (OSError, UnicodeDecodeError):
+                continue
+    return False
+
+
+def _secret_scan(root: Path) -> int:
+    """Secret-scan the working tree with trufflehog. 0 = clean, 1 = BLOCK.
+
+    Shared by gate G3s and the `stage_secret_scan` pipeline stage (audit row 6).
+    It must exist in BOTH places: the pre-push hook secret-scans FEATURE branches
+    only — a default-branch / tag push is gated on publish.py ancestry instead —
+    so a plugin that never ran `--install-hook`, or whose `core.hooksPath` was
+    reset, would publish having scanned nothing. That is the shape of CPV issue
+    #217 (a committed auth key reached main and sat there for 85 days while every
+    local gate passed).
+
+    trufflehog is a DEPENDENCY of this pipeline, not a precondition the publisher
+    is told to satisfy: if it is missing we INSTALL it. Only a FAILED install
+    blocks — and it must block, because "we never looked" and "we looked and
+    found nothing" are not the same answer.
+    """
+    _trufflehog = shutil.which("trufflehog")
+    if not _trufflehog:
+        cprint(f"  {YELLOW}trufflehog missing — installing it as a pipeline dependency...{NC}")
+        # A stalled installer must land on the styled BLOCKED path below, not
+        # die with a raw TimeoutExpired traceback (audit row 16).
+        try:
+            if shutil.which("brew"):
+                subprocess.run(["brew", "install", "trufflehog"], timeout=900)
+            if not shutil.which("trufflehog") and shutil.which("go"):
+                subprocess.run(
+                    ["go", "install", "github.com/trufflesecurity/trufflehog/v3@latest"],
+                    timeout=900)
+                # `go install` drops the binary in GOBIN/GOPATH/bin, which is
+                # often not yet on PATH in this process. Resolve it THERE and
+                # call it by absolute path. Do NOT prepend GOBIN to PATH instead:
+                # a PATH mutation is ENV_INJECTION to CPV's own scanner, so the
+                # generated file failed the very --strict gate it runs (CPV
+                # #231), and it would leak into every later subprocess too.
+                # GOPATH may be an os.pathsep-separated LIST (`first:second`);
+                # `go install` writes to the FIRST entry's bin, so a naive
+                # str(Path(GOPATH)/"bin") on the whole list resolved a bin dir
+                # that never held the binary (w9-followups #5).
+                _gopath_raw = os.environ.get("GOPATH") or str(Path.home() / "go")
+                _gopath_first = next(
+                    (p for p in _gopath_raw.split(os.pathsep) if p), str(Path.home() / "go")
+                )
+                _gobin = os.environ.get("GOBIN") or str(Path(_gopath_first) / "bin")
+                _trufflehog = shutil.which("trufflehog", path=_gobin)
+        except subprocess.TimeoutExpired:
+            cprint(f"  {YELLOW}The trufflehog installer timed out (>900s).{NC}")
+        except (OSError, subprocess.SubprocessError) as _exc:
+            cprint(f"  {YELLOW}The trufflehog installer failed to run: {_exc}{NC}")
+        # brew, or an installer that finished despite the timeout, lands it on PATH.
+        _trufflehog = _trufflehog or shutil.which("trufflehog")
+    if not _trufflehog:
+        cprint(f"  {RED}BLOCKED: trufflehog is not installed and could not be installed.{NC}")
+        cprint(f"  {RED}The release was NOT secret-scanned — UNKNOWN is not clean.{NC}")
+        cprint(f"  {RED}Install it and re-run:  brew install trufflehog{NC}")
+        return 1
+    # Exclude gitignored-AND-UNTRACKED paths from the WALK (not from the
+    # results): scanning a large ignored corpus and discarding the hits is the
+    # same verdict for far more work. `--others --ignored` lists exactly the
+    # untracked-ignored set, so a TRACKED file stays scanned even when it also
+    # matches .gitignore — such a file still ships, and skipping it would be a
+    # scan-evasion vector.
+    _sec_root = str(root.resolve()).rstrip("/")
+    _ign = subprocess.run(
+        ["git", "ls-files", "--others", "--ignored", "--exclude-standard", "--directory"],
+        cwd=str(root), capture_output=True, text=True, timeout=120)
+    _ign_paths = [ln.strip() for ln in (_ign.stdout or "").splitlines() if ln.strip()]
+    _excl_fh = tempfile.NamedTemporaryFile(
+        "w", suffix=".txt", delete=False, encoding="utf-8")
+    try:
+        # trufflehog matches these regexes against ABSOLUTE paths.
+        _excl_fh.write("^" + re.escape(_sec_root + "/.git") + "\n")
+        for _rel in sorted(_ign_paths):
+            _excl_fh.write("^" + re.escape(_sec_root + "/" + _rel.rstrip("/")) + "\n")
+        _excl_fh.close()
+        _th = subprocess.run(
+            [_trufflehog, "filesystem", _sec_root, "--json", "--no-update", "--fail",
+             # Without the widened set trufflehog OMITS `filtered_unverified`,
+             # the bucket an expired / revoked / unreachable credential lands
+             # in — a committed secret is a leak whether or not a runner can
+             # reach its API (CPV issue #219).
+             "--results=verified,unknown,unverified,filtered_unverified",
+             "-x", _excl_fh.name],
+            capture_output=True, text=True, timeout=900)
+    except subprocess.TimeoutExpired:
+        cprint(f"  {RED}BLOCKED: trufflehog timed out — scan INCOMPLETE, secrets UNKNOWN.{NC}")
+        return 1
+    finally:
+        try:
+            os.unlink(_excl_fh.name)
+        except OSError:
+            pass
+    if _th.returncode == 183:
+        _dets = []
+        for _ln in (_th.stdout or "").splitlines():
+            if not _ln.startswith("{"):
+                continue
+            try:
+                _f = json.loads(_ln)
+            except json.JSONDecodeError:
+                continue
+            _fs = _f.get("SourceMetadata", {}).get("Data", {}).get("Filesystem", {})
+            _dets.append(f"{_f.get('DetectorName', '?')} in {_fs.get('file', '?')}")
+        cprint(f"  {RED}BLOCKED: {len(_dets)} credential(s) detected.{NC}")
+        for _d in _dets[:20]:
+            cprint(f"    {RED}{_d}{NC}")
+        cprint(f"  {RED}Redaction is NOT done by this gate. A verified live credential"
+               f" must be ROTATED and purged from git history.{NC}")
+        return 1
+    if _th.returncode != 0:
+        cprint(f"  {RED}BLOCKED: trufflehog exited {_th.returncode} — scan did not"
+               f" complete, so secrets are UNKNOWN (that is not clean).{NC}")
+        return 1
+    cprint(f"  {GREEN}No credentials detected.{NC}")
+    return 0
+
+
+def _fork_parity_probe(root: Path, suite_timeout: float) -> int:
+    """Re-run the suite with multiprocessing forced to fork. 0 = ok, 1 = BLOCK.
+
+    Shared by gate G4b and the `stage_fork_parity` pipeline stage (audit row 14).
+
+    `multiprocessing` defaults to FORK on Linux and SPAWN on macOS. Forking a
+    multithreaded process copies mutex state, so a child can inherit a lock
+    (sys.stderr's, logging's) held by a thread that does not exist in the child,
+    and hang forever on its first write. The defect is INVISIBLE on a macOS dev
+    box and fatal in CI: CPV shipped exactly that, turning an 8.7s run into a
+    >300s timeout that failed both CI and Release AFTER a fully green local suite
+    of 11,484 tests.
+
+    Self-detecting: runs ONLY when this plugin's own Python creates process
+    pools. Linux (already forks) -> skip, so CI is never doubled. No fork
+    available -> WARN+skip. Blocks only when the probe RAN and the suite failed
+    -- and a TIMEOUT counts, because a hang IS the signature.
+    """
+    _pool_src = []
+    for p in root.rglob("*.py"):
+        # `is_file()` + suppressed OSError (audit row 23): a DIRECTORY named
+        # `*.py`, or an unreadable file, used to raise IsADirectoryError /
+        # PermissionError out of read_text() and abort the whole gate with a
+        # traceback.
+        if not p.is_file():
+            continue
+        if any(part in _SCAN_SKIP_DIRS for part in p.relative_to(root).parts):
+            continue
+        try:
+            _text = p.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        if any(tok in _text for tok in ("ProcessPoolExecutor", "multiprocessing")):
+            _pool_src.append(p)
+    if not _pool_src:
+        cprint(f"  {GREEN}No process pools in this plugin -- skipped.{NC}")
+        return 0
+    import multiprocessing as _mp
+    if "fork" not in _mp.get_all_start_methods():
+        cprint(f"  {YELLOW}WARNING: fork unavailable here -- parity probe SKIPPED.{NC}")
+        cprint(f"  {YELLOW}Linux CI is the FIRST place the fork path will run.{NC}")
+        return 0
+    if _mp.get_start_method(allow_none=False) == "fork":
+        cprint(f"  {GREEN}Platform already defaults to fork -- the normal test run covers it.{NC}")
+        return 0
+    _site = root / ".cpv-forkparity"
+    _site.mkdir(exist_ok=True)
+    (_site / "sitecustomize.py").write_text(
+        "import multiprocessing as _m\n"
+        "try:\n    _m.set_start_method('fork', force=True)\n"
+        "except Exception:\n    pass\n",
+        encoding="utf-8")
+    try:
+        _env = dict(os.environ)
+        _env["PYTHONPATH"] = str(_site) + (
+            os.pathsep + _env["PYTHONPATH"] if _env.get("PYTHONPATH") else "")
+        try:
+            _fp = subprocess.run(
+                ["uv", "run", "pytest", "tests/", "-q", "--tb=short"],
+                cwd=str(root), env=_env, timeout=suite_timeout).returncode
+        except subprocess.TimeoutExpired:
+            cprint(f"  {RED}BLOCKED: suite HUNG under the Linux fork default.{NC}")
+            cprint(f"  {RED}Something forks a multithreaded process. Pass an explicit{NC}")
+            cprint(f"  {RED}mp_context (spawn) to every pool instead of the platform default.{NC}")
+            return 1
+        if _fp != 0:
+            cprint(f"  {RED}BLOCKED: tests fail under the Linux fork default.{NC}")
+            cprint(f"  {RED}They pass under spawn -- this is what Linux CI will do to this commit.{NC}")
+            return 1
+        cprint(f"  {GREEN}Suite passes under the Linux fork default.{NC}")
+        return 0
+    finally:
+        shutil.rmtree(_site, ignore_errors=True)
+
+
 def run_gate(root: Path) -> int:
-    """Pre-push gate: blocks on any quality issue. Returns 0 if clean."""
+    """Quality gate. Blocks on any quality issue; returns 0 if clean.
+
+    G0 (orchestrator) and G1's version-bump block protect a PUSH, so they are
+    enforced only while one is in flight; a standalone ``--gate`` run gets the
+    quality checks the flag advertises (issue cpv#192).
+    """
     cprint(f"\n{BOLD}Pre-push gate checks{NC}\n")
 
     # Gate 0: Orchestrator check — only publish.py may trigger a push.
     # Prevents a user from running `git push` directly and bypassing the
     # version-bump / changelog / tag / release pipeline. Uses process
     # ancestry (non-spoofable), NOT env vars.
+    #
+    # Enforced ONLY when a push is actually in flight: G0's invariant is "no
+    # PUSH bypasses the pipeline", not "no checks may run". A standalone
+    # `--gate` pushes nothing, so blocking it defended nothing and told the
+    # user they attempted an action they never took (issue cpv#192). A direct
+    # `git push` still carries git-push ancestry and is still blocked.
     cprint(f"{BLUE}[G0] Checking push orchestrator...{NC}")
-    if not _called_by_publish_orchestrator(root):
+    # POSIX-only, LOUDLY (audit row 2). Every ancestry probe below shells out to
+    # `ps -p`, which does not exist on Windows: there OSError makes the walk
+    # return [], `_push_in_flight` returns None (fail-closed) and
+    # `_called_by_publish_orchestrator` returns False — so G0 would block EVERY
+    # push including publish.py's own, and the plugin could never be released,
+    # with no explanation. Refuse explicitly instead of failing mysteriously.
+    if os.name != "posix":
+        cprint(f"  {RED}publish.py canon is POSIX-only (macOS/Linux); Windows is unsupported{NC}")
+        return 1
+    # ONE ancestry walk feeds BOTH predicates (audit row 30): the walk costs up
+    # to 30 `ps` subprocesses at 5s apiece, and it was being done twice per gate.
+    _ancestry = _get_process_ancestry()
+    push_ctx = _push_in_flight(_ancestry)
+    if push_ctx is False:
+        cprint(f"  {YELLOW}No push in flight — standalone gate run; orchestrator check not applicable.{NC}")
+    elif not _called_by_publish_orchestrator(root, _ancestry):
+        # push_ctx is True (inside a pre-push hook) or None (ancestry
+        # unknown — fail CLOSED: treat as a push we cannot vouch for).
         cprint("")
         cprint(f"  {RED}========================================{NC}")
         cprint(f"  {RED}  BLOCKED: Direct push not allowed{NC}")
-        cprint(f"  {RED}  This pre-push hook only accepts pushes{NC}")
-        cprint(f"  {RED}  initiated by scripts/publish.py.{NC}")
-        cprint(f"  {RED}  Run one of:{NC}")
+        cprint(f"  {RED}  This push was not started by{NC}")
+        cprint(f"  {RED}  scripts/publish.py, which must drive{NC}")
+        cprint(f"  {RED}  every push (bump/changelog/tag/release).{NC}")
+        if push_ctx is None:
+            cprint(f"  {RED}  (process ancestry unavailable — failing closed){NC}")
+        cprint(f"  {RED}  To release, run one of:{NC}")
         cprint(f"  {RED}    uv run python scripts/publish.py --patch{NC}")
         cprint(f"  {RED}    uv run python scripts/publish.py --minor{NC}")
         cprint(f"  {RED}    uv run python scripts/publish.py --major{NC}")
         cprint(f"  {RED}========================================{NC}")
         return 1
-    cprint(f"  {GREEN}Orchestrated by publish.py.{NC}")
+    else:
+        cprint(f"  {GREEN}Orchestrated by publish.py.{NC}")
 
     # Gate 1: Version bump check — local vs remote
     # Resolves origin/HEAD dynamically so the gate works on both `main` and
@@ -830,8 +1352,17 @@ def run_gate(root: Path) -> int:
         if remote_ver is None:
             cprint(f"  {YELLOW}No remote plugin.json found (first push?) — skipping version-bump check.{NC}")
         elif local_ver == remote_ver:
-            cprint(f"  {RED}BLOCKED: Version not bumped — local {local_ver} == {matched_ref} {remote_ver}{NC}")
-            return 1
+            # Same principle as G0 (issue cpv#192): "version must be bumped"
+            # is an invariant about a PUSH. During a real publish the bump has
+            # already happened when the hook fires, so hitting this in push
+            # context means a bypass — block. Standalone, pre-bump is the
+            # NORMAL state (the pipeline bumps later); blocking would just
+            # recreate the G0 complaint one gate down.
+            if push_ctx is False:
+                cprint(f"  {YELLOW}Version not bumped yet ({local_ver} == {matched_ref}) — fine for a standalone check; the publish pipeline bumps before pushing.{NC}")
+            else:
+                cprint(f"  {RED}BLOCKED: Version not bumped — local {local_ver} == {matched_ref} {remote_ver}{NC}")
+                return 1
         else:
             cprint(f"  {GREEN}Version bump OK: {remote_ver} → {local_ver} (via {matched_ref}){NC}")
 
@@ -841,9 +1372,13 @@ def run_gate(root: Path) -> int:
     if not scripts_dir.is_dir():
         cprint(f"  {RED}BLOCKED: scripts/ directory missing — cannot lint.{NC}")
         return 1
+    # 300s, not 120 (audit row 17): `uv run` CREATES/SYNCS the venv on a cold
+    # machine before ruff even starts, which routinely exceeds two minutes — so
+    # the tighter bound blocked a perfectly healthy tree with "Command failed".
+    # Same order as every other gate here.
     lint_result = subprocess.run(
         ["uv", "run", "ruff", "check", "scripts/"],
-        cwd=str(root), timeout=120)
+        cwd=str(root), timeout=300)
     if lint_result.returncode != 0:
         cprint(f"  {RED}BLOCKED: Lint issues found{NC}")
         return 1
@@ -855,6 +1390,9 @@ def run_gate(root: Path) -> int:
     # non-blocking WARNING (CI still enforces it) — a green gate then does NOT guarantee green CI
     # for the copy-paste dimension (issue #143). NEVER false-block a push on a tool-install failure.
     cprint(f"\n{BLUE}[G2b] Copy-paste check (jscpd, parity with CI)...{NC}")
+    # CPV #228: the skip lines of the Mega-Linter-backed gates (jscpd, mypy,
+    # shellcheck) name a CI backstop only when a workflow actually runs Mega-Linter.
+    _ml_wired = _megalinter_workflow_wired(root)
     jscpd_bin = shutil.which("jscpd")
     # Resolve npx ONCE into a variable so mypy narrows it (a second
     # shutil.which("npx") call INSIDE the list keeps the element typed
@@ -864,16 +1402,22 @@ def run_gate(root: Path) -> int:
     base_cmd = [jscpd_bin] if jscpd_bin else ([npx_bin, "--yes", "jscpd"] if npx_bin else None)
     if base_cmd is None:
         cprint(f"  {YELLOW}WARNING: jscpd/npx not found — copy-paste check SKIPPED locally.{NC}")
-        cprint(f"  {YELLOW}CI's Mega-Linter WILL enforce it (.jscpd.json threshold). A green gate does")
-        cprint(f"  {YELLOW}NOT guarantee green CI for the copy-paste dimension (issue #143). Install")
-        cprint(f"  {YELLOW}Node/npx for full local parity.{NC}")
+        if _ml_wired:
+            cprint(f"  {YELLOW}CI's Mega-Linter WILL enforce it (.jscpd.json threshold). A green gate does")
+            cprint(f"  {YELLOW}NOT guarantee green CI for the copy-paste dimension (issue #143). Install")
+            cprint(f"  {YELLOW}Node/npx for full local parity.{NC}")
+        else:
+            cprint(f"  {YELLOW}{_MEGALINTER_NOT_WIRED}{NC}")
     else:
         # Probe distinguishes 'jscpd unavailable/uninstallable' (WARN) from 'jscpd ran, found dupes' (BLOCK).
         probe = subprocess.run(base_cmd + ["--version"], cwd=str(root),
                                capture_output=True, text=True, timeout=180)
         if probe.returncode != 0:
             cprint(f"  {YELLOW}WARNING: jscpd could not run (npx fetch/install failed) — SKIPPED locally.{NC}")
-            cprint(f"  {YELLOW}CI's Mega-Linter WILL enforce it; green gate != green CI for copy-paste (issue #143).{NC}")
+            if _ml_wired:
+                cprint(f"  {YELLOW}CI's Mega-Linter WILL enforce it; green gate != green CI for copy-paste (issue #143).{NC}")
+            else:
+                cprint(f"  {YELLOW}{_MEGALINTER_NOT_WIRED}{NC}")
         else:
             cp = subprocess.run(base_cmd + ["."], cwd=str(root), timeout=300).returncode
             if cp != 0:
@@ -892,12 +1436,18 @@ def run_gate(root: Path) -> int:
     wf_dir = root / ".github" / "workflows"
     has_workflows = wf_dir.is_dir() and (any(wf_dir.glob("*.yml")) or any(wf_dir.glob("*.yaml")))
     actionlint_bin = shutil.which("actionlint")
+    # w9-followups #3b (#228 follow-up): claim the CI backstop only when a
+    # workflow actually runs actionlint.
+    _al_wired = _actionlint_workflow_wired(root)
     if not has_workflows:
         cprint(f"  {GREEN}No workflows to lint — skipped.{NC}")
     elif actionlint_bin is None:
         cprint(f"  {YELLOW}WARNING: actionlint not found — workflow lint SKIPPED locally.{NC}")
-        cprint(f"  {YELLOW}CI's Lint job WILL enforce it. A green gate does NOT guarantee green CI")
-        cprint(f"  {YELLOW}for the workflow-syntax dimension. Install actionlint for full parity.{NC}")
+        if _al_wired:
+            cprint(f"  {YELLOW}CI's Lint job WILL enforce it. A green gate does NOT guarantee green CI")
+            cprint(f"  {YELLOW}for the workflow-syntax dimension. Install actionlint for full parity.{NC}")
+        else:
+            cprint(f"  {YELLOW}{_ACTIONLINT_NOT_WIRED}{NC}")
     else:
         al = subprocess.run([actionlint_bin], cwd=str(root), timeout=120).returncode
         if al != 0:
@@ -913,15 +1463,25 @@ def run_gate(root: Path) -> int:
     cprint(f"\n{BLUE}[G2d] Type-check (mypy, parity with CI)...{NC}")
     mypy_bin = shutil.which("mypy")
     mypy_cmd = [mypy_bin] if mypy_bin else (["uv", "run", "mypy"] if shutil.which("uv") else None)
+    # w9-followups #3b (#228 follow-up): claim the CI backstop only when CI
+    # actually runs mypy — Mega-Linter being wired for SOME linter is not proof
+    # it enables PYTHON_MYPY specifically.
+    _mypy_wired = _mypy_workflow_wired(root)
     if mypy_cmd is None:
         cprint(f"  {YELLOW}WARNING: mypy/uv not found — type-check SKIPPED locally.{NC}")
-        cprint(f"  {YELLOW}CI's Lint job WILL enforce it; a green gate does NOT guarantee green CI for types.{NC}")
+        if _mypy_wired:
+            cprint(f"  {YELLOW}CI's Lint job WILL enforce it; a green gate does NOT guarantee green CI for types.{NC}")
+        else:
+            cprint(f"  {YELLOW}{_MYPY_NOT_WIRED}{NC}")
     else:
         probe = subprocess.run(mypy_cmd + ["--version"], cwd=str(root),
                                capture_output=True, text=True, timeout=120)
         if probe.returncode != 0:
             cprint(f"  {YELLOW}WARNING: mypy could not run — type-check SKIPPED locally.{NC}")
-            cprint(f"  {YELLOW}CI's Lint job WILL enforce it; green gate != green CI for types.{NC}")
+            if _mypy_wired:
+                cprint(f"  {YELLOW}CI's Lint job WILL enforce it; green gate != green CI for types.{NC}")
+            else:
+                cprint(f"  {YELLOW}{_MYPY_NOT_WIRED}{NC}")
         else:
             mt = subprocess.run(mypy_cmd + ["scripts/", "--ignore-missing-imports"],
                                 cwd=str(root), timeout=300).returncode
@@ -929,6 +1489,122 @@ def run_gate(root: Path) -> int:
                 cprint(f"  {RED}BLOCKED: mypy found type errors in scripts/ (parity with CI Lint job).{NC}")
                 return 1
             cprint(f"  {GREEN}Type-check passed.{NC}")
+
+    # Gate 2e: compiled-component build gates (Rust/Go/.NET/Swift/Zig) -- issue #175.
+    # Self-detecting + table-driven: for each language, glob its manifest in the tree
+    # (a checked-out build-source submodule, or an in-tree component). No manifest ->
+    # clean skip. Manifest present but toolchain absent -> WARN+skip (CI / the build
+    # pipeline backstops it); toolchain ran + a command failed -> BLOCK. Mirrors the
+    # G2b/G2c/G2d degrade-if-absent idiom so a missing toolchain never false-blocks a
+    # push. Only Rust + Go get a test command (cargo test / go test are no-ops on zero
+    # tests); the others are build-only (their test runners error on "no tests", which
+    # would be a false block) -- CI runs the full per-language test matrix.
+    cprint(f"\n{BLUE}[G2e] Compiled-component build gates (issue #175)...{NC}")
+    _compiled_skip = {"target", ".git", "node_modules", ".venv", "vendor",
+                      "dist", "build", "obj", "zig-out", "zig-cache", ".zig-cache"}
+
+    def _find_manifests(pattern):
+        found = [
+            m for m in root.rglob(pattern)
+            if not any(part in _compiled_skip for part in m.relative_to(root).parts)
+        ]
+        # Keep only top-level manifests: a workspace/module root covers its members, so
+        # a nested manifest inside another matched manifest dir is not run standalone.
+        return [m for m in found if not any(o is not m and o.parent in m.parents for o in found)]
+
+    # (label, manifest glob, toolchain, builder(manifest) -> [(cmd, cwd), ...])
+    _compiled_gates = [
+        ("Rust", "Cargo.toml", "cargo", lambda m: [
+            (["cargo", "clippy", "--manifest-path", str(m), "--all-targets", "--", "-D", "warnings"], str(root)),
+            (["cargo", "test", "--manifest-path", str(m)], str(root)),
+        ]),
+        ("Go", "go.mod", "go", lambda m: [
+            (["go", "vet", "./..."], str(m.parent)),
+            (["go", "build", "./..."], str(m.parent)),
+            (["go", "test", "./..."], str(m.parent)),
+        ]),
+        ("C#/.NET", "*.csproj", "dotnet", lambda m: [
+            (["dotnet", "build", str(m)], str(root)),
+        ]),
+        ("Swift", "Package.swift", "swift", lambda m: [
+            (["swift", "build"], str(m.parent)),
+        ]),
+        ("Zig", "build.zig", "zig", lambda m: [
+            (["zig", "build"], str(m.parent)),
+        ]),
+    ]
+    _saw_compiled = False
+    for _label, _pattern, _tool, _builder in _compiled_gates:
+        _manifests = _find_manifests(_pattern)
+        if not _manifests:
+            continue
+        _saw_compiled = True
+        if shutil.which(_tool) is None:
+            cprint(f"  {YELLOW}WARNING: {_label} component(s) present but `{_tool}` not found -- {_label} build SKIPPED locally.{NC}")
+            cprint(f"  {YELLOW}CI / the build pipeline WILL build it; a green gate does NOT guarantee green CI for {_label}.{NC}")
+            continue
+        for _manifest in _manifests:
+            _rel = _manifest.relative_to(root)
+            for _cmd, _cwd in _builder(_manifest):
+                _shown = " ".join(_cmd)
+                try:
+                    _rc = subprocess.run(_cmd, cwd=_cwd, timeout=1200).returncode
+                except subprocess.TimeoutExpired:
+                    cprint(f"  {YELLOW}WARNING: `{_shown}` timed out (>1200s) for {_rel} -- SKIPPED locally; CI backstops.{NC}")
+                    break
+                if _rc != 0:
+                    cprint(f"  {RED}BLOCKED: `{_shown}` failed for {_rel}.{NC}")
+                    return 1
+        cprint(f"  {GREEN}{_label} build passed ({len(_manifests)} component(s)).{NC}")
+
+    # C/C++: build systems are non-uniform (CMake/Make/Meson/Autotools/Bazel...) with no
+    # single false-block-safe local command, and a build depends on system libraries the
+    # author machine may lack. So the local gate DETECTS + NOTES (never blocks) -- the
+    # plugin build workflow (controlled toolchain) is the authoritative C/C++ builder, and
+    # RC-SHIP-BINARY-ONLY (in the remote validator, G3) still enforces the ship-only-binary
+    # canon for C/C++.
+    def _tree_has(pattern):
+        return any(
+            not any(part in _compiled_skip for part in p.relative_to(root).parts)
+            for p in root.rglob(pattern)
+        )
+
+    _cxx_src = any(_tree_has(x) for x in ("*.c", "*.cc", "*.cpp", "*.cxx"))
+    _cxx_build = any(_tree_has(x) for x in ("CMakeLists.txt", "Makefile", "meson.build", "configure.ac"))
+    if _cxx_src and _cxx_build:
+        _saw_compiled = True
+        cprint(f"  {YELLOW}NOTE: C/C++ component detected -- its build is authoritative in CI (controlled")
+        cprint(f"  {YELLOW}toolchain); the local gate skips non-uniform C/C++ build systems to avoid a")
+        cprint(f"  {YELLOW}false block on a missing system dependency. RC-SHIP-BINARY-ONLY still applies.{NC}")
+
+    if not _saw_compiled:
+        cprint(f"  {GREEN}No compiled component (Rust/Go/C/C++/.NET/Swift/Zig) -- skipped.{NC}")
+
+    # Gate 2f: Shell lint (shellcheck) -- issue #175.
+    # Self-detecting: runs ONLY when the plugin ships shell scripts (*.sh / *.bash).
+    # No shell -> skip. Shell present but `shellcheck` absent -> WARN+skip (CI's
+    # Mega-Linter BASH_SHELLCHECK backstops); shellcheck ran + found issues -> BLOCK.
+    cprint(f"\n{BLUE}[G2f] Shell lint (shellcheck, issue #175)...{NC}")
+    _shell_scripts = [
+        s for s in list(root.rglob("*.sh")) + list(root.rglob("*.bash"))
+        if not any(part in _compiled_skip for part in s.relative_to(root).parts)
+    ]
+    if not _shell_scripts:
+        cprint(f"  {GREEN}No shell scripts -- skipped.{NC}")
+    elif shutil.which("shellcheck") is None:
+        cprint(f"  {YELLOW}WARNING: shell scripts present but `shellcheck` not found -- shell lint SKIPPED locally.{NC}")
+        if _ml_wired:
+            cprint(f"  {YELLOW}CI's Mega-Linter (BASH_SHELLCHECK) WILL enforce it; green gate != green CI for shell.{NC}")
+        else:
+            cprint(f"  {YELLOW}{_MEGALINTER_NOT_WIRED}{NC}")
+    else:
+        sc = subprocess.run(
+            ["shellcheck", *[str(s) for s in sorted(_shell_scripts)]],
+            cwd=str(root), timeout=180).returncode
+        if sc != 0:
+            cprint(f"  {RED}BLOCKED: shellcheck found issues (parity with CI Mega-Linter BASH_SHELLCHECK).{NC}")
+            return 1
+        cprint(f"  {GREEN}Shell lint passed ({len(_shell_scripts)} script(s)).{NC}")
 
     # Gate 3: Validate via REMOTE CPV validator. MANDATORY — no skip, no exceptions.
     # CORNERSTONE: a plugin cannot be pushed unless validation passes with 0
@@ -938,32 +1614,65 @@ def run_gate(root: Path) -> int:
     if not shutil.which("uvx"):
         cprint(f"  {RED}BLOCKED: uvx not found on PATH.{NC}")
         return 1
-    ve = subprocess.run(
-        ["uvx", "--from",
-         "git+https://github.com/Emasoft/claude-plugins-validation@v2.153.4",
-         "--with", "pyyaml",
-         "cpv-remote-validate", "plugin", ".", "--strict"],
-        cwd=str(root), timeout=600).returncode
-    # Exit codes: 0=pass, 1=CRITICAL, 2=MAJOR, 3=MINOR, 4=NIT, 5+=WARNING
-    if ve != 0 and ve < 5:
-        labels = {1: "CRITICAL", 2: "MAJOR", 3: "MINOR", 4: "NIT"}
-        cprint(f"  {RED}BLOCKED: {labels.get(ve, f'exit {ve}')} issues found{NC}")
+    try:
+        ve = subprocess.run(
+            ["uvx", "--from",
+             "git+https://github.com/Emasoft/claude-plugins-validation@v5.21.1",
+             "--with", "pyyaml",
+             "cpv-remote-validate", "plugin", ".", "--strict"],
+            cwd=str(root), timeout=_CPV_TIMEOUT_SEC).returncode
+    except subprocess.TimeoutExpired:
+        cprint(f"  {RED}BLOCKED: the validator timed out after {_CPV_TIMEOUT_SEC:g}s "
+               f"— it did not finish, so the verdict is UNKNOWN (not clean).{NC}")
         return 1
-    cprint(f"  {GREEN}Validation passed (0 blocking issues).{NC}")
+    # FAIL-CLOSED (audit row 1). CPV's verdict vocabulary is 0..4 (0=pass,
+    # 1=CRITICAL, 2=MAJOR, 3=MINOR, 4=NIT); WARNING never gets its own exit
+    # code. So anything >= 5 is not a verdict at all — it is the validator
+    # FAILING TO RUN (127 = entrypoint missing, 137 = OOM-kill, ...). The old
+    # `ve != 0 and ve < 5` test let every one of those fall through and print
+    # "Validation passed", which is the exact RC-8 fail-open the CI workflows
+    # were fixed for and this gate was not.
+    if ve == 0:
+        cprint(f"  {GREEN}Validation passed (0 blocking issues).{NC}")
+    elif ve < 5:
+        labels = {1: "CRITICAL", 2: "MAJOR", 3: "MINOR", 4: "NIT"}
+        cprint(f"  {RED}BLOCKED: {labels[ve]} issues found{NC}")
+        return 1
+    else:
+        cprint(f"  {RED}BLOCKED: the validator FAILED TO RUN (exit {ve}).{NC}")
+        cprint(f"  {RED}That is outside CPV's 0-4 verdict range, so nothing was"
+               f" validated — UNKNOWN is not clean.{NC}")
+        return 1
+
+    # Gate 3s: Secret scan. A leak BLOCKS the release. Body lives in
+    # `_secret_scan` because it is ALSO a pipeline stage (audit row 6): a plugin
+    # that never ran --install-hook (or whose core.hooksPath was reset) would
+    # otherwise publish with zero secret scanning.
+    cprint(f"\n{BLUE}[G3s] Secret scan (trufflehog)...{NC}")
+    if _secret_scan(root) != 0:
+        return 1
 
     # Gate 4: Tests. MANDATORY — missing tests/ dir or zero tests is a BLOCK.
     cprint(f"\n{BLUE}[G4] Running tests...{NC}")
     test_dir = root / "tests"
-    if not (test_dir.is_dir() and any(test_dir.glob("test_*.py"))):
+    # Issue #215 — rglob, not glob. `tests/unit/test_*.py` is a layout pytest
+    # collects happily, and a top-level-only probe read it as "no tests" and
+    # blocked the push mid-way on a repo whose 205-test suite was green. The
+    # zero-tests block is unweakened: pytest's exit 5 still catches an empty
+    # collection below.
+    if not (test_dir.is_dir() and any(test_dir.rglob("test_*.py"))):
         cprint(f"  {RED}BLOCKED: tests/ directory missing or empty.{NC}")
         cprint(f"  {RED}Every CPV plugin MUST ship tests.{NC}")
         return 1
+    suite_timeout = _test_suite_timeout()
     try:
         te = subprocess.run(
             ["uv", "run", "pytest", "tests/", "-x", "-q", "--tb=short"],
-            cwd=str(root), timeout=300).returncode
+            cwd=str(root), timeout=suite_timeout).returncode
     except subprocess.TimeoutExpired:
-        cprint(f"  {RED}BLOCKED: Tests timed out after 300s.{NC}")
+        cprint(f"  {RED}BLOCKED: Tests timed out after {suite_timeout:g}s.{NC}")
+        cprint(f"  {RED}If the suite is legitimately longer, raise "
+               f"{_TEST_SUITE_TIMEOUT_ENV} — do not trim or skip tests to fit.{NC}")
         return 1
     if te == 5:
         cprint(f"  {RED}BLOCKED: pytest collected 0 tests.{NC}")
@@ -973,6 +1682,14 @@ def run_gate(root: Path) -> int:
         return 1
     cprint(f"  {GREEN}Tests passed.{NC}")
 
+    # Gate 4b: Linux fork-parity probe. Body lives in `_fork_parity_probe`
+    # because it is ALSO a pipeline stage (audit row 14) — with hooks
+    # uninstalled the gate copy never runs, and CPV's own publish.py has had it
+    # as a stage all along.
+    cprint(f"\n{BLUE}[G4b] Linux fork-parity probe...{NC}")
+    if _fork_parity_probe(root, suite_timeout) != 0:
+        return 1
+
     cprint(f"\n{GREEN}{BOLD}All gates passed.{NC}")
     return 0
 
@@ -980,7 +1697,7 @@ def run_gate(root: Path) -> int:
 # -- Pipeline stages -----------------------------------------------------------
 
 def stage_bypass_guard() -> None:
-    """Step 0: Reject any env var that could bypass a check. No exceptions.
+    """Step 1: Reject any env var that could bypass a check. No exceptions.
 
     Issue #22 hardening (v2.86.0): broadened from a fixed allowlist to
     prefix-pattern matching. Any env var matching ``PLUGIN_SKIP_*``,
@@ -988,23 +1705,48 @@ def stage_bypass_guard() -> None:
     Closes the loophole where a fresh skip name (e.g. ``CPV_SKIP_GATE7``)
     that was not in the original explicit list would silently slip past.
 
-    Two explicit infrastructure exemptions remain — both are read-only
+    Explicit infrastructure exemptions remain — all are read-only
     overrides used by CPV's own integrity / auth subsystems and never
     skip a gate:
-        * ``CPV_SKIP_GITHUB_INTEGRITY=1`` — used to bypass GitHub-anchored
-          integrity check (see cpv_integrity.py). The integrity check is
-          a defence against tampering, NOT a publish gate.
+        * ``PLUGIN_SKIP_GITHUB_INTEGRITY=1`` — bypasses the GitHub-anchored
+          integrity check (see the hash-verify module). That check is a
+          defence against tampering, NOT a publish gate.
+        * ``CPV_SKIP_GITHUB_INTEGRITY=1`` — the LEGACY spelling of the same
+          override, still honoured (deprecated, TRDD-bbff5bc5).
         * ``CPV_SKIP_GH_AUTH_CHECK=1`` — used by `_ensure_gh_auth` to bypass
           the `gh auth status` round-trip on flaky networks. Auth still
           has to work for the actual `git push` / `gh release create`;
           this only skips the precheck.
+        * ``PLUGIN_SKIP_INSTALL_SMOKE=1`` — read and documented by
+          `stage_install_smoke`, which runs POST-RELEASE and can never fail the
+          publish. Without this entry the documented flag aborted the run here
+          instead (audit row 5), so the flag was dead code.
 
-    Both are documented exemptions, listed below and excluded from the
+    The ``PLUGIN_`` spelling MUST be exempt: the hash-verify module renamed
+    the var and instructs users to export it, yet ``PLUGIN_SKIP_`` is a
+    forbidden PREFIX here — so without this entry, following that module's
+    own deprecation notice aborts the publish as a "bypass attempt". It
+    grants NO new capability (the same override is already exempt under its
+    legacy name). There is deliberately no ``PLUGIN_SKIP_GH_AUTH_CHECK``
+    entry — no such var exists, and exempting a name nothing reads would
+    widen the bypass surface for nothing.
+
+    All are documented exemptions, listed below and excluded from the
     pattern match.
     """
-    cprint(f"\n{BOLD}[0/11] Checking for bypass attempts...{NC}")
+    cprint(f"\n{BOLD}[1/15] Checking for bypass attempts...{NC}")
     # Explicit infrastructure exemptions — see docstring above.
-    exemptions = {"CPV_SKIP_GITHUB_INTEGRITY", "CPV_SKIP_GH_AUTH_CHECK"}
+    exemptions = {
+        "PLUGIN_SKIP_GITHUB_INTEGRITY",
+        "CPV_SKIP_GITHUB_INTEGRITY",
+        "CPV_SKIP_GH_AUTH_CHECK",
+        # `stage_install_smoke` reads this and documents it (audit row 5).
+        # Without the exemption, setting the documented flag ABORTED the publish
+        # at stage 1 instead of skipping the post-release smoke test — a dead
+        # code path. It skips nothing that gates the release: the smoke test
+        # runs AFTER the release is already public and can never fail it.
+        "PLUGIN_SKIP_INSTALL_SMOKE",
+    }
     forbidden_prefixes = ("PLUGIN_SKIP_", "CPV_SKIP_", "SKIP_")
     forbidden_exact = {"NO_VERIFY"}
     attempted = [
@@ -1022,24 +1764,50 @@ def stage_bypass_guard() -> None:
     cprint(f"  {GREEN}No bypass vars set.{NC}")
 
 def stage_check_clean(root: Path) -> None:
-    """Step 1: Working tree must be clean."""
-    cprint(f"\n{BOLD}[1/11] Checking working tree...{NC}")
+    """Step 2: Working tree must be clean, apart from a lone re-resolved uv.lock.
+
+    THE uv.lock CARVE-OUT (audit row 26, CPV issue #149). The outer `uv run` that
+    launched this pipeline can re-resolve `uv.lock` before publish.py's first
+    line executes, so the tree is dirty through no fault of the author, on a file
+    the pipeline itself rewrites two stages later. Aborting on it makes the
+    publish unrunnable exactly when everything is correct. The carve-out is as
+    narrow as it can be: `uv.lock` ALONE and nothing else, auto-committed and
+    reported. Any other dirty path — including uv.lock beside a second file —
+    still aborts.
+
+    It keys on the porcelain STATUS CODE, not the path alone. `ln[3:]` by itself
+    cannot tell ` M uv.lock` (modified — the case above) from `?? uv.lock`
+    (UNTRACKED) or `UU uv.lock` (merge conflict), and auto-committing either of
+    those is wrong: adding an untracked file here contradicts the #186
+    never-sweep-untracked rule this same file enforces at the commit stage, and
+    committing a conflicted lockfile is worse. Renames (`R  old -> new`) and
+    quoted paths already fail closed — neither string equals `uv.lock`.
+    """
+    cprint(f"\n{BOLD}[2/15] Checking working tree...{NC}")
     r = run(["git", "status", "--porcelain"], cwd=root, capture=True)
-    if r.stdout.strip():
+    dirty = [ln for ln in r.stdout.splitlines() if ln.strip()]
+    if (len(dirty) == 1 and dirty[0][:2] in (" M", "M ", "MM")
+            and dirty[0][3:].strip() == "uv.lock"):
+        cprint(f"  {YELLOW}Only uv.lock is dirty (the launching `uv run` re-resolved "
+               f"it) — auto-committing it (issue #149).{NC}")
+        run(["git", "add", "--", "uv.lock"], cwd=root)
+        run(["git", "commit", "-m", "chore: re-resolve uv.lock"], cwd=root)
+        dirty = []
+    if dirty:
         cprint(f"  {RED}Working tree is dirty. Commit or stash changes first.{NC}")
         cprint(r.stdout)
         sys.exit(1)
     cprint(f"  {GREEN}Clean.{NC}")
 
 def stage_lint(root: Path) -> None:
-    """Step 2: Lint + typecheck (ruff + mypy). MANDATORY — no skip.
+    """Step 3: Lint + typecheck (ruff + mypy). MANDATORY — no skip.
 
     Runs ruff for style/syntax and mypy for static types in the same stage.
     Both must succeed — the cornerstone rule forbids any push with lint or
     type errors. Type-checking runs BEFORE the test suite so the cheap fails
     come before the expensive ones.
     """
-    cprint(f"\n{BOLD}[2/11] Linting + type-checking...{NC}")
+    cprint(f"\n{BOLD}[3/15] Linting + type-checking...{NC}")
     scripts_dir = root / "scripts"
     if not scripts_dir.is_dir():
         cprint(f"  {RED}BLOCKED: scripts/ directory missing — cannot lint.{NC}")
@@ -1071,44 +1839,74 @@ _BROWSER_ORPHAN_SIGNATURES = (
 )
 
 
-def _snapshot_browser_pids() -> set:
-    """Snapshot-then-grep — never live-grep — for browser-signature PIDs."""
+def _ps_table() -> dict:
+    """Snapshot the process table as {pid: (pgid, command)}. {} when unreadable.
+
+    Snapshot-then-grep — never live-grep: a `ps | grep <pattern>` pipeline finds
+    its own shell as a false positive, because that shell has the pattern in its
+    own argv.
+    """
     try:
         snap = subprocess.run(
-            ["ps", "-eo", "pid,command"],
+            ["ps", "-eo", "pid,pgid,command"],
             capture_output=True, text=True, check=False, timeout=10,
         )
     except (OSError, subprocess.SubprocessError):
-        return set()
+        return {}
     if snap.returncode != 0 or not snap.stdout:
-        return set()
-    pids = set()
+        return {}
+    table = {}
     for raw_line in snap.stdout.strip().split("\n")[1:]:
-        line = raw_line.strip()
-        if not line:
+        parts = raw_line.strip().split(None, 2)
+        if len(parts) < 3:
             continue
         try:
-            pid_str, cmd = line.split(None, 1)
-            pid = int(pid_str)
-        except (ValueError, IndexError):
+            table[int(parts[0])] = (int(parts[1]), parts[2])
+        except ValueError:
             continue
-        if any(sig in cmd for sig in _BROWSER_ORPHAN_SIGNATURES):
-            pids.add(pid)
-    return pids
+    return table
 
 
-def _cleanup_browser_orphans(baseline_pids: set) -> int:
-    """Kill browser-signature PIDs that appeared since ``baseline_pids``.
+def _snapshot_browser_pids() -> set:
+    """Browser-signature PIDs currently alive."""
+    return {
+        pid for pid, (_pgid, cmd) in _ps_table().items()
+        if any(sig in cmd for sig in _BROWSER_ORPHAN_SIGNATURES)
+    }
 
-    Baseline-diff: PIDs in baseline are pre-existing (maintainer's own
-    daily browser) — NEVER killed. Only PIDs that came into existence
-    during the pytest run are candidates.
+
+def _cleanup_browser_orphans(baseline_pids: set, owner_pgid: int | None = None) -> int:
+    """Kill browser-signature PIDs this pytest run actually spawned.
+
+    TWO conditions, both required (audit row 20). Baseline-diff alone was not
+    enough: a PID that merely APPEARED during the window can just as easily be a
+    browser the maintainer opened by hand mid-run, and killing that is a real
+    (and very confusing) loss — appearing-since-baseline does not imply
+    ownership.
+
+    * NOT in `baseline_pids` — pre-existing processes are never candidates; and
+    * in the PROCESS GROUP that ran pytest. pytest is a child of this process
+      and every browser it spawns inherits the group, while a browser opened
+      from a GUI or another terminal is in a different session entirely. The
+      PPID chain is NOT usable here: once pytest exits its orphans are
+      reparented to init and the chain to pytest is gone — the pgid survives
+      exactly that.
+
+    `owner_pgid=None` disables the cleanup rather than falling back to the
+    unsafe global diff: when ownership cannot be established, killing nothing is
+    the correct answer.
     """
     import signal
     import time
 
-    current = _snapshot_browser_pids()
-    new_pids = current - baseline_pids
+    if owner_pgid is None:
+        return 0
+    new_pids = {
+        pid for pid, (pgid, cmd) in _ps_table().items()
+        if pid not in baseline_pids
+        and pgid == owner_pgid
+        and any(sig in cmd for sig in _BROWSER_ORPHAN_SIGNATURES)
+    }
     if not new_pids:
         return 0
     killed = 0
@@ -1129,7 +1927,7 @@ def _cleanup_browser_orphans(baseline_pids: set) -> int:
 
 
 def stage_tests(root: Path) -> None:
-    """Step 3: Run pytest. MANDATORY — no skip, no exceptions.
+    """Step 4: Run pytest. MANDATORY — no skip, no exceptions.
 
     Cornerstone rule: failing tests block the push. Missing tests/ directory
     is a scaffolding bug and must be fixed, not bypassed.
@@ -1143,17 +1941,24 @@ def stage_tests(root: Path) -> None:
     unconditionally — the cleanup is a safety net, not a skip
     mechanism.
     """
-    cprint(f"\n{BOLD}[3/11] Running tests...{NC}")
+    cprint(f"\n{BOLD}[4/15] Running tests...{NC}")
     test_dir = root / "tests"
     if not test_dir.is_dir():
         cprint(f"  {RED}BLOCKED: tests/ directory missing.{NC}")
         cprint(f"  {RED}Every CPV plugin MUST ship a tests/ directory.{NC}")
         sys.exit(1)
     baseline_browser_pids = _snapshot_browser_pids()
+    # pytest is a child of this process, so it and everything it spawns inherit
+    # THIS process group — which is what lets the cleanup below prove ownership
+    # (audit row 20) instead of killing anything that merely appeared during the
+    # window. A browser the maintainer opened by hand lives in a different
+    # session and a different group, so it is now structurally out of range.
+    owner_pgid = os.getpgrp()
     try:
-        r = run(["uv", "run", "pytest", "tests/", "-x", "-q", "--tb=short"], cwd=root, check=False)
+        r = run(["uv", "run", "pytest", "tests/", "-x", "-q", "--tb=short"], cwd=root,
+                check=False, timeout=_test_suite_timeout())
     finally:
-        killed = _cleanup_browser_orphans(baseline_browser_pids)
+        killed = _cleanup_browser_orphans(baseline_browser_pids, owner_pgid)
         if killed:
             cprint(f"  {YELLOW}Cleaned up {killed} orphaned browser process(es) spawned by pytest.{NC}")
     if r.returncode == 5:
@@ -1168,36 +1973,115 @@ def stage_tests(root: Path) -> None:
 
 
 def stage_validate(root: Path) -> None:
-    """Step 4: Validate plugin via REMOTE CPV validator. MANDATORY — no skip.
+    """Step 5: Validate plugin via REMOTE CPV validator. MANDATORY — no skip.
 
     Cornerstone rule: a plugin cannot be pushed unless validation passes
     with 0 issues (WARNING allowed). The validator is ALWAYS fetched from
-    GitHub (git+https://github.com/Emasoft/claude-plugins-validation@v2.153.4) via
+    GitHub (git+https://github.com/Emasoft/claude-plugins-validation@v5.21.1) via
     uvx so a local tampered copy cannot weaken the rules. No exceptions.
 
     Order: runs AFTER lint + tests so behavioral regressions fail fast
     before the structural validator even looks at the manifest.
     """
-    cprint(f"\n{BOLD}[4/11] Validating plugin (remote CPV)...{NC}")
+    cprint(f"\n{BOLD}[5/15] Validating plugin (remote CPV)...{NC}")
     if not shutil.which("uvx"):
         cprint(f"  {RED}BLOCKED: uvx not found on PATH.{NC}")
         cprint(f"  {RED}Install via: brew install uv  or  pip install uv{NC}")
         sys.exit(1)
     # Fetch CPV from GitHub and run validate_plugin remotely. --strict blocks
     # on CRITICAL(1), MAJOR(2), MINOR(3), NIT(4); WARNING(5+) passes.
-    # timeout=600 to match the gate-mode copy of this exact command (see the G3
-    # block, which already hardcodes 600). Measured on this repo: CPV alone runs
-    # in 67-123s over three consecutive runs, but in-pipeline it repeatedly blew
-    # the generic 300s budget — step 3 is a 238-test suite that spawns browsers,
-    # and this heavy scan runs straight afterwards against that contention. The
-    # 300s blanket killed four releases in a row on a validation that PASSES.
+    #
+    # The budget is the SHARED `_CPV_TIMEOUT_SEC` (audit row 4). This call site
+    # used to inherit `run()`'s 300s default while gate G3 gave the IDENTICAL
+    # command 600s — three budgets for one command, with the tightest one on the
+    # publish path.
     run([
         "uvx", "--from",
-        "git+https://github.com/Emasoft/claude-plugins-validation@v2.153.4",
+        "git+https://github.com/Emasoft/claude-plugins-validation@v5.21.1",
         "--with", "pyyaml",
         "cpv-remote-validate", "plugin", ".", "--strict",
-    ], cwd=root, timeout=600)
+    ], cwd=root, timeout=_CPV_TIMEOUT_SEC)
     cprint(f"  {GREEN}Validation passed (0 blocking issues).{NC}")
+
+
+def stage_secret_scan(root: Path) -> None:
+    """Step 6: Secret scan (trufflehog). MANDATORY — no skip.
+
+    A PIPELINE stage, not only a gate stage (audit row 6). The gate copy runs
+    from the pre-push hook; a plugin that never ran `--install-hook`, or whose
+    `core.hooksPath` was reset, would otherwise publish with zero secret
+    scanning. Runs BEFORE the bump/commit/tag/push, so a detected credential
+    aborts with the tree untouched — a gate that fired after the push could not
+    un-publish anything.
+    """
+    cprint(f"\n{BOLD}[6/15] Secret scan (trufflehog)...{NC}")
+    if _secret_scan(root) != 0:
+        sys.exit(1)
+
+
+def stage_fork_parity(root: Path) -> None:
+    """Step 7: Linux fork-parity probe. Self-detecting; blocks on a real failure.
+
+    A PIPELINE stage for the same reason as `stage_secret_scan` (audit row 14):
+    with hooks uninstalled the G4b gate copy never runs at all.
+
+    On a plugin with process pools the suite therefore runs up to FOUR times per
+    publish (stage_tests, stage_fork_parity, and the pre-push hook's G4 + G4b);
+    plugins without pools self-detect and skip.
+    """
+    cprint(f"\n{BOLD}[7/15] Linux fork-parity probe...{NC}")
+    if _fork_parity_probe(root, _fork_parity_timeout()) != 0:
+        sys.exit(1)
+
+
+def stage_ci_preflight(root: Path) -> None:
+    """Step 8: CI-parity preflight via REMOTE CPV. MANDATORY — no skip.
+
+    WHY THIS STAGE EXISTS. `validate_plugin --strict` (stage 4) does NOT run the
+    gates this plugin's own GitHub-CI Lint job runs: jscpd copy-paste, actionlint,
+    mypy, the `uv sync --extra dev` resolve, the enabled Mega-Linter sub-linters,
+    and CPV's static CI-parity defect detectors. Without this stage a publish
+    passes every LOCAL gate, bumps the version, commits, TAGS, PUSHES, and cuts a
+    GitHub release — and only THEN goes red on GitHub, with the broken pipeline
+    already shipped to everyone who installs the plugin.
+
+    PLACEMENT IS LOAD-BEARING: this runs BEFORE stage_bump / stage_commit_and_push
+    / stage_gh_release, so a parity failure aborts with the working tree untouched
+    instead of leaving a half-published release behind.
+
+    A MISSING TOOL NEVER BLOCKS THE PUBLISH. `ci-preflight` exits non-zero ONLY
+    when a gate actually FAILED; every tool-absent case (no npx, no actionlint,
+    no checkov, ...) degrades to a non-blocking WARNING and still exits 0. So a
+    lean machine publishes exactly as before — it just gets less LOCAL coverage,
+    which CI still enforces. Do not "harden" this into a hard tool requirement.
+    """
+    cprint(f"\n{BOLD}[8/15] CI-parity preflight (remote CPV)...{NC}")
+    if not shutil.which("uvx"):
+        cprint(f"  {RED}BLOCKED: uvx not found on PATH.{NC}")
+        cprint(f"  {RED}Install via: brew install uv  or  pip install uv{NC}")
+        sys.exit(1)
+    # Explicit timeout (audit row 3): without one a stalled uvx or a network
+    # hiccup hung the publish forever with the tree already lint/test/
+    # validate-clean. A timeout BLOCKS, as `run()` does — an unfinished preflight
+    # is not a passed preflight.
+    try:
+        rc = subprocess.run([
+            "uvx", "--from",
+            "git+https://github.com/Emasoft/claude-plugins-validation@v5.21.1",
+            "--with", "pyyaml",
+            "cpv-remote-validate", "ci-preflight", ".",
+        ], cwd=str(root), timeout=_CPV_TIMEOUT_SEC).returncode
+    except subprocess.TimeoutExpired:
+        cprint(f"  {RED}BLOCKED: CI-parity preflight timed out after "
+               f"{_CPV_TIMEOUT_SEC:g}s — it did not finish, so nothing was checked.{NC}")
+        sys.exit(1)
+    if rc != 0:
+        cprint(f"  {RED}BLOCKED: CI-parity preflight FAILED.{NC}")
+        cprint(f"  {RED}The gates listed above would fail GitHub CI — and without this{NC}")
+        cprint(f"  {RED}stage they would only have failed AFTER the tag and release were{NC}")
+        cprint(f"  {RED}pushed. Fix the causes, then re-run publish.py.{NC}")
+        sys.exit(1)
+    cprint(f"  {GREEN}CI-parity preflight passed.{NC}")
 
 
 # ── Marketplace-registration helpers (mirror of CPV's own publish.py Gate 6) ─
@@ -1279,33 +2163,6 @@ def _read_plugin_name(plugin_root: Path) -> str:
     return plugin_root.name
 
 
-def _dependency_tag(plugin_root: Path, version: str) -> str:
-    """Return `{name}--v{version}` — note the DOUBLE hyphen.
-
-    Since Claude Code 2.1.110 a version-constrained plugin dependency
-    resolves only against this ref; the plain `v{version}` tag is ignored,
-    so a dependent pinning a version fails to install and is then disabled.
-    The failure is invisible from the publisher's side — already-installed
-    dependents keep working and every local check stays green.
-
-    Reads `name` STRICTLY rather than reusing `_read_plugin_name`, whose
-    directory-name fallback is correct for a display label and wrong for a
-    ref: this checkout is `AI-MAESTRO-WEBDESIGN-AGENT` while the plugin is
-    `ai-maestro-webdesign`, so the fallback would mint a permanent,
-    publicly-pushed tag that resolves nothing. Abort instead.
-    """
-    pj = plugin_root / ".claude-plugin" / "plugin.json"
-    try:
-        name = json.loads(pj.read_text(encoding="utf-8")).get("name")
-    except (OSError, json.JSONDecodeError) as e:
-        cprint(f"  {RED}Cannot read {pj} for the dependency tag: {e}{NC}")
-        sys.exit(1)
-    if not isinstance(name, str) or not name:
-        cprint(f"  {RED}plugin.json has no usable 'name' — cannot mint the dependency tag.{NC}")
-        sys.exit(1)
-    return f"{name}--v{version}"
-
-
 def _fetch_remote_marketplace_json(owner: str, repo: str) -> dict | None:
     gh = shutil.which("gh")
     if gh is None:
@@ -1324,6 +2181,14 @@ def _fetch_remote_marketplace_json(owner: str, repo: str) -> dict | None:
     return data if isinstance(data, dict) else None
 
 
+# Aggregate bound for the per-workflow-file receiver probe below (audit row 19).
+# Each `gh api` call was individually bounded at 60s with NO overall ceiling, so
+# a marketplace with many workflow files could spend minutes inside what the
+# pipeline presents as one quick "check".
+_RECEIVER_PROBE_MAX_FILES = 25
+_RECEIVER_PROBE_DEADLINE_S = 90.0
+
+
 def _remote_has_receiver_workflow(owner: str, repo: str) -> bool:
     gh = shutil.which("gh")
     if gh is None:
@@ -1340,12 +2205,20 @@ def _remote_has_receiver_workflow(owner: str, repo: str) -> bool:
         return False
     if not isinstance(entries, list):
         return False
+    deadline = time.monotonic() + _RECEIVER_PROBE_DEADLINE_S
+    checked = 0
     for entry in entries:
         if not isinstance(entry, dict):
             continue
         name = entry.get("name", "")
         if not isinstance(name, str) or not name.endswith((".yml", ".yaml")):
             continue
+        if checked >= _RECEIVER_PROBE_MAX_FILES or time.monotonic() >= deadline:
+            # Out of budget. Returning False is the conservative direction here:
+            # the caller reports "no receiver workflow found", a WARNING that
+            # asks the maintainer to look, rather than claiming one exists.
+            break
+        checked += 1
         f = subprocess.run(
             [gh, "api", f"repos/{owner}/{repo}/contents/.github/workflows/{name}",
              "-H", "Accept: application/vnd.github.raw+json"],
@@ -1385,7 +2258,7 @@ def _plugin_in_remote_marketplace(mkt_json: dict, plugin_name: str, expected_rep
 
 
 def stage_marketplace_registration(root: Path) -> None:
-    """Step 5: Verify the plugin is wired to its marketplace for auto-updates.
+    """Step 9: Verify the plugin is wired to its marketplace for auto-updates.
 
     Mirror of CPV's own publish.py Gate 6. Three modes:
       - Layout A (standalone + notify-marketplace.yml): verifies workflow,
@@ -1396,13 +2269,13 @@ def stage_marketplace_registration(root: Path) -> None:
       - 'none' (no marketplace wiring): emits a WARNING and proceeds — valid
         for first releases or experimental standalone plugins
     """
-    cprint(f"\n{BOLD}[5/11] Marketplace-registration check...{NC}")
+    cprint(f"\n{BOLD}[9/15] Marketplace-registration check...{NC}")
     layout, details = _detect_layout(root)
 
     if layout == "none":
         cprint(f"  {YELLOW}WARNING: no marketplace registration found for this plugin.{NC}")
         cprint(f"  {YELLOW}If you intend to publish to a marketplace, run the{NC}")
-        cprint(f"  {YELLOW}setup-marketplace-auto-notification skill to wire up auto-updates.{NC}")
+        cprint(f"  {YELLOW}cpv-setup-marketplace-auto-notification skill to wire up auto-updates.{NC}")
         cprint(f"  {YELLOW}Allowing release to proceed (standalone/experimental mode).{NC}")
         return
 
@@ -1439,7 +2312,7 @@ def stage_marketplace_registration(root: Path) -> None:
         cprint(f"  {GREEN}Plugin registered in remote marketplace.json{NC}")
         if not _remote_has_receiver_workflow(mkt_owner, mkt_repo):
             cprint(f"  {RED}BLOCKED: remote marketplace {mkt_owner}/{mkt_repo} has no workflow with repository_dispatch trigger.{NC}")
-            cprint(f"  {RED}  See setup-marketplace-auto-notification skill.{NC}")
+            cprint(f"  {RED}  See cpv-setup-marketplace-auto-notification skill.{NC}")
             sys.exit(1)
         cprint(f"  {GREEN}Remote marketplace has receiver workflow{NC}")
         cprint(f"  {GREEN}Layout A marketplace registration verified.{NC}")
@@ -1483,8 +2356,8 @@ def stage_marketplace_registration(root: Path) -> None:
 
 
 def stage_consistency(root: Path) -> None:
-    """Step 6: Check version consistency."""
-    cprint(f"\n{BOLD}[6/11] Checking version consistency...{NC}")
+    """Step 10: Check version consistency."""
+    cprint(f"\n{BOLD}[10/15] Checking version consistency...{NC}")
     ok, msg = check_version_consistency(root)
     cprint(f"  {msg}")
     if not ok:
@@ -1572,8 +2445,123 @@ def _local_tag_exists(root: Path, tag: str) -> bool:
     return r.returncode == 0
 
 
+def _remote_tag_state(root: Path, tag: str) -> bool | None:
+    """Three-valued remote-tag probe (amvcp TRDD-YY5ISKCJ shape).
+
+    True = ls-remote succeeded and the tag exists; False = succeeded and it
+    does not (a real answer — first-publish relies on it); None = the remote
+    could NOT be read. None is deliberately DISTINCT from False: any consumer
+    about to act destructively (undo a commit, move a tag) must REFUSE on
+    None rather than treat an unanswered question as "no tag".
+    """
+    try:
+        r = subprocess.run(
+            ["git", "ls-remote", "--tags", "origin", f"refs/tags/{tag}"],
+            capture_output=True, text=True, cwd=str(root),
+            check=False, timeout=30,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if r.returncode != 0:
+        return None
+    return bool(r.stdout.strip())
+
+
+def _remote_tag_exists(root: Path, tag: str) -> bool:
+    """True only on a POSITIVE remote answer, per `git ls-remote`.
+
+    Asks the REMOTE rather than trusting that the push stage ran: a push that
+    executed and silently failed its ref-update is otherwise indistinguishable
+    from one that worked, and the plugin then reports a green publish while
+    being undependable (ai-maestro#62 R3).
+
+    Any failure to answer (network down, timeout, git error) maps to False
+    here, so the post-push verify reports UNVERIFIED — never a false green.
+    A caller that would act DESTRUCTIVELY on "absent" must use
+    `_remote_tag_state` and refuse on None instead.
+    """
+    return _remote_tag_state(root, tag) is True
+
+
+def _plugin_name(root: Path) -> str | None:
+    """Read the plugin name from .claude-plugin/plugin.json."""
+    pj = root / ".claude-plugin" / "plugin.json"
+    if not pj.is_file():
+        return None
+    try:
+        data = json.loads(pj.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return None
+    name = data.get("name")
+    return str(name) if name else None
+
+
+def _dependency_tag_name(root: Path, new_ver: str) -> str | None:
+    """The `{plugin-name}--v{version}` tag Claude Code resolves dependencies against.
+
+    Derived from the manifest, never hardcoded, so renaming the plugin cannot silently
+    desync the tag from the plugin it names. Returns None when the name is unreadable,
+    in which case the caller warns and skips rather than inventing a name.
+
+    This is the exact name `claude plugin tag` produces.
+    """
+    name = _plugin_name(root)
+    return f"{name}--v{new_ver}" if name else None
+
+
+def _ensure_tag_at_head(root: Path, tag_name: str, message: str) -> bool:
+    """Guarantee `tag_name` exists AND points at HEAD, or refuse (audit row 7).
+
+    The old behaviour was "if it exists locally, skip". After a publish that died
+    between tagging and the push (a blocking gate, a lost connection), the retry
+    then pushed the PREVIOUS attempt's tag — so every commit made between the
+    attempts, typically the very fix that made the retry pass, landed on the
+    branch but OUTSIDE the released tag, and the release archive differed from
+    the tree the gates had just validated.
+
+    FAIL-CLOSED. The tag is moved ONLY on the remote's POSITIVE answer that it is
+    unpushed. A tag already on origin is immutable here, and an unreachable
+    remote is not consent — an unanswered `ls-remote` must never be read as "the
+    tag is not published".
+
+    Returns True when the tag is correct (created, moved, or already at HEAD),
+    False when the caller must abort.
+    """
+    if not _local_tag_exists(root, tag_name):
+        run(["git", "tag", "-a", tag_name, "-m", message], cwd=root)
+        cprint(f"  {GREEN}Tag {tag_name} created.{NC}")
+        return True
+    tag_sha = run(["git", "rev-list", "-n", "1", tag_name], cwd=root,
+                  check=False, capture=True).stdout.strip()
+    head_sha = run(["git", "rev-parse", "HEAD"], cwd=root,
+                   check=False, capture=True).stdout.strip()
+    if not (tag_sha and head_sha) or tag_sha == head_sha:
+        # Already correct, or the shas are unreadable — the latter is the
+        # historical behaviour and is safe: nothing is moved on a guess.
+        cprint(f"  {GREEN}Tag {tag_name} already present at HEAD.{NC}")
+        return True
+    remote_state = _remote_tag_state(root, tag_name)
+    if remote_state is None:
+        cprint(f"  {RED}Local tag {tag_name} points at {tag_sha[:8]} (HEAD {head_sha[:8]}) "
+               f"and origin's tags cannot be read (ls-remote failed). REFUSING to move "
+               f"the tag — that is only safe when the remote confirms it is unpushed. "
+               f"Re-run once the remote is reachable.{NC}")
+        return False
+    if remote_state is True:
+        cprint(f"  {RED}Local tag {tag_name} points at {tag_sha[:8]} but HEAD is "
+               f"{head_sha[:8]}, and the tag is ALREADY ON ORIGIN. REFUSING to move a "
+               f"published tag. Bump to a new version instead.{NC}")
+        return False
+    cprint(f"  {YELLOW}Local tag {tag_name} points at {tag_sha[:8]}, HEAD is at "
+           f"{head_sha[:8]}. The tag is unpushed; deleting and recreating it at HEAD.{NC}")
+    run(["git", "tag", "-d", tag_name], cwd=root)
+    run(["git", "tag", "-a", tag_name, "-m", message], cwd=root)
+    cprint(f"  {GREEN}Tag {tag_name} re-created at HEAD.{NC}")
+    return True
+
+
 def stage_bump(root: Path, new_ver: str, dry_run: bool) -> None:
-    """Step 7: Bump version. Idempotent — skips when local already matches target.
+    """Step 11: Bump version. Idempotent — skips when local already matches target.
 
     Recovery semantics: when a previous publish was interrupted between the
     local commit+tag and the push (transient network failure during git push,
@@ -1584,7 +2572,7 @@ def stage_bump(root: Path, new_ver: str, dry_run: bool) -> None:
     local-vs-remote delta, and skip the bump entirely when local already
     matches the target.
     """
-    cprint(f"\n{BOLD}[7/11] Bumping version...{NC}")
+    cprint(f"\n{BOLD}[11/15] Bumping version...{NC}")
     current = get_current_version(root)
     remote = _read_remote_version(root)
     if remote and current and current == new_ver:
@@ -1602,7 +2590,7 @@ def stage_bump(root: Path, new_ver: str, dry_run: bool) -> None:
     cprint(f"  {GREEN}Version bumped to {new_ver}.{NC}")
 
 def stage_update_badges(root: Path, old_ver: str, new_ver: str, dry_run: bool) -> None:
-    """Step 8: Replace version badge in README.md.
+    """Step 12: Replace version badge in README.md.
 
     Strategy:
       1. Try exact-string substitution `version-<old>-blue` → `version-<new>-blue`
@@ -1613,7 +2601,7 @@ def stage_update_badges(root: Path, old_ver: str, new_ver: str, dry_run: bool) -
       3. Emit a WARNING (not silent skip) when no badge is found at all so the
          author notices the README has no shields.io version badge to update.
     """
-    cprint(f"\n{BOLD}[8/11] Updating README badge...{NC}")
+    cprint(f"\n{BOLD}[12/15] Updating README badge...{NC}")
     readme = root / "README.md"
     if not readme.exists():
         cprint(f"  {YELLOW}WARNING: no README.md — skipping badge update.{NC}")
@@ -1703,18 +2691,82 @@ def detect_bump_type(root: Path) -> str:
     return "patch"
 
 
-def stage_changelog(root: Path, new_ver: str, dry_run: bool) -> None:
-    """Step 9: Generate CHANGELOG.md with git-cliff using the bumped tag.
+def _write_release_notes(root: Path, new_ver: str, tag: str) -> None:
+    """Render THIS release's notes — the section for `tag` alone — under reports/.
 
-    Uses the git-cliff pattern recommended for release pipelines:
-        git cliff --bump --unreleased --tag v<NEXT> -o CHANGELOG.md
+    A SEPARATE artifact from CHANGELOG.md, and the separation is the whole point.
+    CHANGELOG.md is FULL HISTORY and has to be (`-o` overwrites, so `--unreleased`
+    there destroys every prior entry — ai-maestro#62), which means handing it to
+    `gh release create --notes-file` publishes the project's ENTIRE history as
+    every single release's body. That is not merely noisy: GitHub caps a release
+    body at 125,000 characters, so a long-lived plugin eventually fails the
+    release call AFTER its tag is already public.
+
+    `--unreleased` belongs HERE and nowhere else — it renders only the commits
+    since the previous tag — and `--strip all` drops the changelog header/footer,
+    which are boilerplate inside a release body.
+
+    The output goes to the gitignored `reports/` tree, NEVER into the repo
+    proper: a file sitting in the working tree at release time is one `git add`
+    away from being swept into the release commit.
+
+    BEST-EFFORT on purpose. Any failure leaves no usable notes file and
+    `stage_gh_release` falls back to `--generate-notes`, because publishing a
+    best-effort slice is worse than generated notes — a mis-sliced body ships the
+    PREVIOUS release's notes under the new tag.
+    """
+    notes = root / "reports" / "publish" / f"release-notes-{new_ver}.md"
+    try:
+        notes.parent.mkdir(parents=True, exist_ok=True)
+        result = subprocess.run(
+            ["git-cliff", "--unreleased", "--tag", tag, "--strip", "all", "-o", str(notes)],
+            cwd=str(root), capture_output=True, text=True, timeout=300, check=False,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        cprint(f"  {YELLOW}Release notes could not be rendered ({exc}) — the GitHub "
+               f"release will fall back to --generate-notes.{NC}")
+        return
+    if result.returncode != 0:
+        tail = (result.stderr or "").strip().splitlines()[-3:]
+        cprint(f"  {YELLOW}Release notes could not be rendered (git-cliff exit "
+               f"{result.returncode}) — the GitHub release will fall back to "
+               f"--generate-notes.{NC}")
+        for line in tail:
+            cprint(f"  {YELLOW}  {line}{NC}")
+        return
+    cprint(f"  {GREEN}Release notes for {tag} rendered to reports/publish/"
+           f"release-notes-{new_ver}.md.{NC}")
+
+
+def stage_changelog(root: Path, new_ver: str, dry_run: bool) -> None:
+    """Step 13: Generate CHANGELOG.md with git-cliff using the bumped tag.
+
+        git cliff --bump --tag v<NEXT> -o CHANGELOG.md
 
     --bump          promote the unreleased section into a dated tag entry
-    --unreleased    process only commits since the last tag
     --tag v<NEXT>   label the new entry with the computed version (prefixed v)
     -o CHANGELOG.md write the regenerated changelog back to disk
+
+    `--unreleased` MUST NOT appear here. `-o` OVERWRITES the file, so
+    restricting the content to the unreleased window and then writing leaves a
+    CHANGELOG containing only the release just generated — every prior entry is
+    destroyed and the history is unrecoverable from the artifact. Rendering the
+    full history from the commit log is also IDEMPOTENT: running this step
+    twice for the same version produces the same file. `--prepend` is the WRONG
+    fix — it accumulates, so a publish retried after a failed downstream gate
+    silently duplicates a section.
+
+    Consequence worth stating on purpose: CHANGELOG.md is fully DERIVED from
+    conventional commits, so hand-written prose in it does not survive a
+    publish. Put release prose in the commit messages.
+
+    This stage ALSO renders the GitHub release notes (this release's section
+    only) via `_write_release_notes` — see there for why the two artifacts must
+    never be the same file. It runs here, BEFORE the tag exists, because
+    `--unreleased` means "commits after the last tag": once step 10 has tagged
+    HEAD there is nothing unreleased left to render.
     """
-    cprint(f"\n{BOLD}[9/11] Generating changelog (git-cliff)...{NC}")
+    cprint(f"\n{BOLD}[13/15] Generating changelog (git-cliff)...{NC}")
     if not shutil.which("git-cliff"):
         cprint(f"  {YELLOW}git-cliff not installed — skipping changelog.{NC}")
         return
@@ -1724,97 +2776,183 @@ def stage_changelog(root: Path, new_ver: str, dry_run: bool) -> None:
         return
     tag = f"v{new_ver}"
     if dry_run:
-        cprint(f"  Would run: git-cliff --bump --unreleased --tag {tag} -o CHANGELOG.md")
+        cprint(f"  Would run: git-cliff --bump --tag {tag} -o CHANGELOG.md")
+        cprint(f"  Would render release notes: git-cliff --unreleased --tag {tag} --strip all")
         return
     run(
-        ["git-cliff", "--bump", "--unreleased", "--tag", tag, "-o", "CHANGELOG.md"],
+        ["git-cliff", "--bump", "--tag", tag, "-o", "CHANGELOG.md"],
         cwd=root,
     )
-    cprint(f"  {GREEN}CHANGELOG.md updated with {tag}.{NC}")
+    cprint(f"  {GREEN}CHANGELOG.md updated with {tag} (full history).{NC}")
+    _write_release_notes(root, new_ver, tag)
 
 def stage_commit_and_push(root: Path, new_ver: str, dry_run: bool) -> None:
-    """Step 10: Commit, tag, push. Idempotent on commit + both tags.
-
-    TWO tags are minted for every release and pushed in the SAME atomic
-    transaction: the human-facing `v{ver}` and the machine-facing
-    `{name}--v{ver}` that plugin dependency resolution requires (see
-    `_dependency_tag`). They must never diverge — a release carrying one ref
-    and not the other is exactly the silent breakage the second tag exists
-    to prevent, so one `--atomic` push is what guarantees all-or-nothing.
+    """Step 14: Commit, tag, push. Idempotent on commit + tag.
 
     Idempotency: if HEAD's subject is already `chore: bump version to <new_ver>`
     AND the working tree is clean, skip the commit step (interrupted-publish
-    recovery). Each tag is skipped independently if it already exists locally
-    — a repo mid-backfill may have one and not the other. The push always
-    runs — that is what brings the remote into sync.
+    recovery). If the tag already exists locally, skip the tag step. The push
+    always runs — that is what brings the remote into sync.
 
     TRDD-bbff5bc5 §5: gh-auth precheck runs BEFORE the first push so the
     user gets an actionable error if their gh CLI is unauthed/lacks push
     perm — instead of an opaque git push failure mid-pipeline.
     """
-    cprint(f"\n{BOLD}[10/11] Committing and pushing...{NC}")
+    cprint(f"\n{BOLD}[14/15] Committing and pushing...{NC}")
     tag = f"v{new_ver}"
-    dep_tag = _dependency_tag(root, new_ver)
+    # The DEPENDENCY-RESOLUTION tag. Since Claude Code 2.1.110 a version-constrained
+    # dependency ({"name": "<plugin>", "version": ">=1.2"}) is resolved by listing this
+    # repo's tags, keeping only those starting with "<plugin>--v", and fetching the
+    # highest one satisfying the range. The plain vX.Y.Z tag is IGNORED by that
+    # resolver, so a plugin shipping only vX.Y.Z cannot be depended upon: every
+    # dependent fails to install with `no-matching-tag` and is DISABLED.
+    #
+    # It stays invisible until someone installs clean (an already-installed dependent
+    # keeps working), which is exactly how it went unnoticed in the wild. So both tags
+    # are created and pushed in the SAME atomic push -- a release can never ship with
+    # one and not the other. NOTE the separator is a DOUBLE hyphen (`--v`); a single
+    # `-v` does not match the resolver's prefix filter.
+    dep_tag = _dependency_tag_name(root, new_ver)
     expected_subject = f"chore: bump version to {new_ver}"
     head_subject = _head_commit_message(root)
     tree_clean = _git_porcelain_clean(root)
     tag_exists = _local_tag_exists(root, tag)
-    dep_tag_exists = _local_tag_exists(root, dep_tag)
+    dep_tag_exists = dep_tag is not None and _local_tag_exists(root, dep_tag)
+    push_refs = ["HEAD", tag] + ([dep_tag] if dep_tag else [])
 
     if dry_run:
         if head_subject == expected_subject and tree_clean:
             cprint(f"  Would skip commit (HEAD already '{expected_subject}', tree clean)")
         else:
             cprint(f"  Would commit: {expected_subject}")
-        for t, exists in ((tag, tag_exists), (dep_tag, dep_tag_exists)):
-            if exists:
-                cprint(f"  Would skip tag (already exists locally): {t}")
-            else:
-                cprint(f"  Would tag: {t}")
-        cprint(f"  Would push (atomic): origin HEAD {tag} {dep_tag}")
+        if tag_exists:
+            cprint(f"  Would skip tag (already exists locally): {tag}")
+        else:
+            cprint(f"  Would tag: {tag}")
+        if dep_tag is None:
+            cprint(f"  {YELLOW}Would SKIP the dependency tag - plugin name unreadable.{NC}")
+        elif dep_tag_exists:
+            cprint(f"  Would skip dependency tag (already exists locally): {dep_tag}")
+        else:
+            cprint(f"  Would tag (dependency resolution): {dep_tag}")
+        cprint(f"  Would push (atomic): origin {' '.join(push_refs)}")
         return
 
     if head_subject == expected_subject and tree_clean:
         cprint(f"  {YELLOW}HEAD is already '{expected_subject}' and tree is clean — "
                f"skipping commit (interrupted-publish recovery).{NC}")
     else:
-        run(["git", "add", "-A"], cwd=root)
-        run(["git", "commit", "-m", expected_subject], cwd=root)
-
-    for t, exists in ((tag, tag_exists), (dep_tag, dep_tag_exists)):
-        if exists:
-            cprint(f"  {YELLOW}Tag {t} already exists locally — skipping tag step.{NC}")
+        # Issue #186 — stage TRACKED modifications only; never `git add -A`.
+        # Untracked files at this point are not part of the release: gate 1
+        # already required a clean tree, so anything still untracked is
+        # reports/ (which "routinely contain private data — absolute paths,
+        # usernames, internal hostnames, tokens caught in logs"), local
+        # scratch, or leftovers from a failed run. A release commit is pushed
+        # to a public repo AND is the artifact users install, so an accidental
+        # inclusion there is unrecoverable in practice.
+        run(["git", "add", "-u"], cwd=root)
+        # `.plugin-self-hashes.json` is deliberately NOT in this list (audit row
+        # 25): nothing in this pipeline generates it, so naming it here promised
+        # a hash-refresh stage that does not exist. Add it back together with
+        # that stage, never before it.
+        for _gen in (".claude-plugin/plugin.json",
+                     "CHANGELOG.md", "README.md", "pyproject.toml", "uv.lock"):
+            if (root / _gen).exists():
+                run(["git", "add", "--", _gen], cwd=root)
+        _st = subprocess.run(["git", "status", "--porcelain"], cwd=root,
+                             capture_output=True, text=True, check=False)
+        _stray = [ln[3:].strip() for ln in _st.stdout.splitlines() if ln.startswith("??")]
+        if _stray:
+            cprint(f"  {YELLOW}NOT staged — untracked files are never swept into a release (#186):{NC}")
+            for _p in _stray[:20]:
+                cprint(f"  {YELLOW}    ?? {_p}{NC}")
+            cprint(f"  {YELLOW}  If one belongs in the release, `git add` it BY NAME and re-run.{NC}")
+        # PRRD G1.1: every commit this tool creates carries an `Agent:` trailer
+        # self-identifying which plugin's pipeline authored it. The slug is
+        # DERIVED from the manifest (never hardcoded — this file is a shared
+        # template), and the trailer carries NO `@`: a bare handle in a commit
+        # message pages a real GitHub account. A second `-m` paragraph is a
+        # proper git trailer (last paragraph, `Token: value`).
+        # Any `@` in the name is stripped: GitHub linkifies `@word` in commit
+        # messages, so a handle-shaped name would PAGE a real account.
+        _agent_slug = (_plugin_name(root) or "").replace("@", "")
+        _commit_cmd = ["git", "commit", "-m", expected_subject]
+        if _agent_slug:
+            _commit_cmd += ["-m", f"Agent: {_agent_slug}"]
         else:
-            run(["git", "tag", "-a", t, "-m", f"Release {tag}"], cwd=root)
+            cprint(f"  {YELLOW}plugin.json name unreadable — commit carries no Agent: trailer (G1.1).{NC}")
+        run(_commit_cmd, cwd=root)
+
+    # Both tags route through _ensure_tag_at_head (audit row 7). "Exists locally
+    # -> skip" pushed a PREVIOUS attempt's tag after an interrupted publish, so
+    # the released tag no longer pointed at the validated tree.
+    if not _ensure_tag_at_head(root, tag, f"Release {tag}"):
+        sys.exit(1)
+
+    if dep_tag is None:
+        # Warn loudly rather than silently omitting it: a silent skip is precisely how
+        # this defect survived unnoticed across many releases.
+        cprint(f"  {YELLOW}WARNING: cannot read the plugin name from "
+               f".claude-plugin/plugin.json - SKIPPING the dependency tag. Dependent "
+               f"plugins will fail to resolve this release with `no-matching-tag`.{NC}")
+    elif not _ensure_tag_at_head(root, dep_tag, f"{_plugin_name(root)} {new_ver}"):
+        sys.exit(1)
 
     # gh-auth precheck — fail fast with actionable error if gh missing/unauthed.
     owner, repo = _resolve_owner_repo(root)
     _ensure_gh_auth(owner, repo)
-    # Atomic push: commit + BOTH tags land together or not at all. Eliminates
-    # the half-published-state failure mode where `git push origin HEAD --tags`
-    # could push the commit, fail on a tag (rejected/network), and leave
-    # the remote with an unreleased commit + no tag — or, worse for the
-    # dependency tag, with `v{ver}` present and `{name}--v{ver}` missing,
-    # which looks like a complete release while silently breaking every
-    # version-constrained dependent. `--atomic` is a single transaction in
-    # the wire protocol; the server rolls back if any ref update fails.
-    # git_with_retry still wraps the call so transient network hiccups
-    # (4xx-class permanent errors fall through immediately).
-    cprint(f"  {BLUE}$ git push --atomic origin HEAD {tag} {dep_tag}{NC}")
-    git_with_retry(
-        ["git", "push", "--atomic", "origin", "HEAD", tag, dep_tag],
-        cwd=str(root), capture_output=False,
-    )
-    cprint(f"  {GREEN}Pushed {tag} + {dep_tag} atomically.{NC}")
+    # Atomic push: commit + tag land together or not at all. Eliminates the
+    # half-published-state failure mode where `git push origin HEAD --tags`
+    # could push the commit, fail on the tag (rejected/network), and leave
+    # the remote with an unreleased commit + no tag. `--atomic` is a single
+    # transaction in the wire protocol; the server rolls back if any ref
+    # update fails. git_with_retry still wraps the call so transient
+    # network hiccups (4xx-class permanent errors fall through immediately).
+    cprint(f"  {BLUE}$ git push --atomic origin {' '.join(push_refs)}{NC}")
+    # capture_output MUST stay True (the default): the transient classifier
+    # reads result.stderr, and with capture_output=False stderr is None, so
+    # every failure classified as permanent and the release push could never
+    # retry a network blip. Echo the captured stderr so nothing is swallowed.
+    try:
+        _push_res = git_with_retry(
+            ["git", "push", "--atomic", "origin", *push_refs],
+            cwd=str(root),
+            # issue #224: the pre-push gate runs inside this call's wall clock.
+            timeout=_PUSH_TIMEOUT_SEC,
+            max_attempts=_PUSH_MAX_ATTEMPTS,
+        )
+    except subprocess.CalledProcessError as _push_exc:
+        if _push_exc.stderr:
+            print(_push_exc.stderr, file=sys.stderr, end="")
+        raise
+    if _push_res.stderr:
+        print(_push_res.stderr, file=sys.stderr, end="")
+    _pushed = tag if dep_tag is None else f"{tag} + {dep_tag}"
+    cprint(f"  {GREEN}Pushed {_pushed} atomically.{NC}")
+    # PROVE THE TAG, not the stage (ai-maestro#62 R3). A push stage that ran and
+    # silently failed its ref-update looks exactly like one that worked, and the
+    # plugin then reports a green publish while being undependable. ls-remote
+    # asks the remote itself.
+    #
+    # Never a false green AND never a false block: the refs are already pushed by
+    # this point, so failing the run could not un-push them — an unverifiable tag
+    # is reported UNVERIFIED with the command to check it by hand.
+    for _verify_tag in (tag, *([dep_tag] if dep_tag else [])):
+        if _remote_tag_exists(root, _verify_tag):
+            cprint(f"  {GREEN}Verified on remote: {_verify_tag}{NC}")
+        else:
+            cprint(f"  {YELLOW}Could NOT verify {_verify_tag} on remote (ls-remote found "
+                   f"nothing, or the network was unreachable).{NC}")
+            cprint(f"  {YELLOW}  Check with: git ls-remote --tags origin '*{_verify_tag}'{NC}")
 
 def stage_gh_release(root: Path, new_ver: str, dry_run: bool) -> None:
-    """Step 11: Create GitHub release via gh CLI.
+    """Step 15: Create GitHub release via gh CLI.
 
     TRDD-bbff5bc5 §5: re-runs the gh-auth precheck before `gh release
     create` so an auth state change between gates 10 and 11 (token
     revoked, account switched) surfaces as an actionable error.
     """
-    cprint(f"\n{BOLD}[11/11] Creating GitHub release...{NC}")
+    cprint(f"\n{BOLD}[15/15] Creating GitHub release...{NC}")
     tag = f"v{new_ver}"
     if not shutil.which("gh"):
         cprint(f"  {YELLOW}gh CLI not installed — skipping release.{NC}")
@@ -1824,16 +2962,33 @@ def stage_gh_release(root: Path, new_ver: str, dry_run: bool) -> None:
         return
     owner, repo = _resolve_owner_repo(root)
     _ensure_gh_auth(owner, repo)
-    changelog_file = root / "CHANGELOG.md"
-    # Use --notes-file when CHANGELOG exists (the git-cliff structured
-    # release notes are the right thing to ship). Fall back to
-    # --generate-notes only when no CHANGELOG is present. Passing both
-    # flags simultaneously produces undefined behavior across gh versions
-    # (some concatenate, some override) — never both.
+    # THIS RELEASE'S notes, never CHANGELOG.md. Step 9 renders the section for
+    # this tag alone (`git-cliff --unreleased --strip all`) into the gitignored
+    # reports/ tree; CHANGELOG.md is full history, so passing it here would
+    # publish the whole project history as this one release's body and would
+    # eventually breach GitHub's 125,000-character release-body limit AFTER the
+    # tag is already public.
+    #
+    # The path is spelled out here as well as in `_write_release_notes` so each
+    # stage stands alone (they are exercised independently); the two spellings
+    # are pinned identical by the canon's tests.
+    notes_file = root / "reports" / "publish" / f"release-notes-{new_ver}.md"
+    notes_usable = False
+    if notes_file.is_file():
+        try:
+            notes_usable = bool(notes_file.read_text(encoding="utf-8", errors="replace").strip())
+        except OSError:
+            notes_usable = False
+    # Passing --notes-file and --generate-notes together is undefined across gh
+    # versions (some concatenate, some override) — never both.
     args = ["gh", "release", "create", tag, "--title", tag]
-    if changelog_file.is_file():
-        args.extend(["--notes-file", str(changelog_file)])
+    if notes_usable:
+        args.extend(["--notes-file", str(notes_file)])
     else:
+        # No notes file (git-cliff absent, no cliff.toml, render failed): let
+        # GitHub generate them from the commit range. NEVER fall back to a
+        # best-effort slice of CHANGELOG.md — a mis-sliced body ships the
+        # PREVIOUS release's notes under this tag, which reads as correct.
         args.append("--generate-notes")
     cprint(f"  {BLUE}$ {' '.join(args)}{NC}")
     result = gh_with_retry(args, cwd=str(root), check=False, capture_output=True)
@@ -1862,7 +3017,559 @@ def stage_gh_release(root: Path, new_ver: str, dry_run: bool) -> None:
     sys.exit(1)
 
 
+_SEMVER_RE = re.compile(r"\bv?(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.\-]+)?)\b")
+
+# The CLI's own wording when a plugin cannot be resolved inside a marketplace.
+_NOT_IN_MARKETPLACE_RE = re.compile(
+    r"not found in marketplace|marketplace .*not found|marketplace update",
+    re.IGNORECASE,
+)
+
+
+def _semvers_in(text: str) -> list[str]:
+    """Every semver-shaped token in `text`, in order, without the leading v."""
+    return _SEMVER_RE.findall(text)
+
+
+def _resolve_marketplace_name(root: Path) -> str | None:
+    """The marketplace NAME Claude Code installs by (`<plugin>@<name>`).
+
+    Layout B reads the parent marketplace.json directly; Layout A resolves the
+    remote marketplace repo from notify-marketplace.yml and reads its manifest.
+    Anything unresolvable returns None, which makes the smoke test SKIP with a
+    reason — NEVER guess a marketplace name, because installing from the wrong
+    one would prove nothing at all.
+    """
+    layout, details = _detect_layout(root)
+    if layout == "B":
+        mp_root = details.get("marketplace_root")
+        if isinstance(mp_root, Path):
+            try:
+                data = json.loads((mp_root / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                return None
+            name = data.get("name") if isinstance(data, dict) else None
+            return name if isinstance(name, str) and name else None
+        return None
+    if layout == "A":
+        owner, repo = details.get("mkt_owner"), details.get("mkt_repo")
+        if not (isinstance(owner, str) and isinstance(repo, str)):
+            return None
+        data = _fetch_remote_marketplace_json(owner, repo)
+        name = data.get("name") if isinstance(data, dict) else None
+        return name if isinstance(name, str) and name else None
+    return None
+
+
+def _marketplace_is_registered(claude_bin: str, marketplace: str) -> bool:
+    """True when `marketplace` appears in `claude plugin marketplace list`.
+
+    READ-ONLY on purpose: running `marketplace add`/`update` to make the smoke
+    test pass would mutate the user's global registry as a side effect of
+    publishing.
+
+    FAIL-SAFE towards the HARD FAILURE — any inability to answer returns True
+    ("assume registered"), so a genuinely uninstallable release is never
+    downgraded to SKIPPED by a probe that simply could not run.
+    """
+    try:
+        listing = subprocess.run(
+            [claude_bin, "plugin", "marketplace", "list"],
+            capture_output=True, text=True, timeout=60, check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return True
+    if listing.returncode != 0:
+        return True
+    return marketplace in ((listing.stdout or "") + (listing.stderr or ""))
+
+
+def _claude_config_dir() -> Path:
+    """Claude Code's config dir — `$CLAUDE_CONFIG_DIR`, else `~/.claude`.
+
+    Audit row 21: hardcoding `~/.claude` meant that on any host setting
+    CLAUDE_CONFIG_DIR the registry probe reported "could not read" forever, i.e.
+    permanently UNVERIFIED, while looking like a check.
+    """
+    raw = os.environ.get("CLAUDE_CONFIG_DIR", "").strip()
+    return Path(os.path.expanduser(raw)) if raw else Path.home() / ".claude"
+
+
+_INSTALLED_PLUGINS_REGISTRY = _claude_config_dir() / "plugins" / "installed_plugins.json"
+
+
+def _smoke_records_still_registered(
+    target: str, smoke_dir: str, registry_path: Path | None = None
+) -> list[str] | None:
+    """Local-scope records still pointing at `smoke_dir`, or None when unreadable.
+
+    Issue #209: `claude plugin uninstall --scope local` does not always drop the
+    local-scope record from installed_plugins.json. When it does not, the temp
+    dir is deleted moments later and the record is left pointing at a path that
+    no longer exists — invisible, and it accumulates across releases.
+
+    READ-ONLY, deliberately. The registry is Claude Code's shared state, not this
+    pipeline's: a publish that edits another tool's state file to tidy up after
+    itself is a worse failure mode than the orphan it removes. Reporting is the
+    whole remedy.
+
+    Returns None for "could not check" rather than an empty list, so a missing or
+    malformed registry can never read as "verified clean" — the same
+    cannot-check-is-not-a-pass rule the install smoke applies to itself.
+
+    Paths are compared RESOLVED: on macOS a temp dir is handed out as
+    /var/folders/... while the registry records /private/var/folders/..., and a
+    raw string compare would find nothing on exactly the platform that reported
+    this.
+    """
+    path = registry_path if registry_path is not None else _INSTALLED_PLUGINS_REGISTRY
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict):
+        return None
+    plugins = data.get("plugins")
+    if not isinstance(plugins, dict):
+        return None
+    try:
+        wanted = os.path.realpath(str(smoke_dir))
+    except (OSError, ValueError):
+        return None
+    stale: list[str] = []
+    for key, records in plugins.items():
+        # Scoped to THIS plugin's records: a record another publish left behind
+        # is not this run's to report, and claiming it would inflate the signal.
+        if key != target or not isinstance(records, list):
+            continue
+        for rec in records:
+            if not isinstance(rec, dict):
+                continue
+            project_path = rec.get("projectPath")
+            if not isinstance(project_path, str) or not project_path:
+                continue
+            try:
+                resolved = os.path.realpath(os.path.expanduser(project_path))
+            except (OSError, ValueError):
+                continue
+            if resolved == wanted:
+                stale.append(project_path)
+    return stale
+
+
+def _report_smoke_registry_orphan(target: str, smoke_dir: str) -> None:
+    """Print the smoke-install registry-cleanup verdict. Never fatal, never a verdict.
+
+    The release is already public by the time this runs, so a cleanup problem
+    must never fail it — and `--keep-data` is NOT the thing to change here: it
+    protects the data dir of the author's real USER-scope installation. The
+    registry record is a separate surface nothing was asserting anything about.
+    """
+    stale = _smoke_records_still_registered(target, smoke_dir)
+    if stale is None:
+        cprint(f"  {YELLOW}Note: could not read {_INSTALLED_PLUGINS_REGISTRY} - smoke-install{NC}")
+        cprint(f"  {YELLOW}  registry cleanup UNVERIFIED (not a failure, and not a pass either).{NC}")
+        return
+    if not stale:
+        return
+    cprint(f"  {YELLOW}Note: the local-scope record for {target} survived the uninstall and{NC}")
+    cprint(f"  {YELLOW}  now points at a temp dir about to be deleted (issue #209):{NC}")
+    for project_path in stale[:5]:
+        cprint(f"  {YELLOW}    projectPath: {project_path}{NC}")
+    cprint(f"  {YELLOW}  Harmless to this release; it accumulates in the registry.{NC}")
+
+
+def stage_install_smoke(root: Path, new_ver: str, dry_run: bool) -> None:
+    """Prove the just-published release actually INSTALLS (ai-maestro#62 R2).
+
+    No static check catches an uninstallable release: the manifest validates,
+    the tags exist, the marketplace entry is correct — and eleven plugins still
+    shipped releases nobody could install. The only proof is installing it.
+
+    Runs POST-RELEASE by necessity, so by DEFAULT it reports loudly rather than
+    failing the run: a non-zero exit here could not un-ship anything. Set
+    `PLUGIN_REQUIRE_INSTALL_SMOKE=1` for fail-the-release semantics.
+
+    CANNOT-CHECK IS NEVER A PASS, and never a false FAILURE either: a missing
+    `claude` CLI (normal on CI), an unresolvable marketplace, or a marketplace
+    this host never registered are each reported SKIPPED with the reason.
+    """
+    cprint(f"\n{BOLD}[post-release] Proving the release installs...{NC}")
+    if dry_run:
+        cprint(f"  {YELLOW}(dry-run) skipped.{NC}")
+        return
+    if os.environ.get("PLUGIN_SKIP_INSTALL_SMOKE") == "1":
+        cprint(f"  {YELLOW}SKIPPED - PLUGIN_SKIP_INSTALL_SMOKE=1{NC}")
+        return
+    strict = os.environ.get("PLUGIN_REQUIRE_INSTALL_SMOKE") == "1"
+    claude_bin = shutil.which("claude")
+    if claude_bin is None:
+        cprint(f"  {YELLOW}SKIPPED - the `claude` CLI is not on PATH (normal on a CI runner).{NC}")
+        cprint(f"  {YELLOW}  This is NOT a pass: the release was not proven installable here.{NC}")
+        return
+    plugin_name = _read_plugin_name(root)
+    marketplace = _resolve_marketplace_name(root)
+    if not (plugin_name and marketplace):
+        cprint(f"  {YELLOW}SKIPPED - could not resolve <plugin>@<marketplace> "
+               f"(name={plugin_name!r}, marketplace={marketplace!r}).{NC}")
+        cprint(f"  {YELLOW}  Not a pass - nothing was installed.{NC}")
+        return
+    target = f"{plugin_name}@{marketplace}"
+    # `tempfile` is imported at module top; the local re-import here carried the
+    # comment "imported only on this path", which was false (audit row 28).
+    with tempfile.TemporaryDirectory(prefix="plugin-install-smoke-") as tmp:
+        cprint(f"  {BLUE}$ (cd {tmp} && claude plugin install {target} --scope local){NC}")
+        try:
+            result = subprocess.run(
+                [claude_bin, "plugin", "install", target, "--scope", "local"],
+                cwd=tmp, capture_output=True, text=True, timeout=300, check=False,
+            )
+        except (OSError, subprocess.SubprocessError) as exc:
+            cprint(f"  {YELLOW}SKIPPED - the install could not be run ({exc}). Not a pass.{NC}")
+            return
+        # Put back what we took. `--scope local` scopes only the SETTINGS file
+        # (in this temp dir, about to vanish) - the payload and its marketplace
+        # registration land in shared ~/.claude state, so without this every
+        # publish leaves another cached copy behind forever.
+        #
+        # `--scope local` + `--keep-data` are BOTH safety, not tidiness: the
+        # author almost certainly has this plugin installed at USER scope, and a
+        # wider uninstall - or one that dropped the persistent data dir - would
+        # destroy their real installation to clean up after a smoke test.
+        if result.returncode == 0:
+            try:
+                subprocess.run(
+                    [claude_bin, "plugin", "uninstall", target,
+                     "--scope", "local", "--keep-data", "-y"],
+                    cwd=tmp, capture_output=True, text=True, timeout=120, check=False,
+                )
+            except (OSError, subprocess.SubprocessError) as exc:
+                cprint(f"  {YELLOW}Note: smoke-install cleanup did not run ({exc}).{NC}")
+            # Nothing above ASSERTS the local-scope record actually went away,
+            # and it does not always. Checked here, inside the `with`, so the
+            # temp dir still exists and resolves the same way the record
+            # recorded it (issue #209).
+            _report_smoke_registry_orphan(target, tmp)
+    if result.returncode == 0:
+        cprint(f"  {GREEN}{target} installs cleanly (dependencies resolved).{NC}")
+        # EVIDENCE REQUIRED for the async-lag note: install stdout is a progress
+        # line naming the plugin, not the semver, so a bare
+        # `new_ver not in stdout` test fires on EVERY successful run - a note
+        # that always fires carries no information and trains you to ignore it.
+        resolved = _semvers_in(result.stdout or "")
+        if resolved and new_ver not in resolved:
+            cprint(f"  {YELLOW}Note: the marketplace resolved v{resolved[0]}, not v{new_ver} "
+                   f"(async notify lag) - installability is proven, the listing lags.{NC}")
+        return
+    combined = (result.stderr or "") + "\n" + (result.stdout or "")
+    # Distinguish "this host never registered the marketplace" (an environment
+    # gap) from "the marketplace IS registered and does not carry this plugin"
+    # (a REAL uninstallable release). Both produce the same message, and
+    # reporting the first as a hard failure inverts cannot-check-is-not-a-pass
+    # into cannot-check-is-a-fail. FAIL-SAFE: only a marketplace PROVEN
+    # unregistered downgrades to SKIPPED.
+    if _NOT_IN_MARKETPLACE_RE.search(combined) and not _marketplace_is_registered(claude_bin, marketplace):
+        cprint(f"  {YELLOW}SKIPPED - the marketplace {marketplace!r} is not registered on this{NC}")
+        cprint(f"  {YELLOW}  host, so the install could not resolve {target}. Not a pass.{NC}")
+        cprint(f"  {YELLOW}  Register it (`claude plugin marketplace add <source>`) and re-run.{NC}")
+        return
+    tail = combined.strip().splitlines()[-8:]
+    cprint(f"  {RED}RELEASE IS NOT INSTALLABLE: {target}{NC}")
+    cprint(f"  {RED}The release is already public - fix forward with a new release.{NC}")
+    for ln in tail:
+        cprint(f"  {RED}  {ln}{NC}")
+    cprint(f"  {RED}Reproduce: cd $(mktemp -d) && claude plugin install {target} --scope local{NC}")
+    if strict:
+        cprint(f"  {RED}PLUGIN_REQUIRE_INSTALL_SMOKE=1 - failing the publish run.{NC}")
+        sys.exit(1)
+
+
+# How long to wait for the released commit's CI runs to conclude. Generous on
+# purpose: a cold runner installing a toolchain can take many minutes, and a gate
+# that gives up early reports UNVERIFIED on a healthy run — noise that teaches the
+# reader to ignore it. Expiry is never a failure verdict.
+#
+# PLACEMENT IS LOAD-BEARING. This line opens the CI-verify unit that
+# `migrate_publish_py_ci_verify` lifts VERBATIM out of rendered canon, and its
+# test fixture strips exactly the span from here to the main-section banner.
+# Anything added inside that span is stripped by the fixture and NOT restored by
+# the migrator, which breaks the byte-identity test that is the only thing
+# stopping migrator and generator from silently diverging. So: add unrelated
+# helpers ABOVE this line, never below it.
+#
+# Keep this prose free of the literal anchor strings themselves — the fixture
+# searches the rendered text for them, so quoting one in a comment relocates the
+# span or trips the fixture's own sanity assertion.
+CI_VERIFY_TIMEOUT_S = 900
+
+
+def stage_verify_ci_green(root: Path, dry_run: bool) -> None:
+    """Confirm CI went GREEN on the commit that was just released.
+
+    WHY THIS EXISTS. `--install-branch-rules` makes CI a required status check,
+    but the release push goes straight to the default branch and the maintainer
+    role can bypass the ruleset — GitHub then reports `Bypassed rule violations
+    … required status checks are expected` and lets the push through. The bypass
+    is what makes a scripted release possible at all, but it means **the required
+    checks never actually gate the release**: tag, GitHub release and marketplace
+    notification are all public before CI has said a word. Without this stage,
+    "CI must be green" lives only in agent prose, and prose is skippable.
+
+    NEVER ABORTS, and that asymmetry is deliberate rather than a weak gate: by
+    the time this runs the release is already published, so exiting non-zero
+    could not un-ship it — it would only discard the report that is the whole
+    point. A RED result is surfaced as a loud notice naming the failing runs and
+    the exact follow-up command, which is what lets the caller enter the
+    fix→re-publish loop.
+
+    "Cannot check" is never reported as green: no gh, no network, no runs found,
+    or a timeout are each reported UNVERIFIED with the reason, never as a pass.
+    """
+    # Deliberately NOT numbered into the [N/M] sequence: those steps run BEFORE
+    # anything is public and any of them can abort the publish. This one runs
+    # after the release exists and never aborts, so numbering it as a 12th step
+    # would misrepresent it as another gate the publish is conditional on.
+    cprint(f"\n{BOLD}[post-release] Verifying CI on the released commit...{NC}")
+    if dry_run:
+        cprint(f"  {YELLOW}(dry-run) skipped.{NC}")
+        return
+
+    if shutil.which("gh") is None:
+        cprint(f"  {YELLOW}UNVERIFIED - gh CLI not installed, cannot check CI.{NC}")
+        cprint(f"  {YELLOW}  The release IS published; verify manually.{NC}")
+        return
+
+    # Every subprocess in this stage carries a timeout (audit row 11). The
+    # deadline below is only consulted BETWEEN calls, so a single hung `gh`
+    # blocked past CI_VERIFY_TIMEOUT_S indefinitely. A timed-out call is treated
+    # as UNVERIFIED — never as green.
+    try:
+        head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=str(root),
+                              capture_output=True, text=True, timeout=30)
+    except subprocess.TimeoutExpired:
+        cprint(f"  {YELLOW}UNVERIFIED - `git rev-parse HEAD` timed out.{NC}")
+        return
+    if head.returncode != 0:
+        cprint(f"  {YELLOW}UNVERIFIED - could not resolve HEAD.{NC}")
+        return
+    sha = head.stdout.strip()
+
+    deadline = time.monotonic() + CI_VERIFY_TIMEOUT_S
+    while True:
+        try:
+            listed = subprocess.run(
+                ["gh", "run", "list", "--commit", sha, "--limit", "20",
+                 "--json", "name,status,conclusion,headBranch"],
+                cwd=str(root), capture_output=True, text=True, timeout=120,
+            )
+        except subprocess.TimeoutExpired:
+            cprint(f"  {YELLOW}UNVERIFIED - `gh run list` timed out (>120s).{NC}")
+            cprint(f"  {YELLOW}  Verify manually: gh run list --commit {sha}{NC}")
+            return
+        if listed.returncode != 0:
+            cprint(f"  {YELLOW}UNVERIFIED - `gh run list` exited {listed.returncode}.{NC}")
+            return
+        try:
+            runs = json.loads(listed.stdout or "[]")
+        except json.JSONDecodeError:
+            cprint(f"  {YELLOW}UNVERIFIED - unparseable `gh run list` output.{NC}")
+            return
+
+        if not runs:
+            # A workflow takes a few seconds to register after the push.
+            if time.monotonic() >= deadline:
+                cprint(f"  {YELLOW}UNVERIFIED - no CI runs found for {sha[:8]}.{NC}")
+                return
+            time.sleep(15)
+            continue
+
+        if not [r for r in runs if r.get("status") != "completed"]:
+            break
+        if time.monotonic() >= deadline:
+            cprint(f"  {YELLOW}UNVERIFIED - still running after {CI_VERIFY_TIMEOUT_S}s.{NC}")
+            # Full sha on purpose: `gh run list --commit` with a short sha
+            # silently matches nothing and exits 0.
+            cprint(f"  {YELLOW}  Check with: gh run list --commit {sha}{NC}")
+            return
+        time.sleep(15)
+
+    # `skipped`/`neutral` are not failures — a dormant optional workflow
+    # (e.g. a PyPI publish that only fires on a tag) always reports skipped.
+    # `cancelled` is not automatically a failure either: the concurrency group
+    # cancels a run that a newer push to the same branch superseded, which
+    # looks identical to a genuine user-cancel unless we go find that newer
+    # run ourselves.
+    cancelled_runs = [r for r in runs if r.get("conclusion") == "cancelled"]
+    successors = _resolve_ci_run_successors(root, sha, cancelled_runs) if cancelled_runs else {}
+    failed, unknown = classify_ci_runs(runs, successors)
+    if failed:
+        detail = ", ".join(f"{r.get('name', '?')}={r.get('conclusion')}" for r in failed)
+        cprint(f"  {RED}[advisory] CI RED on the released commit {sha[:8]}: {detail}{NC}")
+        cprint(f"  {RED}  (advisory - this gate never changes the exit code; the release{NC}")
+        cprint(f"  {RED}  is already shipped){NC}")
+        cprint(f"  {RED}  The tag and GitHub release are ALREADY PUBLISHED - the ruleset{NC}")
+        cprint(f"  {RED}  bypass meant no required check gated them. Fix the cause and{NC}")
+        cprint(f"  {RED}  publish a follow-up patch; do NOT mute the check.{NC}")
+        # Two steps, pasteable as written: `gh run view` has no --commit flag,
+        # and `gh run list --commit` needs the FULL sha (short sha = silent []).
+        cprint(f"  {RED}  Logs: gh run list --commit {sha}{NC}")
+        cprint(f"  {RED}        then: gh run view --log-failed <run-id>{NC}")
+        return
+
+    if unknown:
+        names = ", ".join(sorted({str(r.get("name", "?")) for r in unknown}))
+        cprint(f"  {YELLOW}? CI verdict UNKNOWN on {sha[:8]}: run cancelled and no successor found - not checked ({names}).{NC}")
+        cprint(f"  {YELLOW}  Verify manually: gh run list --commit {sha}{NC}")
+        return
+
+    names = ", ".join(sorted({str(r.get("name", "?")) for r in runs}))
+    cprint(f"  {GREEN}CI green on {sha[:8]} ({names}){NC}")
+
+
+def classify_ci_runs(runs: list[dict], successors: dict[str, bool]) -> tuple[list[dict], list[dict]]:
+    """Split completed CI runs for one commit into (failed, unknown).
+
+    A `success`/`skipped`/`neutral` conclusion is fine and appears in neither
+    list. Any OTHER conclusion is a genuine failure — EXCEPT `cancelled`,
+    which used to be treated identically to a real failure even though
+    GitHub's own concurrency-group cancellation reports it that way for a run
+    that was merely SUPERSEDED by a newer push to the same branch. `successors`
+    disambiguates: it maps a cancelled run's workflow NAME to whether a newer
+    run of that same workflow was found on a commit descended from the one
+    being verified. Found -> the cancellation was benign supersession,
+    excluded from both lists. Not found -> we cannot tell a genuine
+    user-cancel from a lost successor, so it goes to `unknown` and the caller
+    must report UNKNOWN, never green.
+    """
+    failed: list[dict] = []
+    unknown: list[dict] = []
+    for r in runs:
+        conclusion = r.get("conclusion")
+        if conclusion in ("success", "skipped", "neutral"):
+            continue
+        if conclusion == "cancelled":
+            if successors.get(str(r.get("name", "?"))):
+                continue
+            unknown.append(r)
+            continue
+        failed.append(r)
+    return failed, unknown
+
+
+def _resolve_ci_run_successors(root: Path, sha: str, cancelled_runs: list[dict]) -> dict[str, bool]:
+    """For each cancelled run, look for a newer descendant-commit successor.
+
+    A `cancelled` run counts as superseded-not-failed only when a LATER run
+    of the SAME workflow exists on a commit that is a git descendant of
+    `sha` — i.e. a newer push to the same branch genuinely superseded this
+    one. Any failure to determine that (no branch info, an unresolved
+    merge-base) leaves that workflow's entry absent from the returned map,
+    which `classify_ci_runs` treats as "no successor found".
+    """
+    result: dict[str, bool] = {}
+    for r in cancelled_runs:
+        name = str(r.get("name", "?"))
+        if name in result:
+            continue
+        branch = r.get("headBranch")
+        if not branch:
+            continue
+        # Per-call timeouts here too (audit row 11): a hung `gh` or `git` in this
+        # loop had no bound at all. A timeout leaves the workflow ABSENT from the
+        # returned map, which `classify_ci_runs` reads as "no successor found" —
+        # i.e. UNKNOWN, the conservative direction.
+        try:
+            listed = subprocess.run(
+                ["gh", "run", "list", "--workflow", name, "--branch", str(branch),
+                 "--limit", "20", "--json", "headSha,conclusion,status,createdAt"],
+                cwd=str(root), capture_output=True, text=True, timeout=120,
+            )
+        except subprocess.TimeoutExpired:
+            continue
+        if listed.returncode != 0:
+            continue
+        try:
+            candidates = json.loads(listed.stdout or "[]")
+        except json.JSONDecodeError:
+            continue
+        for c in candidates:
+            candidate_sha = c.get("headSha")
+            if not candidate_sha or candidate_sha == sha:
+                continue
+            try:
+                ancestry = subprocess.run(
+                    ["git", "merge-base", "--is-ancestor", sha, candidate_sha],
+                    cwd=str(root), capture_output=True, timeout=30,
+                )
+            except subprocess.TimeoutExpired:
+                continue
+            if ancestry.returncode == 0:
+                result[name] = True
+                break
+    return result
+
+
 # -- Main ----------------------------------------------------------------------
+
+# ── Canon version reporting (--canon-version) ────────────────────────────────
+#
+# This pipeline is a COPY of the CPV publish canon, so "which canon am I on?"
+# cannot be answered from the copy alone. CANON_VERSION records the canon this
+# file was generated (or migrated) from; the latest is read from the canon
+# repo's manifest. The generator rewrites the placeholder below at scaffold
+# time — an un-rewritten value means this file was hand-copied rather than
+# generated, and is reported as-is rather than guessed.
+CANON_VERSION = "5.21.1"
+CANON_LATEST_URL = "https://raw.githubusercontent.com/Emasoft/claude-plugins-validation/master/.claude-plugin/plugin.json"
+CANON_FETCH_TIMEOUT_S = 6
+
+
+def fetch_latest_canon_version():
+    """Newest canon version per the canon repo's manifest, or None.
+
+    EVERY failure (offline, DNS, timeout, HTTP error, malformed JSON) returns
+    None rather than raising: --canon-version is an INFORMATION command, and an
+    info command that fails without network is a bug. None renders as an
+    explicit "unknown", never as "up to date".
+    """
+    import urllib.request
+
+    # nosec B310 - CANON_LATEST_URL is a fixed https literal; nothing
+    # caller-supplied ever reaches this call. The rationale sits ABOVE the
+    # constructor line on purpose: a trailing comment there completes an SSRF
+    # network pattern, so the canon would emit code its own validator blocks
+    # (upstream issue #199).
+    req = urllib.request.Request(  # nosec B310
+        CANON_LATEST_URL, headers={"User-Agent": "cpv-publish-canon-version"}
+    )
+    try:
+        # nosec B310: CANON_LATEST_URL is a module-level https literal. B310 exists
+        # to catch a scheme an attacker can choose (file:/, custom); no
+        # caller-supplied value reaches this URL at all, so the finding cannot
+        # apply here.
+        with urllib.request.urlopen(req, timeout=CANON_FETCH_TIMEOUT_S) as resp:  # nosec B310
+            data = json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        return None
+    version = data.get("version") if isinstance(data, dict) else None
+    return version if isinstance(version, str) and version else None
+
+
+def print_canon_version() -> int:
+    """Print the canon version report. Always returns 0 — info never fails."""
+    latest = fetch_latest_canon_version()
+    print("Emasoft CPV Plugin Publishing Pipeline Canon")
+    print()
+    print(f"* Installed Canon Version:  {CANON_VERSION}")
+    print(f"* Latest Version Available: {latest or 'unknown (could not reach GitHub)'}")
+    print()
+    if latest and CANON_VERSION == latest:
+        print("The canon is up to date.")
+    else:
+        print('Run "/cpv-agent update the canon" to update')
+        print("the plugin to the latest canon.")
+    return 0
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(
@@ -1889,10 +3596,26 @@ def main() -> int:
     mode_group.add_argument("--major", action="store_const", dest="bump", const="major",
                             help="Force a major bump (override auto-detection)")
     parser.add_argument("--dry-run", action="store_true", help="Preview only, no changes")
+    parser.add_argument("--canon-version", action="store_true",
+                        help="Report the installed vs latest CPV publish-canon version and exit")
+    parser.add_argument("--print-gates", action="store_true", dest="print_gates",
+                        help="Print the numbered pipeline stage list and exit (no side effects)")
     # NOTE: --skip-tests was intentionally removed. The cornerstone rule is that
     # every CPV plugin MUST pass validation with 0 issues (WARNING allowed) before
     # any push. Skipping tests would bypass that guarantee — there are no exceptions.
     args = parser.parse_args()
+
+    # Answered BEFORE the repo lookup and every gate: it reads a manifest and
+    # reports. Someone debugging a stale canon usually has a dirty tree, and
+    # refusing to answer because of it would make the command useless exactly
+    # when it is needed.
+    if args.canon_version:
+        return print_canon_version()
+
+    # Pure information, answered BEFORE the repo lookup and every gate, with
+    # zero side effects — the same contract as the version report above.
+    if args.print_gates:
+        return print_gates()
 
     root = get_repo_root()
 
@@ -1944,16 +3667,27 @@ def main() -> int:
 
     # Gate 0: reject bypass attempts BEFORE running any other stage.
     # Pipeline order (per the cornerstone rule "every push is a bump"):
-    #   lint+typecheck → tests → validate → marketplace-reg → consistency →
-    #   bump → badge → changelog → commit → push → github release
+    #   lint+typecheck → tests → validate → ci-preflight → marketplace-reg →
+    #   consistency → bump → badge → changelog → commit → push → github release
     # Lint runs before tests (cheap fails first). Tests run before validate
     # so behavioral regressions fail the test suite before the structural
     # validator inspects the manifest.
+    #
+    # EVERY check above runs BEFORE stage_bump. That ordering is the whole point
+    # of stage_ci_preflight: a CI-parity defect aborts the publish with the tree
+    # untouched, instead of being discovered on GitHub after the tag was pushed
+    # and the release was cut.
     stage_bypass_guard()
     stage_check_clean(root)
     stage_lint(root)
     stage_tests(root)  # MANDATORY — no skip flag, no exceptions
     stage_validate(root)
+    # Both of these exist as gate stages too. They are ALSO pipeline stages
+    # because a plugin whose hooks were never installed would otherwise publish
+    # having run neither (audit rows 6 and 14).
+    stage_secret_scan(root)
+    stage_fork_parity(root)
+    stage_ci_preflight(root)  # MANDATORY — the gates validate_plugin omits
     stage_marketplace_registration(root)  # Gate 6 parity with CPV's own publish.py
     stage_consistency(root)
     stage_bump(root, new_ver, args.dry_run)
@@ -1961,6 +3695,12 @@ def main() -> int:
     stage_changelog(root, new_ver, args.dry_run)
     stage_commit_and_push(root, new_ver, args.dry_run)
     stage_gh_release(root, new_ver, args.dry_run)
+    # Runs AFTER the release on purpose — it verifies the commit that actually
+    # shipped. Never aborts (the release is already public; see its docstring).
+    stage_verify_ci_green(root, args.dry_run)
+    # Same post-release contract: no static check catches an uninstallable
+    # release, so the only proof is installing it (ai-maestro#62 R2).
+    stage_install_smoke(root, new_ver, args.dry_run)
 
     cprint(f"\n{GREEN}{BOLD}Published {new_ver} successfully!{NC}")
     return 0

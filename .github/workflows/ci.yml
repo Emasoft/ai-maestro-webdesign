@@ -77,6 +77,14 @@ jobs:
           # zizmor artipacked: don't persist the token in .git/config (issue #151).
           persist-credentials: false
       - name: Conventional-commits gate
+        # Reads the repo's .commitlintrc.json (RC-1): config-conventional with
+        # `body-max-line-length` OFF. Dependabot's machine-generated commit body
+        # embeds a multi-line YAML dependency block that ALWAYS exceeds the
+        # 100-char default, so with the bare fallback config EVERY Dependabot PR
+        # on EVERY cpv-canonical-pipeline plugin failed this gate, forever. The gate
+        # itself is NOT weakened — type-enum / subject rules still reject a
+        # badly-typed human commit.
+        #
         # Pinned to the COMMIT sha of v6.2.1, not the annotated-tag-object sha.
         # `git rev-parse v6.2.1` returns the tag OBJECT (6cf16ef…), which is NOT
         # a commit — `gh api .../commits/6cf16ef…` 404s and zizmor flags
@@ -106,11 +114,12 @@ jobs:
   validate:
     name: Validate
     runs-on: ubuntu-latest
-    # Cold-install ceiling (issues #90 + #114). `uvx --from git+…` clones and
-    # builds CPV from source on a COLD runner — empirically 12-20 min. The UV
-    # cache below makes every run after the first fast (seconds), but the
-    # FIRST cold build per cache key must fit under this cap. 30 min is the
-    # documented cold ceiling with headroom; do NOT lower it below 25.
+    # VALIDATION budget (issues #90 + #114 + #180) — not a build budget.
+    # A timeout here is NOT a git-fetch or cold-build stall: with the caches
+    # below, the CPV build was measured finishing ~4s into the step while the
+    # step still ran to this cap (#180). Do not chase the ref or the pin. Read
+    # the step log — it is tee'd, so a killed run still shows what was running.
+    # 30 min with headroom; do NOT lower it below 25.
     timeout-minutes: 30
     steps:
       # Plain checkout — scaffolded plugins ship NO submodules; asking the
@@ -159,7 +168,7 @@ jobs:
         # vendor scripts/validate_plugin.py. Matches publish.py's local gate
         # so CI and local gate agree. Issue #11: do NOT call local
         # scripts/validate_plugin.py — it does not exist in scaffolded plugins.
-        # Root-cause #2: CPV is PINNED to @v2.153.4 so the cold
+        # Root-cause #2: CPV is PINNED to @v5.21.1 so the cold
         # uvx-from-git build is cached per tag and a stricter future CPV
         # release cannot break this gate with no plugin change.
         env:
@@ -174,23 +183,42 @@ jobs:
           # CRITICAL private-path leak, red-lighting --strict CI. In CI there is
           # no developer local-username to protect; the public owner is public.
           PLUGIN_SKIP_GITHUB_INTEGRITY: "1"
+          # Issue #162: cap the AGGREGATE REPO LINT wall-clock. Each linter is
+          # already per-linter-bounded, but on a cold runner uv/npm serialize the
+          # concurrent uvx/npx first-run fetches on a global cache lock, so the
+          # ~17-linter fan-out degrades toward serial and the phase can march past
+          # this job's own timeout-minutes with orphaned uv/python children. 600s
+          # is well under this job's ceiling yet ~17x the warm ~35s run, so it
+          # never false-skips a healthy cold run. Raise it to tune, or set
+          # PLUGIN_SKIP_REPO_LINT=1 if Mega-Linter already lints this repo.
+          PLUGIN_REPO_LINT_PHASE_TIMEOUT: "600"
         run: |
           set +e
-          uvx --from git+https://github.com/Emasoft/claude-plugins-validation@v2.153.4 \
+          PYTHONUNBUFFERED=1 uvx --from git+https://github.com/Emasoft/claude-plugins-validation@v5.21.1 \
               --with pyyaml \
-              cpv-remote-validate plugin . --strict
-          exit_code=$?
+              cpv-remote-validate plugin . --strict \
+              2>&1 | tee "$RUNNER_TEMP/cpv-validation-report.txt"
+          # Quoted on every use: with `exit_code=$?` shellcheck could infer the
+          # value is numeric and stayed silent, but it cannot infer that through
+          # ${PIPESTATUS[0]}, so an unquoted expansion trips SC2086 — and the
+          # generated Lint job runs actionlint, which would turn every scaffolded
+          # plugin's CI red.
+          exit_code=${PIPESTATUS[0]}
           set -e
-          if [ $exit_code -eq 0 ]; then
+          if [ "$exit_code" -eq 0 ]; then
             echo "Validation passed"
             exit 0
-          elif [ $exit_code -ge 5 ]; then
-            echo "Only WARNING-level findings (exit $exit_code) — advisory, not blocking"
-            exit 0
-          else
-            echo "::error::Validation failed (exit $exit_code: CRITICAL/MAJOR/MINOR/NIT)"
-            exit $exit_code
           fi
+          # CPV's verdict exit codes are 1-4. Anything else — and any 1-4 with no
+          # SUMMARY line — means the validator never produced a verdict (a failed
+          # uvx/git fetch exits 1 or 2 exactly like a findings verdict).
+          if [ "$exit_code" -ge 1 ] && [ "$exit_code" -le 4 ] \
+             && grep -q "SUMMARY: CRITICAL=" "$RUNNER_TEMP/cpv-validation-report.txt"; then
+            echo "::error::Validation failed (exit $exit_code: CRITICAL/MAJOR/MINOR/NIT found)"
+            exit "$exit_code"
+          fi
+          echo "::error::CPV validator FAILED TO RUN (exit $exit_code) — infra/network/install failure, NOT a validation verdict. No findings were produced; do not read this as CRITICAL/MAJOR/MINOR/NIT. See the log above (a cold 'uvx --from git+...' build can fail on a transient GitHub git-fetch)."
+          exit 1
 
   test:
     # NOTE: this is the test MATRIX. Its display name is "Test matrix" so the
@@ -208,6 +236,10 @@ jobs:
     #     count-based split (no committed .test_durations needed — pytest-split
     #     degrades gracefully, fine for a small downstream suite). N=2 keeps the
     #     per-shard setup overhead modest on small suites.
+    #     `--splits`/`--group` come from the pytest-split plugin, which the dev
+    #     extra MUST declare (RC-9) — pyproject.toml's `dev` list and this matrix
+    #     are both driven by generate_plugin_repo.TEST_SHARD_COUNT /
+    #     PYTEST_SPLIT_REQUIREMENT so they cannot desync.
     # fail-fast: false so every (os, shard) leg reports its own failure.
     strategy:
       fail-fast: false
@@ -238,7 +270,11 @@ jobs:
 
       - name: Run tests (shard ${{ matrix.group }} of 2)
         run: |
-          if [ -d "tests" ] && ls tests/test_*.py 1>/dev/null 2>&1; then
+          # Issue #215 — `find`, not `ls tests/test_*.py`: the glob is
+          # top-level-only, so a tests/unit/ layout silently skipped the whole
+          # test job. An unmatched glob is also passed through literally, which
+          # makes `ls` a lying probe in its own right.
+          if [ -d "tests" ] && [ -n "$(find tests -name 'test_*.py' -type f -print -quit)" ]; then
             set +e
             uv run pytest tests/ --splits 2 --group ${{ matrix.group }} -v
             code=$?
