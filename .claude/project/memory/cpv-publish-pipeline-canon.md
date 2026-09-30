@@ -65,7 +65,7 @@ workflow-security job, a macOS test matrix, and SLSA supply-chain controls.
 
 ## See also
 
-- [[cpv-gate-blocked-by-hyperframes-submodule]]
+- [[cpv-gate-blocked-by-hyperframes-submodule]] — the SECURITY / vendored-submodule gate, a DIFFERENT axis from pipeline drift
 - [[architecture-hub]]
 
 ## Notes and lessons learned
