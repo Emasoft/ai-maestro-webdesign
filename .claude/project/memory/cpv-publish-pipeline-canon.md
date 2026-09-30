@@ -24,7 +24,7 @@ canon bundles idempotent atomic push, SHA-pinned actions, per-job `timeout-minut
 env-sanitized `run:` blocks, actionlint + commitlint gates, a dedicated zizmor
 workflow-security job, a macOS test matrix, and SLSA supply-chain controls.
 
-^PKNXDCPT [desc: "how to publish: uv run python scripts/publish.py --patch|--minor|--major (no flag = auto-detect); pipeline runs bypass, clean-tree, ruff, mypy, pytest, CPV --strict, version-consistency, bump, README badge, git-cliff changelog, atomic push, GitHub release", keywords: how_do_i_publish_webdesign publish_command_version_bump what_stages_does_publish_run publish_py_flags_patch_minor_major auto_detect_version_bump publish_pipeline_stages ruff_mypy_pytest_cpv_gate git_cliff_changelog_step atomic_push_github_release release_command_recipe, type: project, ocd: 2026-07-13, lmd: 2026-09-30]
+^PKNXDCPT [desc: "publish: uv run python scripts/publish.py --patch|--minor|--major (no flag = auto-detect); stages: bypass, clean-tree, ruff, mypy, pytest, CPV strict, version-consistency, bump, changelog, atomic push", keywords: how_do_i_publish_webdesign publish_command_version_bump what_stages_does_publish_run publish_py_flags_patch_minor_major auto_detect_version_bump publish_pipeline_stages ruff_mypy_pytest_cpv_gate git_cliff_changelog_step readme_badge_bump_step atomic_push_github_release release_command_recipe, type: project, ocd: 2026-07-13, lmd: 2026-09-30]
 **How to apply:**
 - Publish with `uv run python scripts/publish.py --patch|--minor|--major` (no flag =
   auto-detect from conventional-commit types). Pipeline: bypass → clean-tree →
@@ -38,7 +38,7 @@ workflow-security job, a macOS test matrix, and SLSA supply-chain controls.
   with no plugin change. Bump this pin deliberately, in lockstep across all callsites,
   when adopting a newer CPV.
 
-^IFDF2RLO [desc: "publish.py --gate mode cannot run standalone — its G0 guard only accepts the pre-push hook's process ancestry; verify locally by running the stages directly (ruff, mypy, pytest, cpv-remote-validate --strict)", keywords: gate_mode_cannot_run_standalone how_to_verify_gates_locally without_the_pre_push_hook cpv_remote_validate_locally g0_guard_process_ancestry local_gate_check_commands run_ruff_mypy_pytest_manually gate_mode_refuses_standalone local_validation_without_publish strict_cpv_check_command_line, type: project, ocd: 2026-07-13, lmd: 2026-09-30]
+^IFDF2RLO [desc: "publish.py --gate mode cannot run standalone — its G0 guard only accepts the pre-push hook's process ancestry; verify locally by running the stages directly", keywords: gate_mode_cannot_run_standalone how_to_verify_gates_locally without_the_pre_push_hook cpv_remote_validate_locally g0_guard_process_ancestry local_gate_check_commands run_ruff_mypy_pytest_manually gate_mode_refuses_standalone local_validation_without_publish strict_cpv_check_command_line, type: project, ocd: 2026-07-13, lmd: 2026-09-30]
 - `--gate` mode CANNOT be run standalone — its G0 guard only accepts the pre-push hook's
   process ancestry. To verify locally without the hook, run the stages directly:
   `uv run ruff check scripts/` · `uv run mypy scripts/ --ignore-missing-imports` ·
@@ -52,18 +52,20 @@ workflow-security job, a macOS test matrix, and SLSA supply-chain controls.
   with `gh attestation verify <asset> --repo <owner>/<repo>` (exit 0 = cryptographically
   verified against the repo's OIDC identity).
 
-^6NG3KEVB [desc: "cpv.pipeline.intentional_divergence: [.mega-linter.yml] in plugin.json protects the one deliberately-customized canon file from cpv standardize --force-templates; preserve this array across canon re-syncs", keywords: intentional_divergence_mega_linter why_is_mega_linter_customized cpv_standardize_force_templates_clobber preserve_custom_canon_file canon_resync_overwrites_customization plugin_json_pipeline_divergence_array which_canon_files_are_deliberate protect_mega_linter_yml, type: project, ocd: 2026-07-13, lmd: 2026-09-30]
+^6NG3KEVB [desc: "cpv.pipeline.intentional_divergence: [.mega-linter.yml] in plugin.json protects the one deliberately-customized canon file from cpv standardize --force-templates; preserve the array", keywords: intentional_divergence_mega_linter why_is_mega_linter_customized cpv_standardize_force_templates_clobber preserve_custom_canon_file canon_resync_overwrites_customization plugin_json_pipeline_divergence_array which_canon_files_are_deliberate protect_mega_linter_yml, type: project, ocd: 2026-07-13, lmd: 2026-09-30]
 - `cpv.pipeline.intentional_divergence: [".mega-linter.yml"]` in plugin.json declares the
   one deliberately-customized canon file, so `cpv standardize --force-templates` will not
   clobber it. Preserve this array across canon re-syncs.
 
-^A277FG5D [desc: "the cross-refs workflow has a paths filter (agents|skills|commands md + the validate script + its own yml) — a version-bump-only push does NOT trigger it; that green CI with no cross-refs run is CORRECT, not a missing run", keywords: green_ci_but_cross_refs_did_not_run cross_refs_workflow_paths_filter version_bump_only_push_no_cross_refs is_cross_refs_missing_or_correct last_green_cross_refs_stands what_triggers_cross_refs_workflow paths_filter_agents_skills_commands cross_refs_not_triggered_by_version_bump, type: project, ocd: 2026-07-13, lmd: 2026-09-30]
+^A277FG5D [desc: "the cross-refs workflow has a paths filter (md dirs + validate script + its own yml) — a version-bump-only push does NOT trigger it; green CI with no cross-refs run is CORRECT, not missing", keywords: green_ci_but_cross_refs_did_not_run cross_refs_workflow_paths_filter version_bump_only_push_no_cross_refs is_cross_refs_missing_or_correct last_green_cross_refs_stands what_triggers_cross_refs_workflow paths_filter_agents_skills_commands cross_refs_not_triggered_by_version_bump, type: project, ocd: 2026-07-13, lmd: 2026-09-30]
 - The `cross-refs` workflow has a `paths:` filter (`agents|skills|commands/**/*.md` +
   `bin/amw-validate-cross-refs.sh` + its own yml). A version-bump-only or pipeline-only
   push does NOT trigger it — that is CORRECT (not a missing run); its last green stands.
 
-See also: [[cpv-gate-blocked-by-hyperframes-submodule]] — the SECURITY / vendored-submodule
-gate, a DIFFERENT axis from pipeline drift. Governed by [[architecture-hub]].
+
+## See also
+
+- [[cpv-gate-blocked-by-hyperframes-submodule]]
 
 ## Notes and lessons learned
 
