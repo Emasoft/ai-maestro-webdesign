@@ -41,4 +41,9 @@ PROJECT-scope wiki-memory hub for the **ai-maestro-webdesign** plugin (git-track
 
 - [[cpv-gate-blocked-by-hyperframes-submodule]] — why `cpv ... plugin .` reports INVALID (the vendored submodule, not webdesign's own code) and how to resolve it.
 
+
+## See also
+
+- [[cpv-publish-pipeline-canon]]
+
 ## Notes and lessons learned

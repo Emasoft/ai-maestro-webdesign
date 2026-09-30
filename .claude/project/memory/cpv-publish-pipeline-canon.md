@@ -66,6 +66,7 @@ workflow-security job, a macOS test matrix, and SLSA supply-chain controls.
 ## See also
 
 - [[cpv-gate-blocked-by-hyperframes-submodule]]
+- [[architecture-hub]]
 
 ## Notes and lessons learned
 
