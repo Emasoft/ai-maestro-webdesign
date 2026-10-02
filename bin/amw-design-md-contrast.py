@@ -30,38 +30,6 @@ except ImportError:
     HAVE_YAML = False
 
 
-HEX_RE = re.compile(r"^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
-
-
-def hex_to_rgb(h: str) -> tuple[int, int, int] | None:
-    m = HEX_RE.match(h.strip())
-    if not m:
-        return None
-    s = m.group(1)
-    if len(s) == 3:
-        s = "".join(c * 2 for c in s)
-    return int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16)
-
-
-def relative_luminance(r: int, g: int, b: int) -> float:
-    def chan(c: int) -> float:
-        cs = c / 255.0
-        return cs / 12.92 if cs <= 0.03928 else ((cs + 0.055) / 1.055) ** 2.4
-    return 0.2126 * chan(r) + 0.7152 * chan(g) + 0.0722 * chan(b)
-
-
-def contrast_ratio(hex_a: str, hex_b: str) -> float | None:
-    rgb_a = hex_to_rgb(hex_a)
-    rgb_b = hex_to_rgb(hex_b)
-    if rgb_a is None or rgb_b is None:
-        return None
-    la = relative_luminance(*rgb_a)
-    lb = relative_luminance(*rgb_b)
-    lighter = max(la, lb)
-    darker = min(la, lb)
-    return (lighter + 0.05) / (darker + 0.05)
-
-
 def wcag_class(ratio: float) -> str:
     if ratio >= 7.0:
         return "AAA"
@@ -71,20 +39,17 @@ def wcag_class(ratio: float) -> str:
         return "AA-large only"
     return "FAIL"
 
+# WCAG math + frontmatter split shared with amw-design-md-showcase/emit-companions/dtcg-export (jscpd dedup).
+# wcag_class stays local: this script labels "AA-large only" where showcase labels "AA-large".
+import amw_design_md_common as _common
+from amw_design_md_common import HEX_RE, contrast_ratio, hex_to_rgb, relative_luminance, split_frontmatter  # noqa: F401  (HEX_RE re-exported)
+
 
 def parse_frontmatter_colors(content: str) -> dict[str, str]:
     """Extract colors.* from YAML frontmatter. Returns {token-name: hex}."""
-    if not content.startswith("---"):
+    fm_text = split_frontmatter(content)
+    if fm_text is None:
         return {}
-    lines = content.splitlines()
-    end_idx = None
-    for i, line in enumerate(lines[1:], start=1):
-        if line.strip() == "---":
-            end_idx = i
-            break
-    if end_idx is None:
-        return {}
-    fm_text = "\n".join(lines[1:end_idx])
 
     out: dict[str, str] = {}
     if HAVE_YAML:

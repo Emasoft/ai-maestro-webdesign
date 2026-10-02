@@ -508,37 +508,13 @@ else
 			fi
 			# Verify dev-browser result is not near-empty (< 2 colors post-processing)
 			DEV_COLOR_COUNT="$(
-				python3 - "$TMP_JSON" <<'PYCOUNT'
-import json, re, sys
+				PLUGIN_ROOT="$PLUGIN_ROOT" python3 - "$TMP_JSON" <<'PYCOUNT'
+import json, os, sys
 from pathlib import Path
+sys.path.insert(0, os.environ["PLUGIN_ROOT"] + "/bin")
+from amw_design_md_common import collect_colors
 snap = json.loads(Path(sys.argv[1]).read_text())
-def hex_re(s):
-    if not s: return None
-    s = str(s).strip()
-    m = re.match(r"^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$", s)
-    if m: return "#" + m.group(1).lower()
-    m = re.match(r"^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", s)
-    if m:
-        r,g,b = int(m.group(1)),int(m.group(2)),int(m.group(3))
-        return "#%02x%02x%02x" % (r,g,b)
-    return None
-colors = set()
-for key in ("h1","h2","body","button","input","link"):
-    for s in snap.get(key,[]) or []:
-        if not s: continue
-        for f in ("color","backgroundColor"):
-            h = hex_re(s.get(f))
-            if h: colors.add(h)
-for lk in ("nav","header","footer"):
-    s = snap.get(lk)
-    if s:
-        for f in ("color","backgroundColor"):
-            h = hex_re(s.get(f))
-            if h: colors.add(h)
-for v in (snap.get("cssVars") or {}).values():
-    h = hex_re(str(v))
-    if h: colors.add(h)
-print(len(colors))
+print(len(collect_colors(snap)))
 PYCOUNT
 			)"
 			if [ "${DEV_COLOR_COUNT:-0}" -lt 2 ]; then
@@ -683,72 +659,26 @@ if [ "$SUMMARY_ONLY" = "1" ]; then
 		echo '{"mode":"manual","summary":"manual tier — no automated snapshot"}'
 		exit 0
 	fi
-	python3 - "$TMP_JSON" "$URL" <<'PYSUMMARY'
+	PLUGIN_ROOT="$PLUGIN_ROOT" python3 - "$TMP_JSON" "$URL" <<'PYSUMMARY'
 import json
 import re
 import sys
 from collections import Counter
 from pathlib import Path
 
-def hex_re(s):
-    if not s: return None
-    s = s.strip()
-    m = re.match(r"^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$", s)
-    if m:
-        h = m.group(1)
-        if len(h) == 3:
-            h = "".join(c*2 for c in h)
-        return "#" + h.lower()
-    m = re.match(r"^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", s)
-    if m:
-        r, g, b = (int(m.group(i)) for i in (1, 2, 3))
-        return "#%02x%02x%02x" % (r, g, b)
-    return None
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.environ["PLUGIN_ROOT"] + "/bin")
+from amw_design_md_common import collect_colors, collect_fonts, collect_radii
 
 snapshot_path = sys.argv[1]
 src_url = sys.argv[2]
 
 snap = json.loads(Path(snapshot_path).read_text())
 
-# Collect colors
-colors = Counter()
-for key in ("h1", "h2", "body", "button", "input", "link"):
-    for s in snap.get(key, []) or []:
-        if not s: continue
-        for f in ("color", "backgroundColor"):
-            h = hex_re(s.get(f))
-            if h: colors[h] += 1
-for lk in ("nav", "header", "footer"):
-    s = snap.get(lk)
-    if s:
-        for f in ("color", "backgroundColor"):
-            h = hex_re(s.get(f))
-            if h: colors[h] += 1
-for v in (snap.get("cssVars") or {}).values():
-    h = hex_re(str(v))
-    if h: colors[h] += 1
-
-# Collect fonts
-fonts = Counter()
-for key in ("h1", "h2", "body", "button", "input", "link"):
-    for s in snap.get(key, []) or []:
-        if not s: continue
-        ff = s.get("fontFamily", "")
-        if ff:
-            primary = ff.split(",")[0].strip().strip('"\'')
-            if primary:
-                fonts[primary] += 1
-
-# Collect radii
-radii = Counter()
-for key in ("button", "input"):
-    for s in snap.get(key, []) or []:
-        if not s: continue
-        br = s.get("borderRadius", "")
-        if br:
-            m = re.match(r"^(\d+(?:\.\d+)?)px", br.strip())
-            if m:
-                radii[int(round(float(m.group(1))))] += 1
+colors = collect_colors(snap)
+fonts = collect_fonts(snap)
+radii = collect_radii(snap)
 
 # Collect spacing (padding values from body/button as a proxy)
 spacing_vals = Counter()
@@ -798,7 +728,7 @@ fi
 # Step 2-3 — post-process JSON → Variant 1 DESIGN.md (delegated to inline Python)
 NAME_ARG="${NAME:-Auto-extracted Design System}"
 
-python3 - "$TMP_JSON" "$OUT" "$NAME_ARG" "$URL" <<'PYEOF'
+PLUGIN_ROOT="$PLUGIN_ROOT" python3 - "$TMP_JSON" "$OUT" "$NAME_ARG" "$URL" <<'PYEOF'
 import json
 import re
 import sys
@@ -806,64 +736,10 @@ from collections import Counter
 from pathlib import Path
 from datetime import datetime, timezone
 
-def hex_re(s):
-    if not s: return None
-    s = s.strip()
-    m = re.match(r"^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$", s)
-    if m:
-        h = m.group(1)
-        if len(h) == 3:
-            h = "".join(c*2 for c in h)
-        return "#" + h.lower()
-    m = re.match(r"^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", s)
-    if m:
-        r, g, b = (int(m.group(i)) for i in (1, 2, 3))
-        return "#%02x%02x%02x" % (r, g, b)
-    return None
-
-def collect_colors(snapshot):
-    colors = Counter()
-    for key in ("h1", "h2", "body", "button", "input", "link"):
-        for s in snapshot.get(key, []) or []:
-            if not s: continue
-            for f in ("color", "backgroundColor"):
-                h = hex_re(s.get(f))
-                if h: colors[h] += 1
-    for landmark_key in ("nav", "header", "footer"):
-        s = snapshot.get(landmark_key)
-        if s:
-            for f in ("color", "backgroundColor"):
-                h = hex_re(s.get(f))
-                if h: colors[h] += 1
-    # Also inspect cssVars for hex values.
-    for v in (snapshot.get("cssVars") or {}).values():
-        h = hex_re(str(v))
-        if h: colors[h] += 1
-    return colors
-
-def collect_fonts(snapshot):
-    fonts = Counter()
-    for key in ("h1", "h2", "body", "button", "input", "link"):
-        for s in snapshot.get(key, []) or []:
-            if not s: continue
-            ff = s.get("fontFamily", "")
-            if ff:
-                primary = ff.split(",")[0].strip().strip('"\'')
-                if primary:
-                    fonts[primary] += 1
-    return fonts
-
-def collect_radii(snapshot):
-    radii = Counter()
-    for key in ("button", "input"):
-        for s in snapshot.get(key, []) or []:
-            if not s: continue
-            br = s.get("borderRadius", "")
-            if br:
-                m = re.match(r"^(\d+(?:\.\d+)?)px", br.strip())
-                if m:
-                    radii[int(round(float(m.group(1))))] += 1
-    return radii
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.environ["PLUGIN_ROOT"] + "/bin")
+from amw_design_md_common import collect_colors, collect_fonts, collect_radii
 
 snapshot_path = sys.argv[1]
 out_path = sys.argv[2]

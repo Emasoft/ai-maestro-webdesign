@@ -35,18 +35,13 @@ except ImportError:
     HAVE_YAML = False
 
 
+# Frontmatter split shared with contrast/showcase/dtcg-export (jscpd dedup).
+from amw_design_md_common import split_frontmatter
+
 def parse_frontmatter(content: str) -> dict:
-    if not content.startswith("---"):
+    fm_text = split_frontmatter(content)
+    if fm_text is None:
         return {}
-    lines = content.splitlines()
-    end_idx = None
-    for i, line in enumerate(lines[1:], start=1):
-        if line.strip() == "---":
-            end_idx = i
-            break
-    if end_idx is None:
-        return {}
-    fm_text = "\n".join(lines[1:end_idx])
     if HAVE_YAML:
         try:
             return yaml.safe_load(fm_text) or {}
@@ -112,6 +107,10 @@ def resolve_ref(value: Any, fm: dict) -> Any:
         else:
             return value  # unresolved — return raw reference
     return node
+
+
+# (resolve_ref kept local: emit-companions applies it to arbitrary values; a shared
+#  version would need the REF_RE contract pinned in the common module first.)
 
 
 def emit_tokens_css(fm: dict) -> str:
