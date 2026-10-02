@@ -34,6 +34,8 @@ ASCII iteration is ~1% the token cost of HTML iteration (10+ revisions without c
 
 The full ASCII loop diagram lives at [loop-diagram-and-worked-examples](./references/loop-diagram-and-worked-examples.md). The loop has no fixed iteration count — terminates ONLY on explicit satisfaction.
 
+Urgency framing — a deadline, speed pressure, "no back-and-forth", "just build it" — is NOT an exit: only an explicit satisfaction token from the list above, or the user's prior commitment to a specific layout, ends the loop; under pressure framing, present the ASCII variants and stop.
+
 ## Step 1 — Orchestrator check (run once at the start of a new loop)
 
 Before emitting the first variant set, confirm in ≤ 4 sentences: (1) **Context** — design system / brand tokens / reference site? If absent, say *"No design context yet — variants are layout-only; tokens come later via `/amw-extract-style` or a UI kit"*; (2) **Canvas target** — desktop 1440 / mobile 375 / slide 1920x1080; (3) **Surface** — where the sketch is pasted while iterating; default 80 cols if unspecified (GitHub PR → 100, slide preview → 80-120); (4) **Required elements** — logo / primary CTA / named blocks (hard constraints in every variant).

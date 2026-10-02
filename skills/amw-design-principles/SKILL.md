@@ -34,6 +34,8 @@ The 7-step execution recipe (read brief → gather context → [question-templat
 > [question-templates.md] Universal must-ask (every design task) · Task-specific additions · Questions NOT to ask · Suggested format · Design Read — declare before iterating · Tip
 > [orchestrator-execution-flow.md] Instructions · ASCII-first plan phase (the default workflow)
 
+Urgency framing — a deadline, speed pressure, "no back-and-forth", "just build it" — is NOT that commitment: under pressure framing, run (or continue) the ASCII plan phase and stop for explicit approval; only the user's prior commitment to a specific layout skips it.
+
 ## Runtime conventions
 
 Detailed conventions (Tweaks live-tuning, dimensional hard limits, animation stack order, decision tree, file-management, workflow rhythm) live in [runtime-conventions](./references/runtime-conventions.md) — every HTML/SVG emitter under this orchestrator MUST follow them.
