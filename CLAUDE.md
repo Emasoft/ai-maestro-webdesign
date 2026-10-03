@@ -446,5 +446,5 @@ Re-run this assessment when bumping the plugin's minimum CC version, and update 
   - `docs_dev/2026-04-20-inventory-image-generation.md`
   - `docs_dev/2026-04-20-inventory-web-design.md`
 - When in doubt about a source skill's capability, read its inventory entry first — do not re-explore the source.
-- The janitor SessionStart hook auto-appends a `JANITOR-WIKIMEM-INDEX` block to the working-tree end of THIS file. That block is hook-generated and untracked content: NEVER stage it (never `git add CLAUDE.md` while the block is present — stage by hunk or remove the block lines first). It will be re-added by the hook on every session start; removing it from HEAD was commit 4ca288f; the root fix is tracked upstream (ai-maestro-janitor#328).
+- The janitor SessionStart hook auto-appends a `JANITOR-WIKIMEM-INDEX` block to the working-tree end of THIS file: uncommitted hook-generated content in a tracked file. NEVER stage the block — default is stage-by-hunk; only when whole-file staging is unavoidable (merge/rebase resolution) remove the block lines first and expect that removal to ride the commit. The hook re-adds it on every session start (removal from HEAD was commit 4ca288f; root fix upstream: ai-maestro-janitor#328). REMOVE THIS LINE when #328 ships and the hook stops touching this file.
 
