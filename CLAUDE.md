@@ -437,28 +437,5 @@ The plugin's shipped content was assessed against the Claude Code changelog thro
 
 Re-run this assessment when bumping the plugin's minimum CC version, and update the reviewed-against version above.
 
-## Session gotchas for future Claude instances
+PLACEHOLDER-CHECK
 
-- `SKILLS-TO-INTEGRATE/` is **read-only** by user directive — extract and adapt, do not modify sources.
-- Deletion of anything in this repo requires the file to be git-tracked and committed **in the current session**. This repo **is** a git repo (it was not when this note was first written — corrected 2026-08-28), so the check is `git status` / `git log`, not an assumption. Before any delete or significant rewrite of an existing file, confirm it is committed; otherwise back it up into `docs_dev/` first.
-- Inventory reports are authoritative for what each source skill does and depends on:
-  - `docs_dev/2026-04-20-inventory-diagrams-skills.md`
-  - `docs_dev/2026-04-20-inventory-image-generation.md`
-  - `docs_dev/2026-04-20-inventory-web-design.md`
-- When in doubt about a source skill's capability, read its inventory entry first — do not re-explore the source.
-
-<+-+-JANITOR-WIKIMEM-INDEX-START-(do-not-modify)-+-+> v1 digest=d173d01223d8 generated=2026-10-03T00:34:38+0200
-## Wikimem index (PROJECT scope) — recall by symptom, read on demand
-
-Deep knowledge lives in these pages, not in this file. Search: `memgrep recall "<symptom>" .claude/project/memory`.
-
-**architecture-hub** — webdesign plugin architecture overview
-- [architecture-hub](.claude/project/memory/architecture-hub.md) — webdesign plugin architecture overview
-  - [cpv-gate-blocked-by-hyperframes-submodule](.claude/project/memory/cpv-gate-blocked-by-hyperframes-submodule.md) — CPV full plugin validation says INVALID
-  - [cpv-publish-pipeline-canon](.claude/project/memory/cpv-publish-pipeline-canon.md) — how does webdesign publish
-
-**Other topics**
-- [baseline-ruleset-definition-unresolved](.claude/project/memory/baseline-ruleset-definition-unresolved.md) — should I add required_linear_history to baseline-history-protect
-- [skill-trigger-collision-ratchet](.claude/project/memory/skill-trigger-collision-ratchet.md) — why is HIGH_BASELINE 1 in test_skill_trigger_collisions
-- [upstream-spec-drift-check](.claude/project/memory/upstream-spec-drift-check.md) — has the ai-maestro role-plugins spec changed since we conformed
-<+-+-JANITOR-WIKIMEM-INDEX-END-(do-not-modify)-+-+>
