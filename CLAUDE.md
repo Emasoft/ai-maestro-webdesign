@@ -398,9 +398,9 @@ The plugin now ships a full cross-format diagram authoring, conversion, comparis
 2. **`external/hyperframes/` on-demand external dependency** — NO longer a git submodule (the submodule was dropped 2026-06-21, commit 0a207db). `external/hyperframes/` is now a gitignored path that hyperframes-bridge clones on demand from `https://github.com/heygen-com/hyperframes` (canonical fork) at v0.4.30 (244MB) and shells out to via `npx hyperframes`; nothing under `external/hyperframes/` is committed or shipped. Bridge skill + agent are aligned to v0.4.30. The bridge previously documented an invalid `bun run render --input <html>` invocation — that was a pre-existing bug (the script never existed; `--input` was never a real flag). Render path is now `cd <project_dir> && npx hyperframes render --output <mp4>` with two contracts (default `html_scene_path` → bridge scaffolds a temp project; advanced `project_dir` → bridge uses directly). Pre-render gate sequence is `lint → validate → inspect → render` (added `inspect` — new in v0.4.30 — for visual layout audit). New attribute `data-variable-values` documented for per-instance variable injection into sub-compositions.
 3. **Publishing** — eventual push to `Emasoft/ai-maestro-plugins` after runtime acceptance.
 
-## Claude Code compatibility (reviewed against v2.1.248, 2026-08-28)
+## Claude Code compatibility (reviewed against v2.1.287, 2026-10-02)
 
-The plugin's shipped content was assessed against the Claude Code changelog through **v2.1.248**. **Verdict: compatible — two shipped-content changes were warranted and applied** (the spawn-tool row, 92 sites across 21 files; and the harness-partial guard in `sub-agent-return-contract.md`). Every exposure claim here was re-measured against the repo this pass, not recalled:
+The plugin's shipped content was assessed against the Claude Code changelog through **v2.1.287** — delta audits over 2.1.249–2.1.284 (2026-09-29, no changes required) and 2.1.285–2.1.287 (2026-10-02, 0 AFFECTS, 6 WATCH). **Verdict: compatible — two shipped-content changes were warranted and applied** (the spawn-tool row, 92 sites across 21 files; and the harness-partial guard in `sub-agent-return-contract.md`). Every exposure claim here was re-measured against the repo this pass, not recalled:
 
 - **Zero `context:` frontmatter keys** anywhere in `agents/`, `skills/`, or `commands/` — 2.1.218's `context: fork` → run-in-background default cannot reach this plugin. (Probe the key anchored at column 0, `grep -rn '^context:'`; an unanchored search matches every CSS `background:` declaration in the infographic palettes.)
 - **Zero agent names containing `:`** — 2.1.222 now rejects those at load; nothing here is affected.
@@ -446,3 +446,19 @@ Re-run this assessment when bumping the plugin's minimum CC version, and update 
   - `docs_dev/2026-04-20-inventory-image-generation.md`
   - `docs_dev/2026-04-20-inventory-web-design.md`
 - When in doubt about a source skill's capability, read its inventory entry first — do not re-explore the source.
+
+<+-+-JANITOR-WIKIMEM-INDEX-START-(do-not-modify)-+-+> v1 digest=d173d01223d8 generated=2026-10-03T00:34:38+0200
+## Wikimem index (PROJECT scope) — recall by symptom, read on demand
+
+Deep knowledge lives in these pages, not in this file. Search: `memgrep recall "<symptom>" .claude/project/memory`.
+
+**architecture-hub** — webdesign plugin architecture overview
+- [architecture-hub](.claude/project/memory/architecture-hub.md) — webdesign plugin architecture overview
+  - [cpv-gate-blocked-by-hyperframes-submodule](.claude/project/memory/cpv-gate-blocked-by-hyperframes-submodule.md) — CPV full plugin validation says INVALID
+  - [cpv-publish-pipeline-canon](.claude/project/memory/cpv-publish-pipeline-canon.md) — how does webdesign publish
+
+**Other topics**
+- [baseline-ruleset-definition-unresolved](.claude/project/memory/baseline-ruleset-definition-unresolved.md) — should I add required_linear_history to baseline-history-protect
+- [skill-trigger-collision-ratchet](.claude/project/memory/skill-trigger-collision-ratchet.md) — why is HIGH_BASELINE 1 in test_skill_trigger_collisions
+- [upstream-spec-drift-check](.claude/project/memory/upstream-spec-drift-check.md) — has the ai-maestro role-plugins spec changed since we conformed
+<+-+-JANITOR-WIKIMEM-INDEX-END-(do-not-modify)-+-+>
