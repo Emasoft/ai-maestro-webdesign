@@ -1,13 +1,14 @@
 ---
 trdd-id: AHUYDTIB
 title: publish.py stage 4 exceeds its 600s budget under host contention while passing cleanly
-column: backburner
+column: complete
 created: 2026-08-29T23:42:07+0200
-updated: 2026-08-29T23:42:07+0200
+updated: 2026-10-05T11:24:03+0200
 current-owner: webdesign main Claude
 task-type: infra
 severity: medium
 review-after: 2026-09-30
+status: archived
 ---
 
 # publish.py stage 4 exceeds its 600s budget under host contention while passing cleanly
@@ -172,3 +173,14 @@ release from a loaded machine will meet this.
     the run) was the only defensible figure; the conclusion held at 5.3x instead of 6.3x, but the
     error favoured the argument being made. DO sample AFTER the run and read the 5- or 15-minute
     column, and say which column and which moment the number came from.
+
+## Acceptance
+
+- [x] DECISION RECORDED: do not raise the stage-4 timeout a third time (it stands at 600s, _CPV_TIMEOUT_SEC in scripts/publish.py)
+- [x] Measurement protocol recorded: /usr/bin/time + uptime 5/15-min load vs hw.ncpu, sampled AFTER the run, run twice
+- [x] Wrong conclusions retracted in-card with dated lessons (units error, 1-min window, comment-derived baseline)
+- [x] Verified 2026-10-05: 600s budget unchanged at scripts/publish.py:207; no LOCAL-scope cards incomplete
+
+## Approval log
+
+- 2026-10-05T11:24:03+0200 — COMPLETE by user. archived → complete.
