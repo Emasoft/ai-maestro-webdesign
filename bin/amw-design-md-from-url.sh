@@ -141,6 +141,16 @@ if [ -z "$URL" ]; then
 	usage
 fi
 
+# Agents pass addresses found in briefs and web pages. curl and the browser would also
+# open file: addresses, and the page text would end up in the DESIGN.md.
+case "$URL" in
+http://* | https://* | HTTP://* | HTTPS://*) ;;
+*)
+	echo "Error: only http(s) URLs are accepted, got: $URL" >&2
+	exit 2
+	;;
+esac
+
 # Validate --mode
 case "$MODE" in
 dev-browser | curl | auto | manual) ;;
@@ -223,6 +233,12 @@ EXTRACT_JS='
 })()
 '
 
+# Quote a value as a JavaScript string. Addresses can come from untrusted text, and a
+# quote pasted into the generated script as is would end the string and run as code.
+js_string() {
+	python3 -c 'import json, sys; print(json.dumps(sys.argv[1]), end="")' "$1"
+}
+
 # ── Tier helpers ──────────────────────────────────────────────────────────────
 
 # run_dev_browser_tier: invoke dev-browser and write JSON to TMP_JSON.
@@ -237,7 +253,7 @@ run_dev_browser_tier() {
 	# Build wait-selector prefix if requested
 	local WAIT_PREFIX=""
 	if [ -n "$WAIT_FOR_SELECTOR" ]; then
-		WAIT_PREFIX="await page.waitForSelector(\"${WAIT_FOR_SELECTOR}\", { timeout: 10000 });"
+		WAIT_PREFIX="await page.waitForSelector($(js_string "$WAIT_FOR_SELECTOR"), { timeout: 10000 });"
 	fi
 
 	if grep -q "eval" <<<"$("$WRAPPER" --help 2>&1)"; then
@@ -259,7 +275,7 @@ run_dev_browser_tier() {
 		# Stub: write minimal placeholder JSON so the post-processor can still emit a draft DESIGN.md
 		cat >"$TMP_JSON" <<JSONSTUB
 {
-  "title": "$URL",
+  "title": $(js_string "$URL"),
   "h1": [], "h2": [], "body": [], "button": [], "input": [], "link": [],
   "nav": null, "header": null, "footer": null,
   "cssVars": {},
@@ -284,7 +300,7 @@ run_curl_tier() {
 		return 2
 	fi
 
-	curl -sSL --max-time 15 -A "Mozilla/5.0 (compatible; amw-design-md/0.1)" \
+	curl -sSL --proto "=http,https" --max-time 15 -A "Mozilla/5.0 (compatible; amw-design-md/0.1)" \
 		"$URL" -o "$HTML_TMP" 2>/dev/null || {
 			echo "Error: curl fetch failed for URL: $URL" >&2
 			return 2

@@ -274,7 +274,7 @@ def capture_geometry_browser(
     script = (
         _GEOM_JS_TEMPLATE
         .replace("__PAGE_NAME__", "amw-spatial-layout")
-        .replace("__TARGET_URL__", target_url)
+        .replace('"__TARGET_URL__"', json.dumps(target_url))
         .replace("__GOTO_MS__", str(goto_ms))
     )
     with tempfile.NamedTemporaryFile(

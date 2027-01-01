@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import http.server
 import importlib.util
+import json
+import os
+import shutil
 import subprocess
 import sys
 import threading
@@ -65,10 +68,10 @@ def test_dom_to_ir_refuses_file_urls(tmp_path: Path) -> None:
 
 
 class _Site(http.server.BaseHTTPRequestHandler):
-    """Serves a page, a redirect to it, a redirect to a local file, and 404."""
+    """Serves a page, a redirect to it, redirects to a file and to ftp, and 404."""
 
     def do_GET(self) -> None:
-        target = {"/moved": "/page", "/local": "file:///etc/hosts"}.get(self.path)
+        target = {"/moved": "/page", "/local": "file:///etc/hosts", "/ftp": "ftp://127.0.0.1/a"}.get(self.path)
         self.send_response(302 if target else 200 if self.path == "/page" else 404)
         if target:
             self.send_header("Location", target)
@@ -90,9 +93,61 @@ def test_open_http_follows_http_only() -> None:
         for name in ("/page", "/moved"):
             with open_http(urllib.request.Request(base + name), timeout=5) as response:
                 assert response.read() == b"hello"
-        for name in ("/missing", "/local"):
-            with pytest.raises(urllib.error.HTTPError):
+        for name in ("/missing", "/local", "/ftp"):
+            # urllib follows a redirect to ftp: by default, so "/ftp" shows what the opener adds.
+            with pytest.raises(urllib.error.URLError):
                 open_http(urllib.request.Request(base + name), timeout=5)
     finally:
         server.shutdown()
         server.server_close()
+
+
+BASH = shutil.which("bash") or "/bin/bash"
+# A quote that ends the string in the generated script if it is pasted in as is.
+EVIL_URL = 'https://example.com/?q="); injected(); ("'
+
+
+def _record_script(tmp_path: Path) -> tuple[dict[str, str], Path]:
+    """Put a dev-browser on PATH that only saves the script it is told to run."""
+    saved = tmp_path / "script.js"
+    fake = tmp_path / "bin" / "dev-browser"
+    fake.parent.mkdir()
+    fake.write_text(f'#!/bin/sh\nfor last; do :; done\ncp "$last" "{saved}"\n', encoding="utf-8")
+    fake.chmod(0o755)
+    env = {**os.environ, "PATH": f"{fake.parent}{os.pathsep}{os.environ['PATH']}", "DB_OUT_DIR": str(tmp_path / "out")}
+    return env, saved
+
+
+@pytest.mark.parametrize("command", ["shot", "mobile", "dom", "open"])
+def test_browser_wrapper_quotes_the_url(tmp_path: Path, command: str) -> None:
+    """A quote in the URL stays inside the string of the generated script."""
+    env, saved = _record_script(tmp_path)
+    subprocess.run([BASH, str(BIN / "amw-dev-browser-wrapper.sh"), command, EVIL_URL], env=env, capture_output=True, timeout=60)
+    assert f"page.goto({json.dumps(EVIL_URL)}, " in saved.read_text(encoding="utf-8")
+
+
+def test_parity_script_quotes_the_url(tmp_path: Path) -> None:
+    """The parity renderer quotes the URL in the same way."""
+    env, saved = _record_script(tmp_path)
+    fcvvdp = tmp_path / "bin" / "fcvvdp"
+    fcvvdp.write_text("#!/bin/sh\n", encoding="utf-8")
+    fcvvdp.chmod(0o755)
+    subprocess.run(
+        [BASH, str(BIN / "amw-verify-parity.sh"), "--id", "quoting", "--source", EVIL_URL, "--mine", EVIL_URL,
+         "--viewports", "800x600", "--out", str(tmp_path / "report")],
+        env=env, capture_output=True, timeout=60,
+    )
+    assert f"page.goto({json.dumps(EVIL_URL)}, " in saved.read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("url", ["file:///etc/hosts", "ftp://example.com/a", "/etc/hosts"])
+def test_design_md_extractor_refuses_other_schemes(tmp_path: Path, url: str) -> None:
+    """The extractor stops before curl or the browser sees a local or ftp address."""
+    out = tmp_path / "DESIGN.md"
+    result = subprocess.run(
+        [BASH, str(BIN / "amw-design-md-from-url.sh"), url, "--mode", "curl", "-o", str(out)],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert result.returncode == 2
+    assert "only http(s)" in result.stderr
+    assert not out.exists()
