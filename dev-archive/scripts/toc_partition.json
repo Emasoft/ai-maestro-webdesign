@@ -1,0 +1,93 @@
+{
+ "skills/amw-design-md": [
+  "skills/amw-design-md/ai-slop-avoid.md",
+  "skills/amw-design-md/references/TECH-24-authoring-rules-spec.md",
+  "skills/amw-design-md/references/TECH-28-three-path-routing.md",
+  "skills/amw-design-md/references/community-9-section-spec.md",
+  "skills/amw-design-md/references/TECH-20-design-library.md",
+  "skills/amw-design-md/references/TECH-22-section-10-11-extended.md",
+  "skills/amw-design-md/references/TECH-17-dtcg-export.md",
+  "skills/amw-design-md/references/TECH-27-token-interpolation.md",
+  "skills/amw-design-md/references/TECH-cjk-localization.md",
+  "skills/amw-design-md/references/TECH-26-extended-sections-7-8.md",
+  "skills/amw-design-md/references/TECH-21-style-references-companion.md",
+  "skills/amw-design-md/references/TECH-19-design-md-apply.md",
+  "skills/amw-design-md/references/TECH-15-design-md-as-input.md",
+  "skills/amw-design-md/references/TECH-01-yaml-frontmatter.md",
+  "skills/amw-design-md/references/TECH-23-section-9-agent-prompt-guide.md",
+  "skills/amw-design-md/references/TECH-25-brand-archetypes.md",
+  "skills/amw-design-md/references/TECH-18-figma-input-path.md",
+  "skills/amw-design-md/references/review-rubric.md",
+  "skills/amw-design-md/references/TECH-extractor-component-detection.md",
+  "skills/amw-design-md/references/audit-passes.md",
+  "skills/amw-design-md/references/TECH-extractor-icon-asset-export.md",
+  "skills/amw-design-md/references/canonical-spec-google-alpha.md",
+  "skills/amw-design-md/references/extension-sections-10-14.md",
+  "skills/amw-design-md/references/TECH-extractor-fingerprinting.md",
+  "skills/amw-design-md/references/claude-md-snippet.md",
+  "skills/amw-design-md/references/community-9-section-template.md",
+  "skills/amw-design-md/references/canonical-template.md"
+ ],
+ "skills/amw-design-principles": [
+  "skills/amw-design-principles/references/TECH-css-modern-syntax.md",
+  "skills/amw-design-principles/references/TECH-enterprise-system-overrides.md",
+  "skills/amw-design-principles/references/TECH-cross-cultural-design.md",
+  "skills/amw-design-principles/references/TECH-influence-and-persuasion.md",
+  "skills/amw-design-principles/ai-slop-avoid.md",
+  "skills/amw-design-principles/references/TECH-token-system-spacing-and-grid.md",
+  "skills/amw-design-principles/references/TECH-token-system-density-modes.md",
+  "skills/amw-design-principles/references/TECH-ux-laws-encyclopedia.md",
+  "skills/amw-design-principles/references/TECH-token-system-elevation-and-radius.md",
+  "skills/amw-design-principles/spacing-rhythm.md",
+  "skills/amw-design-principles/references/TECH-token-system-color-roles.md",
+  "skills/amw-design-principles/typography-system.md",
+  "skills/amw-design-principles/references/TECH-art-direction-tells.md",
+  "skills/amw-design-principles/references/phase-a-frozen-spec.md",
+  "skills/amw-design-principles/references/project-output-routing.md",
+  "skills/amw-design-principles/references/TECH-ux-laws-quick-reference-table.md",
+  "skills/amw-design-principles/color-system.md",
+  "skills/amw-design-principles/references/downstream-executors.md",
+  "skills/amw-design-principles/references/runtime-conventions.md",
+  "skills/amw-design-principles/question-templates.md",
+  "skills/amw-design-principles/references/pivot-formats.md",
+  "skills/amw-design-principles/references/skill-invocation-protocol.md",
+  "skills/amw-design-principles/design-heuristics.md"
+ ],
+ "skills/amw-ui-sound-design": [
+  "skills/amw-ui-sound-design/references/web-audio-building-blocks.md"
+ ],
+ "skills/amw-ux-evaluator": [
+  "skills/amw-ux-evaluator/references/balsamiq-button-principles.md",
+  "skills/amw-ux-evaluator/references/TECH-uxeval-scorecard.md",
+  "skills/amw-ux-evaluator/references/TECH-uxeval-output-format.md"
+ ],
+ "skills/amw-diagram-editorial": [
+  "skills/amw-diagram-editorial/references/troubleshooting.md",
+  "skills/amw-diagram-editorial/references/style-guide.md"
+ ],
+ "skills/amw-infographics": [
+  "skills/amw-infographics/references/_index.md",
+  "skills/amw-infographics/references/_design-dna.md",
+  "skills/amw-infographics/resources/color-palettes.md",
+  "skills/amw-infographics/resources/copy-guide.md",
+  "skills/amw-infographics/resources/font-pairings.md",
+  "skills/amw-infographics/references/_execution-modes.md",
+  "skills/amw-infographics/references/_template-registry.md",
+  "skills/amw-infographics/references/_error-handling.md",
+  "skills/amw-infographics/references/_non-negotiables.md"
+ ],
+ "skills/amw-diagram-formats": [
+  "skills/amw-diagram-formats/references/html.md",
+  "skills/amw-diagram-formats/references/ir-schema.md",
+  "skills/amw-diagram-formats/references/svg.md",
+  "skills/amw-diagram-formats/references/modify-flow.md",
+  "skills/amw-diagram-formats/references/validation-dispatcher.md"
+ ],
+ "skills/amw-pretext": [
+  "skills/amw-pretext/references/_index.md"
+ ],
+ "skills/amw-stitch-mcp-integration": [
+  "skills/amw-stitch-mcp-integration/references/TECH-stitch-fallback-strategy.md",
+  "skills/amw-stitch-mcp-integration/references/TECH-stitch-design-language.md"
+ ]
+}
