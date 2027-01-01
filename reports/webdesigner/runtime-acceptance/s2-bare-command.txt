@@ -1,0 +1,5 @@
+```
+PASS: /Users/emanuelesabetta/Code/AI-MAESTRO-WEBDESIGN-AGENT/reports/webdesigner/runtime-acceptance/s2-input.txt
+```
+
+Format sniffed as **ASCII** (3 lines, max width 24 chars). The validator found no issues — exit 0, no `FIX:` hints needed.

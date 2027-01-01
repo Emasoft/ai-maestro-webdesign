@@ -2,9 +2,16 @@
 .DS_Store
 ._*
 
-# Dev-only, never published (per ~/.claude/CLAUDE.md Rule 0.2)
-docs_dev/
-scripts_dev/
+# Dev-only scratch. docs_dev/ and scripts_dev/ ignore everything except the picked
+# files below, which the project still needs (`/*` instead of `/`, because git cannot
+# re-include a file whose parent folder is ignored).
+/docs_dev/*
+!/docs_dev/2026-04-20-inventory-*.md
+!/docs_dev/source-archives.tsv
+!/docs_dev/examples_archive/
+/scripts_dev/*
+!/scripts_dev/toc_digests.py
+design_dev/
 samples_dev/
 examples_dev/
 tests_dev/
@@ -12,14 +19,13 @@ downloads_dev/
 libs_dev/
 builds_dev/
 
-# Agent reports — may contain absolute paths, stack traces, PII
-# (per ~/.claude/rules/agent-reports-location.md)
-/reports/
+# reports/ is tracked: succinct, sanitized final reports only. Raw or private agent
+# output (absolute paths, stack traces, PII) goes to reports_dev/.
 /reports_dev/
 
-# Source material — read-only references, not shipped with the plugin
+# Third-party source archives, never republished here. docs_dev/source-archives.tsv
+# lists them with the exact version, so they can be downloaded into this folder again.
 /SKILLS-TO-INTEGRATE/
-/claude-design-principles/
 
 # Local environments
 .venv/
@@ -114,20 +120,15 @@ external/hyperframes/**
 # (the skill references them) and CPV treats a tracked+gitignored file as a
 # blocking MAJOR (gitignore must imply not-shipped). They live under a `vendor/`
 # directory — CPV's recognized vendored convention — so all of CPV's passes skip
-# them: STRUCTURAL (`is_vendored_path`/`cpv.exclude_paths`), SECURITY (skillaudit
-# `_SKIP_DIRS` skips a `vendor` segment) and STYLE (markdownlint via the
-# `.markdownlint-cli2.jsonc` `ignores`). They are third-party upstream MDX, not
-# authored here — their heading structure and hard tabs must not be rewritten.
-# Re-vendor from ui.shadcn.com into the same `vendor/` path. (CPV v2.151.0 does
-# NOT wire `cpv.exclude_paths` into the markdownlint or skillaudit passes — hence
-# the `vendor/` convention + the cli2 `ignores` do the actual excluding.)
+# them until v5.39: since then CPV scans vendored files like any other and ignores
+# `cpv.exclude_paths`, so the few lines it flags (heading levels, tabs, wording) are
+# edited here. Re-vendoring from ui.shadcn.com brings those findings back.
 
 # Janitor heartbeat state (per-session, transient)
 .janitor/
 
 # Added by CPV standardize
 llm_externalizer_output/
-*_dev/
 .coverage
 /.trashcan/*
 !/.trashcan/.gitkeep

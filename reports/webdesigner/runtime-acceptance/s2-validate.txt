@@ -1,0 +1,9 @@
+Validator verdict, verbatim:
+
+```
+Status: PASS
+All checks passed.
+Lines: 3, Max width: 24 characters
+```
+
+Exit code 0 (PASS — no issues found). Format auto-detected: `ascii`.

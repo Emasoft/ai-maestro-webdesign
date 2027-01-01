@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `ai-maestro-webdesign` — a **Claude Code plugin** that consolidates the Claude Design system prompt (translated to English and rewritten as the orchestrator skill `amw-design-principles`), three new ASCII-centric skills, and fifteen adapted executor skills across diagrams, image generation, browser automation, style extraction, UX process, and reference documentation. It ships its own `bin/` folder of shared scripts, its own slash commands, and a single hook.
 
-The plugin is built in small, verified phases. The inventory of source skills (kept read-only for reference) lives at `SKILLS-TO-INTEGRATE/`. The build target lives at `.claude-plugin/`, `skills/`, `commands/`, `hooks/`, `bin/`, `external/`.
+The plugin is built in small, verified phases. The source skills were third-party archives in `SKILLS-TO-INTEGRATE/`, which is not in this repository: `docs_dev/source-archives.tsv` lists each one with its checksum, its GitHub commit, the likely repository where its README names one, and the safety verdict where it was scanned. Download again only what you need, and never one marked `BLOCKED`. The build target lives at `.claude-plugin/`, `skills/`, `commands/`, `hooks/`, `bin/`, `external/`.
 
 ## Plugin layout
 
@@ -107,7 +107,9 @@ ai-maestro-webdesign/
 ├── external/
 │   ├── hyperframes/               On-demand external runtime dependency (gitignored; the bridge clones it / shells out to `npx hyperframes`, NOT a vendored submodule) — not in skills/
 │   └── mermaid-render/            Vendored wrapper for beautiful-mermaid npm package
-└── SKILLS-TO-INTEGRATE/           READ-ONLY source material; see docs_dev/ for inventories
+├── docs_dev/                      Source inventories, source-archives.tsv, archived SVG examples
+├── scripts_dev/toc_digests.py     Keeps the embedded contents lines of skills and agents valid
+└── reports/                       Final reports (compatibility audits, acceptance test)
 ```
 
 ## Agent layer
@@ -349,11 +351,11 @@ Use `starter-components/animations.html` (≈50-LOC timeline core) first. Fall b
 - Split when a file exceeds ~1000 lines.
 
 ### The original skill was bilingual Chinese-English; this plugin is English-only
-The source `claude-design-principles/` on disk is Chinese-first. The plugin target `skills/amw-design-principles/` is a full English rewrite that preserves every rule, threshold, table, and example. When adding content to `amw-design-principles/`, write in English.
+The source `claude-design-principles/` was Chinese-first and is no longer kept. The plugin target `skills/amw-design-principles/` is a full English rewrite that preserves every rule, threshold, table, and example. When adding content to `amw-design-principles/`, write in English.
 
 ## Build state (phase-by-phase)
 
-The plan lives at `~/.claude/plans/jazzy-skipping-engelbart.md`. Completed 2026-04-21 in one session via a parallel opus-agent swarm:
+Completed 2026-04-21 in one session via a parallel opus-agent swarm:
 
 - **Group A (A1/A2/A3)** — Plugin skeleton: manifest, README, root CLAUDE.md, LICENSE, .gitignore, 8 slash commands, 1 hooks.json. DONE.
 - **Group B (B1/B2)** — Shared `bin/` scripts: amw-svg-render.py, amw-html-export.py, amw-preview-server.py, amw-ascii-parse.py, amw-dev-browser-wrapper.sh, amw-designlang-wrapper.sh. DONE.
