@@ -124,7 +124,7 @@ Imitate the visual style of the provided reference images faithfully."""
         headers={"Content-Type": "application/json"},
     )
 
-    with urllib.request.urlopen(req, timeout=180) as resp:
+    with urllib.request.urlopen(req, timeout=180) as resp:  # nosec B310 - the URL is a fixed https address
         data = json.loads(resp.read())
 
     for part in data["candidates"][0]["content"]["parts"]:
@@ -172,7 +172,8 @@ def overlay_text(image_bytes: bytes, labels: list[dict], output_path: str):
             font = ImageFont.truetype(str(FONT_PATH), size)
             try:
                 font.set_variation_by_axes([font_weight])
-            except Exception:
+            except (OSError, NotImplementedError):
+                # Static font, or a FreeType without variation support: keep its own weight.
                 pass
         except Exception:
             font = ImageFont.load_default()

@@ -100,6 +100,12 @@ TS="$(date +%Y%m%d_%H%M%S%z)"
 OUT_DIR="${OUT_DIR:-$MAIN_ROOT/reports/batch9-verification/$TS/$ID}"
 mkdir -p "$OUT_DIR"
 
+# Quote a value as a JavaScript string. Addresses can come from untrusted text, and a
+# quote pasted into the generated script as is would end the string and run as code.
+js_string() {
+	python3 -c 'import json, sys; print(json.dumps(sys.argv[1]), end="")' "$1"
+}
+
 # Turn a URL / abs path / rel path into a URL dev-browser accepts.
 to_url() {
 	local t="$1"
@@ -123,7 +129,7 @@ render() { # url, w, h, outpng
 	cat >"$script" <<JS
 const page = await browser.newPage();
 await page.setViewportSize({ width: $w, height: $h });
-await page.goto("$url", { waitUntil: "networkidle", timeout: ${DB_TIMEOUT_MS:-15000} });
+await page.goto($(js_string "$url"), { waitUntil: "networkidle", timeout: ${DB_TIMEOUT_MS:-15000} });
 try { await page.evaluate(() => document.fonts && document.fonts.ready); } catch (e) {}
 await new Promise((r) => setTimeout(r, 500));
 const p = await saveScreenshot(await page.screenshot(), "$name");

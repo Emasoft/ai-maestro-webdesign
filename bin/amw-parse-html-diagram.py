@@ -357,15 +357,20 @@ def _parse_svg_to_ir(
     """
     # Use ElementTree from stdlib. Strip the default SVG namespace so our
     # xpath-ish `.findall('rect')` actually matches.
-    import xml.etree.ElementTree as ET
+    import xml.etree.ElementTree as ET  # nosec B405 - internal DTD subset refused below
 
     # Strip namespace declarations — ET's namespace handling is awkward.
     source_clean = re.sub(r'\sxmlns(:[a-zA-Z0-9_-]+)?="[^"]*"', "", svg_source)
     # Strip namespace prefixes on tags (e.g. `<svg:rect>` -> `<rect>`).
     source_clean = re.sub(r"<(/?)([a-zA-Z0-9_-]+:)", r"<\1", source_clean)
 
+    # A document type with an internal subset ("[...]") can declare text macros that
+    # expand without limit or pull in other files. Diagrams never need one.
+    if re.search(r"""<!DOCTYPE(?:[^>\["']|"[^"]*"|'[^']*')*\[""", source_clean, re.IGNORECASE):
+        print("parse-html-diagram: SVG with an internal document type subset is refused", file=sys.stderr)
+        return None
     try:
-        root = ET.fromstring(source_clean)
+        root = ET.fromstring(source_clean)  # nosec B314 - internal DTD subset refused above
     except ET.ParseError as exc:
         print(f"parse-html-diagram: SVG parse error: {exc}", file=sys.stderr)
         return None

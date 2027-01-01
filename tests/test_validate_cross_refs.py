@@ -50,7 +50,7 @@ def _fixture(tmp_path: Path, bullets: str) -> Path:
 def _run(root: Path, *args: str) -> subprocess.CompletedProcess[str]:
     """Run the copied validator inside the fixture root."""
     return subprocess.run(
-        ["bash", str(root / "bin" / SCRIPT.name), *args],
+        [shutil.which("bash") or "/bin/bash", str(root / "bin" / SCRIPT.name), *args],
         capture_output=True,
         text=True,
         timeout=TIMEOUT,

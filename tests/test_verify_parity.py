@@ -51,7 +51,7 @@ TIMEOUT = 300
 def _run(source: Path, mine: Path, out: Path, threshold: str = "9.0") -> subprocess.CompletedProcess:
     return subprocess.run(
         [
-            "bash", str(VERIFY),
+            shutil.which("bash") or "/bin/bash", str(VERIFY),
             "--id", "pytest", "--source", str(source), "--mine", str(mine),
             "--viewports", "1024x768", "--threshold", threshold, "--out", str(out),
         ],

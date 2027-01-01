@@ -243,11 +243,12 @@ def export_svg(pdf_path: str, output_path: str) -> bool:
     """PDF → SVG via Inkscape or pdf2svg. Returns True if successful."""
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
 
-    if shutil.which("inkscape"):
+    inkscape = shutil.which("inkscape")
+    if inkscape:
         # MIN-B3: the `--` separator ensures a pdf_path like "-weird.pdf"
         # is treated as a positional arg rather than an Inkscape flag.
         result = subprocess.run(
-            ["inkscape", "--export-type=svg", "-o", output_path, "--", pdf_path],
+            [inkscape, "--export-type=svg", "-o", output_path, "--", pdf_path],
             capture_output=True,
         )
         if result.returncode == 0:
@@ -261,12 +262,13 @@ def export_svg(pdf_path: str, output_path: str) -> bool:
             print(f"Inkscape failed (rc={result.returncode}):", file=sys.stderr)
             print(stderr, file=sys.stderr)
 
-    if shutil.which("pdf2svg"):
+    pdf2svg = shutil.which("pdf2svg")
+    if pdf2svg:
         # MIN-B3: same `--` handling. pdf2svg doesn't support `--` but also
         # doesn't parse leading-dash positional args as flags, so passing
         # them directly is safe; we still capture stderr for MIN-B4.
         result = subprocess.run(
-            ["pdf2svg", pdf_path, output_path], capture_output=True
+            [pdf2svg, pdf_path, output_path], capture_output=True
         )
         if result.returncode == 0:
             print(f"SVG → {output_path} (pdf2svg — text as paths)")

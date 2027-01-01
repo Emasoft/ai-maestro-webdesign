@@ -60,6 +60,12 @@ HEADLESS_FLAGS=(--headless)
 [[ "${HEADFUL:-}" == "1" ]] && HEADLESS_FLAGS=()
 SCRIPT_TIMEOUT_S=$((TIMEOUT_MS / 1000 + 30))
 
+# Quote a value as a JavaScript string. Addresses can come from untrusted text, and a
+# quote pasted into the generated script as is would end the string and run as code.
+js_string() {
+	python3 -c 'import json, sys; print(json.dumps(sys.argv[1]), end="")' "$1"
+}
+
 slugify() {
 	echo "$1" | sed -E 's#^https?://##; s#[^a-zA-Z0-9._-]+#-#g; s#^-+|-+$##g' | cut -c1-60
 }
@@ -85,7 +91,7 @@ capture_shot() { # url, w, h, out
 	saved="$(run_db_script "
 const page = await browser.newPage();
 await page.setViewportSize({ width: $w, height: $h });
-await page.goto(\"$url\", { waitUntil: \"networkidle\", timeout: $TIMEOUT_MS });
+await page.goto($(js_string "$url"), { waitUntil: \"networkidle\", timeout: $TIMEOUT_MS });
 try { await page.evaluate(() => document.fonts && document.fonts.ready); } catch (e) {}
 await new Promise((r) => setTimeout(r, 500));
 const p = await saveScreenshot(await page.screenshot({ fullPage: true }), \"amw-shot-$$.png\");
@@ -138,7 +144,7 @@ dom)
 	# The capture callback runs in the browser (page.evaluate) as plain JS.
 	saved="$(run_db_script "
 const page = await browser.newPage();
-await page.goto(\"$url\", { waitUntil: \"networkidle\", timeout: $TIMEOUT_MS });
+await page.goto($(js_string "$url"), { waitUntil: \"networkidle\", timeout: $TIMEOUT_MS });
 try { await page.evaluate(() => document.fonts && document.fonts.ready); } catch (e) {}
 const data = await page.evaluate(() => {
   const get = (el) => ({
@@ -183,7 +189,7 @@ open)
 	echo "→ open persistent page 'amw-open'  $url" >&2
 	run_db_script "
 const page = await browser.getPage(\"amw-open\");
-await page.goto(\"$url\", { waitUntil: \"networkidle\", timeout: $TIMEOUT_MS });
+await page.goto($(js_string "$url"), { waitUntil: \"networkidle\", timeout: $TIMEOUT_MS });
 console.log(\"opened: \" + page.url());
 "
 	;;

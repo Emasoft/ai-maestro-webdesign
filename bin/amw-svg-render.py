@@ -36,6 +36,7 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 # MIN-C2: anchored root-tag match. Accepts an optional XML declaration,
@@ -85,7 +86,7 @@ def output_dir_default() -> Path:
     """Default output dir — /tmp on macOS/Linux, %TEMP%/ai-maestro-webdesign on Windows."""
     return _validated_dir(
         os.environ.get("WD_OUTPUT_DIR"),
-        Path(os.environ.get("TMPDIR", "/tmp")) / "ai-maestro-webdesign-out",
+        Path(tempfile.gettempdir()) / "ai-maestro-webdesign-out",
         "output",
     )
 

@@ -819,7 +819,8 @@ def main(argv: list[str] | None = None) -> int:
             # because validate() returned non-BLOCK; load_contract cannot
             # fail here).
             contract, _ = load_contract(args.contract)
-            assert contract is not None, "non-BLOCK verdict implies parseable contract"
+            if contract is None:
+                raise RuntimeError("non-BLOCK verdict implies parseable contract")
             ok, sparse = check_resumability(contract)
             resumable = ok
             sparse_keys = sparse

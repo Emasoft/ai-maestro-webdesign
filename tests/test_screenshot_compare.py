@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -45,7 +46,7 @@ TIMEOUT = 120
 def _run(*args: str | Path) -> subprocess.CompletedProcess:
     """Invoke the compare wrapper, returning the completed process."""
     return subprocess.run(
-        ["bash", str(COMPARE), *map(str, args)],
+        [shutil.which("bash") or "/bin/bash", str(COMPARE), *map(str, args)],
         capture_output=True,
         text=True,
         timeout=TIMEOUT,

@@ -40,11 +40,12 @@ import os
 import re
 import socketserver
 import sys
+import tempfile
 from pathlib import Path
 from typing import Optional
 
 DEFAULT_PORT = 7883
-DEFAULT_FILE = "/tmp/amw-preview.html"
+DEFAULT_FILE = str(Path(tempfile.gettempdir()) / "amw-preview.html")
 
 RELOAD_SCRIPT = """
 <script>
@@ -143,7 +144,8 @@ class PreviewHandler(http.server.BaseHTTPRequestHandler):
 
         if PreviewHandler.single_file_mode:
             if self.path in ("/", "/index.html"):
-                assert PreviewHandler.preview_file is not None, "preview_file must be set in single-file mode"
+                if PreviewHandler.preview_file is None:
+                    raise RuntimeError("preview_file must be set in single-file mode")
                 self._serve_watched_file(PreviewHandler.preview_file)
             else:
                 self.send_error(404)
@@ -151,7 +153,8 @@ class PreviewHandler(http.server.BaseHTTPRequestHandler):
 
         # Multi-variant mode — serve any file under root_dir, with reload injection
         # only for .html files.
-        assert PreviewHandler.root_dir is not None, "root_dir must be set in multi-variant mode"
+        if PreviewHandler.root_dir is None:
+            raise RuntimeError("root_dir must be set in multi-variant mode")
         root_dir = PreviewHandler.root_dir
         rel = self.path.lstrip("/")
         if rel in ("", "index.html"):
@@ -190,9 +193,11 @@ class PreviewHandler(http.server.BaseHTTPRequestHandler):
         target: Optional[Path]
         if PreviewHandler.single_file_mode:
             target = PreviewHandler.preview_file
-            assert target is not None, "preview_file must be set in single-file mode"
+            if target is None:
+                raise RuntimeError("preview_file must be set in single-file mode")
         else:
-            assert PreviewHandler.root_dir is not None, "root_dir must be set in multi-variant mode"
+            if PreviewHandler.root_dir is None:
+                raise RuntimeError("root_dir must be set in multi-variant mode")
             root_dir = PreviewHandler.root_dir
             from urllib.parse import parse_qs, urlparse
             q = parse_qs(urlparse(self.path).query)
