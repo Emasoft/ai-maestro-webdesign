@@ -89,6 +89,8 @@ import sys
 from html.parser import HTMLParser
 from typing import Any, Dict, List, Optional, Tuple
 
+from amw_svg import parse_svg_xml
+
 IR_VERSION = "diagram-ir/1.0"
 SOURCE_FORMAT = "html"
 
@@ -352,26 +354,21 @@ def _parse_svg_to_ir(
 ) -> Optional[Dict[str, Any]]:
     """Parse a single inline SVG string into IR.
 
-    Returns None if the SVG contains no rects — caller falls through to the
-    semantic-landmark branch.
+    Returns None if the SVG contains no rects, is malformed or is refused — caller
+    falls through to the semantic-landmark branch.
     """
     # Use ElementTree from stdlib. Strip the default SVG namespace so our
     # xpath-ish `.findall('rect')` actually matches.
-    import xml.etree.ElementTree as ET  # nosec B405 - internal DTD subset refused below
+    import xml.etree.ElementTree as ET  # nosec B405 - types only, amw_svg does the parsing
 
     # Strip namespace declarations — ET's namespace handling is awkward.
     source_clean = re.sub(r'\sxmlns(:[a-zA-Z0-9_-]+)?="[^"]*"', "", svg_source)
     # Strip namespace prefixes on tags (e.g. `<svg:rect>` -> `<rect>`).
     source_clean = re.sub(r"<(/?)([a-zA-Z0-9_-]+:)", r"<\1", source_clean)
 
-    # A document type with an internal subset ("[...]") can declare text macros that
-    # expand without limit or pull in other files. Diagrams never need one.
-    if re.search(r"""<!DOCTYPE(?:[^>\["']|"[^"]*"|'[^']*')*\[""", source_clean, re.IGNORECASE):
-        print("parse-html-diagram: SVG with an internal document type subset is refused", file=sys.stderr)
-        return None
     try:
-        root = ET.fromstring(source_clean)  # nosec B314 - internal DTD subset refused above
-    except ET.ParseError as exc:
+        root = parse_svg_xml(source_clean)
+    except (ET.ParseError, ValueError) as exc:
         print(f"parse-html-diagram: SVG parse error: {exc}", file=sys.stderr)
         return None
 

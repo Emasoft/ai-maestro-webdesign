@@ -44,16 +44,27 @@ def test_open_http_refuses_file_urls(tmp_path: Path) -> None:
         _load("amw_http").open_http(request, timeout=5)
 
 
-def test_parse_svg_refuses_internal_dtd() -> None:
-    """The SVG parser refuses an internal DTD subset and still reads SVG with a plain DOCTYPE."""
-    module = _load("amw-parse-svg-diagram")
-    # A ">" or "[" inside a quoted identifier must not hide the subset.
-    for identifier in ("", ' SYSTEM "a>b"', " SYSTEM 'a>b'", ' PUBLIC "x[>" "y>"'):
-        with pytest.raises(ValueError, match="internal document type"):
-            module.parse_svg(ENTITY_SVG.replace("DOCTYPE svg", "DOCTYPE svg" + identifier))
-    plain = '<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">'
-    plain += '<svg xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="80" height="40"/></svg>'
-    assert module.parse_svg(plain)["nodes"]
+# A ">" or "[" inside a quoted identifier must not hide the subset.
+IDENTIFIERS = ["", ' SYSTEM "a>b"', " SYSTEM 'a>b'", ' PUBLIC "x[>" "y>"']
+PUBLIC_DOCTYPE = '<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">'
+PLAIN_SVG = PUBLIC_DOCTYPE + '<svg xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="80" height="40"/></svg>'
+
+
+@pytest.mark.parametrize("identifier", IDENTIFIERS)
+def test_svg_parsers_refuse_internal_dtd(identifier: str, capsys: pytest.CaptureFixture[str]) -> None:
+    """Both diagram parsers refuse an internal DTD subset instead of expanding it."""
+    source = ENTITY_SVG.replace("DOCTYPE svg", "DOCTYPE svg" + identifier)
+    with pytest.raises(ValueError, match="internal document type"):
+        _load("amw-parse-svg-diagram").parse_svg(source)
+    assert _load("amw-parse-html-diagram")._parse_svg_to_ir(source, None, None, "test") is None
+    assert "internal document type" in capsys.readouterr().err
+
+
+def test_svg_parsers_accept_plain_doctype() -> None:
+    """Both diagram parsers still read an SVG with the usual public document type."""
+    assert _load("amw-parse-svg-diagram").parse_svg(PLAIN_SVG)["nodes"]
+    ir = _load("amw-parse-html-diagram")._parse_svg_to_ir(PLAIN_SVG, None, None, "test")
+    assert ir is not None and ir["nodes"]
 
 
 def test_dom_to_ir_refuses_file_urls(tmp_path: Path) -> None:
