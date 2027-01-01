@@ -63,8 +63,9 @@ if __package__ in (None, ""):
     import sys as _sys
 
     _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-from amw_design_md_common import split_frontmatter
 from typing import Any
+
+from amw_design_md_common import split_frontmatter
 
 try:
     import yaml  # type: ignore[import-untyped]

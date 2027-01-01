@@ -23,6 +23,16 @@ import re
 import sys
 from pathlib import Path
 
+# WCAG math + frontmatter split shared with amw-design-md-showcase/emit-companions/dtcg-export (jscpd dedup).
+# wcag_class stays local: this script labels "AA-large only" where showcase labels "AA-large".
+from amw_design_md_common import (  # noqa: F401  (HEX_RE re-exported)
+    HEX_RE,
+    contrast_ratio,
+    hex_to_rgb,
+    relative_luminance,
+    split_frontmatter,
+)
+
 try:
     import yaml  # type: ignore
     HAVE_YAML = True
@@ -38,11 +48,6 @@ def wcag_class(ratio: float) -> str:
     if ratio >= 3.0:
         return "AA-large only"
     return "FAIL"
-
-# WCAG math + frontmatter split shared with amw-design-md-showcase/emit-companions/dtcg-export (jscpd dedup).
-# wcag_class stays local: this script labels "AA-large only" where showcase labels "AA-large".
-import amw_design_md_common as _common
-from amw_design_md_common import HEX_RE, contrast_ratio, hex_to_rgb, relative_luminance, split_frontmatter  # noqa: F401  (HEX_RE re-exported)
 
 
 def parse_frontmatter_colors(content: str) -> dict[str, str]:

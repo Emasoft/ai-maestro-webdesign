@@ -11,7 +11,7 @@ name: CI
 
 on:
   push:
-    branches: [master, main]
+    branches: [master, main, 'cpv-release-stage/**']
   pull_request:
     branches: [master, main]
   merge_group:
@@ -67,9 +67,11 @@ jobs:
     runs-on: ubuntu-latest
     # Single git-history scan — 10 min is ample (issue #90).
     timeout-minutes: 10
-    # PRs only — push events on main don't need conventional-commit
-    # enforcement (the commits are already merged).
-    if: github.event_name == 'pull_request'
+    # Pull requests and the release staging branch. A push to main does not need the
+    # conventional-commit gate (those commits are already merged), but the staging push
+    # (cpv-release-stage/<version>, issue 363) must report this required context before
+    # the default branch may move: the publisher waits for every required check there.
+    if: github.event_name == 'pull_request' || startsWith(github.ref, 'refs/heads/cpv-release-stage/')
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
@@ -122,7 +124,7 @@ jobs:
     # 30 min with headroom; do NOT lower it below 25.
     timeout-minutes: 30
     steps:
-      # Plain checkout — scaffolded plugins ship NO submodules; asking the
+      # Plain checkout — scaffolded plugins start with NO submodules; asking the
       # checkout action to recurse occasionally flakes with "could not read
       # Username" auth errors against non-existent submodule URLs, taking
       # the Validate job down with a misleading 'process git failed exit
@@ -147,6 +149,25 @@ jobs:
       - name: Install dependencies
         run: uv sync --extra dev
 
+      # Issue #366: CPV ships no TypeScript parser, so --strict reports MAJOR
+      # "oxlint is not on PATH" for a plugin with TypeScript files unless oxlint
+      # is installed. Pinned to 1.51.0 (the version CPV's oxlint config was
+      # measured on), its registry integrity checked against the value below
+      # (fails closed if it changed), install scripts off, installed outside the
+      # checkout. Skipped when the plugin has no TypeScript file.
+      - name: Install oxlint (pinned, TypeScript plugins only)
+        if: hashFiles('**/*.ts', '**/*.tsx', '**/*.mts', '**/*.cts') != ''
+        run: |
+          set -euo pipefail
+          want='sha512-g6DNPaV9/WI9MoX2XllafxQuxwY1TV++j7hP8fTJByVBuCoVtm3dy9f/2vtH/HU40JztcgWF4G7ua+gkainklQ=='
+          got="$(npm view oxlint@1.51.0 dist.integrity)"
+          if [ "$got" != "$want" ]; then
+            echo "::error::oxlint 1.51.0 registry integrity changed; refusing to install"
+            exit 1
+          fi
+          npm install --ignore-scripts --no-fund --prefix "$RUNNER_TEMP/oxlint" oxlint@1.51.0
+          echo "$RUNNER_TEMP/oxlint/node_modules/.bin" >> "$GITHUB_PATH"
+
       # Cross-run CPV scan-cache (optional, big win for fix loops).
       # The cache key includes the hash of .cpv-self-hashes.json so any
       # change to the validator's own source busts the cache automatically;
@@ -168,7 +189,7 @@ jobs:
         # vendor scripts/validate_plugin.py. Matches publish.py's local gate
         # so CI and local gate agree. Issue #11: do NOT call local
         # scripts/validate_plugin.py — it does not exist in scaffolded plugins.
-        # Root-cause #2: CPV is PINNED to @v5.21.1 so the cold
+        # Root-cause #2: CPV is PINNED to @v5.39.8 so the cold
         # uvx-from-git build is cached per tag and a stricter future CPV
         # release cannot break this gate with no plugin change.
         env:
@@ -194,7 +215,7 @@ jobs:
           PLUGIN_REPO_LINT_PHASE_TIMEOUT: "600"
         run: |
           set +e
-          PYTHONUNBUFFERED=1 uvx --from git+https://github.com/Emasoft/claude-plugins-validation@v5.21.1 \
+          PYTHONUNBUFFERED=1 uvx --from git+https://github.com/Emasoft/claude-plugins-validation@v5.39.8 \
               --with pyyaml \
               cpv-remote-validate plugin . --strict \
               2>&1 | tee "$RUNNER_TEMP/cpv-validation-report.txt"
