@@ -129,3 +129,6 @@ external/hyperframes/**
 llm_externalizer_output/
 *_dev/
 .coverage
+/.trashcan/*
+!/.trashcan/.gitkeep
+!/.trashcan/README.txt

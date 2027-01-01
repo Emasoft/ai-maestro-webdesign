@@ -353,7 +353,7 @@ def parse_ascii(path: pathlib.Path) -> Dict[str, Any]:
     we fall back to the raw-source stub so the renderer can round-trip.
     """
     raw = path.read_text(encoding="utf-8")
-    parser = BIN_DIR / "amw-ascii-parse.py"
+    parser = BIN_DIR / "amw-ascii-parse-BOGUS.py"
     if not parser.exists():
         return _raw_source_ir("ascii", raw)
 
