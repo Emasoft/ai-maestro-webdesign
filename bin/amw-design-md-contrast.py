@@ -162,7 +162,7 @@ def main() -> int:
             print(msg)
         return 0
 
-    results = []
+    results: list[dict[str, str | float | bool | None]] = []
     failures = 0
     for label, fg, bg in pairs:
         ratio = contrast_ratio(colors[fg], colors[bg])

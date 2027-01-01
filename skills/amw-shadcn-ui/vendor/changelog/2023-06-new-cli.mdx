@@ -17,11 +17,11 @@ I have a lot of updates to share with you today:
 
 ---
 
-### New CLI
+## New CLI
 
 I've been working on a new CLI for the past few weeks. It's a complete rewrite. It comes with a lot of new features and improvements.
 
-### `init`
+## `init`
 
 ```bash
 npx shadcn@latest init
@@ -55,15 +55,15 @@ You can use this file to change the import path of a component, set a baseColor 
   },
   "rsc": false,
   "aliases": {
-    "utils": "~/lib/utils",
-    "components": "~/components"
+    "utils": "@/lib/utils",
+    "components": "@/components"
   }
 }
 ```
 
 This means you can now use the CLI with any directory structure including `src` and `app` directories.
 
-### `add`
+## `add`
 
 ```bash
 npx shadcn@latest add
@@ -73,7 +73,7 @@ The `add` command is now much more capable. You can now add UI components but al
 
 The CLI will automatically resolve all components and dependencies, format them based on your custom config and add them to your project.
 
-### `diff` (experimental)
+## `diff` (experimental)
 
 ```bash
 npx shadcn diff
@@ -113,13 +113,13 @@ const alertVariants = cva(
 
 ---
 
-### Theming with CSS Variables or Tailwind Colors
+## Theming with CSS Variables or Tailwind Colors
 
 You can choose between using CSS variables or Tailwind CSS utility classes for theming.
 
 When you add new components, the CLI will automatically use the correct theming methods based on your `components.json` configuration.
 
-#### Utility classes
+### Utility classes
 
 ```tsx /bg-zinc-950/ /text-zinc-50/ /dark:bg-white/ /dark:text-zinc-950/
 <div className="bg-zinc-950 dark:bg-white" />
@@ -138,7 +138,7 @@ To use utility classes for theming set `tailwind.cssVariables` to `false` in you
 }
 ```
 
-#### CSS Variables
+### CSS Variables
 
 ```tsx /bg-background/ /text-foreground/
 <div className="bg-background text-foreground" />
@@ -159,7 +159,7 @@ To use CSS variables classes for theming set `tailwind.cssVariables` to `true` i
 
 ---
 
-### Base color
+## Base color
 
 You can now configure the base color for your project. This will be used to generate the default color palette for your components.
 
@@ -180,7 +180,7 @@ If you have `cssVariables` set to `true`, we will set the base colors as CSS var
 
 ---
 
-### React Server Components
+## React Server Components
 
 If you're using a framework that does not support React Server Components, you can now opt out by setting `rsc` to `false`. We will automatically append or remove the `use client` directive when adding components.
 
@@ -192,7 +192,7 @@ If you're using a framework that does not support React Server Components, you c
 
 ---
 
-### Styles
+## Styles
 
 We are introducing a new concept called _Style_.
 
@@ -220,7 +220,7 @@ When you run the `init` command, you will be asked which style you would like to
 }
 ```
 
-### Theming
+## Theming
 
 Start with a style as the base then theme using CSS variables or Tailwind CSS utility classes to completely change the look of your components.
 
@@ -234,7 +234,7 @@ Start with a style as the base then theme using CSS variables or Tailwind CSS ut
 
 ---
 
-### Exit animations
+## Exit animations
 
 I added exit animations to all components. Click on the combobox below to see the subtle exit animation.
 
@@ -244,15 +244,15 @@ The animations can be customized using utility classes.
 
 ---
 
-### Other updates
+## Other updates
 
-### Button
+## Button
 
 - Added a new button size `icon`:
 
 <ComponentPreview name="button-icon" />
 
-### Sheet
+## Sheet
 
 - Renamed `position` to `side` to match the other elements.
 
@@ -262,7 +262,7 @@ The animations can be customized using utility classes.
 
 ---
 
-### Updating your project
+## Updating your project
 
 Since we follow a copy and paste approach, you will need to manually update your project to get the latest changes.
 
@@ -273,7 +273,7 @@ Since we follow a copy and paste approach, you will need to manually update your
 
 <Steps>
 
-### Add `components.json`
+## Add `components.json`
 
 Creating a `components.json` file at the root:
 
@@ -296,7 +296,7 @@ Creating a `components.json` file at the root:
 
 Update the values for `tailwind.css` and `aliases` to match your project structure.
 
-### Button
+## Button changes
 
 Add the `icon` size to the `buttonVariants`:
 
@@ -313,7 +313,7 @@ const buttonVariants = cva({
 })
 ```
 
-### Sheet
+## Sheet changes
 
 1. Replace the content of `sheet.tsx` with the following:
 
@@ -473,6 +473,6 @@ export {
 
 </Steps>
 
-### Thank you
+## Thank you
 
 I'd like to thank everyone who has been using this project, providing feedback and contributing to it. I really appreciate it. Thank you.

@@ -15,7 +15,7 @@ shadcn/ui now has first-class support for right-to-left (RTL) layouts. Your comp
   previewClassName="h-auto sm:h-72 p-6"
 />
 
-### Our approach to RTL
+## Our approach to RTL
 
 Traditionally, component libraries that support RTL ship with logical classes baked in. This means everyone has to work with classes like `ms-4` and `start-2`, even if they're only building for LTR layouts.
 
@@ -23,7 +23,7 @@ We took a different approach. The shadcn CLI transforms classes at install time,
 
 **You don't have to learn RTL until you need it.**
 
-### How it works
+## How it works
 
 When you add components with `rtl: true` set in your `components.json`, the CLI automatically converts physical CSS classes like `ml-4` and `text-left` to their logical equivalents like `ms-4` and `text-start`.
 
@@ -34,7 +34,7 @@ When you add components with `rtl: true` set in your `components.json`, the CLI 
 - Supported icons are automatically flipped using `rtl:rotate-180`.
 - Animations like `slide-in-from-left` become `slide-in-from-start`.
 
-### RTL examples for every component
+## RTL examples for every component
 
 We've added RTL examples for every component. You'll find live previews and code on each [component page](/docs/components).
 
@@ -45,7 +45,7 @@ We've added RTL examples for every component. You'll find live previews and code
   previewClassName="h-auto"
 />
 
-### CLI updates
+## CLI updates
 
 **New projects**: Use the `--rtl` flag with `init` or `create` to enable RTL from the start.
 

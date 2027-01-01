@@ -594,8 +594,8 @@ def main() -> int:
         errors = validate_dtcg(dtcg)
         if errors:
             print("DTCG validation failed:", file=sys.stderr)
-            for e in errors:
-                print(f"  - {e}", file=sys.stderr)
+            for error in errors:
+                print(f"  - {error}", file=sys.stderr)
             return 3
 
     out_text = json.dumps(dtcg, indent=2, ensure_ascii=False) + "\n"

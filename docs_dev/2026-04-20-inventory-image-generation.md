@@ -414,4 +414,3 @@ When consolidating into a single Claude Code web-design plugin:
    - svg-creator should NOT be used for character/scene illustrations (use real assets instead)
    - create-infographics expects user to supply real assets; it doesn't generate them
 5. **Template library:** Both skills have rich template/reference libraries; consider exposing these as searchable resources in the unified plugin UI.
-

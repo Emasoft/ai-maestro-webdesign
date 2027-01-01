@@ -82,6 +82,7 @@ def _fallback_parse(text: str) -> dict:
             if not isinstance(parent, dict):
                 out[cur_key][cur_sub] = {}
                 parent = out[cur_key][cur_sub]
+            v_typed: int | float | str
             try:
                 v_typed = int(v)
             except (ValueError, TypeError):

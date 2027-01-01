@@ -106,7 +106,7 @@ def snapshot_hex_re(s):
 
 
 def collect_colors(snapshot) -> "Counter[str]":
-    colors = Counter()
+    colors: "Counter[str]" = Counter()
     for key in ("h1", "h2", "body", "button", "input", "link"):
         for s in snapshot.get(key, []) or []:
             if not s:
@@ -131,7 +131,7 @@ def collect_colors(snapshot) -> "Counter[str]":
 
 
 def collect_fonts(snapshot) -> "Counter[str]":
-    fonts = Counter()
+    fonts: "Counter[str]" = Counter()
     for key in ("h1", "h2", "body", "button", "input", "link"):
         for s in snapshot.get(key, []) or []:
             if not s:
@@ -145,7 +145,7 @@ def collect_fonts(snapshot) -> "Counter[str]":
 
 
 def collect_radii(snapshot) -> "Counter[int]":
-    radii = Counter()
+    radii: "Counter[int]" = Counter()
     for key in ("button", "input"):
         for s in snapshot.get(key, []) or []:
             if not s:

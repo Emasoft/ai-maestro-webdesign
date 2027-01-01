@@ -6,7 +6,7 @@ date: 2025-08-27
 
 We just shipped shadcn CLI 3.0 with support for namespaced registries, advanced authentication, new commands and a completely rewritten registry engine.
 
-### What's New
+## What's New
 
 - [Namespaced Registries](#namespaced-registries) - Install components using `@registry/name` format.
 - [Private Registries](#private-registries) - Secure your registry with advanced authentication.
@@ -16,7 +16,7 @@ We just shipped shadcn CLI 3.0 with support for namespaced registries, advanced 
 - [Improved Error Handling](#improved-error-handling) - Better error messages for users and LLMs.
 - [Upgrade Guide](#upgrade-guide) - Migration notes for existing users.
 
-### Namespaced Registries
+## Namespaced Registries
 
 The biggest change in 3.0 is namespaced registries. You can now install components from registries: a community registry, your company's private registry or internal registry, using the `@registry/name` format.
 
@@ -72,7 +72,7 @@ Components can even depend on resources from different registries. Everything ge
 }
 ```
 
-### Private Registries
+## Private Registries
 
 Need to keep your components private? We've got you covered. Configure authentication with tokens, API keys, or custom headers:
 
@@ -95,7 +95,7 @@ We support all major authentication methods: basic auth, bearer token, api key q
 
 See the [authentication docs](/docs/registry/authentication) for more details.
 
-### Search & Discovery
+## Search & Discovery
 
 Three new commands make it easy to find exactly what you need:
 
@@ -119,7 +119,7 @@ npx shadcn list @acme
 
 Preview components before installing them. Search across multiple registries. See the code and all dependencies upfront.
 
-### MCP Server
+## MCP Server
 
 <Image
   src="/images/mcp.jpeg"
@@ -147,7 +147,7 @@ npx shadcn@latest mcp init
 
 See the [docs](/docs/mcp) for more details.
 
-### Faster Everything
+## Faster Everything
 
 We completely rewrote the registry resolution engine from scratch. It's faster, smarter, and handles even the trickiest dependency trees.
 
@@ -156,7 +156,7 @@ We completely rewrote the registry resolution engine from scratch. It's faster, 
 - Better monorepo support out of the box
 - Updated `build` command for registry authors
 
-### Improved Error Handling
+## Improved Error Handling
 
 Registry developers can now provide custom error messages to help guide users (and LLMs) when things go wrong. The CLI displays helpful, actionable errors for common issues:
 
@@ -188,7 +188,7 @@ Message:
 [Unauthorized] Your API key has expired. Renew it at https://example.com/api/renew-key.
 ```
 
-### Upgrade Guide
+## Upgrade Guide
 
 Here's the best part: there are no breaking changes for users. Your existing `components.json` works exactly the same. All your installed components work exactly the same.
 
