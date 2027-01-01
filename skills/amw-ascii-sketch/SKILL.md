@@ -107,9 +107,9 @@ See the worked examples in the per-mode sub-sections above and in references/.
 
 - [SKILL](../amw-design-principles/SKILL.md) — orchestrator; three hard rules apply to every variant.
 - [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) — applied per variant before emission.
-> [ai-slop-avoid.md] I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
+  > [ai-slop-avoid.md] I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
 - [question-templates](../amw-design-principles/question-templates.md) — source of Step 1 questions when context is missing.
-> [question-templates.md] Universal must-ask (every design task) · Task-specific additions · Questions NOT to ask · Suggested format · Design Read — declare before iterating · Tip
+  > [question-templates.md] Universal must-ask (every design task) · Task-specific additions · Questions NOT to ask · Suggested format · Design Read — declare before iterating · Tip
 - [SKILL](../amw-ascii-to-html/SKILL.md) — terminal handoff (`/tmp/amw-sketch-<slug>-final.txt` is the input contract).
 - [SKILL](../amw-ascii-to-svg/SKILL.md) — adjacent skill for diagram-shaped sketches (route there for boxes-and-arrows, not wireframes).
 - [SKILL](../amw-ux-flows/SKILL.md) — upstream when the user already has a PRD (PRD → flow diagrams → then this skill).

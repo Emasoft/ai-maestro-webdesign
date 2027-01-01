@@ -48,7 +48,7 @@ The 4-step recipe:
 The routing index with all 45 style descriptors lives at:
 
 - [catalogue](references/catalogue.md)
-> [catalogue.md] How the author-agent uses this · Index — 45 styles across 8 aesthetic positions · Selecting styles — quick decision rules · Wave 2 — Round 4 additions (S-010b, S-046..S-083)
+  > [catalogue.md] How the author-agent uses this · Index — 45 styles across 8 aesthetic positions · Selecting styles — quick decision rules · Wave 2 — Round 4 additions (S-010b, S-046..S-083)
 
 The SKILL.md does NOT duplicate per-style descriptors here. The catalogue is the authoritative routing surface; this file describes the machinery.
 
@@ -132,20 +132,20 @@ S-046..S-083 are ported and available. See [catalogue](references/catalogue.md) 
 ## Resources
 
 - [catalogue](references/catalogue.md) — canonical routing index (read this first, always)
-> [catalogue.md] How the author-agent uses this · Index — 45 styles across 8 aesthetic positions · Selecting styles — quick decision rules · Wave 2 — Round 4 additions (S-010b, S-046..S-083)
+  > [catalogue.md] How the author-agent uses this · Index — 45 styles across 8 aesthetic positions · Selecting styles — quick decision rules · Wave 2 — Round 4 additions (S-010b, S-046..S-083)
 - [`references/_test-skeleton.html`](references/_test-skeleton.html) — render-test scaffold (inject tokens here)
 - [_harness-wiring](references/_harness-wiring.md) — parity-check pipeline documentation
-> [_harness-wiring.md] The pipeline (per style) · Light + dark variants · Mobile variant · Acceptance thresholds · A-class exemptions · Report locations · What this is NOT · Cross-references
+  > [_harness-wiring.md] The pipeline (per style) · Light + dark variants · Mobile variant · Acceptance thresholds · A-class exemptions · Report locations · What this is NOT · Cross-references
 - Per-style files: `references/S-NNN-<slug>.md` (Track H1..H9 swarm creates these)
 
 ## Non-negotiables
 
 1. **Catalog-first load.** Always read [catalogue](references/catalogue.md) before loading any S-NNN file. Never bulk-load all 84.
-> [catalogue.md] How the author-agent uses this · Index — 45 styles across 8 aesthetic positions · Selecting styles — quick decision rules · Wave 2 — Round 4 additions (S-010b, S-046..S-083)
+   > [catalogue.md] How the author-agent uses this · Index — 45 styles across 8 aesthetic positions · Selecting styles — quick decision rules · Wave 2 — Round 4 additions (S-010b, S-046..S-083)
 2. **Token block is the contract.** Apply the style's CSS custom properties verbatim. Do not partially apply a preset — all tokens or none.
 3. **"Breaks-if" invariants are non-negotiable.** Violating a "breaks-if" rule produces a style that is no longer the named preset. If the user requests a change that would break an invariant, warn them: "this change would exit the [Swiss] preset; I can make it a custom variant, but it will no longer be labeled Swiss."
 4. **Source attribution preserved.** Every S-NNN file carries its `source_attribution` in frontmatter. Do not strip it from delivered artifacts that directly port upstream token values.
 5. **Brand tokens override preset tokens.** When the user supplies brand colors, fonts, or spacing, brand values take precedence over the preset's tokens in those specific properties. The preset provides the structural contract (radius, shadow, motion, layout density); brand tokens fill the identity slots (colors, typography).
 6. **No new styles without a catalogue slot.** Every new style added to `references/` must have a corresponding row in [catalogue](references/catalogue.md). An S-NNN file without a catalogue entry is invisible to the routing protocol.
-> [catalogue.md] How the author-agent uses this · Index — 45 styles across 8 aesthetic positions · Selecting styles — quick decision rules · Wave 2 — Round 4 additions (S-010b, S-046..S-083)
+   > [catalogue.md] How the author-agent uses this · Index — 45 styles across 8 aesthetic positions · Selecting styles — quick decision rules · Wave 2 — Round 4 additions (S-010b, S-046..S-083)
 7. **_test-skeleton.html stays var()-only.** Never introduce hard-coded hex, rgb, hsl, or font names into the test skeleton. The entire point of the skeleton is that it renders purely from injected tokens.

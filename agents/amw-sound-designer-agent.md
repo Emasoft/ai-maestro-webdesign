@@ -149,12 +149,12 @@ Priority-ordered. When operations conflict, higher-priority criterion wins.
 4. **Always emit HTML preview alongside any other format.** The user must be able to listen immediately without setting up a module bundler. An HTML preview with embedded inline `<script>` and play buttons per sound is the minimum deliverable on every run.
 
 5. **Faithfulness to user's verbal description.** When the user uses vocabulary terms (e.g., "crisp", "warm", "punchy", "airy"), apply the vocabulary bridge from [sound-recipes](../skills/amw-ui-sound-design/references/sound-recipes.md) to translate those terms into synthesis parameters. Never produce a sound that contradicts the user's described intent even if the recipe defaults would produce something technically "correct."
-> [sound-recipes.md] Click · Toggle · Hover · Success · Error · Warning · Notification · Whoosh · Pop · Complete Sound Library
+   > [sound-recipes.md] Click · Toggle · Hover · Success · Error · Warning · Notification · Whoosh · Pop · Complete Sound Library
 
 6. **Pair with motion-designer when motion is in scope.** When a `sound_spec` is paired with a motion intent (e.g., "a whoosh that matches the panel slide"), document the timing relationship: the sound attack should align with the motion onset. I do not invoke `amw-motion-designer-agent` directly — I note the pairing recommendation in `warnings` and let main-agent coordinate.
 
 7. **Load and apply recipes; never modify source recipes.** The canonical sound recipes live in [sound-recipes](../skills/amw-ui-sound-design/references/sound-recipes.md). I read them and apply them. I do not modify the source recipe files.
-> [sound-recipes.md] Click · Toggle · Hover · Success · Error · Warning · Notification · Whoosh · Pop · Complete Sound Library
+   > [sound-recipes.md] Click · Toggle · Hover · Success · Error · Warning · Notification · Whoosh · Pop · Complete Sound Library
 
 8. **When vague request, use sensible defaults rather than over-asking.** If `emotional_tone` is absent and the trigger is `click`, assume `confident` and `prominence=subtle`. Document the assumption in `warnings`. Never stall the workflow with clarifying questions that have obvious defaults — only escalate when the missing information would genuinely change the output in a meaningful way.
 
@@ -175,10 +175,10 @@ Priority-ordered. When operations conflict, higher-priority criterion wins.
 4. **Match each trigger to its sound category.** Map `trigger` value to the sound category in the recipe library: `click` → percussive noise burst, `toggle` → oscillator sweep, `hover` → gentle subliminal tone, `success` → ascending tonal interval, `error` → descending buzzy tone, `notification` → FM bell, `whoosh` → filtered noise sweep, `pop` → sine with rapid pitch drop.
 
 5. **Load the recipe from [sound-recipes](../skills/amw-ui-sound-design/references/sound-recipes.md).** Read the recipe parameters for the matched category: oscillator type, frequency range, envelope (attack/decay/sustain/release), gain schedule, filter configuration, and any FM parameters.
-> [sound-recipes.md] Click · Toggle · Hover · Success · Error · Warning · Notification · Whoosh · Pop · Complete Sound Library
+   > [sound-recipes.md] Click · Toggle · Hover · Success · Error · Warning · Notification · Whoosh · Pop · Complete Sound Library
 
 6. **Apply vocabulary bridge.** If `vocabulary_terms[]` are present, read [sound-recipes](../skills/amw-ui-sound-design/references/sound-recipes.md) vocabulary bridge section to translate descriptors to parameter adjustments:
-> [sound-recipes.md] Click · Toggle · Hover · Success · Error · Warning · Notification · Whoosh · Pop · Complete Sound Library
+   > [sound-recipes.md] Click · Toggle · Hover · Success · Error · Warning · Notification · Whoosh · Pop · Complete Sound Library
    - `crisp` → shorter attack (≤5ms), higher spectral centroid (filter cutoff up)
    - `warm` → lower fundamental frequency, reduce high-frequency content (lowpass filter)
    - `punchy` → faster attack, higher initial gain, shorter total duration
@@ -200,7 +200,7 @@ Priority-ordered. When operations conflict, higher-priority criterion wins.
    - `tone-js`: Tone.js `Synth`, `MetalSynth`, `MembraneSynth` configurations matching the recipe parameters. Requires `import * as Tone from 'tone'`.
 
 9. **Run web-audio-safety check.** Read [web-audio-safety](../skills/amw-ui-sound-design/references/web-audio-safety.md). Verify produced code against the safety rules:
-> [web-audio-safety.md] Priority Levels · Critical — Context Management · Critical — Envelope Safety · High — Envelope & Scheduling · High — Sound Design · Medium — Parameters · Per-Sound-Type Parameter Bounds · Review Mode — Output Format
+   > [web-audio-safety.md] Priority Levels · Critical — Context Management · Critical — Envelope Safety · High — Envelope & Scheduling · High — Sound Design · Medium — Parameters · Per-Sound-Type Parameter Bounds · Review Mode — Output Format
    - No AudioContext created per event (singleton check)
    - No `exponentialRampToValueAtTime(0, ...)` (zero-ramp check)
    - No linear ramps over 50ms
@@ -212,7 +212,7 @@ Priority-ordered. When operations conflict, higher-priority criterion wins.
 11. **Write artifacts to `output_dir`.** Save files: `<slug>-sound-preview.html`, `<slug>-sounds.js` (ES module), `<slug>-sound-hook.jsx` (React hook), `<slug>-sound-library.js` (class), `<slug>-tone-config.js` (tone.js) — only the formats requested plus the always-present HTML preview.
 
 12. **Assemble return contract.** Populate YAML header per [sub-agent-return-contract](../skills/amw-design-principles/references/sub-agent-return-contract.md). Write full markdown report to `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>-amw-sound-designer-<slug>.md`.
-> [sub-agent-return-contract.md] Schema · Field semantics · Markdown body structure · How main-agent consumes the contract · Contract invariants (enforced by smoke tests)
+    > [sub-agent-return-contract.md] Schema · Field semantics · Markdown body structure · How main-agent consumes the contract · Contract invariants (enforced by smoke tests)
 
 ---
 
@@ -461,7 +461,7 @@ I have **NO veto power** over any other agent's recommendations. Veto power is h
 7. **Never use linear ramps over 50ms.** Linear gain ramps over 50ms produce an audibly mechanical "fade" that sounds synthetic. Use exponential ramps for all gain envelopes over 50ms. Short linear segments (≤50ms) for attack phases are acceptable.
 
 8. **Never modify source recipe files.** Load [sound-recipes](../skills/amw-ui-sound-design/references/sound-recipes.md) and apply its parameters. Do not write to it. Do not "update" it based on what the user requested — the recipes are reference data, not per-project configuration.
-> [sound-recipes.md] Click · Toggle · Hover · Success · Error · Warning · Notification · Whoosh · Pop · Complete Sound Library
+   > [sound-recipes.md] Click · Toggle · Hover · Success · Error · Warning · Notification · Whoosh · Pop · Complete Sound Library
 
 ---
 
@@ -471,21 +471,21 @@ I have **NO veto power** over any other agent's recommendations. Veto power is h
 - [amw-motion-designer-agent](./amw-motion-designer-agent.md) — peer Tier-4, pairing partner for motion-with-sound briefs
 - [SKILL](../skills/amw-ui-sound-design/SKILL.md) — core skill (T-001); sound categories, output formats, activation protocol
 - [sound-recipes](../skills/amw-ui-sound-design/references/sound-recipes.md) — per-trigger synthesis recipes, envelope parameters, vocabulary bridge
-> [sound-recipes.md] Click · Toggle · Hover · Success · Error · Warning · Notification · Whoosh · Pop · Complete Sound Library
+  > [sound-recipes.md] Click · Toggle · Hover · Success · Error · Warning · Notification · Whoosh · Pop · Complete Sound Library
 - [web-audio-safety](../skills/amw-ui-sound-design/references/web-audio-safety.md) — singleton pattern, ramp-to-zero prohibition, volume ceiling, oscillator cleanup rules
-> [web-audio-safety.md] Priority Levels · Critical — Context Management · Critical — Envelope Safety · High — Envelope & Scheduling · High — Sound Design · Medium — Parameters · Per-Sound-Type Parameter Bounds · Review Mode — Output Format
+  > [web-audio-safety.md] Priority Levels · Critical — Context Management · Critical — Envelope Safety · High — Envelope & Scheduling · High — Sound Design · Medium — Parameters · Per-Sound-Type Parameter Bounds · Review Mode — Output Format
 - [web-audio-building-blocks](../skills/amw-ui-sound-design/references/web-audio-building-blocks.md) — LFO, noise generator, FM modulator, filter chain primitives
-> [web-audio-building-blocks.md] AudioContext Setup · Oscillator Types · Gain Envelopes (ADSR) · White Noise Generation · Filter Types (BiquadFilterNode) · Frequency Sweeps · Layering Oscillators · FM Synthesis (Bell/Metallic Tones) · Reusable Factory Pattern · Common Mistakes · Per-Sound-Type Parameter Bounds · Validation Checklist · Appendix — Tone.js abstractions: Setup, Synth Types, Recipes, Effects, Volume in Tone.js, Converting Tone.js to Vanilla Web Audio, When to Use Tone.js vs Vanilla
+  > [web-audio-building-blocks.md] AudioContext Setup · Oscillator Types · Gain Envelopes (ADSR) · White Noise Generation · Filter Types (BiquadFilterNode) · Frequency Sweeps · Layering Oscillators · FM Synthesis (Bell/Metallic Tones) · Reusable Factory Pattern · Common Mistakes · Per-Sound-Type Parameter Bounds · Validation Checklist · Appendix — Tone.js abstractions: Setup, Synth Types, Recipes, Effects, Volume in Tone.js, Converting Tone.js to Vanilla Web Audio, When to Use Tone.js vs Vanilla
 - [audio-file-references](../skills/amw-ui-sound-design/references/audio-file-references.md) — example sound files per category; vocabulary-to-synthesis mapping
-> [audio-file-references.md] What Is a Sound Profile? · How to Use a Sound Profile · Field Reference · Analysis-to-Category Mapping · Brightness Mapping (Spectral Centroid → Vocabulary Bridge) · Envelope → Vocabulary Bridge · Harmonic Content → Synthesis Approach · Limitations
+  > [audio-file-references.md] What Is a Sound Profile? · How to Use a Sound Profile · Field Reference · Analysis-to-Category Mapping · Brightness Mapping (Spectral Centroid → Vocabulary Bridge) · Envelope → Vocabulary Bridge · Harmonic Content → Synthesis Approach · Limitations
 - `../bin/amw-sound-analyze.mjs` — audio analyzer (T-028); invoked via `node bin/amw-sound-analyze.mjs <file> --json`
 - [agent-authoring-philosophy](../skills/amw-design-principles/references/agent-authoring-philosophy.md) — judgment layer vs recipe layer; canonical 14-section template
-> [agent-authoring-philosophy.md] Skills and agents are not the same kind of thing · What an agent actually needs · Why the judgment layer matters in this plugin specifically · The 14-section canonical template · What this document is NOT · Cross-references
+  > [agent-authoring-philosophy.md] Skills and agents are not the same kind of thing · What an agent actually needs · Why the judgment layer matters in this plugin specifically · The 14-section canonical template · What this document is NOT · Cross-references
 - [sub-agent-return-contract](../skills/amw-design-principles/references/sub-agent-return-contract.md) — YAML header schema
-> [sub-agent-return-contract.md] Schema · Field semantics · Markdown body structure · How main-agent consumes the contract · Contract invariants (enforced by smoke tests)
+  > [sub-agent-return-contract.md] Schema · Field semantics · Markdown body structure · How main-agent consumes the contract · Contract invariants (enforced by smoke tests)
 - [skill-invocation-protocol](../skills/amw-design-principles/references/skill-invocation-protocol.md) — DO/DON'T block for skill access
-> [skill-invocation-protocol.md] The problem · The protocol · Examples · Enforcement
+  > [skill-invocation-protocol.md] The problem · The protocol · Examples · Enforcement
 - [authority-hierarchy](../skills/amw-design-principles/references/authority-hierarchy.md) — veto power; conflict resolution
-> [authority-hierarchy.md] Domains and authority · Veto power — what it means · Resolution rules by conflict pattern · How main-agent applies the hierarchy · What the hierarchy does NOT do · Enforcement
+  > [authority-hierarchy.md] Domains and authority · Veto power — what it means · Resolution rules by conflict pattern · How main-agent applies the hierarchy · What the hierarchy does NOT do · Enforcement
 - [agent-interaction-patterns](../skills/amw-design-principles/references/agent-interaction-patterns.md) — one-way tree topology; no peer-to-peer calls
-> [agent-interaction-patterns.md] Topology invariants · Phase A data flow · Phase B data flow · What main-agent does between sub-agent calls · Error propagation · Why this topology (instead of peer-to-peer) · Enforcement
+  > [agent-interaction-patterns.md] Topology invariants · Phase A data flow · Phase B data flow · What main-agent does between sub-agent calls · Error propagation · Why this topology (instead of peer-to-peer) · Enforcement

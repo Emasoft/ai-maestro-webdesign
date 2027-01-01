@@ -146,9 +146,9 @@ The `remix-tokens.json` shape:
 ## Resources
 
 - [TECH-theme-swap](references/TECH-theme-swap.md) — full Mode 1 and Mode 2 algorithms, OKLCH math, gamut clamping, brand-token preservation rules
-> [TECH-theme-swap.md] Mode 1 — Named-vocabulary remix · Mode 2 — OKLCH hue rotation · Combined Mode 1 + Mode 2 · Render-test contract · Anti-patterns (do not do) · Versioning
+  > [TECH-theme-swap.md] Mode 1 — Named-vocabulary remix · Mode 2 — OKLCH hue rotation · Combined Mode 1 + Mode 2 · Render-test contract · Anti-patterns (do not do) · Versioning
 - The named-vocabulary catalogue: [catalogue](../amw-design-system-presets/references/catalogue.md)
-> [catalogue.md] How the author-agent uses this · Index — 45 styles across 8 aesthetic positions · Selecting styles — quick decision rules · Wave 2 — Round 4 additions (S-010b, S-046..S-083)
+  > [catalogue.md] How the author-agent uses this · Index — 45 styles across 8 aesthetic positions · Selecting styles — quick decision rules · Wave 2 — Round 4 additions (S-010b, S-046..S-083)
 - The render-test scaffold: [`amw-design-system-presets/references/_test-skeleton.html`](../amw-design-system-presets/references/_test-skeleton.html)
 - Input pipelines: [`amw-design-extract`](../amw-design-extract/SKILL.md), [`amw-design-md`](../amw-design-md/SKILL.md), [`amw-dev-browser`](../amw-dev-browser/SKILL.md)
 - Companion remix-adjacent skills: [`amw-design-grade`](../amw-design-grade/SKILL.md), [`amw-design-battle`](../amw-design-battle/SKILL.md)

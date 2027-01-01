@@ -39,16 +39,19 @@ Beyond the validator: never use emoji inside boxes (all double-width); never re-
 ## Character set
 
 Outer rounded corners `╭ ╮ ╰ ╯` (U+256D..F); inner sharp corners `┌ ┐ └ ┘` (U+250C..18); rules `─` (U+2500) `│` (U+2502); T-junctions `┬ ┴ ├ ┤ ┼` (U+252C..3C); arrowheads `▸ ◂ ▾ ▴` (U+25B8/C2/BE/B4); inline content arrows `→ ← ↑ ↓` (U+2190..3). Full table at [TECH-unicode-rounded-corner-set](./references/TECH-unicode-rounded-corner-set.md).
+> [TECH-unicode-rounded-corner-set.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 
 `▼ ▲ ▶ ◀` (U+25BC/B2/B6/C0) are BANNED — variable-width in many fonts; the validator rejects them.
 
 ## Extended connection-type vocabulary
 
 The base unidirectional arrows above (`▸ ▾ ▴ ◂`) cover simple flows. For richer relationships — `return` (`◂───`), `bidirectional` (`◂──▸`), `async event` (`- - ▸`), hollow `dependency` (`───▷`), plain `association` (`────`) — see [TECH-arrow-head-variants](./references/TECH-arrow-head-variants.md). All survive `validate-ascii.py` (no variable-width glyphs). Keep one connector style per diagram unless the diagram's whole point is contrasting sync vs async.
+> [TECH-arrow-head-variants.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 
 ## Semantic node shapes (optional authoring conventions)
 
 For diagrams that distinguish **what kind of thing** each node is — database cylinder (`╭─╮ │ DB │ ╰─╯`), queue tilde-ribbon (`≋` U+224B), external dashed border (`╌`/`╎`), decision point (prefer a labelled `│ Valid? │` box with `──yes──▸` / `──no──▸` branches, never a diamond) — see [TECH-semantic-node-shapes](./references/TECH-semantic-node-shapes.md). These are authoring conventions, not validator rules. Keep mixed shapes on the same column grid so connectors line up.
+> [TECH-semantic-node-shapes.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 
 ## Example A — Simple pipeline (3 sequential boxes)
 
@@ -63,10 +66,12 @@ Single horizontal line, `▸` arrowhead between equal-width boxes. Trigger: *"sh
 ## Example B — Fan-out / fan-in (pipeline with parallel stages)
 
 Parallel stages between two sequential boxes: `┌──┬──┤` across the top of the child row fans three branches out, matching `└──┼──┘` at the bottom fans them back in. Full worked diagram (git push → Build → Lint → 3 parallel test suites → Release → Staging/Production) at [TECH-fan-out-fan-in-junctions](./references/TECH-fan-out-fan-in-junctions.md), and verbatim in [`examples/ci-cd-pipeline.txt`](examples/ci-cd-pipeline.txt). Trigger phrasing: *"fan-out to Unit/API/E2E then fan-in to Release"*, *"pipeline with three parallel test suites"*.
+> [TECH-fan-out-fan-in-junctions.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 
 ## Example C — Multi-line rich-content boxes
 
 A box with title row + full-width `─` separator (`│ ` + `─ * inner_width` + ` │`) + 2-5 body lines, all padded to one inner width. Blank lines are `│` + spaces + `│`; inline `→ ← ↑ ↓` safe, `▼ ▲ ▶ ◀`/emoji/CJK banned. Full worked runbook at [TECH-multi-line-rich-content-box](./references/TECH-multi-line-rich-content-box.md), verbatim in [`examples/incident-response.txt`](examples/incident-response.txt). Trigger: *"detailed incident-response flow"*.
+> [TECH-multi-line-rich-content-box.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 
 ## Canonical example files
 
@@ -82,6 +87,7 @@ A box with title row + full-width `─` separator (`│ ` + `─ * inner_width` 
 
 1. Open the closest canonical example from `examples/` (incident-response, ci-cd-pipeline, or microservices) as the alignment baseline. Define a **sticky grid** — fixed column positions where every box in a column shares one left-edge offset.
 2. Author/edit boxes with the Unicode rounded-corner set (`╭╮╰╯│─`), consistent `inner_width` per row. Pad each content line: `│` + space + text + `' ' * (inner_width - len(text))` + space + `│`; `assert len(text) <= inner_width` before generating. For 3+ boxes, use Python `border_top` / `border_bot` / `box_line` helpers ([TECH-python-helper-pattern](./references/TECH-python-helper-pattern.md)).
+   > [TECH-python-helper-pattern.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 3. Build fan-out/fan-in junctions: `┌ ─ ┬ ─ ┐` across the child-row top, `└ ─ ┴ ─ ┘` across the bottom; `▸ ▾` arrowheads (never banned `▶ ▼`).
 4. Validate with `bin/amw-validate-ascii.py`; all box corners must share exact column offsets.
 5. Iterate on FIX hints until PASS; never present an unvalidated diagram.
@@ -112,7 +118,7 @@ Example A (simple pipeline), Example B (fan-out/fan-in), and Example C (multi-li
 - [SKILL](../amw-ascii-validator/SKILL.md) — mandatory validation gate; `../../bin/amw-validate-ascii.py` — validator (Python, group-aware width, FIX hints, Windows-compatible).
 - [SKILL](../amw-ascii-sketch/SKILL.md) — upstream peer (wireframe layouts vs flow diagrams); [SKILL](../amw-ascii-to-svg/SKILL.md) — downstream (box → SVG); [SKILL](../amw-diagram-svg/SKILL.md) — direct-SVG path; [SKILL](../amw-ascii-diagrams-reference/SKILL.md) — classic-ASCII `+--+` counterpart for legacy contexts.
 - [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) — misaligned boxes are a form of slop.
-> [ai-slop-avoid.md] I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
+  > [ai-slop-avoid.md] I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
 
 ## Error Handling
 

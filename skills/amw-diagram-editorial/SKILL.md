@@ -78,7 +78,7 @@ To match the user's existing site:
 3. Extract palette + font stack. Map to `paper`, `ink`, `muted`, `paper-2`, `accent`, `accent-fg`.
 4. Run WCAG AA contrast checks against [color-system](../amw-design-principles/color-system.md) (TOC embedded under Resources). Auto-propose adjustments for failures; never silently ship a failing pair.
 5. Show diff; on confirmation, write tokens to [style-guide](references/style-guide.md).
-> [style-guide.md] Semantic color tokens (oklch) · Font stack · Grid + line rules · Brand onboarding flow
+   > [style-guide.md] Semantic color tokens (oklch) · Font stack · Grid + line rules · Brand onboarding flow
 
 **First-run gate.** If defaults still in place on first use, pause and ask: *"Run onboarding, paste tokens manually, or proceed with default (stone + rust)?"* Do not guess.
 
@@ -106,15 +106,15 @@ Every technique is in `./references/TECH-*.md`. Each contains: What it does · W
 ## Resources
 
 - Upstream: [amw-design-principles](../amw-design-principles/SKILL.md) (orchestrator), [color-system](../amw-design-principles/color-system.md), [typography-system](../amw-design-principles/typography-system.md), [spacing-rhythm](../amw-design-principles/spacing-rhythm.md), [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) (its TOC is embedded under Completion checklist), [amw-dev-browser](../amw-dev-browser/SKILL.md).
-> [spacing-rhythm.md] I. 8pt grid system · II. Fibonacci spacing rhythm (large-scale) · III. Vertical rhythm (baseline grid) · IV. Hit targets (tappable areas) · V. Alignment · VI. Three principles of whitespace · VII. Border radius · VIII. Shadow system · IX. Self-check
-> [typography-system.md] I. Modular type scale · II. Font-weight hierarchy (only 2–3 levels) · III. Line-height · IV. Letter-spacing · V. Font-pairing rules · VI. Recommended font stacks (avoiding AI slop) · VII. Fallback-stack syntax · VIII. Forbidden AI-giveaway fonts (T-043)
-> [color-system.md] I. Always prefer oklch over rgb / hex / hsl · II. WCAG contrast — hard requirement · III. Palette structure (cap at 5–7 colors) · IV. Dark mode is not a simple inversion · V. Color temperature · VI. Palette inspiration libraries (use these instead of inventing) · VII. Self-check list
+  > [spacing-rhythm.md] I. 8pt grid system · II. Fibonacci spacing rhythm (large-scale) · III. Vertical rhythm (baseline grid) · IV. Hit targets (tappable areas) · V. Alignment · VI. Three principles of whitespace · VII. Border radius · VIII. Shadow system · IX. Self-check
+  > [typography-system.md] I. Modular type scale · II. Font-weight hierarchy (only 2–3 levels) · III. Line-height · IV. Letter-spacing · V. Font-pairing rules · VI. Recommended font stacks (avoiding AI slop) · VII. Fallback-stack syntax · VIII. Forbidden AI-giveaway fonts (T-043)
+  > [color-system.md] I. Always prefer oklch over rgb / hex / hsl · II. WCAG contrast — hard requirement · III. Palette structure (cap at 5–7 colors) · IV. Dark mode is not a simple inversion · V. Color temperature · VI. Palette inspiration libraries (use these instead of inventing) · VII. Self-check list
 - References: [type-rules](references/type-rules.md), [design-system](references/design-system.md), [troubleshooting](references/troubleshooting.md), [primitive-sketchy](references/primitive-sketchy.md), [primitive-annotation](references/primitive-annotation.md).
-> [primitive-annotation.md] When to use · Required SVG primitives · Canonical snippet · Parameter reference · Leader-line geometry · 4px grid still applies · Source citation
-> [primitive-sketchy.md] When to use · Required SVG primitives · Canonical snippet · Parameter reference · 4px grid still applies · Accessibility caveat · Source citation
-> [troubleshooting.md] Symptom-to-fix table · Diagrams look generic / AI-generated · Colours don't match the user's site · Fonts fall back to Times / Arial · WCAG contrast fails on brand colour · Diagram is too dense / cluttered · Wrong type chosen · `bin/amw-svg-render.py` render check fails · Brand onboarding fetched the wrong palette · Diagram output opens blank · When NOT to use this skill
-> [design-system.md] Grid · Typography · Loading the fonts · Type scale · Colour discipline · Rules · Focal node vs standard node · Connection styling · Density calibration · Coordinate-level checklist
-> [type-rules.md] Architecture · Flowchart · Sequence · State machine · ER / data model · Timeline · Swimlane · Quadrant · Nested · Tree · Layer stack · Venn · Pyramid / funnel · Primitives (cross-type) · Annotation callout — italic Instrument Serif + dashed Bézier leader · Sketchy filter — hand-drawn variant
+  > [primitive-annotation.md] When to use · Required SVG primitives · Canonical snippet · Parameter reference · Leader-line geometry · 4px grid still applies · Source citation
+  > [primitive-sketchy.md] When to use · Required SVG primitives · Canonical snippet · Parameter reference · 4px grid still applies · Accessibility caveat · Source citation
+  > [troubleshooting.md] Symptom-to-fix table · Diagrams look generic / AI-generated · Colours don't match the user's site · Fonts fall back to Times / Arial · WCAG contrast fails on brand colour · Diagram is too dense / cluttered · Wrong type chosen · `bin/amw-svg-render.py` render check fails · Brand onboarding fetched the wrong palette · Diagram output opens blank · When NOT to use this skill
+  > [design-system.md] Grid · Typography · Loading the fonts · Type scale · Colour discipline · Rules · Focal node vs standard node · Connection styling · Density calibration · Coordinate-level checklist
+  > [type-rules.md] Architecture · Flowchart · Sequence · State machine · ER / data model · Timeline · Swimlane · Quadrant · Nested · Tree · Layer stack · Venn · Pyramid / funnel · Primitives (cross-type) · Annotation callout — italic Instrument Serif + dashed Bézier leader · Sketchy filter — hand-drawn variant
 - Tools: `../../bin/amw-svg-render.py` (render-verify), `../../bin/amw-html-export.py` (HTML→PNG).
 
 ## Completion checklist
@@ -125,7 +125,7 @@ Verify every item before reporting complete. FAIL on any item triggers a remedia
 - At least one `TECH-*.md` from `references/` was consulted and cited.
 - Output passes the Non-negotiables section.
 - No AI-slop per [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md).
-> [ai-slop-avoid.md] I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
+  > [ai-slop-avoid.md] I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
 - Emitted HTML/SVG validated by `bin/amw-html-export.py` or `bin/amw-svg-render.py`.
 - Cross-skill hand-offs documented.
 - User-facing filename is descriptive English (e.g. `OAuth Sequence.html`).
@@ -135,7 +135,7 @@ Verify every item before reporting complete. FAIL on any item triggers a remedia
 This skill produces TWO kinds of output:
 
 1. **Artifact(s)** — editorial HTML + SVG diagram files. Output path determined by **project inference** per [project-output-routing](../amw-design-principles/references/project-output-routing.md) (priority: user-supplied → framework convention → `./design/<subtype>/` → generic fallback → `/tmp/amw-diagram-editorial-<slug>/` scratch).
-> [project-output-routing.md] When to consult this doc · Detection order · Per-artifact-type default subpath · Reconciliation when multiple candidates match · Edge cases · Quick-reference algorithm (pseudo-code) · Cross-references
+   > [project-output-routing.md] When to consult this doc · Detection order · Per-artifact-type default subpath · Reconciliation when multiple candidates match · Edge cases · Quick-reference algorithm (pseudo-code) · Cross-references
 2. **Job-completion report** at `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md` with sections: Inputs, Method, Artifacts (each `- <path> — <desc> — **How to use:** <tip> — **Next steps:** <followup>`), Checklist (PASS/FAIL/N/A), Deviations.
 
 Resolve `$MAIN_ROOT` via `git worktree list | head -n1 | awk '{print $1}'`. Every artifact MUST be linked from the report.
@@ -149,7 +149,7 @@ Resolve `$MAIN_ROOT` via `git worktree list | head -n1 | awk '{print $1}'`. Ever
 - **Delete nodes until it hurts, then delete one more.** Target density 4/10.
 - **Brand onboarding flows through `dev-browser`, not raw WebFetch.**
 - **oklch colors, WCAG AA.** All palette changes go through [color-system](../amw-design-principles/color-system.md) validation.
-> [color-system.md] I. Always prefer oklch over rgb / hex / hsl · II. WCAG contrast — hard requirement · III. Palette structure (cap at 5–7 colors) · IV. Dark mode is not a simple inversion · V. Color temperature · VI. Palette inspiration libraries (use these instead of inventing) · VII. Self-check list
+  > [color-system.md] I. Always prefer oklch over rgb / hex / hsl · II. WCAG contrast — hard requirement · III. Palette structure (cap at 5–7 colors) · IV. Dark mode is not a simple inversion · V. Color temperature · VI. Palette inspiration libraries (use these instead of inventing) · VII. Self-check list
 - **Do not substitute for `../amw-diagram-svg/`, `../amw-diagram-architecture/`, `../amw-svg-creator/`.**
 
 ## Error Handling
@@ -159,7 +159,7 @@ Full symptom-to-fix table in [troubleshooting](references/troubleshooting.md). C
 
 - **Looks AI-generated:** coordinates off the 4px grid OR too many accent nodes → re-snap; reduce accent to 1–2 focal nodes.
 - **Colors don't match site:** brand onboarding never ran → re-run via `dev-browser`, or paste hex into [style-guide](references/style-guide.md).
-> [style-guide.md] Semantic color tokens (oklch) · Font stack · Grid + line rules · Brand onboarding flow
+  > [style-guide.md] Semantic color tokens (oklch) · Font stack · Grid + line rules · Brand onboarding flow
 - **Fonts fall back to Times/Arial:** missing Bunny Fonts `<link>` in `<head>` → add it.
 - **WCAG contrast fail:** no 4.5:1 pair at 12px → darken `ink` or lighten `paper`.
 - **Too dense:** > 8 nodes / density > 6/10 → delete non-essential, split, or switch to `nested` / `layer stack`.
