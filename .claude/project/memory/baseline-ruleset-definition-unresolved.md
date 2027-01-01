@@ -2,7 +2,7 @@
 name: baseline-ruleset-definition-unresolved
 description: "should I add required_linear_history to baseline-history-protect / our branch ruleset looks drifted from the documented baseline / is restoring the ratified baseline safe here / why does the rule list not match the live repo"
 ocd: 2026-08-08
-lmd: 2026-09-30
+lmd: 2027-01-01
 metadata:
   node_type: memory
   type: project
@@ -30,6 +30,13 @@ Fleet state is inconsistent in BOTH directions (three repos lack the rule; at
 least one peer has since ADDED it to match the prose), so there is no
 unambiguous "as-is" to restore to. Tracked upstream at `Emasoft/ai-maestro#140`.
 Wait for the hub's answer; do not reconcile locally.
+
+
+^ATOM-W1RJ-NI1S [desc: "audit says NO_PR_REVIEW / baseline-pr-and-checks missing pull_request: since owner ruling G39.1 (2026-12-06) the rule is REQUIRED here; old false-positive verdicts are stale", keywords: NO_PR_REVIEW_finding_again baseline-pr-and-checks_missing_rule_pull_request BASELINE_CONTENT_DRIFT_pull_request is_the_missing_pull_request_rule_a_false_positive solo_owner_repo_pull_request_rule pull_request_mandatory_for_everybody_but_the_owner G39.1_owner_ruling_2026-12-06 janitor_244f6365b_v3.12.0_unconditional_pull_request GitHub_config_gaps_issue should_I_add_the_pull_request_rule_to_the_ruleset owner_admin_bypass_RepositoryRole_5 EY2UT2IN_MLD76UUN_verdict_stale, type: project, ocd: 2027-01-01, lmd: 2027-01-01]
+
+Since the owner's ruling of 2026-12-06 (janitor PRRD G39.1: "pull request must be mandatory for everybody but me. i must still be able to push at any time and even rewrite git history"), ruleset baseline-pr-and-checks MUST carry the pull_request rule on this repository too. The 2026-08-13 ruling that left the rule out on single-owner repositories is superseded; janitor v3.12.0 (commit 244f6365b) builds the rule for every repository. The earlier false-positive verdicts on GHCFG-001 NO_PR_REVIEW (TRDD-EY2UT2IN 2026-08-20, TRDD-MLD76UUN and TRDD-2THWZNK5 2026-10-02) were right at the time and are stale now: do not cite them to refuse the finding again.
+
+Live shape since 2027-01-01 (issue #6, verified by reading all three rulesets back): baseline-pr-and-checks = pull_request (0 required approvals, stale reviews dismissed on push, review threads must be resolved) + required_status_checks (Commitlint, Lint, Test, Validate, Validate plugin cross-references, Workflow Security); baseline-history-protect = deletion only; baseline-tag-protect = deletion + update on v*.*.* tags; all three carry the admin bypass (RepositoryRole 5, always), so the owner and publish.py still push directly. The janitor payload builder (lib/branch_protection_lib.py baseline_ruleset_payloads) is the ratified definition; it also deliberately omits required_linear_history and non_fast_forward. No workflow here pushes to main (release.yml only creates releases from tags), so the rule blocks no automation.
 
 ## Notes and lessons learned
 
