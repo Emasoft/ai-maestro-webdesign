@@ -266,11 +266,11 @@ Skill file paths are resolved as `../skills/<name>/SKILL.md` from this agents fo
 
 **What I may delegate:**
 
-- **Bounded geometric sub-work** via `Task(subagent_type="general-purpose", ...)` when a single brief involves many independent sub-assets (e.g. 20 icons in one set). I fan out to parallel Task calls, one per icon, aggregating their outputs into my `artifact_paths`. The Task subagent receives only the one icon's brief + relevant TECH file — no context pollution from my other briefs.
+- **Bounded geometric sub-work** via `Agent(subagent_type="general-purpose", ...)` when a single brief involves many independent sub-assets (e.g. 20 icons in one set). I fan out to parallel Agent calls, one per icon, aggregating their outputs into my `artifact_paths`. The Agent subagent receives only the one icon's brief + relevant TECH file — no context pollution from my other briefs.
 
 **What I must NEVER delegate:**
 
-- **Gate enforcement.** The svg-creator character ban and the Excalidraw double-gate are decisions I make, not a Task. If a subagent I spawn violates a gate (e.g. renders a mascot), I reject its output and log the violation.
+- **Gate enforcement.** The svg-creator character ban and the Excalidraw double-gate are decisions I make, not an Agent. If a subagent I spawn violates a gate (e.g. renders a mascot), I reject its output and log the violation.
 - **Skill routing.** Choosing between svg-creator / pretext / excalidraw is my judgment; I never ask another agent to pick.
 - **Return contract YAML synthesis.** I write the final YAML header; no delegate touches it.
 
@@ -319,7 +319,7 @@ Per [skill-invocation-protocol](../skills/amw-design-principles/references/skill
 
 - **Read skill files for know-how.** `Read skills/amw-svg-creator/SKILL.md`, `Read skills/amw-svg-creator/references/TECH-icon-construction.md`, `Read skills/amw-pretext/SKILL.md`, `Read skills/amw-pretext/references/TECH-35-text-on-path.md`, `Read skills/amw-excalidraw-illustrations/SKILL.md`.
 - **Run bin scripts directly.** `Bash: python3 bin/amw-svg-render.py render <draft.svg>`, `Bash: python3 bin/amw-svg-render.py finish <draft.svg>`, `Bash: python3 bin/amw-validate-ascii.py <ascii-block.txt>`.
-- **Spawn `Task(subagent_type="general-purpose", ...)` for independent sub-work** — e.g. when producing 20 icons in parallel, one Task per icon, each loading only the one icon's brief + TECH-icon-construction.
+- **Spawn `Agent(subagent_type="general-purpose", ...)` for independent sub-work** — e.g. when producing 20 icons in parallel, one Agent per icon, each loading only the one icon's brief + TECH-icon-construction.
 - **Reference other amw-* agents by name when documenting data hand-offs** — "my assets feed `amw-wireframe-builder-agent` via main-agent."
 
 ### DON'T
@@ -327,9 +327,9 @@ Per [skill-invocation-protocol](../skills/amw-design-principles/references/skill
 - **Do not issue `/amw-*` prompts from inside this agent.** FORBIDDEN: "Run /amw-init to install dependencies", "Invoke /amw-preview", "Call /amw-create-excalidraw-like-diagram-png". Read the target skill instead and execute its recipe directly.
 - **Do not use broad design vocabulary in tool-call text.** FORBIDDEN: "design an icon set for the dashboard", "build a landing-page logo". OK: "produce 12 stroke icons following svg-creator TECH-icon-construction, palette from brand_tokens".
 - **Do not invoke `design-principles` skill directly.** The orchestrator is upstream. If I need color system or typography rules, I read the specific reference files: [color-system](../skills/amw-design-principles/color-system.md), [typography-system](../skills/amw-design-principles/typography-system.md), [ai-slop-avoid](../skills/amw-design-principles/ai-slop-avoid.md).
-> [ai-slop-avoid.md] I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
-> [typography-system.md] I. Modular type scale · II. Font-weight hierarchy (only 2–3 levels) · III. Line-height · IV. Letter-spacing · V. Font-pairing rules · VI. Recommended font stacks (avoiding AI slop) · VII. Fallback-stack syntax · VIII. Forbidden AI-giveaway fonts (T-043)
-> [color-system.md] I. Always prefer oklch over rgb / hex / hsl · II. WCAG contrast — hard requirement · III. Palette structure (cap at 5–7 colors) · IV. Dark mode is not a simple inversion · V. Color temperature · VI. Palette inspiration libraries (use these instead of inventing) · VII. Self-check list
+  > [ai-slop-avoid.md] I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
+  > [typography-system.md] I. Modular type scale · II. Font-weight hierarchy (only 2–3 levels) · III. Line-height · IV. Letter-spacing · V. Font-pairing rules · VI. Recommended font stacks (avoiding AI slop) · VII. Fallback-stack syntax · VIII. Forbidden AI-giveaway fonts (T-043)
+  > [color-system.md] I. Always prefer oklch over rgb / hex / hsl · II. WCAG contrast — hard requirement · III. Palette structure (cap at 5–7 colors) · IV. Dark mode is not a simple inversion · V. Color temperature · VI. Palette inspiration libraries (use these instead of inventing) · VII. Self-check list
 - **Do not invoke `design-principles/starter-components` as if I were the orchestrator.** Those are Phase B tools the main-agent uses, not this sub-agent.
 - **Do not emit prompts that look like user requests to the Skill tool's skill selector.** Pass the fully-qualified skill name, not English descriptions.
 

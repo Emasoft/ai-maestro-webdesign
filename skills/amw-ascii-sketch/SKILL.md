@@ -34,6 +34,8 @@ ASCII iteration is ~1% the token cost of HTML iteration (10+ revisions without c
 
 The full ASCII loop diagram lives at [loop-diagram-and-worked-examples](./references/loop-diagram-and-worked-examples.md). The loop has no fixed iteration count — terminates ONLY on explicit satisfaction.
 
+Urgency framing — a deadline, speed pressure, "no back-and-forth", "just build it" — is NOT an exit: only an explicit satisfaction token from the list above, or the user's prior commitment to a specific layout, ends the loop; under pressure framing, present the ASCII variants and stop.
+
 ## Step 1 — Orchestrator check (run once at the start of a new loop)
 
 Before emitting the first variant set, confirm in ≤ 4 sentences: (1) **Context** — design system / brand tokens / reference site? If absent, say *"No design context yet — variants are layout-only; tokens come later via `/amw-extract-style` or a UI kit"*; (2) **Canvas target** — desktop 1440 / mobile 375 / slide 1920x1080; (3) **Surface** — where the sketch is pasted while iterating; default 80 cols if unspecified (GitHub PR → 100, slide preview → 80-120); (4) **Required elements** — logo / primary CTA / named blocks (hard constraints in every variant).
@@ -105,9 +107,9 @@ See the worked examples in the per-mode sub-sections above and in references/.
 
 - [SKILL](../amw-design-principles/SKILL.md) — orchestrator; three hard rules apply to every variant.
 - [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) — applied per variant before emission.
-> [ai-slop-avoid.md] I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
+  > [ai-slop-avoid.md] I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
 - [question-templates](../amw-design-principles/question-templates.md) — source of Step 1 questions when context is missing.
-> [question-templates.md] Universal must-ask (every design task) · Task-specific additions · Questions NOT to ask · Suggested format · Design Read — declare before iterating · Tip
+  > [question-templates.md] Universal must-ask (every design task) · Task-specific additions · Questions NOT to ask · Suggested format · Design Read — declare before iterating · Tip
 - [SKILL](../amw-ascii-to-html/SKILL.md) — terminal handoff (`/tmp/amw-sketch-<slug>-final.txt` is the input contract).
 - [SKILL](../amw-ascii-to-svg/SKILL.md) — adjacent skill for diagram-shaped sketches (route there for boxes-and-arrows, not wireframes).
 - [SKILL](../amw-ux-flows/SKILL.md) — upstream when the user already has a PRD (PRD → flow diagrams → then this skill).

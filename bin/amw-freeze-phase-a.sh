@@ -40,7 +40,7 @@
 set -euo pipefail
 
 usage() {
-  cat <<USAGE
+	cat <<USAGE
 Usage: bash bin/amw-freeze-phase-a.sh [REQUIRED FLAGS] [OPTIONAL FLAGS]
 
 Required:
@@ -67,7 +67,7 @@ Behavior:
   4. Write to --out (mkdir -p the parent).
   5. Echo the absolute output path on stdout for the orchestrator.
 USAGE
-  exit 2
+	exit 2
 }
 
 if [ $# -eq 0 ]; then usage; fi
@@ -87,77 +87,130 @@ WCAG_TARGET=""
 OUT=""
 
 while [ $# -gt 0 ]; do
-  case "$1" in
-    --approved-ascii) APPROVED_ASCII="$2"; shift 2 ;;
-    --brand-tokens)   BRAND_TOKENS="$2";   shift 2 ;;
-    --design-md)      DESIGN_MD="$2";      shift 2 ;;
-    --ia)             IA="$2";             shift 2 ;;
-    --copy)           COPY="$2";           shift 2 ;;
-    --legal)          LEGAL="$2";          shift 2 ;;
-    --seo-head)       SEO_HEAD="$2";       shift 2 ;;
-    --personas)       PERSONAS="$2";       shift 2 ;;
-    --target-stack)   TARGET_STACK="$2";   shift 2 ;;
-    --locales)        LOCALES="$2";        shift 2 ;;
-    --output-dir)     OUTPUT_DIR="$2";     shift 2 ;;
-    --wcag-target)    WCAG_TARGET="$2";    shift 2 ;;
-    --out)            OUT="$2";            shift 2 ;;
-    -h|--help)        usage ;;
-    *) echo "ERROR: unknown flag: $1" >&2; usage ;;
-  esac
+	case "$1" in
+	--approved-ascii)
+		APPROVED_ASCII="$2"
+		shift 2
+		;;
+	--brand-tokens)
+		BRAND_TOKENS="$2"
+		shift 2
+		;;
+	--design-md)
+		DESIGN_MD="$2"
+		shift 2
+		;;
+	--ia)
+		IA="$2"
+		shift 2
+		;;
+	--copy)
+		COPY="$2"
+		shift 2
+		;;
+	--legal)
+		LEGAL="$2"
+		shift 2
+		;;
+	--seo-head)
+		SEO_HEAD="$2"
+		shift 2
+		;;
+	--personas)
+		PERSONAS="$2"
+		shift 2
+		;;
+	--target-stack)
+		TARGET_STACK="$2"
+		shift 2
+		;;
+	--locales)
+		LOCALES="$2"
+		shift 2
+		;;
+	--output-dir)
+		OUTPUT_DIR="$2"
+		shift 2
+		;;
+	--wcag-target)
+		WCAG_TARGET="$2"
+		shift 2
+		;;
+	--out)
+		OUT="$2"
+		shift 2
+		;;
+	-h | --help) usage ;;
+	*)
+		echo "ERROR: unknown flag: $1" >&2
+		usage
+		;;
+	esac
 done
 
 # Validate required scalar arguments
 for pair in \
-    "approved-ascii:$APPROVED_ASCII" \
-    "brand-tokens:$BRAND_TOKENS" \
-    "design-md:$DESIGN_MD" \
-    "ia:$IA" \
-    "target-stack:$TARGET_STACK" \
-    "locales:$LOCALES" \
-    "output-dir:$OUTPUT_DIR" \
-    "wcag-target:$WCAG_TARGET" \
-    "out:$OUT"; do
-  flag="${pair%%:*}"
-  val="${pair#*:}"
-  if [ -z "$val" ]; then
-    echo "ERROR: --$flag is required" >&2
-    exit 2
-  fi
+	"approved-ascii:$APPROVED_ASCII" \
+	"brand-tokens:$BRAND_TOKENS" \
+	"design-md:$DESIGN_MD" \
+	"ia:$IA" \
+	"target-stack:$TARGET_STACK" \
+	"locales:$LOCALES" \
+	"output-dir:$OUTPUT_DIR" \
+	"wcag-target:$WCAG_TARGET" \
+	"out:$OUT"; do
+	flag="${pair%%:*}"
+	val="${pair#*:}"
+	if [ -z "$val" ]; then
+		echo "ERROR: --$flag is required" >&2
+		exit 2
+	fi
 done
 
 if [ "$WCAG_TARGET" != "AA" ] && [ "$WCAG_TARGET" != "AAA" ]; then
-  echo "ERROR: --wcag-target must be AA or AAA (got '$WCAG_TARGET')" >&2
-  exit 2
+	echo "ERROR: --wcag-target must be AA or AAA (got '$WCAG_TARGET')" >&2
+	exit 2
 fi
 
 # Validate file/dir existence for every passed path
 check_path_exists() {
-  local flag="$1"; local val="$2"; local kind="$3"  # kind=file|dir
-  if [ -z "$val" ]; then return 0; fi
-  if [ "$kind" = "dir" ]; then
-    if [ ! -d "$val" ]; then echo "MISSING: --$flag $val" >&2; exit 1; fi
-  else
-    if [ ! -f "$val" ]; then echo "MISSING: --$flag $val" >&2; exit 1; fi
-  fi
+	local flag="$1"
+	local val="$2"
+	local kind="$3" # kind=file|dir
+	if [ -z "$val" ]; then return 0; fi
+	if [ "$kind" = "dir" ]; then
+		if [ ! -d "$val" ]; then
+			echo "MISSING: --$flag $val" >&2
+			exit 1
+		fi
+	else
+		if [ ! -f "$val" ]; then
+			echo "MISSING: --$flag $val" >&2
+			exit 1
+		fi
+	fi
 }
 
 check_path_exists "approved-ascii" "$APPROVED_ASCII" "file"
-check_path_exists "brand-tokens"   "$BRAND_TOKENS"   "file"
-check_path_exists "design-md"      "$DESIGN_MD"      "file"
-check_path_exists "ia"             "$IA"             "file"
+check_path_exists "brand-tokens" "$BRAND_TOKENS" "file"
+check_path_exists "design-md" "$DESIGN_MD" "file"
+check_path_exists "ia" "$IA" "file"
 # output-dir is the directory where Phase B will write; create it if absent
 mkdir -p "$OUTPUT_DIR"
-check_path_exists "output-dir"     "$OUTPUT_DIR"     "dir"
-check_path_exists "copy"           "$COPY"           "file"
-check_path_exists "legal"          "$LEGAL"          "file"
-check_path_exists "seo-head"       "$SEO_HEAD"       "file"
-check_path_exists "personas"       "$PERSONAS"       "file"
+check_path_exists "output-dir" "$OUTPUT_DIR" "dir"
+check_path_exists "copy" "$COPY" "file"
+check_path_exists "legal" "$LEGAL" "file"
+check_path_exists "seo-head" "$SEO_HEAD" "file"
+check_path_exists "personas" "$PERSONAS" "file"
 
 # Portable absolute-path resolution (macOS lacks GNU realpath out of the box)
 abs() {
-  local p="$1"
-  if [ -z "$p" ]; then echo ""; return 0; fi
-  python3 -c "import os,sys; print(os.path.realpath(sys.argv[1]))" "$p"
+	local p="$1"
+	if [ -z "$p" ]; then
+		echo ""
+		return 0
+	fi
+	python3 -c "import os,sys; print(os.path.realpath(sys.argv[1]))" "$p"
 }
 
 APPROVED_ASCII_ABS="$(abs "$APPROVED_ASCII")"
@@ -197,22 +250,22 @@ print(json.dumps(parts))
 mkdir -p "$(dirname "$OUT_ABS")"
 
 python3 - \
-  "$OUT_ABS" \
-  "$FROZEN_AT" \
-  "$APPROVED_ASCII_ABS" \
-  "$ASCII_SHA" \
-  "$BRAND_TOKENS_ABS" \
-  "$DESIGN_MD_ABS" \
-  "$IA_ABS" \
-  "$COPY_ABS" \
-  "$LEGAL_ABS" \
-  "$SEO_HEAD_ABS" \
-  "$PERSONAS_ABS" \
-  "$TARGET_STACK" \
-  "$LOCALES_JSON" \
-  "$OUTPUT_DIR_ABS" \
-  "$WCAG_TARGET" \
-<<'PYEOF'
+	"$OUT_ABS" \
+	"$FROZEN_AT" \
+	"$APPROVED_ASCII_ABS" \
+	"$ASCII_SHA" \
+	"$BRAND_TOKENS_ABS" \
+	"$DESIGN_MD_ABS" \
+	"$IA_ABS" \
+	"$COPY_ABS" \
+	"$LEGAL_ABS" \
+	"$SEO_HEAD_ABS" \
+	"$PERSONAS_ABS" \
+	"$TARGET_STACK" \
+	"$LOCALES_JSON" \
+	"$OUTPUT_DIR_ABS" \
+	"$WCAG_TARGET" \
+	<<'PYEOF'
 import json, sys
 
 (out_path, frozen_at, approved_ascii_path, approved_ascii_sha256,

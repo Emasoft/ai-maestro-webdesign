@@ -78,7 +78,7 @@ I activate on **narrow, motion-specific** phrases from main-agent only.
 - "reduced motion compliance" / "prefers-reduced-motion"
 - "entrance animation" / "exit animation"
 - "Framer Motion" / "GSAP" / "anime.js" — when specified as the animation library
-- `amw-motion-designer-agent` named in a `Task(subagent_type=...)` call
+- `amw-motion-designer-agent` named in a `Agent(subagent_type=...)` call
 
 ### Triggers I do NOT respond to
 
@@ -189,6 +189,7 @@ Priority-ordered. When operations conflict, higher-priority criterion wins.
    - **State cleanup:** for animations with `repeat=false`, mark the element after first completion to prevent re-triggering on scroll-back.
 
 5. **Design the easing vocabulary.** If `brand_tokens.easing.brand_curve` is provided, use it as the primary easing. Otherwise consult the canonical [TECH-motion-easing-catalog](../skills/amw-design-principles/references/TECH-motion-easing-catalog.md) — six Material Design 3 curves (`--ease-standard`, `--ease-standard-decelerate`, `--ease-standard-accelerate`, `--ease-emphasized`, `--ease-emphasized-decelerate`, `--ease-emphasized-accelerate`) mapped onto the 7 roles from `TECH-motion-taxonomy.md`. Above-the-fold entries get `--ease-emphasized-decelerate`; routine entries get `--ease-standard-decelerate`; exits mirror with the accelerate variants; page transitions use a split in/out curve. Cap emphasized easings to one above-the-fold motion per viewport — overuse drains the emphasis.
+   > [TECH-motion-easing-catalog.md] Token block · Role mapping (the contract) · Per-curve detail · Aliases vs the MD3 catalog · Code samples · Breaks if · See also
 
 5a. **Apply perceptual duration tiers.** Pick the role's duration band from `TECH-motion-budgets.md`, then validate the chosen value against the four perceptual tiers in [TECH-motion-duration-budgets](../skills/amw-design-principles/references/TECH-motion-duration-budgets.md) — Micro (<100 ms), Short (100–300 ms), Medium (300–500 ms), Long (500–1000 ms). Anything exceeding 1000 ms is loading-state territory and MUST be wrapped in a skeleton screen / spinner / progress UI rather than animated raw. Hover/focus durations belong in Micro/Short; modal entrances in Medium; page transitions at the Medium/Long boundary.
 
@@ -300,14 +301,14 @@ I do NOT invoke: `<amw-design-principles/SKILL.md>` (orchestrator), `amw-ascii-s
 
 ## 10. Delegation Rules *(judgment)*
 
-### What I can delegate to an internal `Task(subagent_type="general-purpose", ...)` call
+### What I can delegate to an internal `Agent(subagent_type="general-purpose", ...)` call
 
-- Generating boilerplate Intersection Observer setup for >6 distinct scroll-triggered targets — one Task produces the observer registry.
+- Generating boilerplate Intersection Observer setup for >6 distinct scroll-triggered targets — one Agent produces the observer registry.
 - Generating the JSON animation spec file when the motion_intents list exceeds 12 entries and the structured output would dominate context.
 
 ### What I must NEVER delegate
 
-- The `prefers-reduced-motion` guard design for each animation. This is judgment work requiring understanding of both the animation's communicative purpose and the accessibility consequence. A general-purpose Task has no basis for this decision.
+- The `prefers-reduced-motion` guard design for each animation. This is judgment work requiring understanding of both the animation's communicative purpose and the accessibility consequence. A general-purpose Agent has no basis for this decision.
 - Performance annotation (layout-triggering assessment). This requires knowing which CSS properties trigger layout/paint/composite — not general knowledge.
 - The easing curve selection and the communicative intent alignment. Core judgment.
 - The YAML return contract. My sole interface with main-agent.
@@ -355,7 +356,7 @@ Per [skill-invocation-protocol](../skills/amw-design-principles/references/skill
   ```
   Bash: python3 bin/amw-validate-ascii.py /tmp/motion-ascii.txt   # if ASCII layout sketch is produced
   ```
-- **Spawn `Task(subagent_type="general-purpose", ...)` for bounded internal sub-work** — per §10 Delegation Rules.
+- **Spawn `Agent(subagent_type="general-purpose", ...)` for bounded internal sub-work** — per §10 Delegation Rules.
 - **Reference other amw-* agents by name in documentation** without attempting to call them.
 
 ### DON'T

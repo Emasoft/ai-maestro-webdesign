@@ -148,7 +148,7 @@ Scripts shared across skills live in `bin/` rather than being duplicated per-ski
 
 ## Build status
 
-This plugin is being built in small, verified phases. Current state is recorded in `CLAUDE.md` and in `docs_dev/` build logs.
+This plugin is being built in small, verified phases. Current state is recorded in `CLAUDE.md` and in the final reports under `reports/`.
 
 ## License
 

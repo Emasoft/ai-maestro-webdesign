@@ -4,6 +4,16 @@
 
 Covers T-107 in the batch9 master ledger. A complete catalog of six named easing curves (the four "standard" + two "emphasized" tiers), their `cubic-bezier()` values, and the role each curve is reserved for. Existing `TECH-motion-budgets.md` defines four shorter aliases (`--ease-out`, `--ease-in-out`, `--ease-spring`, `--ease-snap`); this file extends that with the full MD3 system used by `amw-motion-designer-agent` for production-grade page transitions, drawer reveals, and emphasized state changes.
 
+## Table of Contents
+
+- [Token block](#token-block)
+- [Role mapping (the contract)](#role-mapping-the-contract)
+- [Per-curve detail](#per-curve-detail)
+- [Aliases vs the MD3 catalog](#aliases-vs-the-md3-catalog)
+- [Code samples](#code-samples)
+- [Breaks if](#breaks-if)
+- [See also](#see-also)
+
 ## Token block
 
 ```css

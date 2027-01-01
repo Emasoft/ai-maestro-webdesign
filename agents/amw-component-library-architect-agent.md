@@ -80,7 +80,7 @@ I activate on **narrow, design-system-specific** phrases from main-agent only.
 - "token export" / "token handoff"
 - "CSS variables from brand" / "CSS custom properties token sheet"
 - "variant matrix for [component]"
-- `amw-component-library-architect-agent` named in a `Task(subagent_type=...)` call
+- `amw-component-library-architect-agent` named in a `Agent(subagent_type=...)` call
 
 ### Triggers I do NOT respond to
 
@@ -268,14 +268,14 @@ I do NOT invoke: `<amw-design-principles/SKILL.md>` (orchestrator), `amw-ascii-s
 
 ## 10. Delegation Rules *(judgment)*
 
-### What I can delegate to an internal `Task(subagent_type="general-purpose", ...)` call
+### What I can delegate to an internal `Agent(subagent_type="general-purpose", ...)` call
 
-- Generating the Style Dictionary `config.json` with multiple platform transforms when 4+ target formats require distinct platform configs — one Task per platform.
-- Generating a full `tokens-studio` JSON for `component_scope=all` when the matrix exceeds 200 entries — one Task per component category.
+- Generating the Style Dictionary `config.json` with multiple platform transforms when 4+ target formats require distinct platform configs — one Agent per platform.
+- Generating a full `tokens-studio` JSON for `component_scope=all` when the matrix exceeds 200 entries — one Agent per component category.
 
 ### What I must NEVER delegate
 
-- WCAG contrast ratio computation and the semantic pair audit. This is the core safety gate; a Task may compute arithmetic but I must verify every pair myself.
+- WCAG contrast ratio computation and the semantic pair audit. This is the core safety gate; an Agent may compute arithmetic but I must verify every pair myself.
 - The primitive → semantic → component alias layering decisions. This is judgment work that requires understanding how tokens cascade.
 - OKLCH shade scale derivation. The conversion math and perceptual uniformity logic must be applied in my context.
 - The YAML return contract.
@@ -325,7 +325,7 @@ Per [skill-invocation-protocol](../skills/amw-design-principles/references/skill
   ```
   Bash: python3 bin/amw-svg-render.py status   # check render state; token files are JSON/CSS, not SVG — no svg-render call needed for them
   ```
-- **Spawn `Task(subagent_type="general-purpose", ...)` for bounded internal sub-work** — per §10 Delegation Rules.
+- **Spawn `Agent(subagent_type="general-purpose", ...)` for bounded internal sub-work** — per §10 Delegation Rules.
 - **Reference other amw-* agents by name in documentation** without attempting to call them.
 
 ### DON'T

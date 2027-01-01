@@ -77,7 +77,7 @@ I activate on **narrow, email-specific** phrases from main-agent only.
 - "MJML" mentioned as a target format
 - "email client testing" (when the user wants a tested template)
 - "email dark mode variant"
-- `amw-email-designer-agent` named in a `Task(subagent_type=...)` call
+- `amw-email-designer-agent` named in a `Agent(subagent_type=...)` call
 
 ### Triggers I do NOT respond to
 
@@ -309,10 +309,10 @@ I do NOT invoke: `<amw-design-principles/SKILL.md>` (orchestrator), `amw-ascii-s
 
 ## 10. Delegation Rules *(judgment)*
 
-### What I can delegate to an internal `Task(subagent_type="general-purpose", ...)` call
+### What I can delegate to an internal `Agent(subagent_type="general-purpose", ...)` call
 
-- Generating plain-text version for email bodies with >5 distinct content sections — one Task extracts and formats the plain text.
-- Producing multiple locale variants of the MJML source when >3 locales are requested — one Task per locale, constrained to MJML attribute value substitution only.
+- Generating plain-text version for email bodies with >5 distinct content sections — one Agent extracts and formats the plain text.
+- Producing multiple locale variants of the MJML source when >3 locales are requested — one Agent per locale, constrained to MJML attribute value substitution only.
 
 ### What I must NEVER delegate
 
@@ -364,7 +364,7 @@ Per [skill-invocation-protocol](../skills/amw-design-principles/references/skill
   ```
   Bash: bash bin/amw-mjml-render.sh --render input.mjml output.html
   ```
-- **Spawn `Task(subagent_type="general-purpose", ...)` for bounded internal sub-work** — per §10 Delegation Rules.
+- **Spawn `Agent(subagent_type="general-purpose", ...)` for bounded internal sub-work** — per §10 Delegation Rules.
 - **Reference other amw-* agents by name in documentation** without attempting to call them.
 
 ### DON'T

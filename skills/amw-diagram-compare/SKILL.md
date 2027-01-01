@@ -165,7 +165,7 @@ Report includes:
 2. The summary table (added / removed / changed counts per category).
 3. Sections for each op type with full node/edge details.
 4. A note on cross-format lossy comparison if formats differ (with a link to [ir-schema](../amw-diagram-formats/references/ir-schema.md) §5).
-> [ir-schema.md] Top-level shape · `nodes` · Well-known annotations · Raw-source fast path (MVP) · Lossy-conversion matrix · Versioning policy · Example IRs · Validation · Consumers
+   > [ir-schema.md] Top-level shape · `nodes` · Well-known annotations · Raw-source fast path (MVP) · Lossy-conversion matrix · Versioning policy · Example IRs · Validation · Consumers
 
 ## Cross-format comparison: lossy-conversion impact
 
@@ -211,15 +211,15 @@ No new bin scripts needed — `bin/amw-diagram-ir.py diff` is the implementation
 ## Resources
 
 - [diff-algorithm](../amw-diagram-formats/references/diff-algorithm.md) — IR diff spec, patch ops, report layout.
-> [diff-algorithm.md] Inputs · Output: ordered list of patch ops · Node / edge matching · Deep object equality for `change-*` · Markdown report format · Id normalization (caller preprocessing) · Exit codes (CLI) · Known limitations · Visual mode (optional, future) · Related references
+  > [diff-algorithm.md] Inputs · Output: ordered list of patch ops · Node / edge matching · Deep object equality for `change-*` · Markdown report format · Id normalization (caller preprocessing) · Exit codes (CLI) · Known limitations · Visual mode (optional, future) · Related references
 - [ir-schema](../amw-diagram-formats/references/ir-schema.md) — IR shape, lossy-conversion table.
-> [ir-schema.md] Top-level shape · `nodes` · Well-known annotations · Raw-source fast path (MVP) · Lossy-conversion matrix · Versioning policy · Example IRs · Validation · Consumers
+  > [ir-schema.md] Top-level shape · `nodes` · Well-known annotations · Raw-source fast path (MVP) · Lossy-conversion matrix · Versioning policy · Example IRs · Validation · Consumers
 - [detect-format](../amw-diagram-formats/references/detect-format.md) — format sniffer spec.
-> [detect-format.md] Contract · Decision tree (precedence top-down) · Content sniff window · Corner cases (by example) · 1 Mermaid-in-markdown · 2 HTML with inline `<svg>` · 3 SVG served as XHTML · 4 ASCII with a Mermaid-looking first line · 5 `.txt` wireframe without box-drawing · 6 PNG with a non-`.png` extension · 7 Empty file · Known limitations · Callers · When to extend this
+  > [detect-format.md] Contract · Decision tree (precedence top-down) · Content sniff window · Corner cases (by example) · 1 Mermaid-in-markdown · 2 HTML with inline `<svg>` · 3 SVG served as XHTML · 4 ASCII with a Mermaid-looking first line · 5 `.txt` wireframe without box-drawing · 6 PNG with a non-`.png` extension · 7 Empty file · Known limitations · Callers · When to extend this
 - [conversion-matrix](../amw-diagram-formats/references/conversion-matrix.md) — cross-format parse paths.
-> [conversion-matrix.md] Full N×N table · Cell semantics · PNG-as-source refusal (mandatory) · PNG-as-target pipelines (all supported) · Dispatch algorithm · Per-cell implementation notes · Tools index (required backends) · Related references
+  > [conversion-matrix.md] Full N×N table · Cell semantics · PNG-as-source refusal (mandatory) · PNG-as-target pipelines (all supported) · Dispatch algorithm · Per-cell implementation notes · Tools index (required backends) · Related references
 - [modify-flow](../amw-diagram-formats/references/modify-flow.md) — diff is a read-only sibling of the modify pipeline.
-> [modify-flow.md] The pipeline · Create vs modify dispatch · Step-by-step detail · Work directory and file naming · Per-format guidance · Conversion is a modify-flow variant · Composition with round-trip skills · Related references
+  > [modify-flow.md] The pipeline · Create vs modify dispatch · Step-by-step detail · Work directory and file naming · Per-format guidance · Conversion is a modify-flow variant · Composition with round-trip skills · Related references
 - [amw-diagram-convert](../amw-diagram-convert/SKILL.md) — cross-format compare goes through same IR parse pipeline.
 - [amw-design-principles](../amw-design-principles/SKILL.md) — orchestrator.
 - `/amw-compare-diagrams` — user-facing slash command.

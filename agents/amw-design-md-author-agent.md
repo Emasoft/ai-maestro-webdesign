@@ -68,7 +68,7 @@ I activate on **narrow, DESIGN.md-authoring** phrases from main-agent only.
 - "make a design system markdown for X"
 - "DESIGN.md from this brief"
 - "produce a DESIGN.md"
-- `amw-design-md-author-agent` named in a `Task(subagent_type=...)` call
+- `amw-design-md-author-agent` named in a `Agent(subagent_type=...)` call
 
 ### Triggers I do NOT respond to
 
@@ -263,14 +263,14 @@ I do NOT invoke: `<amw-design-principles/SKILL.md>` (orchestrator), `amw-ascii-s
 
 ## 10. Delegation Rules *(judgment)*
 
-### What I can delegate to an internal `Task(subagent_type="general-purpose", ...)` call
+### What I can delegate to an internal `Agent(subagent_type="general-purpose", ...)` call
 
 - Running `bin/amw-design-md-from-codebase.py` on a large codebase (>500 files) and returning just the JSON extraction summary, to avoid flooding my context with the intermediate output.
 - Generating locale-specific prose for `## Overview` sections when main-agent has specified multiple locales and the prose volume exceeds 2,000 tokens.
 
 ### What I must NEVER delegate
 
-- The YAML frontmatter assembly. This is the core authoring decision; a general-purpose Task has no DESIGN.md contract knowledge.
+- The YAML frontmatter assembly. This is the core authoring decision; a general-purpose Agent has no DESIGN.md contract knowledge.
 - The lint gate and the fix loop. I must read and interpret lint output myself.
 - Contrast verification. The arithmetic is simple; delegating it risks silent contract violations.
 - The YAML return contract. This is my sole interface with main-agent.
@@ -323,7 +323,7 @@ Per [skill-invocation-protocol](../skills/amw-design-principles/references/skill
   python3 bin/amw-design-md-contrast.py /tmp/draft.md
   python3 bin/amw-design-md-emit-companions.py /tmp/draft.md --targets css,json
   ```
-- **Spawn `Task(subagent_type="general-purpose", ...)` for bounded internal sub-work** per §10.
+- **Spawn `Agent(subagent_type="general-purpose", ...)` for bounded internal sub-work** per §10.
 
 ### DON'T
 

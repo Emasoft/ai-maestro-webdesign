@@ -24,7 +24,7 @@ also-in: agent-interaction-patterns.md (Phase B sequencing rules); this doc tigh
 
 ## What it does
 
-Defines when main-agent dispatches sub-agents in **parallel** (one Task call per agent, all spawned in a single message, results collected together) versus **sequentially** (one Task call, wait for output, prepare next input from previous output, then spawn the next Task call).
+Defines when main-agent dispatches sub-agents in **parallel** (one Agent call per agent, all spawned in a single message, results collected together) versus **sequentially** (one Agent call, wait for output, prepare next input from previous output, then spawn the next Agent call).
 
 The wrong dispatch choice has two cost classes:
 
@@ -45,7 +45,7 @@ Whenever main-agent is about to spawn two or more sub-agents in a Phase A or Pha
 Not relevant when:
 
 - Only one sub-agent is involved (no parallelism decision to make).
-- The work is happening inside a single sub-agent's body (the sub-agent itself may parallelize internal Task calls; that is its concern, not main-agent's).
+- The work is happening inside a single sub-agent's body (the sub-agent itself may parallelize internal Agent calls; that is its concern, not main-agent's).
 
 ## The dispatch decision
 
@@ -126,7 +126,7 @@ These dispatch shapes are SAFE only when run in order. Main-agent must serialize
 - Wireframe-builder cannot embed a spec that has not been emitted yet. → Tier 4 strictly precedes wireframe-builder.
 
 **Iterative re-extraction → re-author:**
-- When user re-iterates Phase A (changes a requirement after Phase B has partially run), main-agent re-emits the frozen spec and re-fans out Phase B. In-flight Phase B Task calls must be cancelled before the re-fan-out. → sequential with explicit cancellation step between the iterations.
+- When user re-iterates Phase A (changes a requirement after Phase B has partially run), main-agent re-emits the frozen spec and re-fans out Phase B. In-flight Phase B Agent calls must be cancelled before the re-fan-out. → sequential with explicit cancellation step between the iterations.
 
 ## Worked example — good case
 
@@ -141,7 +141,7 @@ WAVE 1 (parallel — independent discovery domains):
 ├── amw-seo-strategist-agent (A mode) ← reads target keywords + competitor URLs
 └── amw-user-research-analyst-agent ← reads persona sketch
 
-(all four spawned in one Task batch; main-agent collects all four YAML headers when they return)
+(all four spawned in one Agent batch; main-agent collects all four YAML headers when they return)
                                 ↓
 WAVE 2 (sequential — copywriter needs personas + brand tone):
 └── amw-multilanguage-copywriter-agent ← consumes personas + brand-tone from wave 1
@@ -165,7 +165,7 @@ WAVE 5 (parallel — audit, independent reviews of the same artifact):
 ├── amw-seo-strategist-agent (B mode) ← reads wireframe artifact_path
 └── amw-browser-tester-agent ← reads wireframe artifact_path + scenarios
 
-(all three spawned in one Task batch; main-agent collects all three when they return)
+(all three spawned in one Agent batch; main-agent collects all three when they return)
 ```
 
 Five waves total. Three are parallel batches (waves 1, 3, 5). Two are single-agent (waves 2, 4). Total wall-clock time: roughly 5 sub-agent latencies, not 9 (which is what serial dispatch of all 9 would cost).
@@ -208,7 +208,7 @@ The bad case is fixed by NOT defaulting to "sequential to be safe". Main-agent's
 
 There is a soft cap on how many sub-agents main-agent dispatches in a single parallel batch. The cap exists because:
 
-1. The host Task system has its own concurrency limits; oversubscribing produces queueing rather than true parallelism.
+1. The host Agent system has its own concurrency limits; oversubscribing produces queueing rather than true parallelism.
 2. Main-agent context accumulates one YAML header per sub-agent return. Twelve-agent batches produce twelve return headers in close succession, which can spike orchestrator context past a useful aggregation window.
 3. Tier 1 user-facing latency feels worse when ALL sub-agents fail in the same batch — single-batch failures look like total stalls.
 

@@ -17,20 +17,23 @@
 set -eu
 
 usage() {
-  cat <<EOF >&2
+	cat <<EOF >&2
 Usage: $0 <path.mmd>
 Runs mmdc dry-render and reports grammar errors.
 EOF
-  exit 2
+	exit 2
 }
 
 [ $# -eq 1 ] || usage
 input="$1"
-[ -r "$input" ] || { echo "ERROR: cannot read: $input" >&2; exit 2; }
+[ -r "$input" ] || {
+	echo "ERROR: cannot read: $input" >&2
+	exit 2
+}
 
 command -v mmdc >/dev/null 2>&1 || {
-  echo "ERROR: mmdc (mermaid-cli) not found on PATH. Install via /amw-init." >&2
-  exit 2
+	echo "ERROR: mmdc (mermaid-cli) not found on PATH. Install via /amw-init." >&2
+	exit 2
 }
 
 tmp_svg=$(mktemp -t wd-mmdlint.XXXXXX.svg)
@@ -46,35 +49,35 @@ mmdc_exit=$?
 set -e
 
 if [ "$mmdc_exit" -eq 0 ] && [ -s "$tmp_svg" ]; then
-  printf 'PASS: %s\n' "$input"
-  exit 0
+	printf 'PASS: %s\n' "$input"
+	exit 0
 fi
 
 # Collect up to 3 error lines, strip warnings/banners.
 count=0
 while IFS= read -r line; do
-  case "$line" in
-    ""|[Dd]eprecation*|\[WARNING\]*|warn\ *)
-      continue
-      ;;
-    *Error*|*error*|*"Unknown diagram"*)
-      # NOTE: *Error* covers SyntaxError; *error* covers "Parse error";
-      # we keep only the prefix patterns so shellcheck (SC2221/SC2222)
-      # doesn't flag unreachable case branches.
-      count=$((count + 1))
-      # Try to find a "Parse error on line N:" pattern for the line number.
-      lineno="$(printf '%s' "$line" | sed -nE 's/.*line ([0-9]+).*/\1/p' | head -n 1)"
-      [ -n "$lineno" ] || lineno=0
-      printf 'FAIL: %s: %s [FIX: fix Mermaid grammar (diagram type / node syntax / arrow style)]\n' \
-        "$lineno" "$line"
-      [ "$count" -ge 3 ] && break
-      ;;
-  esac
+	case "$line" in
+	"" | [Dd]eprecation* | \[WARNING\]* | warn\ *)
+		continue
+		;;
+	*Error* | *error* | *"Unknown diagram"*)
+		# NOTE: *Error* covers SyntaxError; *error* covers "Parse error";
+		# we keep only the prefix patterns so shellcheck (SC2221/SC2222)
+		# doesn't flag unreachable case branches.
+		count=$((count + 1))
+		# Try to find a "Parse error on line N:" pattern for the line number.
+		lineno="$(printf '%s' "$line" | sed -nE 's/.*line ([0-9]+).*/\1/p' | head -n 1)"
+		[ -n "$lineno" ] || lineno=0
+		printf 'FAIL: %s: %s [FIX: fix Mermaid grammar (diagram type / node syntax / arrow style)]\n' \
+			"$lineno" "$line"
+		[ "$count" -ge 3 ] && break
+		;;
+	esac
 done <"$tmp_err"
 
 if [ "$count" -eq 0 ]; then
-  # mmdc exited non-zero but we couldn't parse the error — emit a generic fail.
-  printf 'FAIL: 0: mmdc exited with status %s; see stderr for details [FIX: run mmdc -i %s -o /tmp/x.svg manually]\n' \
-    "$mmdc_exit" "$input"
+	# mmdc exited non-zero but we couldn't parse the error — emit a generic fail.
+	printf 'FAIL: 0: mmdc exited with status %s; see stderr for details [FIX: run mmdc -i %s -o /tmp/x.svg manually]\n' \
+		"$mmdc_exit" "$input"
 fi
 exit 1

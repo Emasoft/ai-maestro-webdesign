@@ -11,7 +11,7 @@ description: Install and configure Gatsby.
 
 <Steps>
 
-### Create project
+## Create project
 
 Start by creating a new Gatsby project using `create-gatsby`:
 
@@ -19,7 +19,7 @@ Start by creating a new Gatsby project using `create-gatsby`:
 npm init gatsby
 ```
 
-### Configure your Gatsby project to use TypeScript and Tailwind CSS
+## Configure your Gatsby project to use TypeScript and Tailwind CSS
 
 You will be asked a few questions to configure your project:
 
@@ -39,7 +39,7 @@ You will be asked a few questions to configure your project:
 ✔ Shall we do this? (Y/n) · Yes
 ```
 
-### Edit tsconfig.json file
+## Edit tsconfig.json file
 
 Add the following code to the `tsconfig.json` file to resolve paths:
 
@@ -58,7 +58,7 @@ Add the following code to the `tsconfig.json` file to resolve paths:
 }
 ```
 
-### Create gatsby-node.ts file
+## Create gatsby-node.ts file
 
 Create a `gatsby-node.ts` file at the root of your project if it doesn’t already exist, and add the code below to the `gatsby-node` file so your app can resolve paths:
 
@@ -77,7 +77,7 @@ export const onCreateWebpackConfig = ({ actions }) => {
 }
 ```
 
-### Run the CLI
+## Run the CLI
 
 Run the `shadcn` init command to setup your project:
 
@@ -85,7 +85,7 @@ Run the `shadcn` init command to setup your project:
 npx shadcn@latest init
 ```
 
-### Configure components.json
+## Configure components.json
 
 You will be asked a few questions to configure `components.json`:
 
@@ -101,7 +101,7 @@ Configure the import alias for utils: › @/lib/utils
 Are you using React Server Components? › no
 ```
 
-### That's it
+## That's it
 
 You can now start adding components to your project.
 

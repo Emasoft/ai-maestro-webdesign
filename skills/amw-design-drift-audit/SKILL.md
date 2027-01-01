@@ -115,9 +115,9 @@ Magic numbers (top finding):
 ## References
 
 - [audit-procedure](references/audit-procedure.md) — detailed step-by-step audit algorithm (color clustering, scale inference, magic-number detection).
-> [audit-procedure.md] Phase 0 — Parse the token surface · Phase 1 — Color drift (CIEDE2000 ΔE<3) · Phase 2 — Scale drift (off-step values) · Phase 3 — Magic numbers (single-use tokens) · Phase 4 — Cross-surface conflicts · Phase 5 — Emit report
+  > [audit-procedure.md] Phase 0 — Parse the token surface · Phase 1 — Color drift (CIEDE2000 ΔE<3) · Phase 2 — Scale drift (off-step values) · Phase 3 — Magic numbers (single-use tokens) · Phase 4 — Cross-surface conflicts · Phase 5 — Emit report
 - [ciede2000-implementation](references/ciede2000-implementation.md) — pure-Python CIEDE2000 ΔE implementation (no external deps) for color-drift detection.
-> [ciede2000-implementation.md] Implementation · Validation · Why CIEDE2000 instead of CIE76 / Lab Euclidean
+  > [ciede2000-implementation.md] Implementation · Validation · Why CIEDE2000 instead of CIE76 / Lab Euclidean
 
 ## Provenance
 

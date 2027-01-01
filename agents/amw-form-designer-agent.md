@@ -71,7 +71,7 @@ I activate on **narrow, form-specific** phrases from main-agent only.
 - "form a11y" / "accessible form"
 - "payment form UX"
 - "form spec for wireframe-builder"
-- `amw-form-designer-agent` named in a `Task(subagent_type=...)` call
+- `amw-form-designer-agent` named in a `Agent(subagent_type=...)` call
 
 ### Triggers I do NOT respond to
 
@@ -280,15 +280,15 @@ I do NOT invoke: `<amw-design-principles/SKILL.md>` (orchestrator), `amw-ascii-s
 
 ## 10. Delegation Rules *(judgment)*
 
-### What I can delegate to an internal `Task(subagent_type="general-purpose", ...)` call
+### What I can delegate to an internal `Agent(subagent_type="general-purpose", ...)` call
 
-- Generating locale-specific error message copy for >4 locales when the copy volume would flood my context. One Task per locale batch, returning the copy JSON only.
+- Generating locale-specific error message copy for >4 locales when the copy volume would flood my context. One Agent per locale batch, returning the copy JSON only.
 - Running `bin/amw-ascii-render.py` for a complex multi-column form layout when the ASCII sketch needs exact column alignment.
 
 ### What I must NEVER delegate
 
-- The state machine design for the form. This is the core of my judgment work; a general-purpose Task has no form UX expertise.
-- ARIA annotation production. ARIA correctness requires understanding both the HTML structure and the validation rules — a Task seeing only one half will produce incorrect annotations.
+- The state machine design for the form. This is the core of my judgment work; a general-purpose Agent has no form UX expertise.
+- ARIA annotation production. ARIA correctness requires understanding both the HTML structure and the validation rules — an Agent seeing only one half will produce incorrect annotations.
 - Payment provider integration spec. Payment field handling has hard security invariants that must not be generalized away.
 - The YAML return contract. This is my sole interface with main-agent.
 
@@ -336,7 +336,7 @@ Per [skill-invocation-protocol](../skills/amw-design-principles/references/skill
   Bash: python3 bin/amw-ascii-render.py spec.json --mode diagram
   Bash: python3 bin/amw-validate-ascii.py /tmp/form.txt
   ```
-- **Spawn `Task(subagent_type="general-purpose", ...)` for bounded internal sub-work** — per §10 Delegation Rules.
+- **Spawn `Agent(subagent_type="general-purpose", ...)` for bounded internal sub-work** — per §10 Delegation Rules.
 - **Reference other amw-* agents by name in documentation** (warnings, recommendations, report body) without attempting to call them.
 
 ### DON'T

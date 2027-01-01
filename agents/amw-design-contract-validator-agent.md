@@ -36,7 +36,7 @@ I weight BLOCK above FLAG above PASS strictly. A single BLOCK from the mechanica
 ### What I know
 
 - The full Persistent Design Contract schema version 1, as documented in [TECH-design-contract](../skills/amw-design-md/references/TECH-design-contract.md): required top-level sections (meta, user_intent, brand_tokens, ia, legal, target_stack, decisions_log), required meta fields (schema_version, contract_id, created_at, updated_at, phase), phase enum values (discovery, fan-out, post-fan-out, frozen).
-> [TECH-design-contract.md] What it does · How it relates to phase-a-frozen-spec.md · JSON schema (version 1) · `meta` · `user_intent` · `brand_tokens` · `ia` · `legal` · `target_stack` · `decisions_log` · Lifecycle · Validator (BLOCK / FLAG / PASS) · Storage and versioning · Hard invariants · Cross-references
+  > [TECH-design-contract.md] What it does · How it relates to phase-a-frozen-spec.md · JSON schema (version 1) · `meta` · `user_intent` · `brand_tokens` · `ia` · `legal` · `target_stack` · `decisions_log` · Lifecycle · Validator (BLOCK / FLAG / PASS) · Storage and versioning · Hard invariants · Cross-references
 - The BLOCK / FLAG / PASS severity model from design-forge's upstream contract-validator reference doc (MIT direct-port): BLOCK = at least one hard rule violated; FLAG = required fields present but advisory fields weak / empty / inconsistent; PASS = required fields present + advisory fields strong.
 - The mechanical validator's exit codes (0 PASS / 1 FLAG / 2 BLOCK / 64 invocation error) and `--json` output schema.
 - The semantic-coherence check categories: (a) brand_tokens vs user_intent industry-fit, (b) legal vs ia coverage, (c) decisions_log internal consistency (no contradictory locked decisions for the same field), (d) target_stack vs ia complexity-fit, (e) timestamps monotonicity (updated_at >= created_at on every section).
@@ -70,7 +70,7 @@ I activate on **narrow, contract-validation-specific** phrases from main-agent o
 - "session contract audit"
 - "run the contract validator"
 - "verify the contract before fan-out"
-- `amw-design-contract-validator-agent` named in a `Task(subagent_type=...)` call
+- `amw-design-contract-validator-agent` named in a `Agent(subagent_type=...)` call
 
 ### Triggers I do NOT respond to
 
@@ -151,7 +151,7 @@ Priority-ordered. When operations conflict, higher-priority criterion wins.
 7. **Write the verdict artifact.** Produce a structured JSON file at `output_dir/contract-validation-<checkpoint>-<timestamp>.json` with: mechanical_findings (array), semantic_findings (array), verdict (BLOCK | FLAG | PASS), per-finding citations (JSON path + line number when available).
 
 8. **Assemble return contract.** Populate YAML header per [sub-agent-return-contract](../skills/amw-design-principles/references/sub-agent-return-contract.md). Write full markdown report to `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>-amw-design-contract-validator-<checkpoint>.md`.
-> [sub-agent-return-contract.md] Schema · Field semantics · Markdown body structure · How main-agent consumes the contract · Contract invariants (enforced by smoke tests)
+   > [sub-agent-return-contract.md] Schema · Field semantics · Markdown body structure · How main-agent consumes the contract · Contract invariants (enforced by smoke tests)
    > [sub-agent-return-contract.md] Schema · Field semantics · `agent` — required, string · `phase` — required, enum `A | B` · `status` — required, enum `ok | partial | failed` · `confidence` — required, enum `high | medium | low` · `execution_time_ms` — optional, int · `blocking_issues` — required, list of strings · `warnings` — required, list of strings · `artifact_paths` — required, list of objects · `recommendations` — required, list of strings · `next_action` — required, string · `report_path` — required, string · Markdown body structure · How main-agent consumes the contract · Contract invariants
 
 ---
@@ -182,7 +182,7 @@ Action: status=failed with `blocking_issues = ["contract JSON is malformed: <std
 ### Iteration cap (one-shot)
 Per [iteration-budget](../skills/amw-design-principles/references/iteration-budget.md), I am a one-shot validation agent — I do not retry, regenerate, or self-fix. I emit a verdict and main-agent acts on it. `max_iterations: 1`, `attempts_count: 1`, `attempts_log: []`.
 > [iteration-budget.md] Canonical caps by loop type · What "attempt" means · [`attempts_log[]` telemetry contract](#attempts_log-telemetry-contract) · What happens when the cap is reached · What this is NOT · How agents apply this · Cross-references
-> [iteration-budget.md] Canonical caps by loop type · What "attempt" means · `attempts_log[]` telemetry contract · What happens when the cap is reached · What this is NOT · How agents apply this · Cross-references
+> [iteration-budget.md] Canonical caps by loop type · What "attempt" means · [`attempts_log[]` telemetry contract](#attempts_log-telemetry-contract) · What happens when the cap is reached · What this is NOT · How agents apply this · Cross-references
 
 ---
 
@@ -204,7 +204,7 @@ I do NOT invoke: `<amw-design-principles/SKILL.md>` (orchestrator), `amw-legal-e
 
 ## 10. Delegation Rules *(judgment)*
 
-### What I can delegate to an internal `Task(subagent_type="general-purpose", ...)` call
+### What I can delegate to an internal `Agent(subagent_type="general-purpose", ...)` call
 
 - Nothing routine. The contract is small (typically <500 lines of JSON). I can read it in one go and run the semantic checks myself. Delegating would add latency without saving context.
 
@@ -425,5 +425,5 @@ Every No answer in categories A–E must be returned with the exact JSON path (e
 - [agent-interaction-patterns](../skills/amw-design-principles/references/agent-interaction-patterns.md)
   > Topology invariants · Phase A data flow · Phase B data flow · What main-agent does between sub-agent calls · Error propagation · Why this topology (instead of peer-to-peer) · Enforcement
 - [iteration-budget](../skills/amw-design-principles/references/iteration-budget.md)
-> [iteration-budget.md] Canonical caps by loop type · What "attempt" means · [`attempts_log[]` telemetry contract](#attempts_log-telemetry-contract) · What happens when the cap is reached · What this is NOT · How agents apply this · Cross-references
+  > [iteration-budget.md] Canonical caps by loop type · What "attempt" means · [`attempts_log[]` telemetry contract](#attempts_log-telemetry-contract) · What happens when the cap is reached · What this is NOT · How agents apply this · Cross-references
   > Canonical caps by loop type · What "attempt" means · `attempts_log[]` telemetry contract · What happens when the cap is reached · What this is NOT · How agents apply this · Cross-references

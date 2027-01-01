@@ -39,7 +39,7 @@ Bash: bash bin/amw-validate-diagram.sh artifact.svg
 ```
 These calls produce deterministic output and do not go through any dispatcher.
 
-**Spawn `Task(subagent_type="general-purpose", ...)` for independent sub-work** when a chunk of work would otherwise flood the agent's context. Example: a diagram-producer agent processing 10 distinct diagrams in one main-agent call can fan out to 10 Task() calls, each loading only the one diagram's spec. The subagent_type is `general-purpose` (or another non-webdesign agent); the prompt text carries specific instructions and file paths.
+**Spawn `Agent(subagent_type="general-purpose", ...)` for independent sub-work** when a chunk of work would otherwise flood the agent's context. Example: a diagram-producer agent processing 10 distinct diagrams in one main-agent call can fan out to 10 Agent() calls, each loading only the one diagram's spec. The subagent_type is `general-purpose` (or another non-webdesign agent); the prompt text carries specific instructions and file paths.
 
 **Reference other amw-* agents by name when documenting data hand-offs.** In the `Operations` or `Delegation Rules` section of an agent's spec, write:
 > "Pass the extracted token set to `amw-wireframe-builder-agent` via main-agent."

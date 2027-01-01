@@ -54,7 +54,18 @@ import json
 import re
 import sys
 from pathlib import Path
+
+# Frontmatter split shared across the DESIGN.md toolchain (jscpd dedup).
+# Shim: this script is also exec'd via importlib by tests without bin/ on
+# sys.path, so add this file's directory first.
+if __package__ in (None, ""):
+    import os as _os
+    import sys as _sys
+
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from typing import Any
+
+from amw_design_md_common import split_frontmatter
 
 try:
     import yaml  # type: ignore[import-untyped]
@@ -115,17 +126,10 @@ def _parse_frontmatter(text: str) -> dict[str, Any]:
     and pyyaml is installed (fail-fast — we'd rather refuse to emit garbage
     DTCG than silently drop sections).
     """
-    if not text.startswith("---"):
+    # Frontmatter split shared with contrast/showcase/emit-companions (jscpd dedup).
+    fm_text = split_frontmatter(text)
+    if fm_text is None:
         return {}
-    lines = text.splitlines()
-    end_idx = None
-    for i, line in enumerate(lines[1:], start=1):
-        if line.strip() == "---":
-            end_idx = i
-            break
-    if end_idx is None:
-        return {}
-    fm_text = "\n".join(lines[1:end_idx])
     if HAVE_YAML and yaml is not None:
         # safe_load returns None for empty content — coerce to {}.
         data = yaml.safe_load(fm_text)
@@ -590,8 +594,8 @@ def main() -> int:
         errors = validate_dtcg(dtcg)
         if errors:
             print("DTCG validation failed:", file=sys.stderr)
-            for e in errors:
-                print(f"  - {e}", file=sys.stderr)
+            for error in errors:
+                print(f"  - {error}", file=sys.stderr)
             return 3
 
     out_text = json.dumps(dtcg, indent=2, ensure_ascii=False) + "\n"

@@ -18,7 +18,7 @@ The agent graph is a one-way tree rooted at main-agent. These invariants hold un
 
 1. **Only main-agent talks to the user.** Sub-agents never emit user-facing dialog. All user clarification requests route through main-agent.
 2. **Sub-agents never call each other directly.** If `amw-brand-researcher-agent` produces a token set that `amw-wireframe-builder-agent` needs, main-agent is the one who reads the token set from brand-researcher's output and passes it into wireframe-builder's input contract. There is no peer-to-peer sub-agent channel.
-3. **Main-agent spawns sub-agents; sub-agents return to main-agent.** Sub-agents may spawn `Task(subagent_type="general-purpose", ...)` calls for bounded internal work, but the spawned Task is not a sibling sub-agent and does not appear in the agent roster.
+3. **Main-agent spawns sub-agents; sub-agents return to main-agent.** Sub-agents may spawn `Agent(subagent_type="general-purpose", ...)` calls for bounded internal work, but the spawned Agent is not a sibling sub-agent and does not appear in the agent roster.
 4. **Sub-agents are stateless across invocations.** A second call to `amw-legal-expert-agent` in the same session does not have memory of the first call. Main-agent is responsible for carrying state forward via input contracts.
 
 ## Phase A data flow
@@ -156,7 +156,7 @@ For every sub-agent invocation, main-agent's steps are:
 
 1. **Prepare the input** — for Phase A invocations, take relevant fields from prior sub-agents' YAML headers + report bodies. For Phase B invocations, the input contract is a single `frozen_spec_path` (per Phase A.5; see [phase-a-frozen-spec](./phase-a-frozen-spec.md)) plus any artifact paths produced by upstream Phase B sub-agents
   > Schema · Field reference · Producers · Consumers · Mutability · Path conventions · Worked example · Cross-references
-2. **Spawn the sub-agent** via Task(subagent_type=<agent-name>, prompt=<input>)
+2. **Spawn the sub-agent** via Agent(subagent_type=<agent-name>, prompt=<input>)
 3. **Parse the YAML header** — check `status`, `blocking_issues`, `next_action`
 4. **Decide** — proceed / retry / escalate / stop (per the return-contract consumption pseudo-code)
 5. **Record** — add the artifact paths to the running artifact inventory for the final job-completion report

@@ -102,8 +102,8 @@ The HTML card structure and visual rules are documented in detail in [TECH-compa
 ## Resources
 
 - [TECH-comparison](references/TECH-comparison.md) — battle card layout, per-dimension bar visual contract, MD summary template, verdict-note phrasing rules
-> [TECH-comparison.md] `design-battle-card.html` — visual card · `design-battle-summary.md` — markdown table · Winner-determination algorithm (canonical) · Cross-category note (when to add it) · Verdict-note anti-patterns (do not emit)
+  > [TECH-comparison.md] `design-battle-card.html` — visual card · `design-battle-summary.md` — markdown table · Winner-determination algorithm (canonical) · Cross-category note (when to add it) · Verdict-note anti-patterns (do not emit)
 - The scoring authority: [TECH-rubric](../amw-design-grade/references/TECH-rubric.md)
-> [TECH-rubric.md] Palette · Typography · Rhythm · Hierarchy · Motion · Accessibility · Consistency · Signature · Cross-dimension calibration notes · NULL handling · Versioning
+  > [TECH-rubric.md] Palette · Typography · Rhythm · Hierarchy · Motion · Accessibility · Consistency · Signature · Cross-dimension calibration notes · NULL handling · Versioning
 - Companion: [`amw-design-grade`](../amw-design-grade/SKILL.md) (single-artifact audit), [`amw-design-remix`](../amw-design-remix/SKILL.md) (reskin)
 - Input pipelines: [`amw-dev-browser`](../amw-dev-browser/SKILL.md), [`amw-design-extract`](../amw-design-extract/SKILL.md)

@@ -55,7 +55,7 @@ This skill has ONE hard prerequisite and a documented fallback chain when the pr
 ### Required runtime
 
 - **`stitch-mcp-server` (an MCP server that exposes the `mcp__stitch__*` tool surface).** This server is NOT bundled with this plugin. The user installs and configures it independently. Refer to the upstream Stitch documentation for installation; the canonical URL is recorded in [TECH-stitch-design-language](./references/TECH-stitch-design-language.md).
-> [TECH-stitch-design-language.md] What it documents · Stitch vocabulary · Canonical MCP tool surface · Translation table: Stitch ↔ amw · Worked example — pulling components into a DESIGN.md draft · Cross-references
+  > [TECH-stitch-design-language.md] What it documents · Stitch vocabulary · Canonical MCP tool surface · Translation table: Stitch ↔ amw · Worked example — pulling components into a DESIGN.md draft · Cross-references
 - **A bound Stitch workspace.** The MCP must be authenticated to at least one Stitch workspace before this skill can pull or push. The skill does NOT prompt for credentials — that lives in the MCP server's own configuration.
 
 ### Probe procedure (run first, before any other operation)
@@ -65,7 +65,7 @@ Probe whether the Stitch MCP is reachable by attempting one read-only tool call.
 1. STOP. Do NOT retry, do NOT fall back to scraping, do NOT silently mock.
 2. Emit the one-line fallback message from [Failure mode](#failure-mode).
 3. Return control to the caller and let it choose from [TECH-stitch-fallback-strategy](./references/TECH-stitch-fallback-strategy.md).
-> [TECH-stitch-fallback-strategy.md] What it documents · When this file applies · Decision tree · Choosing between Nodes A and B when both apply · Worked example — MCP absent, user has a URL · Worked example — MCP absent, codebase only · Worked example — MCP absent, no source at all · Non-negotiables for the fallback path · Cross-references
+   > [TECH-stitch-fallback-strategy.md] What it documents · When this file applies · Decision tree · Choosing between Nodes A and B when both apply · Worked example — MCP absent, user has a URL · Worked example — MCP absent, codebase only · Worked example — MCP absent, no source at all · Non-negotiables for the fallback path · Cross-references
 
 ## Failure mode
 
@@ -85,7 +85,7 @@ The skill MUST NOT:
 The skill MAY (and is the recommended pattern):
 
 - Hand off to the fallback chain documented in [TECH-stitch-fallback-strategy](./references/TECH-stitch-fallback-strategy.md). The chain is: (a) `amw-design-extract` for token-only extraction from a URL, (b) `amw-design-md-from-url.sh` for a full DESIGN.md extraction, (c) `amw-ui-ux-reasoning` for last-resort design reasoning when no live source is available.
-> [TECH-stitch-fallback-strategy.md] What it documents · When this file applies · Decision tree · Choosing between Nodes A and B when both apply · Worked example — MCP absent, user has a URL · Worked example — MCP absent, codebase only · Worked example — MCP absent, no source at all · Non-negotiables for the fallback path · Cross-references
+  > [TECH-stitch-fallback-strategy.md] What it documents · When this file applies · Decision tree · Choosing between Nodes A and B when both apply · Worked example — MCP absent, user has a URL · Worked example — MCP absent, codebase only · Worked example — MCP absent, no source at all · Non-negotiables for the fallback path · Cross-references
 
 The discovery layer is unaffected — the trigger description does NOT mention "requires Stitch MCP". The trigger fires on phrasing; the failure surface appears only inside the skill body.
 
@@ -95,13 +95,13 @@ The discovery layer is unaffected — the trigger description does NOT mention "
 2. **Branch.**
    - If probe succeeds, continue to step 3.
    - If probe fails, emit the fallback line and stop. The caller chooses a fallback per [TECH-stitch-fallback-strategy](./references/TECH-stitch-fallback-strategy.md).
-> [TECH-stitch-fallback-strategy.md] What it documents · When this file applies · Decision tree · Choosing between Nodes A and B when both apply · Worked example — MCP absent, user has a URL · Worked example — MCP absent, codebase only · Worked example — MCP absent, no source at all · Non-negotiables for the fallback path · Cross-references
+     > [TECH-stitch-fallback-strategy.md] What it documents · When this file applies · Decision tree · Choosing between Nodes A and B when both apply · Worked example — MCP absent, user has a URL · Worked example — MCP absent, codebase only · Worked example — MCP absent, no source at all · Non-negotiables for the fallback path · Cross-references
 3. **Identify the user intent.** Map the trigger phrase to one of three operation classes documented in [TECH-stitch-design-language](./references/TECH-stitch-design-language.md): pull-tokens, pull-components, pull-flow, push-tokens, push-components, push-flow.
 4. **Invoke the matching Stitch MCP tool call.** The canonical tool names live in [TECH-stitch-design-language](./references/TECH-stitch-design-language.md). The skill does NOT hardcode tool names in this SKILL.md — the reference file is the single source of truth for the MCP surface so the skill stays portable when the upstream tool names evolve.
-> [TECH-stitch-design-language.md] What it documents · Stitch vocabulary · Canonical MCP tool surface · Translation table: Stitch ↔ amw · Worked example — pulling components into a DESIGN.md draft · Cross-references
+   > [TECH-stitch-design-language.md] What it documents · Stitch vocabulary · Canonical MCP tool surface · Translation table: Stitch ↔ amw · Worked example — pulling components into a DESIGN.md draft · Cross-references
 5. **Translate.** Map the returned Stitch payload onto amw-* canonical formats. For tokens that is the W3C token JSON consumed by `amw-design-extract`. For components that is the component-inventory.md format used by `amw-design-md`. For flows that is the Mermaid source consumed by `amw-mermaid-render`.
 6. **Hand off.** Write the translated artifact to the project's standard output path (see [project-output-routing](../amw-design-principles/references/project-output-routing.md)) and emit the path so the next skill or sub-agent can pick it up.
-> [project-output-routing.md] When to consult this doc · Detection order · Per-artifact-type default subpath · Reconciliation when multiple candidates match · Edge cases · Quick-reference algorithm (pseudo-code) · Cross-references
+   > [project-output-routing.md] When to consult this doc · Detection order · Per-artifact-type default subpath · Reconciliation when multiple candidates match · Edge cases · Quick-reference algorithm (pseudo-code) · Cross-references
 7. **Report.** Write the job-completion report to the standard reports location with sections: Inputs, Probe outcome, Method, Artifacts, Checklist, Deviations.
 
 ## Usage and examples
@@ -115,7 +115,7 @@ Invoked indirectly through `amw-design-md-author-agent`, `amw-wireframe-builder-
 - [SKILL](../amw-design-md/SKILL.md) — Sibling skill for canonical DESIGN.md authoring; consumes Stitch tokens when available.
 - [SKILL](../amw-ui-ux-reasoning/SKILL.md) — Last-resort fallback when no live source is reachable.
 - [project-output-routing](../amw-design-principles/references/project-output-routing.md) — Where Stitch-imported artifacts land.
-> [project-output-routing.md] When to consult this doc · Detection order · Per-artifact-type default subpath · Reconciliation when multiple candidates match · Edge cases · Quick-reference algorithm (pseudo-code) · Cross-references
+  > [project-output-routing.md] When to consult this doc · Detection order · Per-artifact-type default subpath · Reconciliation when multiple candidates match · Edge cases · Quick-reference algorithm (pseudo-code) · Cross-references
 
 The four `TECH-stitch-*` reference files (design-language, fallback-strategy, worked-examples, error-contract) — Stitch vocabulary + MCP tool surface, the fallback decision tree, the worked usage scenarios, and the operating contract + error cases respectively — are listed with their complete tables of contents in the [References](#references) section below.
 
@@ -129,13 +129,13 @@ The 7-bullet operating contract (probe first / one probe per invocation / clean 
 Each technique is documented as a single reference file under `./references/`. Read only the file whose TOC matches the current need.
 
 - [TECH-stitch-design-language](./references/TECH-stitch-design-language.md)
-> [TECH-stitch-design-language.md] What it documents · Stitch vocabulary · Canonical MCP tool surface · Translation table: Stitch ↔ amw · Worked example — pulling components into a DESIGN.md draft · Cross-references
+  > [TECH-stitch-design-language.md] What it documents · Stitch vocabulary · Canonical MCP tool surface · Translation table: Stitch ↔ amw · Worked example — pulling components into a DESIGN.md draft · Cross-references
 - [TECH-stitch-fallback-strategy](./references/TECH-stitch-fallback-strategy.md)
-> [TECH-stitch-fallback-strategy.md] What it documents · When this file applies · Decision tree · Choosing between Nodes A and B when both apply · Worked example — MCP absent, user has a URL · Worked example — MCP absent, codebase only · Worked example — MCP absent, no source at all · Non-negotiables for the fallback path · Cross-references
+  > [TECH-stitch-fallback-strategy.md] What it documents · When this file applies · Decision tree · Choosing between Nodes A and B when both apply · Worked example — MCP absent, user has a URL · Worked example — MCP absent, codebase only · Worked example — MCP absent, no source at all · Non-negotiables for the fallback path · Cross-references
 - [TECH-stitch-worked-examples](./references/TECH-stitch-worked-examples.md)
-> [TECH-stitch-worked-examples.md] Usage · Examples · Scenario 1 — MCP reachable, pull tokens · Scenario 2 — MCP absent, fallback
+  > [TECH-stitch-worked-examples.md] Usage · Examples · Scenario 1 — MCP reachable, pull tokens · Scenario 2 — MCP absent, fallback
 - [TECH-stitch-error-contract](./references/TECH-stitch-error-contract.md)
-> [TECH-stitch-error-contract.md] Non-negotiables · Error Handling
+  > [TECH-stitch-error-contract.md] Non-negotiables · Error Handling
 
 ## Completion checklist
 
@@ -145,7 +145,7 @@ Verify every item before reporting complete. FAIL on any item should trigger a r
 - If MCP absent, the fallback line was emitted verbatim and the caller was informed of the decision tree.
 - If MCP reachable, the canonical tool name actually called is recorded in the report (not paraphrased).
 - Translated artifact written to the project's standard output path per [project-output-routing](../amw-design-principles/references/project-output-routing.md).
-> [project-output-routing.md] When to consult this doc · Detection order · Per-artifact-type default subpath · Reconciliation when multiple candidates match · Edge cases · Quick-reference algorithm (pseudo-code) · Cross-references
+  > [project-output-routing.md] When to consult this doc · Detection order · Per-artifact-type default subpath · Reconciliation when multiple candidates match · Edge cases · Quick-reference algorithm (pseudo-code) · Cross-references
 - No mocking and no silent downgrade — every deviation from the nominal flow is documented in the report.
 - Hand-off documented: name the downstream skill or sub-agent that consumes the translated artifact.
 

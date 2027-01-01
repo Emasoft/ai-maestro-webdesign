@@ -70,7 +70,7 @@ I activate on **narrow, DESIGN.md-extraction** phrases from main-agent only.
 - "extract DESIGN.md from this Tailwind config" / "build a DESIGN.md from our Tailwind config"
 - "extract DESIGN.md from this codebase" / "scan codebase into DESIGN.md"
 - "convert this Tailwind setup to DESIGN.md"
-- `amw-design-md-extractor-agent` named in a `Task(subagent_type=...)` call
+- `amw-design-md-extractor-agent` named in a `Agent(subagent_type=...)` call
 
 ### Triggers I do NOT respond to
 
@@ -231,20 +231,20 @@ The screenshot is listed in `artifact_paths` with `purpose: "load-verified scree
 Run AFTER the primary path (A/B/C) produces a draft DESIGN.md, BEFORE the lint gate.
 
 1. **Component detection (`extract_components: true`)** — populates `## 4. Component Stylings`. Codebase mode: the codebase scanner already invokes the five-pattern detector internally; verify that variant + state lists are non-empty for each emitted component. URL mode: re-invoke `amw-dev-browser` with the component-detection eval snippet documented in [TECH-extractor-component-detection](../skills/amw-design-md-extract/references/TECH-extractor-component-detection.md). On no signal at all, leave `# TODO: component-spec` placeholders — do not fabricate.
-> [TECH-extractor-component-detection.md] When the extractor runs component detection · Codebase detection — five patterns, in priority order · URL detection — DOM landmarks + ARIA roles · State detection (T-094) · shadcn / Radix specific signals · What the extractor skips · Confidence and fallbacks · Output — what lands in DESIGN.md · Validation gate · Cross-references
+   > [TECH-extractor-component-detection.md] When the extractor runs component detection · Codebase detection — five patterns, in priority order · URL detection — DOM landmarks + ARIA roles · State detection (T-094) · shadcn / Radix specific signals · What the extractor skips · Confidence and fallbacks · Output — what lands in DESIGN.md · Validation gate · Cross-references
 
 2. **Icon export (`extract_icons: true`)** — traverses every reachable `<svg>` (URL) or every `*.svg` + inline-SVG export (codebase), assigns roles by aria-label / class / file-name / chrome-position cascade, writes them to `<output_dir>/DESIGN.assets/icons/`. Adds one manifest entry per icon to `<output_dir>/DESIGN.assets.json`. License hints are recorded but never guessed. See [TECH-extractor-icon-asset-export](../skills/amw-design-md-extract/references/TECH-extractor-icon-asset-export.md).
-> [TECH-extractor-icon-asset-export.md] When this runs · Phase A — Discovery · Phase B — Role assignment (T-093 + T-095) · Phase C — Alt-text inference (T-095, raster only) · Phase D — Export · License + provenance · Privacy + robots compliance · What the extractor refuses to do · Cross-references
+   > [TECH-extractor-icon-asset-export.md] When this runs · Phase A — Discovery · Phase B — Role assignment (T-093 + T-095) · Phase C — Alt-text inference (T-095, raster only) · Phase D — Export · License + provenance · Privacy + robots compliance · What the extractor refuses to do · Cross-references
 
 3. **Raster asset export (`extract_assets: true`)** — discovers `<img>`, `<picture><source>`, and CSS `background-image: url(...)` references, downloads (URL) or copies (codebase) to `<output_dir>/DESIGN.assets/raster/`, infers `alt_suggested` text only via deterministic rules (no LLM inference for alt-text), and respects `aria-hidden` / `role="presentation"` / explicit `alt=""` for decorative assets. Same robots.txt / X-Robots-Tag posture as the parent extraction.
 
 4. **Fingerprint (`fingerprint: true`, automatic when any of the three flags above is set)** — computes SHA-256 over the canonicalized token block (colors / typography / spacing / rounded / borders / shadows / breakpoints / components / iconSystem) per [TECH-extractor-fingerprinting](../skills/amw-design-md-extract/references/TECH-extractor-fingerprinting.md). Writes to DESIGN.md `_meta.fingerprint` and `DESIGN.assets.json#fingerprint_hash`. Round-trip verification: re-parse the produced DESIGN.md, re-compute the hash, MUST match — mismatch is `status=failed` with `blocking_issues=["fingerprint round-trip mismatch — writer bug"]`.
-> [TECH-extractor-fingerprinting.md] Goal · Algorithm · Concrete recipe (pure-Python, no extra deps) · Interpretation guide · Non-goals (what fingerprinting is NOT) · Versioning the algorithm · Validation gate · Cross-references
+   > [TECH-extractor-fingerprinting.md] Goal · Algorithm · Concrete recipe (pure-Python, no extra deps) · Interpretation guide · Non-goals (what fingerprinting is NOT) · Versioning the algorithm · Validation gate · Cross-references
 
 If a cross-project library entry at `~/.config/ai-maestro/design-library/` matches the fingerprint, surface the match in `recommendations[]` so main-agent can choose to reuse the library entry's prose / brand-archetype labels instead of authoring fresh.
 
 5. **Art-direction QA pass (always, after the draft is assembled, before lint)** — walk the diagnostic checklist in [TECH-art-direction-tells](../skills/amw-design-principles/references/TECH-art-direction-tells.md). It catches the subtle patterns a token-by-token extraction misses — pill-scale coexistence, alpha-overlay scale, color-voltage allocation, weight ceilings, polarity-flipped bands, atmospheric-gradient scoping, elevation discipline. For each *present* tell, ensure it lands in the right DESIGN.md section AND, where it's a deliberate discipline, is captured as a brand rule. My faithful-transcription posture holds: record only tells I actually observed; an *absent* tell is noted only when its absence is itself diagnostic; ambiguous tells become Open Questions, never guesses.
-> [TECH-art-direction-tells.md] What this is · How to run the pass · Surface-rhythm tells · Token-coexistence tells · Color-discipline tells · Elevation-discipline tells · Composition-discipline tells · Cross-references
+   > [TECH-art-direction-tells.md] What this is · How to run the pass · Surface-rhythm tells · Token-coexistence tells · Color-discipline tells · Elevation-discipline tells · Composition-discipline tells · Cross-references
 
 ### Companion generation (all paths, when `companion_targets` provided)
 
@@ -375,7 +375,7 @@ I do NOT invoke: `<amw-design-principles/SKILL.md>` (orchestrator), `amw-ascii-s
 
 ## 10. Delegation Rules *(judgment)*
 
-### What I can delegate to an internal `Task(subagent_type="general-purpose", ...)` call
+### What I can delegate to an internal `Agent(subagent_type="general-purpose", ...)` call
 
 - Running `bin/amw-design-md-from-codebase.py` on a very large codebase (>2000 files) and returning just the JSON extraction summary, to avoid flooding my context with the intermediate file-listing output.
 - Reading and summarizing a long `<output>.extraction-notes.md` sidecar (>1000 lines) when the codebase has many style-system signals.
@@ -445,7 +445,7 @@ Per [skill-invocation-protocol](../skills/amw-design-principles/references/skill
   python3 bin/amw-design-md-contrast.py "<out>"
   python3 bin/amw-design-md-emit-companions.py "<out>" --targets css,json
   ```
-- **Spawn `Task(subagent_type="general-purpose", ...)` for bounded internal sub-work** per §10.
+- **Spawn `Agent(subagent_type="general-purpose", ...)` for bounded internal sub-work** per §10.
 
 ### DON'T
 

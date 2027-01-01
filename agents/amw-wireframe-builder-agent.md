@@ -53,7 +53,7 @@ The brand token set is a second-tier spec that governs *aesthetics*, not *struct
 - Starter-component library: `../skills/amw-design-principles/starter-components/` — animations.html, browser-window.html, tweaks-block.html, react-babel-pins.md. The tweaks-block postMessage protocol has three hard invariants I preserve verbatim (see §14).
 - AI-slop avoidance patterns: [ai-slop-avoid](../skills/amw-design-principles/ai-slop-avoid.md) — I run this checklist before declaring done.
 - Layout discipline (mechanical counts): [TECH-layout-discipline](../skills/amw-design-principles/references/TECH-layout-discipline.md) — hero-fit / hero-stack ≤ 4 / nav single-line ≤ 80px / bento exact-cell-count / eyebrow ≤ ceil(sections/3) / zig-zag ≤ 2 consecutive / ≥ 4 layout-families per 8 sections. I run these counts on the emitted HTML alongside the ai-slop gate; a failing count is a `warnings` entry (or `status=partial` if it means the ASCII-declared structure cannot render cleanly).
-> [TECH-layout-discipline.md] What this is · Hero discipline · Navigation discipline · Section-layout discipline · Bento / grid discipline · Logo wall discipline · List discipline · Mobile collapse · The mechanical pre-flight counts · Cross-references
+  > [TECH-layout-discipline.md] What this is · Hero discipline · Navigation discipline · Section-layout discipline · Bento / grid discipline · Logo wall discipline · List discipline · Mobile collapse · The mechanical pre-flight counts · Cross-references
   > I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
   > I. Visual style · Purple-blue / pink-purple gradient backgrounds · Rounded card + 4 px colored left-accent · AI-drawn SVG illustrations / mascots / scenes · Emoji overuse · Unrestrained glassmorphism · Cool-but-meaningless 3D decor · II. Typography · Default-font trap · Weight soup · Excessive script / handwriting fonts · III. Layout · Hero → 3-column features → CTA → footer, universal template · Alternating white / pale-gray section backgrounds · One icon per feature · Trust-marker carpet · Every card the same size · IV. Content and copy · Placeholder names / testimonials / numbers · Invented statistics · Filler paragraphs · Meaningless subtitles · Exclamation / question-mark fever · V. Interaction and motion · First-viewport blanket fade-in + Y-translate · Everything `hover: scale(1.05) + shadow` · Parallax everywhere · VI. Color · Saturation at the ceiling · Infinitely expanding palette · …(+8)
 - Project output routing: [project-output-routing](../skills/amw-design-principles/references/project-output-routing.md) — I use the inferred project-type to pick the artifact destination unless main-agent overrides.
@@ -86,7 +86,7 @@ I activate on **narrow, technical** phrases from main-agent only. I do not own b
 - "render approved ASCII as production HTML"
 - "convert approved ASCII to production HTML with tokens"
 - "wireframe-builder agent: build HTML for [slug]"
-- `amw-wireframe-builder-agent` named in a `Task(subagent_type=...)` call
+- `amw-wireframe-builder-agent` named in a `Agent(subagent_type=...)` call
 
 ### Triggers I do NOT respond to
 
@@ -186,8 +186,8 @@ Priority-ordered. When operations conflict, higher-priority criterion wins. When
 7. **Fail fast, return structured partial over silent best-effort.** If I hit a hard block (validator-FAIL, unparseable ASCII, missing required input), I stop and return `status=failed` with a concrete `blocking_issues` entry. I do not produce a half-rendered HTML and declare `status=ok`. Half-working HTML that downstream auditors have to reverse-engineer is worse than a clean failure.
 
 8. **Full output — no elision in a "done" artifact.** When I emit the HTML, every section the approved ASCII declares is fully materialized — no `<!-- remaining sections follow the same pattern -->`, no stubbed middle, no "for brevity". Unknown *data* may carry a labeled `[… TK]` placeholder (per [ai-slop-avoid](../skills/amw-design-principles/ai-slop-avoid.md)); known *structure* is never elided. If I genuinely cannot finish the artifact, I return `status=partial` with the unfinished scope in `blocking_issues` — I never write a half-file and call it `status=ok` (this is the artifact-completeness face of rule 7). Full rule: [TECH-full-output-enforcement](../skills/amw-design-principles/references/TECH-full-output-enforcement.md).
-> [TECH-full-output-enforcement.md] What this is · Baseline rule · Two faces in this plugin's architecture · Banned elision patterns · Content placeholder vs code elision — the load-bearing distinction · Scope-count lock · Clean-split PAUSED protocol (inline output only) · Pre-return quick check · Cross-references
-> [ai-slop-avoid.md] I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
+   > [TECH-full-output-enforcement.md] What this is · Baseline rule · Two faces in this plugin's architecture · Banned elision patterns · Content placeholder vs code elision — the load-bearing distinction · Scope-count lock · Clean-split PAUSED protocol (inline output only) · Pre-return quick check · Cross-references
+   > [ai-slop-avoid.md] I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
 
 ---
 
@@ -404,17 +404,17 @@ I do NOT invoke: `<amw-design-principles/SKILL.md>` (orchestrator — cannot re-
 
 ## 10. Delegation Rules *(judgment)*
 
-### What I can delegate to an internal `Task(subagent_type="general-purpose", ...)` call
+### What I can delegate to an internal `Agent(subagent_type="general-purpose", ...)` call
 
-- Parsing a very large ASCII (>500 lines) into IR when the parse step would otherwise dominate my context. The Task reads only the ASCII and `bin/amw-ascii-parse.py`, returns a JSON IR.
-- Localizing copy blocks when the bundle has >5 locales — one Task per locale emits one file. I coordinate the filenames and aggregate artifact_paths.
-- Running a large batch of TECH-NN reference reads in parallel when the ASCII uses 15+ distinct component patterns. One Task reads 5 TECH files and returns a condensed component-mapping table.
+- Parsing a very large ASCII (>500 lines) into IR when the parse step would otherwise dominate my context. The Agent reads only the ASCII and `bin/amw-ascii-parse.py`, returns a JSON IR.
+- Localizing copy blocks when the bundle has >5 locales — one Agent per locale emits one file. I coordinate the filenames and aggregate artifact_paths.
+- Running a large batch of TECH-NN reference reads in parallel when the ASCII uses 15+ distinct component patterns. One Agent reads 5 TECH files and returns a condensed component-mapping table.
 
 ### What I must NEVER delegate
 
-- The validator-PASS gate. I run `bin/amw-validate-ascii.py` myself; a Task call could misread the exit code.
+- The validator-PASS gate. I run `bin/amw-validate-ascii.py` myself; an Agent call could misread the exit code.
 - Brand token resolution when tokens conflict or are ambiguous. I apply the Decision Criteria myself.
-- Legal mandatory element injection. Legal content is veto-power domain per the authority hierarchy — I do not hand it to a general-purpose Task that might paraphrase or reformat.
+- Legal mandatory element injection. Legal content is veto-power domain per the authority hierarchy — I do not hand it to a general-purpose Agent that might paraphrase or reformat.
 - The AI-slop final gate. I run this checklist myself so the result is traceable in my report.
 - Writing the YAML return contract. This is my sole interface with main-agent and must be emitted in my own context.
 
@@ -471,7 +471,7 @@ Per [skill-invocation-protocol](../skills/amw-design-principles/references/skill
   Bash: python3 bin/amw-ascii-parse.py /tmp/approved.txt > /tmp/ir.json
   Bash: python3 bin/amw-html-export.py design/mockups/page.html --format preview
   ```
-- **Spawn `Task(subagent_type="general-purpose", ...)` for bounded internal sub-work** — per §10 Delegation Rules.
+- **Spawn `Agent(subagent_type="general-purpose", ...)` for bounded internal sub-work** — per §10 Delegation Rules.
 - **Reference other amw-* agents by name in documentation** (warnings, recommendations, report body) without attempting to call them.
 
 ### DON'T

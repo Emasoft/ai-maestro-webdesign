@@ -130,7 +130,7 @@ Verdict: 2 STALE → re-distill by hand; 40 PIN-ONLY → bulk bump; 1 UNPINNED �
 ## References
 
 - [drift-procedure](references/drift-procedure.md) — detailed step-by-step drift-detection algorithm, source-map resolution, diff interpretation.
-> [drift-procedure.md] Phase 0 — Resolve plugin root and inventory skills · Phase 1 — Source-map resolution · Phase 2 — Per-upstream HEAD lookup · Phase 3 — Diff per pin · Phase 4 — Classification · Phase 5 — Diff summary for STALE skills · Phase 6 — Emit the plan · Phase 7 — Self-test (optional, on demand) · Anti-patterns (don't do)
+  > [drift-procedure.md] Phase 0 — Resolve plugin root and inventory skills · Phase 1 — Source-map resolution · Phase 2 — Per-upstream HEAD lookup · Phase 3 — Diff per pin · Phase 4 — Classification · Phase 5 — Diff summary for STALE skills · Phase 6 — Emit the plan · Phase 7 — Self-test (optional, on demand) · Anti-patterns (don't do)
 
 ## Provenance
 

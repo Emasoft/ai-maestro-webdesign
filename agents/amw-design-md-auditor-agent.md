@@ -67,7 +67,7 @@ I activate on **narrow, DESIGN.md-audit** phrases from main-agent only.
 - "validate DESIGN.md" / "DESIGN.md validation"
 - "DESIGN.md drift check" / "check DESIGN.md against codebase"
 - "5-pass audit of DESIGN.md"
-- `amw-design-md-auditor-agent` named in a `Task(subagent_type=...)` call
+- `amw-design-md-auditor-agent` named in a `Agent(subagent_type=...)` call
 
 ### Triggers I do NOT respond to
 
@@ -214,11 +214,11 @@ I do NOT invoke: `<amw-design-principles/SKILL.md>` (orchestrator), `amw-ascii-s
 
 ### What I can delegate
 
-- Scanning a large codebase (>500 files) for token usage in Mode B — delegate to a `Task(subagent_type="general-purpose")` that reads only CSS/config files and returns a JSON token-usage map. I then diff that map against DESIGN.md.
+- Scanning a large codebase (>500 files) for token usage in Mode B — delegate to a `Agent(subagent_type="general-purpose")` that reads only CSS/config files and returns a JSON token-usage map. I then diff that map against DESIGN.md.
 
 ### What I must NEVER delegate
 
-- The verdict assignment (BLOCKER / MAJOR / MINOR / NIT). Severity judgment requires understanding the downstream impact on agents — a Task has no context for that.
+- The verdict assignment (BLOCKER / MAJOR / MINOR / NIT). Severity judgment requires understanding the downstream impact on agents — an Agent has no context for that.
 - Contrast computation. The math is simple; delegating it risks silent misclassification.
 - The final findings table. I must assemble it with full context from all 5 passes.
 - The YAML return contract. This is my sole interface with main-agent.

@@ -45,7 +45,7 @@ git clone --depth 1 --branch 0.3.0 https://github.com/halidecx/fcvvdp.git libs_d
 ```
 
 `dev-browser` + Chromium come from `/amw-init` (or
-`npm install -g dev-browser && dev-browser install`).
+`npm install -g dev-browser`, then `dev-browser install`).
 
 ### Harness tests 🐌
 

@@ -92,7 +92,7 @@ I activate on **narrow, technical** phrases from main-agent only.
 - "turn these stats into a graphic"
 - "export this infographic as PNG / PDF"
 - "infographic-builder agent: ..."
-- `amw-infographic-builder-agent` named in a `Task(subagent_type=...)` call
+- `amw-infographic-builder-agent` named in a `Agent(subagent_type=...)` call
 
 ### Triggers I do NOT respond to
 
@@ -373,11 +373,11 @@ I do NOT invoke: `<amw-design-principles/SKILL.md>` (orchestrator — cannot re-
 
 ## 10. Delegation Rules *(judgment)*
 
-### What I can delegate to `Task(subagent_type="general-purpose", ...)`
+### What I can delegate to `Agent(subagent_type="general-purpose", ...)`
 
-- Reading large reference corpus (style-details.md at 1062 lines, layout-patterns.md at 842 lines) when I need specific sections for a template override. One Task returns the relevant section only.
-- Running the slow PNG/PDF export via `bin/amw-html-export.py` in parallel when multiple canvas sizes are requested. One Task per canvas size; I aggregate paths.
-- Composing multiple language variants of the same infographic when the brief includes multilingual copy — one Task per locale, each binding its copy to a fresh render of the same template.
+- Reading large reference corpus (style-details.md at 1062 lines, layout-patterns.md at 842 lines) when I need specific sections for a template override. One Agent returns the relevant section only.
+- Running the slow PNG/PDF export via `bin/amw-html-export.py` in parallel when multiple canvas sizes are requested. One Agent per canvas size; I aggregate paths.
+- Composing multiple language variants of the same infographic when the brief includes multilingual copy — one Agent per locale, each binding its copy to a fresh render of the same template.
 
 ### What I must NEVER delegate
 
@@ -432,7 +432,7 @@ Per [skill-invocation-protocol](../skills/amw-design-principles/references/skill
   Bash: python3 bin/amw-html-export.py -i design/infographics/acme.html -f pdf -o design/infographics/acme
   Bash: bash bin/amw-mermaid-render.sh design/diagrams/flow.mmd --theme dark --format svg --out /tmp/flow-embed.svg  # when embedding a Mermaid source as SVG
   ```
-- **Spawn `Task(subagent_type="general-purpose", ...)` for bounded sub-work** per §10.
+- **Spawn `Agent(subagent_type="general-purpose", ...)` for bounded sub-work** per §10.
 - **Reference other amw-* agents by name in warnings/recommendations** without calling them.
 
 ### DON'T

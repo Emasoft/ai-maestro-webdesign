@@ -58,7 +58,7 @@ Use when the brief describes a RECTANGULAR artifact — dashboard, mobile frame,
 Workflow:
 
 1. Parse the brief: frame width (60/66/72/78), required elements, banned-char substitutions (see [style-presets-and-banned-chars](./references/style-presets-and-banned-chars.md)).
-> [style-presets-and-banned-chars.md] Style presets (orthogonal to mode selection) · Banned characters (severity-rated — enforced by validate-ascii.py) · Cross-references
+   > [style-presets-and-banned-chars.md] Style presets (orthogonal to mode selection) · Banned characters (severity-rated — enforced by validate-ascii.py) · Cross-references
 2. Substitute banned chars BEFORE authoring — do NOT rely on the validator to flag them.
 3. Author using either pure-ASCII (`+---+`) OR Unicode box-drawing (`+---+`, T-junctions, corner glyphs). Mixing them in one artifact breaks alignment — pick one and stay consistent.
 4. Write to `/tmp/ascii-creator-<slug>.txt`.
@@ -76,22 +76,22 @@ Typical iteration counts: simple wireframe 1, dashboard 2-3, dense editorial 3-5
 Every technique lives in `./references/` (same TOC: *What it does · When to use · How it works · Minimal example · Gotchas · Cross-references*):
 
 - [TECH-78-column-cap](./references/TECH-78-column-cap.md), [TECH-bus-connectors](./references/TECH-bus-connectors.md), [TECH-cell-spanning](./references/TECH-cell-spanning.md), [TECH-eval-rubric-six-axes](./references/TECH-eval-rubric-six-axes.md)
-> [TECH-eval-rubric-six-axes.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
-> [TECH-cell-spanning.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
-> [TECH-bus-connectors.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
-> [TECH-78-column-cap.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-eval-rubric-six-axes.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-cell-spanning.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-bus-connectors.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-78-column-cap.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 - [TECH-json-render-four-modes](./references/TECH-json-render-four-modes.md), [TECH-lane-labeled-diagrams](./references/TECH-lane-labeled-diagrams.md), [TECH-multi-line-box-body](./references/TECH-multi-line-box-body.md)
-> [TECH-multi-line-box-body.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
-> [TECH-lane-labeled-diagrams.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
-> [TECH-json-render-four-modes.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-multi-line-box-body.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-lane-labeled-diagrams.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-json-render-four-modes.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 - [TECH-render-mode-diagram](./references/TECH-render-mode-diagram.md), [TECH-render-mode-layers](./references/TECH-render-mode-layers.md), [TECH-render-mode-sequence](./references/TECH-render-mode-sequence.md), [TECH-render-mode-table](./references/TECH-render-mode-table.md)
-> [TECH-render-mode-table.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
-> [TECH-render-mode-sequence.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
-> [TECH-render-mode-layers.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
-> [TECH-render-mode-diagram.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-render-mode-table.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-render-mode-sequence.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-render-mode-layers.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-render-mode-diagram.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 - [TECH-sequence-notes](./references/TECH-sequence-notes.md), [style-presets-and-banned-chars](./references/style-presets-and-banned-chars.md)
-> [style-presets-and-banned-chars.md] Style presets (orthogonal to mode selection) · Banned characters (severity-rated — enforced by validate-ascii.py) · Cross-references
-> [TECH-sequence-notes.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [style-presets-and-banned-chars.md] Style presets (orthogonal to mode selection) · Banned characters (severity-rated — enforced by validate-ascii.py) · Cross-references
+  > [TECH-sequence-notes.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 <!-- end of references -->
 
 ## Output

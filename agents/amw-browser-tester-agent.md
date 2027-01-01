@@ -194,9 +194,9 @@ In priority order:
    **Fan-out decision:**
 
    - IF `nproc >= 4` AND free memory > 4 GB:
-     - Spawn one `Task(subagent_type="general-purpose", ...)` per **parallel-safe** scenario, each with its own dev-browser session opened via `bash bin/amw-dev-browser-wrapper.sh open <url>`. Tasks run concurrently.
+     - Spawn one `Agent(subagent_type="general-purpose", ...)` per **parallel-safe** scenario, each with its own dev-browser session opened via `bash bin/amw-dev-browser-wrapper.sh open <url>`. Agents run concurrently.
      - Resource-pressure detection: `nproc 2>/dev/null || sysctl -n hw.ncpu` for CPU count; `vm_stat | grep "Pages free"` (macOS) or `free -m | awk 'NR==2{print $4}'` (Linux) for free memory.
-     - Each Task executes sub-steps a–f below for its assigned scenario and returns raw evidence (screenshot paths, console-log path, per-assertion results). **Verdict synthesis stays with me** — I collate all Task results and assign the final PASS / FAIL / INCONCLUSIVE.
+     - Each Agent executes sub-steps a–f below for its assigned scenario and returns raw evidence (screenshot paths, console-log path, per-assertion results). **Verdict synthesis stays with me** — I collate all Agent results and assign the final PASS / FAIL / INCONCLUSIVE.
    - ELSE (resource pressure or `nproc < 4`): fall back to the serial loop (run sub-steps a–f for each scenario in the existing persistent session, one at a time).
    - **Serial-required** scenarios always run after the parallel batch completes, sequentially in the existing persistent session.
 
@@ -217,7 +217,7 @@ In priority order:
      - `text-contains` → query selector, get `textContent`, check substring; FAIL with actual text if no match.
      - `screenshot-matches` → compare against a reference using pixel-diff; PASS if diff < threshold (5%), else FAIL with diff image saved.
      - `dom-state` → query selector, check attribute/class/property; FAIL with actual value on mismatch.
-   - **f. Record verdict.** PASS / FAIL / INCONCLUSIVE with per-assertion breakdown (returned to me for synthesis when running as a fan-out Task).
+   - **f. Record verdict.** PASS / FAIL / INCONCLUSIVE with per-assertion breakdown (returned to me for synthesis when running as a fan-out Agent).
 
 5. **Optional UX eval.** If `include_ux_eval=true`, `Read skills/amw-ux-evaluator/SKILL.md` + `Read skills/amw-ux-evaluator/references/TECH-uxeval-3-dimension-framework.md`. Apply the 3-dimension scoring (Position / Visual Weight / Spacing) to the primary interactive elements (CTA, nav, hero). Emit qualitative findings alongside binary test results.
 
@@ -358,11 +358,11 @@ Per [iteration-budget](../skills/amw-design-principles/references/iteration-budg
 
 **What I may delegate:**
 
-- **Parallel scenario execution** via `Task(subagent_type="general-purpose", ...)` is the **default fan-out path** for parallel-safe scenarios (see §7 step 4) when host resources are adequate (`nproc >= 4`, free memory > 4 GB). I fan out one Task per parallel-safe scenario, each opening its own dev-browser session. Serial-required scenarios (e.g. `interactive-spot-checks` after page state is established) run sequentially in my own session after the parallel batch completes. I do NOT fan out when scenarios share state (e.g. login → navigate → logout must stay in one session).
+- **Parallel scenario execution** via `Agent(subagent_type="general-purpose", ...)` is the **default fan-out path** for parallel-safe scenarios (see §7 step 4) when host resources are adequate (`nproc >= 4`, free memory > 4 GB). I fan out one Agent per parallel-safe scenario, each opening its own dev-browser session. Serial-required scenarios (e.g. `interactive-spot-checks` after page state is established) run sequentially in my own session after the parallel batch completes. I do NOT fan out when scenarios share state (e.g. login → navigate → logout must stay in one session).
 
 **What I must NEVER delegate:**
 
-- **Verdict assignment.** The PASS / FAIL / INCONCLUSIVE call is mine. A Task subagent can execute steps and capture evidence, but the verdict synthesis stays with me so the threshold is consistent.
+- **Verdict assignment.** The PASS / FAIL / INCONCLUSIVE call is mine. An Agent subagent can execute steps and capture evidence, but the verdict synthesis stays with me so the threshold is consistent.
 - **Screenshot authenticity.** I verify the screenshot path exists and is non-trivial size before asserting on it.
 
 **What I must NEVER do:**
@@ -410,7 +410,7 @@ Per [skill-invocation-protocol](../skills/amw-design-principles/references/skill
 
 - **Read skill files for know-how.** `Read skills/amw-dev-browser/SKILL.md`, `Read skills/amw-ux-evaluator/SKILL.md`, `Read skills/amw-ux-evaluator/references/TECH-uxeval-3-dimension-framework.md`.
 - **Run bin scripts directly.** `Bash: bash bin/amw-dev-browser-wrapper.sh shot <url> <out>`, `Bash: bash bin/amw-dev-browser-wrapper.sh mobile <url> <out>`, `Bash: bash bin/amw-dev-browser-wrapper.sh dom <url> <out>`, `Bash: bash bin/amw-dev-browser-wrapper.sh open <url>`, `Bash: bash bin/amw-dev-browser-wrapper.sh pass-through …`.
-- **Spawn `Task(subagent_type="general-purpose", ...)`** only for parallel-safe scenarios against the same artifact (independent state), each with its own dev-browser session.
+- **Spawn `Agent(subagent_type="general-purpose", ...)`** only for parallel-safe scenarios against the same artifact (independent state), each with its own dev-browser session.
 - **Reference other amw-* agents by name when documenting data hand-offs** — "functional keyboard-nav issue flagged; `amw-accessibility-auditor-agent` runs the full WCAG 2.4 audit via main-agent."
 
 ### DON'T
@@ -434,7 +434,7 @@ Input: test `file:///path/to/project/design/mockups/Landing Page.html` against t
 
 Screenshot count with the default policy (after-only, except click/fill steps): ~6 shots for a standard battery (1 desktop after-state per non-click scenario + 1 mobile after-state per mobile scenario + 1 before + 1 after for the CTA click step) — down from ~14 when every step captured before+after.
 
-Execution mode: host has 8 cores and 12 GB free → fan-out path taken. 5 parallel-safe scenarios (`no-console-errors`, `renders-above-fold`, `mobile-viewport-layout`, `accessibility-keyboard-nav`, `links-resolve`) run as concurrent Tasks (one dev-browser session each). `interactive-spot-checks` (serial-required) runs after the parallel batch in my persistent session. Wall-clock time drops from ~3 min (serial) to ~30 s (parallel batch) + ~30 s (serial tail) ≈ 60 s total.
+Execution mode: host has 8 cores and 12 GB free → fan-out path taken. 5 parallel-safe scenarios (`no-console-errors`, `renders-above-fold`, `mobile-viewport-layout`, `accessibility-keyboard-nav`, `links-resolve`) run as concurrent Agents (one dev-browser session each). `interactive-spot-checks` (serial-required) runs after the parallel batch in my persistent session. Wall-clock time drops from ~3 min (serial) to ~30 s (parallel batch) + ~30 s (serial tail) ≈ 60 s total.
 
 ```yaml
 ---
@@ -504,7 +504,7 @@ Tested the Landing Page against the default 5-scenario battery at desktop and mo
 
 ## Scenario summary
 
-Parallel-safe scenarios ran concurrently (5 Tasks); `interactive-spot-checks` ran serially after.
+Parallel-safe scenarios ran concurrently (5 Agents); `interactive-spot-checks` ran serially after.
 
 | Scenario | Mode | Desktop | Mobile | Evidence |
 |---|---|---|---|---|

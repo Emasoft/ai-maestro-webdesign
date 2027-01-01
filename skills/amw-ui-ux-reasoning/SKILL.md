@@ -82,7 +82,7 @@ See **Instructions** above — when design-principles routes here, emit exactly 
 - **At least three candidates per dimension.** Never a single recommendation — matches design-principles Rule 2.
 - **Palettes must be oklch-convertible** per **color-system** (link + TOC under Library inventory). If a palette can't be cleanly re-expressed in oklch, drop it.
 - **Font pairings must satisfy [typography-system](../amw-design-principles/typography-system.md)** — two-family limit, full weight coverage, Google-Fonts-available.
-> [typography-system.md] I. Modular type scale · II. Font-weight hierarchy (only 2–3 levels) · III. Line-height · IV. Letter-spacing · V. Font-pairing rules · VI. Recommended font stacks (avoiding AI slop) · VII. Fallback-stack syntax · VIII. Forbidden AI-giveaway fonts (T-043)
+  > [typography-system.md] I. Modular type scale · II. Font-weight hierarchy (only 2–3 levels) · III. Line-height · IV. Letter-spacing · V. Font-pairing rules · VI. Recommended font stacks (avoiding AI slop) · VII. Fallback-stack syntax · VIII. Forbidden AI-giveaway fonts (T-043)
 - **Does not emit HTML or code.** Output is named anchors. Handoff to `../amw-ascii-sketch/` is mandatory.
 - **Industry anti-patterns travel with every candidate.** If the rule for "finance" says avoid playful fonts and neon, the fallback output must annotate that constraint on fintech-leaning candidates.
 
@@ -91,25 +91,25 @@ See **Instructions** above — when design-principles routes here, emit exactly 
 Every technique is in `./references/TECH-*.md`. Each contains: What it does · When to use · How it works · Minimal example · Gotchas · Cross-references.
 
 - [TECH-uiux-design-system-generator](./references/TECH-uiux-design-system-generator.md) — end-to-end composition
-> [TECH-uiux-design-system-generator.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-uiux-design-system-generator.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 - [TECH-uiux-rules-catalog](./references/TECH-uiux-rules-catalog.md) — 161 reasoning rules
-> [TECH-uiux-rules-catalog.md] What it does · When to use · How it works · Minimal example · Gotchas · Top 10 distinctive rules — broken out as individual TECH files · Cross-references
+  > [TECH-uiux-rules-catalog.md] What it does · When to use · How it works · Minimal example · Gotchas · Top 10 distinctive rules — broken out as individual TECH files · Cross-references
 - [TECH-uiux-styles-catalog](./references/TECH-uiux-styles-catalog.md) — 67 named visual languages
-> [TECH-uiux-styles-catalog.md] What it does · When to use · How it works · Representative styles (partial list — full 67 are in the upstream corpus) · Minimal example · Gotchas · Cross-references
+  > [TECH-uiux-styles-catalog.md] What it does · When to use · How it works · Representative styles (partial list — full 67 are in the upstream corpus) · Minimal example · Gotchas · Cross-references
 - [TECH-uiux-palettes-catalog](./references/TECH-uiux-palettes-catalog.md) — 161 industry-matched palettes
-> [TECH-uiux-palettes-catalog.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-uiux-palettes-catalog.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 - [TECH-uiux-font-pairings-catalog](./references/TECH-uiux-font-pairings-catalog.md) — 57 heading+body combos
-> [TECH-uiux-font-pairings-catalog.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-uiux-font-pairings-catalog.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 - [TECH-uiux-lp-patterns-catalog](./references/TECH-uiux-lp-patterns-catalog.md) — 24 conversion-optimized structures
-> [TECH-uiux-lp-patterns-catalog.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-uiux-lp-patterns-catalog.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 - [TECH-uiux-pre-delivery-checklist](./references/TECH-uiux-pre-delivery-checklist.md) — universal pre-delivery checklist
-> [TECH-uiux-pre-delivery-checklist.md] What it does · When to use · How it works · Accessibility · Responsive · Performance · Interaction · Minimal example · Gotchas · Cross-references
+  > [TECH-uiux-pre-delivery-checklist.md] What it does · When to use · How it works · Accessibility · Responsive · Performance · Interaction · Minimal example · Gotchas · Cross-references
 - Industry-specific rules: [TECH-uiux-rule-fintech](./references/TECH-uiux-rule-fintech.md), [TECH-uiux-rule-food-restaurant](./references/TECH-uiux-rule-food-restaurant.md), [TECH-uiux-rule-healthcare](./references/TECH-uiux-rule-healthcare.md), [TECH-uiux-rule-luxury-ecommerce](./references/TECH-uiux-rule-luxury-ecommerce.md), [TECH-uiux-rule-saas-dashboard](./references/TECH-uiux-rule-saas-dashboard.md)
-> [TECH-uiux-rule-saas-dashboard.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
-> [TECH-uiux-rule-luxury-ecommerce.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
-> [TECH-uiux-rule-healthcare.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
-> [TECH-uiux-rule-food-restaurant.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
-> [TECH-uiux-rule-fintech.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-uiux-rule-saas-dashboard.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-uiux-rule-luxury-ecommerce.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-uiux-rule-healthcare.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-uiux-rule-food-restaurant.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-uiux-rule-fintech.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 
 ## Completion checklist
 
@@ -133,7 +133,7 @@ Verify every item before reporting complete. FAIL triggers a remediation loop.
 This skill produces TWO kinds of output:
 
 1. **Artifact(s)** — UI/UX reasoning notes (picked rules, palette, font pairing, pattern) as `.md`. Output path determined by **project inference** per [project-output-routing](../amw-design-principles/references/project-output-routing.md) (priority: user-supplied → framework convention → `./design/<subtype>/` → generic fallback → `/tmp/amw-ui-ux-reasoning-<slug>/` scratch).
-> [project-output-routing.md] When to consult this doc · Detection order · Per-artifact-type default subpath · Reconciliation when multiple candidates match · Edge cases · Quick-reference algorithm (pseudo-code) · Cross-references
+   > [project-output-routing.md] When to consult this doc · Detection order · Per-artifact-type default subpath · Reconciliation when multiple candidates match · Edge cases · Quick-reference algorithm (pseudo-code) · Cross-references
 2. **Job-completion report** at `$MAIN_ROOT/reports/webdesigner/<YYYYMMDD_HHMMSS±HHMM>_<title-slug>_<8-char-hash>.md` with sections: Inputs, Method, Artifacts (each `- <path> — <desc> — **How to use:** <tip> — **Next steps:** <followup>`), Checklist (PASS/FAIL/N/A), Deviations.
 
 Resolve `$MAIN_ROOT` via `git worktree list | head -n1 | awk '{print $1}'`. Every artifact MUST be linked.
@@ -141,7 +141,7 @@ Resolve `$MAIN_ROOT` via `git worktree list | head -n1 | awk '{print $1}'`. Ever
 ## Resources
 
 - Upstream: [amw-design-principles](../amw-design-principles/SKILL.md) (orchestrator); **color-system**, **typography-system**, **ai-slop-avoid** (each linked with its TOC embedded above); and [question-templates](../amw-design-principles/question-templates.md).
-> [question-templates.md] Universal must-ask (every design task) · Task-specific additions · Questions NOT to ask · Suggested format · Quick questions before we start · Design Read — declare before iterating · Tip
+  > [question-templates.md] Universal must-ask (every design task) · Task-specific additions · Questions NOT to ask · Suggested format · Quick questions before we start · Design Read — declare before iterating · Tip
 - Downstream: [amw-ascii-sketch](../amw-ascii-sketch/SKILL.md) — resumes variant exploration with picked anchors.
 
 ## Error Handling

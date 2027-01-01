@@ -32,72 +32,72 @@ mkdir -p "$OUT_BASE"
 
 # Preflight
 if ! command -v npx >/dev/null 2>&1; then
-  echo "ERROR: npx not found on PATH. Install Node.js ≥ 22 first." >&2
-  exit 1
+	echo "ERROR: npx not found on PATH. Install Node.js ≥ 22 first." >&2
+	exit 1
 fi
 
 # Quick detection — designlang is lazy-installed by npx on first use.
 if ! npx --no-install designlang --version >/dev/null 2>&1; then
-  echo "note: designlang not yet cached by npx — first call will download it" >&2
+	echo "note: designlang not yet cached by npx — first call will download it" >&2
 fi
 
 slugify() {
-  echo "$1" | sed -E 's#^https?://##; s#[^a-zA-Z0-9._-]+#-#g; s#^-+|-+$##g' | cut -c1-60
+	echo "$1" | sed -E 's#^https?://##; s#[^a-zA-Z0-9._-]+#-#g; s#^-+|-+$##g' | cut -c1-60
 }
 
 cmd="${1:-}"
 if [[ -z "$cmd" ]]; then
-  cat <<EOF
+	cat <<EOF
 Usage:
   $0 tokens <url> [out-dir]
   $0 colors <url>
   $0 fonts  <url>
   $0 css    <url> [out.css]
 EOF
-  exit 0
+	exit 0
 fi
 shift
 
 case "$cmd" in
-  tokens)
-    url="${1:?URL required}"
-    out_dir="${2:-$OUT_BASE/$(slugify "$url")}"
-    mkdir -p "$out_dir"
-    echo "→ designlang tokens  $url  →  $out_dir" >&2
-    # Use the documented flag surface. Fail loudly if it doesn't work so the
-    # user knows to pin designlang in /amw-init instead of silently getting a
-    # reduced-output fallback (fail-fast rule — no silent workarounds).
-    if ! npx designlang "$url" --out "$out_dir" --format all 2>&1; then
-      echo "ERROR: 'npx designlang \"$url\" --out \"$out_dir\" --format all' failed (see output above)." >&2
-      echo "       Run 'npx designlang --help' to verify the current flag surface." >&2
-      echo "       If it has changed, pin a known-good version in /amw-init." >&2
-      exit 1
-    fi
-    echo "$out_dir"
-    ;;
+tokens)
+	url="${1:?URL required}"
+	out_dir="${2:-$OUT_BASE/$(slugify "$url")}"
+	mkdir -p "$out_dir"
+	echo "→ designlang tokens  $url  →  $out_dir" >&2
+	# Use the documented flag surface. Fail loudly if it doesn't work so the
+	# user knows to pin designlang in /amw-init instead of silently getting a
+	# reduced-output fallback (fail-fast rule — no silent workarounds).
+	if ! npx designlang "$url" --out "$out_dir" --format all 2>&1; then
+		echo "ERROR: 'npx designlang \"$url\" --out \"$out_dir\" --format all' failed (see output above)." >&2
+		echo "       Run 'npx designlang --help' to verify the current flag surface." >&2
+		echo "       If it has changed, pin a known-good version in /amw-init." >&2
+		exit 1
+	fi
+	echo "$out_dir"
+	;;
 
-  colors)
-    url="${1:?URL required}"
-    echo "→ designlang colors  $url" >&2
-    npx designlang "$url" --format json --only colors
-    ;;
+colors)
+	url="${1:?URL required}"
+	echo "→ designlang colors  $url" >&2
+	npx designlang "$url" --format json --only colors
+	;;
 
-  fonts)
-    url="${1:?URL required}"
-    echo "→ designlang fonts  $url" >&2
-    npx designlang "$url" --format json --only typography
-    ;;
+fonts)
+	url="${1:?URL required}"
+	echo "→ designlang fonts  $url" >&2
+	npx designlang "$url" --format json --only typography
+	;;
 
-  css)
-    url="${1:?URL required}"
-    out="${2:-$OUT_BASE/$(slugify "$url").css}"
-    echo "→ designlang css  $url  →  $out" >&2
-    npx designlang "$url" --format css > "$out"
-    echo "$out"
-    ;;
+css)
+	url="${1:?URL required}"
+	out="${2:-$OUT_BASE/$(slugify "$url").css}"
+	echo "→ designlang css  $url  →  $out" >&2
+	npx designlang "$url" --format css >"$out"
+	echo "$out"
+	;;
 
-  *)
-    # Raw pass-through
-    exec npx designlang "$cmd" "$@"
-    ;;
+*)
+	# Raw pass-through
+	exec npx designlang "$cmd" "$@"
+	;;
 esac

@@ -1,0 +1,12 @@
+{
+  "extends": ["@commitlint/config-conventional"],
+  "rules": {
+    "body-max-line-length": [0],
+    "header-max-length": [2, "always", 110],
+    "type-enum": [
+      2,
+      "always",
+      ["build", "chore", "ci", "docs", "feat", "fix", "memory", "perf", "refactor", "revert", "style", "test"]
+    ]
+  }
+}
