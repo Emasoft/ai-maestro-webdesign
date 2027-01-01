@@ -106,8 +106,9 @@ def test_open_http_follows_http_only() -> None:
 
 
 BASH = shutil.which("bash") or "/bin/bash"
-# A quote that ends the string in the generated script if it is pasted in as is.
-EVIL_URL = 'https://example.com/?q="); injected(); ("'
+# A quote, a backslash and a line break: each breaks out of the string in the generated
+# script if the value is pasted in as is.
+EVIL_URL = 'https://example.com/?q="); injected(); ("\\ \n end'
 
 
 def _record_script(tmp_path: Path) -> tuple[dict[str, str], Path]:
@@ -171,7 +172,7 @@ def test_design_md_extractor_quotes_the_selector(tmp_path: Path) -> None:
     fake.parent.mkdir()
     fake.write_text(f'#!/bin/sh\n[ "$1" = --help ] && echo eval && exit\nprintf "%s\\n" "$@" > "{saved}"\n', encoding="utf-8")
     fake.chmod(0o755)
-    selector = 'h1"); injected(); ("'
+    selector = 'h1"); injected(); ("\\ \n end'
     subprocess.run(
         [BASH, str(BIN / "amw-design-md-from-url.sh"), "https://example.com", "--wait-for-selector", selector,
          "-o", str(tmp_path / "DESIGN.md")],
