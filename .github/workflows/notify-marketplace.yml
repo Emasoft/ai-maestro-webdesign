@@ -8,7 +8,10 @@ name: Notify Marketplace
 
 on:
   push:
-    branches: [main]
+    # [master, main] to match ci.yml and release.yml (audit row 8). With `[main]`
+    # alone, any plugin whose default branch is `master` never notified its
+    # marketplace — and silently, because the workflow simply never ran.
+    branches: [master, main]
     paths:
       - '.claude-plugin/plugin.json'
       - 'hooks/**'

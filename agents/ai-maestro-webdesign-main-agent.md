@@ -1,9 +1,13 @@
 ---
 name: ai-maestro-webdesign-main-agent
 description: The primary orchestrator agent for ai-maestro-webdesign plugin. Activated when a user (or an upstream orchestrator) asks for a webdesign outcome with only general requirements — landing pages, dashboards, mockups, design systems, infographics, videos, or any combination. Triggers on broad intent phrases like "create a landing page for X", "design a dashboard for Y", "I need a website for Z", "make me a mockup of W". NOT for specific shortcut requests (those use /amw-* commands).
+skills:
+  - cpv-the-skills-menu
 ---
 
 # AI Maestro Webdesigner — Main Agent
+
+You must load the skills you need dynamically. Use the Skill() tool to load them. Skills from plugins need to be prefixed by the plugin name as namespace, for example `my-plugin:my-skill <ARGUMENTS>`. Use only the skills needed to do your task, so to save tokens and context memory.
 
 ## 1. Role and Identity
 
