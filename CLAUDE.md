@@ -448,3 +448,18 @@ Re-run this assessment when bumping the plugin's minimum CC version, and update 
 - When in doubt about a source skill's capability, read its inventory entry first — do not re-explore the source.
 - The janitor SessionStart hook auto-appends a `JANITOR-WIKIMEM-INDEX` block to the working-tree end of THIS file: uncommitted hook-generated content in a tracked file. NEVER stage the block — default is stage-by-hunk; only when whole-file staging is unavoidable (merge/rebase resolution) remove the block lines first and expect that removal to ride the commit. The hook re-adds it on every session start (removal from HEAD was commit 4ca288f; root fix upstream: ai-maestro-janitor#328). REMOVE THIS LINE when #328 ships and the hook stops touching this file.
 
+<+-+-JANITOR-WIKIMEM-INDEX-START-(do-not-modify)-+-+> v1 digest=d173d01223d8 generated=2026-10-30T04:20:37+0100
+## Wikimem index (PROJECT scope) — recall by symptom, read on demand
+
+Deep knowledge lives in these pages, not in this file. Search: `memgrep recall "<symptom>" .claude/project/memory`.
+
+**architecture-hub** — webdesign plugin architecture overview
+- [architecture-hub](.claude/project/memory/architecture-hub.md) — webdesign plugin architecture overview
+  - [cpv-gate-blocked-by-hyperframes-submodule](.claude/project/memory/cpv-gate-blocked-by-hyperframes-submodule.md) — CPV full plugin validation says INVALID
+  - [cpv-publish-pipeline-canon](.claude/project/memory/cpv-publish-pipeline-canon.md) — how does webdesign publish
+
+**Other topics**
+- [baseline-ruleset-definition-unresolved](.claude/project/memory/baseline-ruleset-definition-unresolved.md) — should I add required_linear_history to baseline-history-protect
+- [skill-trigger-collision-ratchet](.claude/project/memory/skill-trigger-collision-ratchet.md) — why is HIGH_BASELINE 1 in test_skill_trigger_collisions
+- [upstream-spec-drift-check](.claude/project/memory/upstream-spec-drift-check.md) — has the ai-maestro role-plugins spec changed since we conformed
+<+-+-JANITOR-WIKIMEM-INDEX-END-(do-not-modify)-+-+>
