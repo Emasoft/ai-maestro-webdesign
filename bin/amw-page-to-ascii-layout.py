@@ -79,6 +79,8 @@ import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from amw_http import open_http
+
 # ── Repo conventions ────────────────────────────────────────────────────────
 MAX_WIDTH = 78            # hard cap shared with bin/amw-ascii-render.py
 BIN_DIR = Path(__file__).resolve().parent
@@ -836,7 +838,7 @@ def main(argv: list[str]) -> int:
             req = urllib.request.Request(
                 target, headers={"User-Agent": "amw-page-to-ascii-layout"}
             )
-            with urllib.request.urlopen(req, timeout=args.timeout) as resp:
+            with open_http(req, timeout=args.timeout) as resp:
                 ctype = resp.headers.get("Content-Type", "")
                 if ctype.lower().startswith("image/"):
                     _refuse_png()

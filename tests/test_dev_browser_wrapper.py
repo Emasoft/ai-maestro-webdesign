@@ -47,7 +47,7 @@ def test_shot_produces_a_png(tmp_path):
     """`shot <url> out.png` writes a real PNG file (magic bytes present)."""
     out = tmp_path / "shot.png"
     r = subprocess.run(
-        ["bash", str(WRAPPER), "shot", _page(tmp_path), str(out)],
+        [shutil.which("bash") or "/bin/bash", str(WRAPPER), "shot", _page(tmp_path), str(out)],
         capture_output=True, text=True, timeout=TIMEOUT,
     )
     assert r.returncode == 0, r.stdout + r.stderr
@@ -59,7 +59,7 @@ def test_dom_returns_expected_json_shape(tmp_path):
     """`dom <url> out.json` writes parseable JSON carrying the design-extract subset."""
     out = tmp_path / "dom.json"
     r = subprocess.run(
-        ["bash", str(WRAPPER), "dom", _page(tmp_path), str(out)],
+        [shutil.which("bash") or "/bin/bash", str(WRAPPER), "dom", _page(tmp_path), str(out)],
         capture_output=True, text=True, timeout=TIMEOUT,
     )
     assert r.returncode == 0, r.stdout + r.stderr

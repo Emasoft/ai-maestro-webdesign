@@ -50,6 +50,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import subprocess
 import sys
 from datetime import datetime
@@ -70,14 +71,17 @@ SKELETON_TOKENS = {
 
 def main_root() -> Path:
     """Resolve the main-repo root (worktree-safe) for the report path."""
+    git = shutil.which("git")
+    if git is None:
+        return REPO_ROOT
     try:
         out = subprocess.run(
-            ["git", "-C", str(REPO_ROOT), "worktree", "list"],
+            [git, "-C", str(REPO_ROOT), "worktree", "list"],
             capture_output=True, text=True, check=True,
         ).stdout
         first = out.splitlines()[0].split()[0]
         return Path(first)
-    except (subprocess.CalledProcessError, IndexError, FileNotFoundError):
+    except (subprocess.CalledProcessError, IndexError):
         return REPO_ROOT
 
 
@@ -176,16 +180,19 @@ def inject(style_name: str, slots: dict[str, str], out_html: Path) -> list[str]:
 
 def png_dims(png: Path) -> tuple[int, int] | None:
     """Return (w, h) of a PNG via macOS `sips`, or None on failure."""
+    sips = shutil.which("sips")
+    if sips is None:
+        return None
     try:
         out = subprocess.run(
-            ["sips", "-g", "pixelWidth", "-g", "pixelHeight", str(png)],
+            [sips, "-g", "pixelWidth", "-g", "pixelHeight", str(png)],
             capture_output=True, text=True, check=True,
         ).stdout
         w = re.search(r"pixelWidth:\s*(\d+)", out)
         h = re.search(r"pixelHeight:\s*(\d+)", out)
         if w and h:
             return int(w.group(1)), int(h.group(1))
-    except (subprocess.CalledProcessError, FileNotFoundError):
+    except subprocess.CalledProcessError:
         pass
     return None
 
@@ -272,7 +279,7 @@ def run_one(md: Path, sweep_dir: Path, min_png_bytes: int) -> dict:
     # Drive the fixed-viewport parity harness: source == mine == the injected
     # skeleton → JOD is the render-determinism score.
     proc = subprocess.run(
-        ["bash", str(VERIFY),
+        [shutil.which("bash") or "/bin/bash", str(VERIFY),
          "--id", sid,
          "--source", str(mine_html),
          "--mine", str(mine_html),

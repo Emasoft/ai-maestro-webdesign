@@ -357,15 +357,18 @@ def _parse_svg_to_ir(
     """
     # Use ElementTree from stdlib. Strip the default SVG namespace so our
     # xpath-ish `.findall('rect')` actually matches.
-    import xml.etree.ElementTree as ET
+    import xml.etree.ElementTree as ET  # nosec B405 - entity declarations refused below
 
     # Strip namespace declarations — ET's namespace handling is awkward.
     source_clean = re.sub(r'\sxmlns(:[a-zA-Z0-9_-]+)?="[^"]*"', "", svg_source)
     # Strip namespace prefixes on tags (e.g. `<svg:rect>` -> `<rect>`).
     source_clean = re.sub(r"<(/?)([a-zA-Z0-9_-]+:)", r"<\1", source_clean)
 
+    if "<!ENTITY" in source_clean.upper():
+        print("parse-html-diagram: SVG with entity declarations is refused", file=sys.stderr)
+        return None
     try:
-        root = ET.fromstring(source_clean)
+        root = ET.fromstring(source_clean)  # nosec B314 - entity declarations refused above
     except ET.ParseError as exc:
         print(f"parse-html-diagram: SVG parse error: {exc}", file=sys.stderr)
         return None

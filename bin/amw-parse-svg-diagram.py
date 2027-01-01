@@ -98,7 +98,7 @@ import pathlib
 import re
 import statistics
 import sys
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as ET  # nosec B405 - parse_svg refuses entity declarations
 from typing import Any, Dict, List, Optional, Tuple
 
 IR_VERSION = "diagram-ir/1.0"
@@ -649,7 +649,11 @@ def _validate_ir(ir: Dict[str, Any]) -> List[str]:
 
 def parse_svg(svg_text: str) -> Dict[str, Any]:
     """Parse SVG source text into a diagram-IR dict."""
-    root = ET.fromstring(svg_text)
+    # Entity declarations are the only way a small SVG can expand without limit or pull
+    # in other files. Diagrams never need them.
+    if "<!ENTITY" in svg_text.upper():
+        raise ValueError("SVG with entity declarations is refused")
+    root = ET.fromstring(svg_text)  # nosec B314 - entity declarations refused above
     if _lname(root.tag) != "svg":
         raise ValueError(f"root element is <{_lname(root.tag)}>, expected <svg>")
 

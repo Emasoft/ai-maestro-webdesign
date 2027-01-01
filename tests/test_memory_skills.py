@@ -86,13 +86,13 @@ def test_grep_fallback_recall_finds_by_symptom(tmp_path: Path) -> None:
     memdir = tmp_path / "memory"
     _plant_note(memdir)
     hit = subprocess.run(
-        ["grep", "-rliE", "bash command hangs", str(memdir)],
+        [shutil.which("grep") or "/usr/bin/grep", "-rliE", "bash command hangs", str(memdir)],
         capture_output=True,
         text=True,
     )
     assert "zprofile-keychain-hang.md" in hit.stdout
     miss = subprocess.run(
-        ["grep", "-rliE", "tailwind gradient slop", str(memdir)],
+        [shutil.which("grep") or "/usr/bin/grep", "-rliE", "tailwind gradient slop", str(memdir)],
         capture_output=True,
         text=True,
     )
@@ -101,12 +101,13 @@ def test_grep_fallback_recall_finds_by_symptom(tmp_path: Path) -> None:
 
 def test_memgrep_recall_finds_by_symptom(tmp_path: Path) -> None:
     """If memgrep is installed, `memgrep recall <symptom> <memdir>` returns the planted note (real binary)."""
-    if shutil.which("memgrep") is None:
+    memgrep = shutil.which("memgrep")
+    if memgrep is None:
         pytest.skip("memgrep not on PATH — the grep fallback test covers the recall contract")
     memdir = tmp_path / "memory"
     _plant_note(memdir)
     r = subprocess.run(
-        ["memgrep", "recall", "bash command hangs at keychain", str(memdir)],
+        [memgrep, "recall", "bash command hangs at keychain", str(memdir)],
         capture_output=True,
         text=True,
     )

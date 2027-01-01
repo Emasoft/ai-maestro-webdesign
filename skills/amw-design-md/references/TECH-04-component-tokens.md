@@ -92,7 +92,7 @@ button-primary-hover:
   backgroundColor: "{colors.primary-hover}"   # only the changed prop
 ```
 
-This keeps the file scanable. A variant that re-declares all base properties is verbose but accepted.
+This keeps the file scannable. A variant that re-declares all base properties is verbose but accepted.
 
 ### Composite token references allowed inside `components.*`
 

@@ -52,7 +52,7 @@ import shutil
 import subprocess
 import sys
 
-SECRET_NAME_DEFAULT = "MARKETPLACE_PAT"
+SECRET_NAME_DEFAULT = "MARKETPLACE_PAT"  # nosec B105 - the name of the secret, not its value
 # Default env-var lookup order. Tries PAT_MARKETPLACE first (the
 # convention recommended by the doctor agent's Phase 6.5 audit), then
 # MARKETPLACE_PAT (the original name kept for backward compat). The

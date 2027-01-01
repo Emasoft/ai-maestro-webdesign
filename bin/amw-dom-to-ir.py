@@ -79,6 +79,7 @@ import argparse
 import json
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -86,6 +87,8 @@ import urllib.request
 from html.parser import HTMLParser
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.error import HTTPError, URLError
+
+from amw_http import open_http
 
 IR_VERSION = "diagram-ir/1.0"
 SOURCE_FORMAT = "html"
@@ -194,7 +197,7 @@ def _is_png_path(path: pathlib.Path) -> bool:
 def _head_content_type(url: str) -> Optional[str]:
     """HEAD-check a URL and return the Content-Type header (lower-cased)."""
     req = urllib.request.Request(url, method="HEAD")
-    with urllib.request.urlopen(req, timeout=15) as resp:  # noqa: S310
+    with open_http(req, timeout=15) as resp:
         return (resp.headers.get("Content-Type") or "").lower()
 
 
@@ -257,7 +260,7 @@ class _LandmarkCollector(HTMLParser):
             )
             return
         if t in SEMANTIC_TAGS:
-            lm = {
+            lm: Dict[str, Any] = {
                 "tag": t,
                 "attrs": attrs,
                 "heading": None,
@@ -492,6 +495,9 @@ def _fetch_via_dev_browser(url: str, out_html_path: pathlib.Path) -> None:
             f"dev-browser wrapper not found at {DEV_BROWSER_WRAPPER}; "
             "run /amw-init to install it."
         )
+    dev_browser = shutil.which("dev-browser")
+    if dev_browser is None:
+        raise RuntimeError("dev-browser is not on PATH; run /amw-init to install it.")
     # amw-dev-browser-wrapper.sh has no "html" subcommand — we use the raw
     # pass-through with eval and return document.documentElement.outerHTML.
     script = (
@@ -503,7 +509,7 @@ def _fetch_via_dev_browser(url: str, out_html_path: pathlib.Path) -> None:
     try:
         result = subprocess.run(
             [
-                "dev-browser",
+                dev_browser,
                 "eval",
                 "--url",
                 url,
@@ -541,7 +547,7 @@ def _fetch_via_urllib(url: str, out_html_path: pathlib.Path) -> None:
     req = urllib.request.Request(
         url, headers={"User-Agent": "ai-maestro-webdesign/dom-to-ir"}
     )
-    with urllib.request.urlopen(req, timeout=15) as resp:  # noqa: S310
+    with open_http(req, timeout=15) as resp:
         raw = resp.read()
     out_html_path.write_bytes(raw)
 
