@@ -11,7 +11,7 @@ description: Install and configure shadcn/ui for Remix.
 
 <Steps>
 
-### Create project
+## Create project
 
 Start by creating a new Remix project using `create-remix`:
 
@@ -19,7 +19,7 @@ Start by creating a new Remix project using `create-remix`:
 npx create-remix@latest my-app
 ```
 
-### Run the CLI
+## Run the CLI
 
 Run the `shadcn` init command to setup your project:
 
@@ -27,7 +27,7 @@ Run the `shadcn` init command to setup your project:
 npx shadcn@latest init
 ```
 
-### Configure components.json
+## Configure components.json
 
 You will be asked a few questions to configure `components.json`:
 
@@ -35,7 +35,7 @@ You will be asked a few questions to configure `components.json`:
 Which color would you like to use as base color? › Neutral
 ```
 
-### App structure
+## App structure
 
 <Callout>
 
@@ -48,7 +48,7 @@ Which color would you like to use as base color? › Neutral
 - The `app/lib` folder contains all the utility functions. We have a `utils.ts` where we define the `cn` helper.
 - The `app/tailwind.css` file contains the global CSS.
 
-### Install Tailwind CSS
+## Install Tailwind CSS
 
 ```bash
 npm install -D tailwindcss@latest autoprefixer@latest
@@ -77,7 +77,7 @@ export default {
 };
 ```
 
-### Add `tailwind.css` to your app
+## Add `tailwind.css` to your app
 
 In your `app/root.tsx` file, import the `tailwind.css` file:
 
@@ -90,7 +90,7 @@ export const links: LinksFunction = () => [
 ]
 ```
 
-### That's it
+## That's it
 
 You can now start adding components to your project.
 
