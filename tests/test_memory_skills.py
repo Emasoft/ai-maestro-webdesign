@@ -104,6 +104,7 @@ def test_memgrep_recall_finds_by_symptom(tmp_path: Path) -> None:
     memgrep = shutil.which("memgrep")
     if memgrep is None:
         pytest.skip("memgrep not on PATH — the grep fallback test covers the recall contract")
+    assert memgrep
     memdir = tmp_path / "memory"
     _plant_note(memdir)
     r = subprocess.run(

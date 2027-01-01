@@ -44,12 +44,13 @@ def test_open_http_refuses_file_urls(tmp_path: Path) -> None:
         _load("amw_http").open_http(request, timeout=5)
 
 
-def test_parse_svg_refuses_entity_declarations() -> None:
-    """The SVG parser refuses entity declarations and still reads plain SVG."""
+def test_parse_svg_refuses_internal_dtd() -> None:
+    """The SVG parser refuses an internal DTD subset and still reads SVG with a plain DOCTYPE."""
     module = _load("amw-parse-svg-diagram")
-    with pytest.raises(ValueError, match="entity declarations"):
+    with pytest.raises(ValueError, match="internal document type"):
         module.parse_svg(ENTITY_SVG)
-    plain = '<svg xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="80" height="40"/></svg>'
+    plain = '<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">'
+    plain += '<svg xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="80" height="40"/></svg>'
     assert module.parse_svg(plain)["nodes"]
 
 
@@ -151,3 +152,27 @@ def test_design_md_extractor_refuses_other_schemes(tmp_path: Path, url: str) -> 
     assert result.returncode == 2
     assert "only http(s)" in result.stderr
     assert not out.exists()
+
+
+def test_layout_tool_quotes_the_url(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The layout tool puts the URL into its script as one quoted string."""
+    env, saved = _record_script(tmp_path)
+    monkeypatch.setenv("PATH", env["PATH"])
+    _load("amw-page-to-ascii-layout").capture_geometry_browser(EVIL_URL, headless=True, timeout_s=10)
+    assert f"page.goto({json.dumps(EVIL_URL)}, " in saved.read_text(encoding="utf-8")
+
+
+def test_design_md_extractor_quotes_the_selector(tmp_path: Path) -> None:
+    """A quote in --wait-for-selector stays inside the string of the expression."""
+    saved = tmp_path / "args.txt"
+    fake = tmp_path / "bin" / "dev-browser"
+    fake.parent.mkdir()
+    fake.write_text(f'#!/bin/sh\n[ "$1" = --help ] && echo eval && exit\nprintf "%s\\n" "$@" > "{saved}"\n', encoding="utf-8")
+    fake.chmod(0o755)
+    selector = 'h1"); injected(); ("'
+    subprocess.run(
+        [BASH, str(BIN / "amw-design-md-from-url.sh"), "https://example.com", "--wait-for-selector", selector,
+         "-o", str(tmp_path / "DESIGN.md")],
+        env={**os.environ, "PATH": f"{fake.parent}{os.pathsep}{os.environ['PATH']}"}, capture_output=True, timeout=60,
+    )
+    assert f"page.waitForSelector({json.dumps(selector)}, " in saved.read_text(encoding="utf-8")
