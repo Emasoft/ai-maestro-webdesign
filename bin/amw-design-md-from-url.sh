@@ -240,7 +240,7 @@ run_dev_browser_tier() {
 		WAIT_PREFIX="await page.waitForSelector(\"${WAIT_FOR_SELECTOR}\", { timeout: 10000 });"
 	fi
 
-	if "$WRAPPER" --help 2>&1 | grep -q "eval"; then
+	if grep -q "eval" <<<"$("$WRAPPER" --help 2>&1)"; then
 		if [ -n "$WAIT_FOR_SELECTOR" ]; then
 			# Inject wait-selector into a wrapper async expression
 			local FULL_JS="(async () => { ${WAIT_PREFIX} return ${EXTRACT_JS} })()"
@@ -286,9 +286,9 @@ run_curl_tier() {
 
 	curl -sSL --max-time 15 -A "Mozilla/5.0 (compatible; amw-design-md/0.1)" \
 		"$URL" -o "$HTML_TMP" 2>/dev/null || {
-		echo "Error: curl fetch failed for URL: $URL" >&2
-		return 2
-	}
+			echo "Error: curl fetch failed for URL: $URL" >&2
+			return 2
+		}
 
 	python3 - "$HTML_TMP" "$TMP_JSON" "$URL" <<'PYCURL'
 import sys
@@ -536,7 +536,7 @@ fi
 if [ "$EXTRACT_STATES" = "1" ] && [ -z "$FROM_SNAPSHOT" ]; then
 	if [ ! -x "$WRAPPER" ]; then
 		echo "Warning: dev-browser wrapper unavailable — skipping state extraction." >&2
-	elif ! "$WRAPPER" --help 2>&1 | grep -q "eval"; then
+	elif ! grep -q "eval" <<<"$("$WRAPPER" --help 2>&1)"; then
 		echo "Warning: dev-browser wrapper does not expose 'eval' — skipping state extraction." >&2
 	else
 		STATE_PROBE_JS='

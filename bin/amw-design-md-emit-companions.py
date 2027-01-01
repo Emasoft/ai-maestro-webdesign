@@ -38,6 +38,7 @@ except ImportError:
 # Frontmatter split shared with contrast/showcase/dtcg-export (jscpd dedup).
 from amw_design_md_common import split_frontmatter
 
+
 def parse_frontmatter(content: str) -> dict:
     fm_text = split_frontmatter(content)
     if fm_text is None:

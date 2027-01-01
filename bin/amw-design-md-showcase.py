@@ -171,8 +171,6 @@ def resolve_ref(value: Any, fm: dict) -> Any:
 from amw_design_md_common import (  # noqa: E402
     HEX_RE,
     contrast_ratio,
-    hex_to_rgb,
-    relative_luminance,
     split_frontmatter,
 )
 
