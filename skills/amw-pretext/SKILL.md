@@ -78,18 +78,18 @@ Each TECH file under `./references/` contains a "Minimal example" section with n
 
 - **Input:** "make this textarea auto-height as the user types"
 - **Routing:** Decision tree → "Workflow assembly" → [TECH-71](references/TECH-71-auto-height-textarea.md)
-> [TECH-71-auto-height-textarea.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-71-auto-height-textarea.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 - **Output:** ~80 LOC component using `prepare()` once at mount, `layout()` per keystroke, `whiteSpace: pre-wrap` parity per [TECH-15](references/TECH-15-textarea-prewrap.md), wrapper module per [TECH-64](references/TECH-64-wrapper-module.md). Saved to the project's component folder (Vite layout → *src/components/AutoTextarea.tsx*).
-> [TECH-64-wrapper-module.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
-> [TECH-15-textarea-prewrap.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-64-wrapper-module.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-15-textarea-prewrap.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 
 **Concrete example — virtualized list with variable-height rows:**
 
 - **Input:** "render a 10k-row chat log with smooth scrolling"
 - **Routing:** Decision tree → "Workflow assembly" → [TECH-68](references/TECH-68-virtualized-list.md), companion measurement [TECH-14](references/TECH-14-dom-free-height.md) and [TECH-18](references/TECH-18-font-string-parity.md)
-> [TECH-18-font-string-parity.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
-> [TECH-14-dom-free-height.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
-> [TECH-68-virtualized-list.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-18-font-string-parity.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-14-dom-free-height.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
+  > [TECH-68-virtualized-list.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 - **Output:** virtualized-list component that pre-measures every row height in a single `prepare()` pass, stores them in a binary index for O(log n) scroll-to-row, and layouts only the visible window. No row reflow on resize — call `clearCache()` and re-measure (TECH-66).
 
 ## Error Handling
@@ -106,18 +106,18 @@ Each TECH file under `./references/` contains a "Minimal example" section with n
 
 - [SKILL](../amw-design-principles/SKILL.md) — orchestrator; pretext must reuse the design-principles typography tokens, not introduce new fonts.
 - [typography-system](../amw-design-principles/typography-system.md) — type scale + families pretext extends (never replaces).
-> [typography-system.md] I. Modular type scale · II. Font-weight hierarchy (only 2–3 levels) · III. Line-height · IV. Letter-spacing · V. Font-pairing rules · VI. Recommended font stacks (avoiding AI slop) · VII. Fallback-stack syntax · VIII. Forbidden AI-giveaway fonts (T-043)
+  > [typography-system.md] I. Modular type scale · II. Font-weight hierarchy (only 2–3 levels) · III. Line-height · IV. Letter-spacing · V. Font-pairing rules · VI. Recommended font stacks (avoiding AI slop) · VII. Fallback-stack syntax · VIII. Forbidden AI-giveaway fonts (T-043)
 - [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) — review every kinetic / calligram output against item 9 (over-cute effects).
-> [ai-slop-avoid.md] I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
+  > [ai-slop-avoid.md] I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
 - [`../amw-design-principles/starter-components/animations.html`](../amw-design-principles/starter-components/animations.html) — Stage + Sprite timeline; pretext kinetic work composes with this, not with Framer Motion / GSAP (banned plugin-wide).
 - [SKILL](../amw-mermaid-render/SKILL.md) — pretext is NOT a diagram skill. For diagrams, the plugin has dedicated ASCII / Mermaid / SVG paths.
 - [_index](references/_index.md) — flat catalog of every TECH-NN file.
-> [_index.md] API functions (TECH-01 — TECH-13) · Measurement prerequisites (TECH-14 — TECH-18) · Layout patterns / obstacle routing (TECH-19 — TECH-31) · Typography techniques (TECH-32 — TECH-44) · Motion / interactive demos (TECH-45 — TECH-55) · Tables (TECH-56 — TECH-58) · Integration patterns (TECH-59 — TECH-66) · Workflow assemblies (TECH-67 — TECH-71) · Consult / decision-routing (TECH-72 — TECH-78) · Cross-references
+  > [_index.md] API functions (TECH-01 — TECH-13) · Measurement prerequisites (TECH-14 — TECH-18) · Layout patterns / obstacle routing (TECH-19 — TECH-31) · Typography techniques (TECH-32 — TECH-44) · Motion / interactive demos (TECH-45 — TECH-55) · Tables (TECH-56 — TECH-58) · Integration patterns (TECH-59 — TECH-66) · Workflow assemblies (TECH-67 — TECH-71) · Consult / decision-routing (TECH-72 — TECH-78) · Cross-references
 
 ## Non-negotiables
 
 - Never activate on "make the type nice" / "pick a font" — those belong to [typography-system](../amw-design-principles/typography-system.md).
-> [typography-system.md] I. Modular type scale · II. Font-weight hierarchy (only 2–3 levels) · III. Line-height · IV. Letter-spacing · V. Font-pairing rules · VI. Recommended font stacks (avoiding AI slop) · VII. Fallback-stack syntax · VIII. Forbidden AI-giveaway fonts (T-043)
+  > [typography-system.md] I. Modular type scale · II. Font-weight hierarchy (only 2–3 levels) · III. Line-height · IV. Letter-spacing · V. Font-pairing rules · VI. Recommended font stacks (avoiding AI slop) · VII. Fallback-stack syntax · VIII. Forbidden AI-giveaway fonts (T-043)
 - No Framer Motion, no GSAP — plugin-wide ban. Pretext's frame-by-frame Canvas / SVG approach IS the approved kinetic-text alternative.
 - The font string passed to `prepare()` MUST be loaded and byte-identical to what the renderer uses.
 - `prepare()` MUST live outside animation / render loops. `layout()` is the hot path.

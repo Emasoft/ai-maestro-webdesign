@@ -171,9 +171,9 @@ Skills that produce pages using this library MUST run this checklist before deli
 
 - **Aesthetic presets that USE this skill:**
   - [S-018-understated-elegance](../amw-design-system-presets/references/S-018-understated-elegance.md) — soft / light variant.
-> [S-018-understated-elegance.md] Identity · Token block · "Breaks if" invariants · Canonical render-test pointer · Render-test verdict · Cross-references
+    > [S-018-understated-elegance.md] Identity · Token block · "Breaks if" invariants · Canonical render-test pointer · Render-test verdict · Cross-references
   - [S-034-liquid-glass](../amw-design-system-presets/references/S-034-liquid-glass.md) — full visionOS variant.
-> [S-034-liquid-glass.md] Identity · Token block · "Breaks if" invariants · Canonical render-test pointer · Render-test verdict · Cross-references
+    > [S-034-liquid-glass.md] Identity · Token block · "Breaks if" invariants · Canonical render-test pointer · Render-test verdict · Cross-references
 - **Sibling aesthetic skills:**
   - [SKILL](../amw-evangelion-design/SKILL.md) — the polar-opposite aesthetic (severe geometry, no glass, restrained color).
 - **Orchestrator:** [SKILL](../amw-design-principles/SKILL.md).

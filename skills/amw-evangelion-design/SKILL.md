@@ -33,7 +33,7 @@ This skill ships:
 - **Composition** patterns and the six layout archetypes.
 - **Motion** vocabulary (state-driven, not ornamental).
 - A pitfalls reference at [TECH-pitfalls](references/TECH-pitfalls.md).
-> [TECH-pitfalls.md] Too literal — copying frames instead of extracting principles · Information overload without hierarchy · Missing context cues — users get lost in complexity · Style over function — looks cool, but unusable · Ignoring accessibility — colour and contrast issues · Discipline comparison — NERV UI vs generic sci-fi
+  > [TECH-pitfalls.md] Too literal — copying frames instead of extracting principles · Information overload without hierarchy · Missing context cues — users get lost in complexity · Style over function — looks cool, but unusable · Ignoring accessibility — colour and contrast issues · Discipline comparison — NERV UI vs generic sci-fi
 
 It does **not** ship: licensed franchise glyphs, Japanese text as decoration, exact recreations of NERV HQ panels, or generic "neon cyberpunk." The whole point of the skill is the discipline that separates the look from generic sci-fi.
 

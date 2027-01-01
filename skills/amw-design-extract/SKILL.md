@@ -102,14 +102,23 @@ See the worked examples in the per-mode sub-sections above and in references/.
 Every technique is documented as a single reference file under `./references/`. Read only the file whose TOC matches the current need.
 
 - [TECH-designlang-basic-extraction](./references/TECH-designlang-basic-extraction.md) — Basic URL extraction (`designlang <url>`)
+  > [TECH-designlang-basic-extraction.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 - [TECH-designlang-brands](./references/TECH-designlang-brands.md) — N-way brand comparison matrix
+  > [TECH-designlang-brands.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 - [TECH-designlang-dark-mode](./references/TECH-designlang-dark-mode.md) — `--dark` extraction
+  > [TECH-designlang-dark-mode.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 - [TECH-designlang-diff](./references/TECH-designlang-diff.md) — pairwise brand comparison
+  > [TECH-designlang-diff.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 - [TECH-designlang-full-mode](./references/TECH-designlang-full-mode.md) — `--full` everything-at-once
+  > [TECH-designlang-full-mode.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 - [TECH-designlang-interactions](./references/TECH-designlang-interactions.md) — hover / focus / active state capture
+  > [TECH-designlang-interactions.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 - [TECH-designlang-responsive](./references/TECH-designlang-responsive.md) — `--responsive` breakpoint capture
+  > [TECH-designlang-responsive.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 - [TECH-designlang-score](./references/TECH-designlang-score.md) — `designlang score` design-quality scoring
+  > [TECH-designlang-score.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 - [TECH-designlang-screenshots](./references/TECH-designlang-screenshots.md) — `--screenshots` component capture
+  > [TECH-designlang-screenshots.md] What it does · When to use · How it works · Minimal example · Gotchas · Cross-references
 
 Each reference contains: What it does · When to use · How it works · Minimal example · Gotchas · Cross-references.
 

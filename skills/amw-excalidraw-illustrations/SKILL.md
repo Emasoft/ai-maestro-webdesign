@@ -130,10 +130,10 @@ ship un-verified output and do not invent a text-overlay fix without asking.
 - [SKILL](../amw-design-principles/SKILL.md) — orchestrator (three hard
   rules apply; "three variants" means three concepts BEFORE any Gemini call).
 - [ai-slop-avoid](../amw-design-principles/ai-slop-avoid.md) — exception
-> [ai-slop-avoid.md] I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
+  > [ai-slop-avoid.md] I. Visual style · II. Typography · III. Layout · IV. Content and copy · V. Interaction and motion · VI. Color · Self-check workflow · VII. Content density principle (positive stance) · VIII. Content anti-patterns (T-042) · IX. Anti-AI-cliché visual checklist (T-044) · X. Production-test tells (taste-skill, MIT)
   to item 3 within stated constraints; never extend beyond Excalidraw.
 - [color-system](../amw-design-principles/color-system.md) —
-> [color-system.md] I. Always prefer oklch over rgb / hex / hsl · II. WCAG contrast — hard requirement · III. Palette structure (cap at 5–7 colors) · IV. Dark mode is not a simple inversion · V. Color temperature · VI. Palette inspiration libraries (use these instead of inventing) · VII. Self-check list
+  > [color-system.md] I. Always prefer oklch over rgb / hex / hsl · II. WCAG contrast — hard requirement · III. Palette structure (cap at 5–7 colors) · IV. Dark mode is not a simple inversion · V. Color temperature · VI. Palette inspiration libraries (use these instead of inventing) · VII. Self-check list
   [typography-system](../amw-design-principles/typography-system.md) — palette + type floors.
 > [typography-system.md] I. Modular type scale · II. Font-weight hierarchy (only 2–3 levels) · III. Line-height · IV. Letter-spacing · V. Font-pairing rules · VI. Recommended font stacks (avoiding AI slop) · VII. Fallback-stack syntax · VIII. Forbidden AI-giveaway fonts (T-043)
 - [SKILL](../amw-ascii-sketch/SKILL.md) — pre-Gemini composition pass.
@@ -142,9 +142,9 @@ ship un-verified output and do not invent a text-overlay fix without asking.
 - `/amw-doctor` — reports `GEMINI_API_KEY` presence.
 - `/amw-init` Section 7 — optional Pillow install.
 - [CATALOG](references/CATALOG.md) — single entry into all `TECH-*.md`.
-> [CATALOG.md] Decision tree (top-down) · Per-technique TOC index · Cross-references
+  > [CATALOG.md] Decision tree (top-down) · Per-technique TOC index · Cross-references
 - [prompt-template-en](references/prompt-template-en.md) /
-> [prompt-template-en.md] Example concept: "Realism vs Naturalism — art history lesson" · Notes on this shape
+  > [prompt-template-en.md] Example concept: "Realism vs Naturalism — art history lesson" · Notes on this shape
   [prompt-template-es](references/prompt-template-es.md) — filled examples.
 > [prompt-template-es.md] Ejemplo de concepto: "Modernismo, Generación del 98 y Vanguardias — clase de literatura" · Notas sobre esta estructura
 - `scripts/generate.py` — two-phase fallback generator with Pillow.

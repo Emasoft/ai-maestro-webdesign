@@ -40,11 +40,11 @@ The user describes the sound in plain language. Ask clarifying questions using t
 
    Then paste the output back. When a sound profile is provided:
    1. Load [audio-file-references](references/audio-file-references.md) for interpretation guidance
-> [audio-file-references.md] What Is a Sound Profile? · How to Use a Sound Profile · Field Reference · Analysis-to-Category Mapping · Brightness Mapping (Spectral Centroid → Vocabulary Bridge) · Envelope → Vocabulary Bridge · Harmonic Content → Synthesis Approach · Limitations
+      > [audio-file-references.md] What Is a Sound Profile? · How to Use a Sound Profile · Field Reference · Analysis-to-Category Mapping · Brightness Mapping (Spectral Centroid → Vocabulary Bridge) · Envelope → Vocabulary Bridge · Harmonic Content → Synthesis Approach · Limitations
    2. Read the `synthesis_suggestion` block for initial parameters
    3. Match to the closest **sound category** using `recipe_starting_point`
    4. Load that recipe from [sound-recipes](references/sound-recipes.md)
-> [sound-recipes.md] Click · Toggle · Hover · Success · Error · Warning · Notification · Whoosh · Pop · Complete Sound Library
+      > [sound-recipes.md] Click · Toggle · Hover · Success · Error · Warning · Notification · Whoosh · Pop · Complete Sound Library
    5. Override recipe defaults with the profile's suggested parameters
    6. Apply any vocabulary bridge terms from the profile's `VOCABULARY MATCH` section
    7. Proceed to Generate as normal
@@ -55,10 +55,10 @@ If the user gives a vague request like "make a click sound", use sensible defaul
 
 1. Match the description to a **sound category** (see quick reference below)
 2. Load the recipe from [sound-recipes](references/sound-recipes.md)
-> [sound-recipes.md] Click · Toggle · Hover · Success · Error · Warning · Notification · Whoosh · Pop · Complete Sound Library
+   > [sound-recipes.md] Click · Toggle · Hover · Success · Error · Warning · Notification · Whoosh · Pop · Complete Sound Library
 3. Apply the **vocabulary bridge** to translate adjectives into parameter changes
 4. For novel sounds not covered by recipes, compose from building blocks in [web-audio-building-blocks](references/web-audio-building-blocks.md)
-> [web-audio-building-blocks.md] AudioContext Setup · Oscillator Types · Gain Envelopes (ADSR) · White Noise Generation · Filter Types (BiquadFilterNode) · Frequency Sweeps · Layering Oscillators · FM Synthesis (Bell/Metallic Tones) · Reusable Factory Pattern · Common Mistakes · Per-Sound-Type Parameter Bounds · Validation Checklist · Appendix — Tone.js abstractions: Setup, Synth Types, Recipes, Effects, Volume in Tone.js, Converting Tone.js to Vanilla Web Audio, When to Use Tone.js vs Vanilla
+   > [web-audio-building-blocks.md] AudioContext Setup · Oscillator Types · Gain Envelopes (ADSR) · White Noise Generation · Filter Types (BiquadFilterNode) · Frequency Sweeps · Layering Oscillators · FM Synthesis (Bell/Metallic Tones) · Reusable Factory Pattern · Common Mistakes · Per-Sound-Type Parameter Bounds · Validation Checklist · Appendix — Tone.js abstractions: Setup, Synth Types, Recipes, Effects, Volume in Tone.js, Converting Tone.js to Vanilla Web Audio, When to Use Tone.js vs Vanilla
 5. Output format: **HTML preview** by default (adapt `assets/sound-preview.html`), or ES module / React hook / class if requested
 
 > NOTE: The HTML preview template is not yet ported. Use the source path `reports_dev/batch9/extracted/ui-sound-design-skill-main/skills/ui-sound-design/assets/sound-preview.html` for now; T-001b will port it under `skills/amw-ui-sound-design/assets/` in a follow-up.
@@ -84,7 +84,7 @@ Enter review mode when the user says "review", "audit", or "check my sound code"
 
 **Steps:**
 1. Load rules from [web-audio-safety](references/web-audio-safety.md)
-> [web-audio-safety.md] Priority Levels · Critical — Context Management · Critical — Envelope Safety · High — Envelope & Scheduling · High — Sound Design · Medium — Parameters · Per-Sound-Type Parameter Bounds · Review Mode — Output Format
+   > [web-audio-safety.md] Priority Levels · Critical — Context Management · Critical — Envelope Safety · High — Envelope & Scheduling · High — Sound Design · Medium — Parameters · Per-Sound-Type Parameter Bounds · Review Mode — Output Format
 2. Scan the code against each rule, starting with Critical priority
 3. Report findings using the format in `web-audio-safety.md` — one line per violation with `file:line — [rule-id] description`
 4. Provide a summary table (pass/fail counts by priority)
