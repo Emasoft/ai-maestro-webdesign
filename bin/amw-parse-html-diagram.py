@@ -366,7 +366,7 @@ def _parse_svg_to_ir(
 
     # A document type with an internal subset ("[...]") can declare text macros that
     # expand without limit or pull in other files. Diagrams never need one.
-    if re.search(r"<!DOCTYPE[^>\[]*\[", source_clean, re.IGNORECASE):
+    if re.search(r"""<!DOCTYPE(?:[^>\["']|"[^"]*"|'[^']*')*\[""", source_clean, re.IGNORECASE):
         print("parse-html-diagram: SVG with an internal document type subset is refused", file=sys.stderr)
         return None
     try:

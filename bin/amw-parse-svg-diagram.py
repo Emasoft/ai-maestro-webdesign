@@ -651,7 +651,7 @@ def parse_svg(svg_text: str) -> Dict[str, Any]:
     """Parse SVG source text into a diagram-IR dict."""
     # A document type with an internal subset ("[...]") can declare text macros that
     # expand without limit or pull in other files. Diagrams never need one.
-    if re.search(r"<!DOCTYPE[^>\[]*\[", svg_text, re.IGNORECASE):
+    if re.search(r"""<!DOCTYPE(?:[^>\["']|"[^"]*"|'[^']*')*\[""", svg_text, re.IGNORECASE):
         raise ValueError("SVG with an internal document type subset is refused")
     root = ET.fromstring(svg_text)  # nosec B314 - internal DTD subset refused above
     if _lname(root.tag) != "svg":

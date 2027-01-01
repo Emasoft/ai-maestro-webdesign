@@ -47,8 +47,10 @@ def test_open_http_refuses_file_urls(tmp_path: Path) -> None:
 def test_parse_svg_refuses_internal_dtd() -> None:
     """The SVG parser refuses an internal DTD subset and still reads SVG with a plain DOCTYPE."""
     module = _load("amw-parse-svg-diagram")
-    with pytest.raises(ValueError, match="internal document type"):
-        module.parse_svg(ENTITY_SVG)
+    # A ">" or "[" inside a quoted identifier must not hide the subset.
+    for identifier in ("", ' SYSTEM "a>b"', " SYSTEM 'a>b'", ' PUBLIC "x[>" "y>"'):
+        with pytest.raises(ValueError, match="internal document type"):
+            module.parse_svg(ENTITY_SVG.replace("DOCTYPE svg", "DOCTYPE svg" + identifier))
     plain = '<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">'
     plain += '<svg xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="80" height="40"/></svg>'
     assert module.parse_svg(plain)["nodes"]

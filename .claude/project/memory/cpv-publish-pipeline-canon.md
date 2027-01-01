@@ -64,7 +64,7 @@ workflow-security job, a macOS test matrix, and SLSA supply-chain controls.
 
 
 
-^ATOM-9VLJ-V75U [desc: "how to release since CPV 5.39.8: publish.py --prepare on a branch, merge the PR, then --release-reviewed on main; do not run --install-branch-rules", keywords: how_do_I_release_a_new_version publish_0.1.18 prepare_then_release-reviewed release_through_a_pull_request main_needs_a_pull_request_now merge_blocked_although_all_checks_are_green unresolved_review_threads_block_the_merge install-branch-rules_changes_live_rulesets cspell_or_bandit_blocks_the_release_only ci-preflight_lints_the_whole_repository integrity_manifest_mismatch_old_CPV_pin, type: project, ocd: 2027-01-01, lmd: 2027-01-01]
+^ATOM-9VLJ-V75U [desc: "release route since CPV 5.39.8, NOT YET PROVEN here: publish.py --prepare on a branch, merge the PR, then --release-reviewed on main; never --install-branch-rules", keywords: how_do_I_release_a_new_version publish_0.1.18 prepare_then_release-reviewed release_through_a_pull_request main_needs_a_pull_request_now merge_blocked_although_all_checks_are_green unresolved_review_threads_block_the_merge install-branch-rules_changes_live_rulesets cspell_or_bandit_blocks_the_release_only ci-preflight_lints_the_whole_repository integrity_manifest_mismatch_old_CPV_pin, type: project, ocd: 2027-01-01, lmd: 2027-01-01]
 
 Since 2027-01-01 (issue #7) the pipeline is CPV 5.39.8 and main needs a pull request. Release in two steps: on a branch run `uv run scripts/publish.py --prepare --patch` (tests, validation, preflight, then a version and changelog commit), merge the pull request, then run `uv run scripts/publish.py --release-reviewed` on an up-to-date main, which pushes only the two tags. This replaces the older one-step direct push.
 
