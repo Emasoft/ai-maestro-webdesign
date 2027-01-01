@@ -2,7 +2,7 @@
 name: cpv-publish-pipeline-canon
 description: "how does webdesign publish / why is the release pipeline set up this way / RC-PIPELINE-DRIFT-001 / why is CPV pinned to a version / where do SBOM + attestation + SHA256SUMS come from / green CI but cross-refs did not run"
 ocd: 2026-07-13
-lmd: 2026-09-30
+lmd: 2027-01-01
 metadata:
   node_type: memory
   type: project
@@ -62,6 +62,13 @@ workflow-security job, a macOS test matrix, and SLSA supply-chain controls.
   `bin/amw-validate-cross-refs.sh` + its own yml). A version-bump-only or pipeline-only
   push does NOT trigger it — that is CORRECT (not a missing run); its last green stands.
 
+
+
+^ATOM-9VLJ-V75U [desc: "how to release since CPV 5.39.8: publish.py --prepare on a branch, merge the PR, then --release-reviewed on main; do not run --install-branch-rules", keywords: how_do_I_release_a_new_version publish_0.1.18 prepare_then_release-reviewed release_through_a_pull_request main_needs_a_pull_request_now merge_blocked_although_all_checks_are_green unresolved_review_threads_block_the_merge install-branch-rules_changes_live_rulesets cspell_or_bandit_blocks_the_release_only ci-preflight_lints_the_whole_repository integrity_manifest_mismatch_old_CPV_pin, type: project, ocd: 2027-01-01, lmd: 2027-01-01]
+
+Since 2027-01-01 (issue #7) the pipeline is CPV 5.39.8 and main needs a pull request. Release in two steps: on a branch run `uv run scripts/publish.py --prepare --patch` (tests, validation, preflight, then a version and changelog commit), merge the pull request, then run `uv run scripts/publish.py --release-reviewed` on an up-to-date main, which pushes only the two tags. This replaces the older one-step direct push.
+
+A merge can be blocked with every check green: the ruleset needs each review comment resolved. The release preflight lints the whole repository, CI only the changed files, so spelling (.cspell-words.txt) or bandit can fail only at release time. Do not run --install-branch-rules: it changes the live rulesets, and the guard that refused was lost in adc3b08. Known pipeline defects: claude-plugins-validation issues 393, 396 (the release secret scan skips .github) and 423.
 
 ## See also
 

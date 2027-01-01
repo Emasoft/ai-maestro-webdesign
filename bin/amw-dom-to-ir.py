@@ -553,7 +553,11 @@ def _fetch_via_urllib(url: str, out_html_path: pathlib.Path) -> None:
 
 
 def _fetch_url(url: str) -> pathlib.Path:
-    """Guard Content-Type, pick a fetcher, return the temp file path."""
+    """Guard scheme and Content-Type, pick a fetcher, return the temp file path."""
+    # Checked before any fetcher runs: dev-browser would open a file: URL.
+    if not url.lower().startswith(("http://", "https://")):
+        print(f"dom-to-ir: only http(s) URLs are accepted, got: {url}", file=sys.stderr)
+        sys.exit(2)
     try:
         ctype = _head_content_type(url) or ""
     except (HTTPError, URLError, OSError):
