@@ -18,7 +18,7 @@ for any tag, and its G0 guard blocks a push that does not descend from publish.p
 may be pushed by hand: the hook scans the pushed commits with trufflehog (missing trufflehog blocks)
 and runs `publish.py --validate-commit` on each one, with the same 600 s limit as a release check.
 The hooks work only with `git config core.hooksPath git-hooks`. The pipeline follows the CPV canon
-since v0.1.6 (commit f83f3b1), which cleared the advisory **RC-PIPELINE-DRIFT-001**.
+since v0.1.6 (commit f83f3b1), which cleared the advisory **RC-PIPELINE-DRIFT-001**. [^3]
 
 ^DAIC8B34 [desc: "why the CPV canonical-pipeline migration happened: a drifted pipeline is a CPV WARNING and the provenance gaps were MAJORs (RC-PIPELINE-DRIFT-001)", keywords: rc_pipeline_drift_001 why_was_pipeline_migrated cpv_warning_drifted_pipeline provenance_majors what_is_the_canon_pipeline why_cpv_canonical_pipeline pipeline_drift_advisory cpv_advisory_webdesign migration_rationale_publish_pipeline, type: project, ocd: 2026-07-13, lmd: 2026-09-30]
 **Why:** a drifted pipeline is a CPV WARNING and the provenance gaps were MAJORs. The
@@ -26,7 +26,7 @@ canon bundles idempotent atomic push, SHA-pinned actions, per-job `timeout-minut
 env-sanitized `run:` blocks, actionlint + commitlint gates, a dedicated zizmor
 workflow-security job, a macOS test matrix, and SLSA supply-chain controls.
 
-^PKNXDCPT [desc: "publish in two commands since 0.1.18: publish.py --prepare --patch|--minor|--major on a branch, then --release-reviewed on main after the merge", keywords: how_do_i_publish_webdesign publish_command_version_bump what_stages_does_publish_run publish_py_flags_patch_minor_major auto_detect_version_bump publish_pipeline_stages ruff_mypy_pytest_cpv_gate git_cliff_changelog_step readme_badge_bump_step release_command_recipe prepare_and_release_reviewed, type: project, ocd: 2026-07-13, lmd: 2027-01-02]
+^PKNXDCPT [desc: "publish in two commands: publish.py --prepare --patch|--minor|--major on a branch, then --release-reviewed on main after the merge (second one not yet completed here)", keywords: how_do_i_publish_webdesign publish_command_version_bump what_stages_does_publish_run publish_py_flags_patch_minor_major auto_detect_version_bump publish_pipeline_stages ruff_mypy_pytest_cpv_gate git_cliff_changelog_step readme_badge_bump_step release_command_recipe prepare_and_release_reviewed, type: project, ocd: 2026-07-13, lmd: 2027-01-02]
 **How to apply:**
 - On a feature branch: `uv run scripts/publish.py --prepare --patch|--minor|--major` (no bump flag =
   auto-detect from conventional-commit types). Stages: bypass → clean-tree → ruff + mypy → pytest →
@@ -34,7 +34,7 @@ workflow-security job, a macOS test matrix, and SLSA supply-chain controls.
   version-consistency → bump → README badge → git-cliff changelog → one local commit.
 - Merge its pull request, then at once on the tip of `main`:
   `uv run scripts/publish.py --release-reviewed`. It repeats the gates, pushes only the two tags,
-  handles the GitHub release, and checks CI and an installation (as the script is written: STATE OF THE LAST STEP, see ATOM-9VLJ-V75U).
+  handles the GitHub release, and checks CI and an installation (as the script is written; not yet completed here: STATE OF THE LAST STEP, see ATOM-9VLJ-V75U).
 - The one-command form without `--prepare` also pushes to `main`. It was the route up to 0.1.17,
   before `main` required a pull request (2027-01-01).
 
@@ -106,3 +106,4 @@ The regenerated changelog brings in old commit messages. Check its spelling, and
   objective gate yourself before committing; a dead agent's self-report is a claim, not
   evidence.
 [^2]: [id: ATOM-P7KH-6785, status: valid, supersedes: A277FG5D, desc: "a required status check must not have a paths filter", keywords: "required_check_never_reports pull_request_stays_BLOCKED_with_every_check_green paths_filter_on_a_required_workflow cross-refs_did_not_run_on_my_pull_request merge_blocked_no_failing_check Validate_plugin_cross-references_missing release_pull_request_cannot_be_merged expected_check_not_reported path_filtered_workflow_and_branch_ruleset version_bump_only_pull_request_blocked", ocd: 2027-01-02, lmd: 2027-01-02] DO NOT put a paths filter on a workflow whose check is required on main, BECAUSE a pull request without matching files never gets the check and stays BLOCKED with every other check green (pull request 10, 2027-01-02). DO run the workflow on every pull request and push. SUPERSEDED BODY: - The `cross-refs` workflow has a `paths:` filter (`agents|skills|commands/**/*.md` + `bin/amw-validate-cross-refs.sh` + its own yml). A version-bump-only or pipeline-only push does NOT trigger it — that is CORRECT (not a missing run); its last green stands.
+[^3]: [id: ATOM-FMRW-LV1I, status: valid, desc: "not every push must come from publish.py: the hook lets feature branches through", keywords: "never_bare_git_push publish_only_through_publish.py can_I_push_a_feature_branch bare_push_blocked G0_orchestrator_guard_scope push_a_branch_by_hand pre_push_hook_feature_branch push_not_from_publish.py release_branch_push hook_blocks_my_push", ocd: 2027-01-02, lmd: 2027-01-02] DO NOT assume that every push must descend from publish.py, BECAUSE since the CPV 5.39.8 hook (2027-01-01) only the default branch and tags go through the G0 guard, and the release route itself needs a hand push of its branch. DO push a feature branch with plain git push and let the hook check it. OLD TEXT (true for the pipeline of v0.1.6, commit f6ebf48): webdesign publishes ONLY through `scripts/publish.py` — never a bare `git push` (a pre-push hook's G0 orchestrator-guard blocks any push not descended from publish.py). The pipeline is migrated to the CPV canonical pipeline to clear the CPV advisory RC-PIPELINE-DRIFT-001 and satisfy 5 provenance MAJORs (done in commit f83f3b1, shipped v0.1.6 = f6ebf48).
