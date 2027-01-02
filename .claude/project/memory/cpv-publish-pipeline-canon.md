@@ -1,6 +1,6 @@
 ---
 name: cpv-publish-pipeline-canon
-description: "how does webdesign publish / why is the release pipeline set up this way / RC-PIPELINE-DRIFT-001 / why is CPV pinned to a version / where do SBOM + attestation + SHA256SUMS come from / green CI but cross-refs did not run / pull request BLOCKED although every check passed, a required check never reports, paths filter on a required workflow / release validator timed out after 600s / marketplace shows a version without a release tag / Lint fails on the release pull request, unknown word in CHANGELOG, cspell checked 0 files / can I push a branch"
+description: "how does webdesign publish / why is the release pipeline set up this way / RC-PIPELINE-DRIFT-001 / why is CPV pinned to a version / where do SBOM + attestation + SHA256SUMS come from / green CI but cross-refs did not run / pull request BLOCKED although every check passed, a required check never reports, paths filter on a required workflow / release validator timed out after 600s / marketplace shows a version without a release tag / Lint fails on the release pull request, unknown word in CHANGELOG, cspell checked 0 files / can I push a branch / jscpd found too many duplicates, copy-paste check blocks the tag push"
 ocd: 2026-07-13
 lmd: 2027-01-02
 metadata:
@@ -87,9 +87,16 @@ Merging the version bump already makes the marketplace list the new version, bec
 
 ^ATOM-W300-LBBF [desc: "checks that pass in --prepare and still fail on the release pull request: spelling in the regenerated changelog, and cspell reading no files in a worktree under .claude/", keywords: lint_fails_on_the_release_pull_request cspell_unknown_word_in_CHANGELOG preflight_passed_but_CI_lint_failed cspell_checked_0_files worktree_under_.claude_skipped changelog_links_to_issues_that_do_not_exist cliff.toml_link_rule job_was_not_acquired_by_Runner macOS_test_job_cancelled spelling_fails_only_at_release_time jscpd_not_found_on_PATH, type: project, ocd: 2027-01-02, lmd: 2027-01-02]
 
-The preflight lints the whole repository, CI only the changed files, so spelling (.cspell-words.txt) or bandit can fail only at release time. The other way round, in a worktree under .claude/ cspell reads no files and still reports a pass, and jscpd is skipped when it is not installed: trust the Lint check of the pull request.
+The preflight lints the whole repository, CI only the changed files, so spelling (.cspell-words.txt) or bandit can fail only at release time. The other way round, in a worktree under .claude/ cspell reads no files and still reports a pass, and jscpd is skipped when it is not installed: trust the Lint check of the pull request for both. The push hook still runs its own jscpd later, see the entry on "too many duplicates".
 
 The regenerated changelog brings in old commit messages. Check its spelling, and check for links to issues that do not exist here, because the rule in cliff.toml links every number. A macOS job cancelled with "not acquired by Runner" had no free runner and needs only a rerun of the failed jobs.
+
+
+^ATOM-KGUD-IHKF [desc: "the release tag push is blocked by 'jscpd found too many duplicates' although CI passes: the hook runs npx jscpd without a version; put jscpd 4.0.5 (CI's version) on the PATH", keywords: jscpd_found_too_many_duplicates copy-paste_check_blocks_the_release BLOCKED_jscpd_over_threshold duplication_7.6_percent_over_5 npx_jscpd_unpinned_version CI_lint_passes_but_the_push_is_blocked release-reviewed_blocked_at_the_tag_push G2b_copy-paste_gate should_I_raise_the_jscpd_threshold jscpd_4.0.5_versus_5.5.0, type: project, ocd: 2027-01-02, lmd: 2027-01-02]
+
+On 2027-01-02 the tag push of 0.1.18 was blocked by gate G2b of the pre-push hook. It runs `npx jscpd` without a version and got 5.5.0, which counts 7.6% duplication, over the limit of 5%. GitHub's Lint uses 4.0.5 (Mega-Linter v8.8.0) and counts 2.5% on the same files. The preflight does not warn: without a jscpd on the PATH it only says SKIPPED.
+
+Before --release-reviewed, install CI's version outside the repository (`npm install jscpd@4.0.5 --ignore-scripts` in an empty folder) and put its node_modules/.bin on the PATH: the gate prefers a jscpd found there. Do not raise the limit in .jscpd.json. Remove this step when claude-plugins-validation issue 429 is fixed.
 
 ## See also
 
