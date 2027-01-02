@@ -1,20 +1,14 @@
 name: cross-refs
 
 on:
-  # No paths filter on push: "Validate plugin cross-references" is a required
-  # status check, and publish.py first stages the release commit (manifest and
+  # No paths filter on push or pull_request: "Validate plugin cross-references" is a
+  # required status check. publish.py first stages the release commit (manifest and
   # changelog only) on cpv-release-stage/<version> and waits for every required
   # check there. A filtered or untriggered workflow would never report, so the
-  # publish would time out.
+  # publish would time out, and a pull request without matching files could never merge.
   push:
     branches: [main, 'cpv-release-stage/**']
   pull_request:
-    paths:
-      - 'agents/**/*.md'
-      - 'skills/**/*.md'
-      - 'commands/**/*.md'
-      - 'bin/amw-validate-cross-refs.sh'
-      - '.github/workflows/cross-refs.yml'
 
 permissions:
   contents: read

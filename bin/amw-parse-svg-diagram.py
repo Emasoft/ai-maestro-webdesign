@@ -98,8 +98,10 @@ import pathlib
 import re
 import statistics
 import sys
-import xml.etree.ElementTree as ET  # nosec B405 - parse_svg refuses an internal DTD subset
+import xml.etree.ElementTree as ET  # nosec B405 - types only, amw_svg does the parsing
 from typing import Any, Dict, List, Optional, Tuple
+
+from amw_svg import parse_svg_xml
 
 IR_VERSION = "diagram-ir/1.0"
 SVG_NS = "http://www.w3.org/2000/svg"
@@ -649,11 +651,7 @@ def _validate_ir(ir: Dict[str, Any]) -> List[str]:
 
 def parse_svg(svg_text: str) -> Dict[str, Any]:
     """Parse SVG source text into a diagram-IR dict."""
-    # A document type with an internal subset ("[...]") can declare text macros that
-    # expand without limit or pull in other files. Diagrams never need one.
-    if re.search(r"""<!DOCTYPE(?:[^>\["']|"[^"]*"|'[^']*')*\[""", svg_text, re.IGNORECASE):
-        raise ValueError("SVG with an internal document type subset is refused")
-    root = ET.fromstring(svg_text)  # nosec B314 - internal DTD subset refused above
+    root = parse_svg_xml(svg_text)
     if _lname(root.tag) != "svg":
         raise ValueError(f"root element is <{_lname(root.tag)}>, expected <svg>")
 

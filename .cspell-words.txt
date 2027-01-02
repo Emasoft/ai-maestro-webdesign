@@ -1,6 +1,7 @@
 # Project words: product and library names, CSS and design terms, British spellings,
 # and words of the sample texts in other languages. One word per line.
 abar
+capsys
 newurl
 ABEMA
 abema
