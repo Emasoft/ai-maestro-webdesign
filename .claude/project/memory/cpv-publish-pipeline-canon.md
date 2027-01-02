@@ -1,6 +1,6 @@
 ---
 name: cpv-publish-pipeline-canon
-description: "how does webdesign publish / why is the release pipeline set up this way / RC-PIPELINE-DRIFT-001 / why is CPV pinned to a version / where do SBOM + attestation + SHA256SUMS come from / green CI but cross-refs did not run"
+description: "how does webdesign publish / why is the release pipeline set up this way / RC-PIPELINE-DRIFT-001 / why is CPV pinned to a version / where do SBOM + attestation + SHA256SUMS come from / green CI but cross-refs did not run / pull request BLOCKED although every check passed, a required check never reports, paths filter on a required workflow / release validator timed out after 600s / marketplace shows a version without a release tag"
 ocd: 2026-07-13
 lmd: 2027-01-02
 metadata:
@@ -24,12 +24,17 @@ canon bundles idempotent atomic push, SHA-pinned actions, per-job `timeout-minut
 env-sanitized `run:` blocks, actionlint + commitlint gates, a dedicated zizmor
 workflow-security job, a macOS test matrix, and SLSA supply-chain controls.
 
-^PKNXDCPT [desc: "publish: uv run python scripts/publish.py --patch|--minor|--major (no flag = auto-detect); stages: bypass, clean-tree, ruff, mypy, pytest, CPV strict, version-consistency, bump, changelog, atomic push", keywords: how_do_i_publish_webdesign publish_command_version_bump what_stages_does_publish_run publish_py_flags_patch_minor_major auto_detect_version_bump publish_pipeline_stages ruff_mypy_pytest_cpv_gate git_cliff_changelog_step readme_badge_bump_step atomic_push_github_release release_command_recipe, type: project, ocd: 2026-07-13, lmd: 2026-09-30]
+^PKNXDCPT [desc: "publish in two commands since 0.1.18: publish.py --prepare --patch|--minor|--major on a branch, then --release-reviewed on main after the merge", keywords: how_do_i_publish_webdesign publish_command_version_bump what_stages_does_publish_run publish_py_flags_patch_minor_major auto_detect_version_bump publish_pipeline_stages ruff_mypy_pytest_cpv_gate git_cliff_changelog_step readme_badge_bump_step release_command_recipe prepare_and_release_reviewed, type: project, ocd: 2026-07-13, lmd: 2027-01-02]
 **How to apply:**
-- Publish with `uv run python scripts/publish.py --patch|--minor|--major` (no flag =
-  auto-detect from conventional-commit types). Pipeline: bypass → clean-tree →
-  ruff + mypy → pytest → CPV --strict → version-consistency → bump → README badge →
-  git-cliff changelog → atomic push → GitHub release.
+- On a feature branch: `uv run scripts/publish.py --prepare --patch|--minor|--major` (no bump flag =
+  auto-detect from conventional-commit types). Stages: bypass → clean-tree → ruff + mypy → pytest →
+  CPV --strict → secret scan → fork parity → CI preflight → marketplace registration →
+  version-consistency → bump → README badge → git-cliff changelog → one local commit.
+- Merge its pull request, then at once on the tip of `main`:
+  `uv run scripts/publish.py --release-reviewed`. It repeats the gates, pushes only the two tags,
+  handles the GitHub release, and checks CI and an installation.
+- The one-command form without `--prepare` also pushes to `main`. It was the route up to 0.1.17,
+  before `main` required a pull request (2027-01-01).
 
 ^4L1PHCCN [desc: "CPV is PINNED to one version (v5.39.8 since 0.1.18) at all eight callsites: publish.py (6), ci.yml Validate, release.yml; bump the pin deliberately, in lockstep", keywords: why_is_cpv_pinned_to_a_version cpv_pin_v5_39_8 cpv_pin_v2_153_4 where_is_cpv_pinned bump_cpv_pin_lockstep uvx_cold_build_cached_per_tag future_cpv_release_red_lights_gate cpv_version_pinning_policy when_to_upgrade_cpv_pin cpv_callsites_list deliberate_pin_bump, type: project, ocd: 2026-07-13, lmd: 2027-01-02]
 - CPV is PINNED to one version at ALL callsites: six in `scripts/publish.py`, plus the Validate jobs
@@ -38,12 +43,13 @@ workflow-security job, a macOS test matrix, and SLSA supply-chain controls.
   red-light the gate with no plugin change. Bump this pin deliberately, in lockstep across all
   callsites: `grep -rn 'claude-plugins-validation@v' scripts .github git-hooks`.
 
-^IFDF2RLO [desc: "publish.py --gate mode cannot run standalone — its G0 guard only accepts the pre-push hook's process ancestry; verify locally by running the stages directly", keywords: gate_mode_cannot_run_standalone how_to_verify_gates_locally without_the_pre_push_hook cpv_remote_validate_locally g0_guard_process_ancestry local_gate_check_commands run_ruff_mypy_pytest_manually gate_mode_refuses_standalone local_validation_without_publish strict_cpv_check_command_line, type: project, ocd: 2026-07-13, lmd: 2026-09-30]
+^IFDF2RLO [desc: "publish.py --gate mode cannot run standalone — its G0 guard only accepts the pre-push hook's process ancestry; verify locally by running the stages directly", keywords: gate_mode_cannot_run_standalone how_to_verify_gates_locally without_the_pre_push_hook cpv_remote_validate_locally g0_guard_process_ancestry local_gate_check_commands run_ruff_mypy_pytest_manually gate_mode_refuses_standalone local_validation_without_publish strict_cpv_check_command_line, type: project, ocd: 2026-07-13, lmd: 2027-01-02]
 - `--gate` mode CANNOT be run standalone — its G0 guard only accepts the pre-push hook's
   process ancestry. To verify locally without the hook, run the stages directly:
   `uv run ruff check scripts/` · `uv run mypy scripts/ --ignore-missing-imports` ·
   `uv run pytest tests/ -q` ·
-  `uvx --from git+<cpv-repo>@v2.153.4 --with pyyaml cpv-remote-validate plugin . --strict`.
+  `uvx --from git+<cpv-repo>@<pin> --with pyyaml cpv-remote-validate plugin . --strict`
+  (`<pin>` = the version pinned in `scripts/publish.py`).
 
 ^6Q8LT4XY [desc: "release.yml (tag push) emits an SPDX SBOM, per-asset SHA256SUMS, and build-provenance attestation; verify a downloaded asset with gh attestation verify --repo", keywords: where_do_sbom_and_attestation_come_from sha256sums_per_asset spdx_sbom_release attest_build_provenance id_token_write_attestations_write how_to_verify_downloaded_asset gh_attestation_verify_command release_artifact_provenance tag_push_release_job cryptographic_asset_verification, type: project, ocd: 2026-07-13, lmd: 2026-09-30]
 - release.yml (tag push only) emits an SPDX **SBOM** (anchore/sbom-action), per-asset
@@ -64,12 +70,24 @@ workflow-security job, a macOS test matrix, and SLSA supply-chain controls.
 
 
 
-^ATOM-9VLJ-V75U [desc: "release route since CPV 5.39.8: publish.py --prepare on a branch, merge the PR, then --release-reviewed on main at once; needs a quiet machine; never --install-branch-rules", keywords: how_do_I_release_a_new_version publish_0.1.18 prepare_then_release-reviewed release_through_a_pull_request main_needs_a_pull_request_now merge_blocked_although_all_checks_are_green unresolved_review_threads_block_the_merge install-branch-rules_changes_live_rulesets cspell_or_bandit_blocks_the_release_only ci-preflight_lints_the_whole_repository integrity_manifest_mismatch_old_CPV_pin, type: project, ocd: 2027-01-01, lmd: 2027-01-02]
-Since 2027-01-01 (issue #7) the pipeline is CPV 5.39.8 and main needs a pull request. The route: `uv run scripts/publish.py --prepare --patch` on a branch (tests, validation, preflight, then one version and changelog commit, no push), a merged pull request, then at once `uv run scripts/publish.py --release-reviewed` on the tip of main, which pushes only the two tags. 0.1.18 was prepared and merged this way on 2027-01-02. STATE OF THE LAST STEP: the first try timed out; correct this sentence after the release.
+^ATOM-9VLJ-V75U [desc: "release route since CPV 5.39.8: publish.py --prepare on a branch, merge the PR, then --release-reviewed on main at once; never --install-branch-rules", keywords: how_do_I_release_a_new_version publish_0.1.18 prepare_then_release-reviewed release_through_a_pull_request main_needs_a_pull_request_now merge_blocked_although_all_checks_are_green unresolved_review_threads_block_the_merge install-branch-rules_changes_live_rulesets cspell_or_bandit_blocks_the_release_only ci-preflight_lints_the_whole_repository integrity_manifest_mismatch_old_CPV_pin, type: project, ocd: 2027-01-01, lmd: 2027-01-02]
+Since 2027-01-01 (issue #7) the pipeline is CPV 5.39.8 and main needs a pull request. The route: `uv run scripts/publish.py --prepare --patch` on a branch, a merged pull request, then at once `uv run scripts/publish.py --release-reviewed` on the tip of main, which pushes only the two tags. 0.1.18 was prepared and merged this way on 2027-01-02. STATE OF THE LAST STEP: the first try timed out; correct this sentence after the release.
 
-Use a quiet machine for BOTH steps. Each validator run has a fixed limit of 600 s, and --release-reviewed needs three: the normal gate, a clean checkout of the merged commit, and the pre-push hook. Measured on one Mac: 301 s at a load of 160 to 190, more than 600 s at a load of 290 and above. The merge alone already makes the marketplace list the new version, so do not merge before such a machine is ready. After a timeout the validator keeps running; verdict lines it prints after its checkout was deleted mean nothing. The step can be repeated while no tag is on GitHub.
+A merge can be blocked with every check green until each review comment is resolved. Do not run --install-branch-rules: it changes the live rulesets, and the guard that refused was lost in adc3b08. Known pipeline defects: claude-plugins-validation issues 377, 393, 396 (the release secret scan skips .github) and 423.
 
-Other traps: a merge can be blocked with every check green until each review comment is resolved. The preflight lints the whole repository, CI only the changed files, so spelling (.cspell-words.txt) or bandit can fail only at release time. In a worktree under .claude/ cspell reads no files and still reports a pass. The regenerated changelog brings in old commit messages: check its spelling, and check links to issues that do not exist here, because the rule in cliff.toml links every number. A macOS job cancelled with "not acquired by Runner" needs only a rerun of the failed jobs. Do not run --install-branch-rules: it changes the live rulesets, and the guard that refused was lost in adc3b08. Known pipeline defects: claude-plugins-validation issues 377, 393, 396 (the release secret scan skips .github) and 423.
+
+^ATOM-YQ25-9HQE [desc: "the release validator has a fixed 600 s limit and --release-reviewed runs it three times: use a quiet machine, and merge the version bump only when one is ready", keywords: release_validator_timed_out_after_600s the_verdict_is_UNKNOWN_not_clean publish.py_times_out_on_a_busy_machine release-reviewed_failed_after_the_merge marketplace_shows_version_without_release_tag main_has_the_new_version_but_no_tag how_long_does_the_validator_take can_I_repeat_release-reviewed local_tags_left_after_a_failed_release high_load_average_release_fails MAJOR_and_MINOR_findings_after_a_timeout, type: project, ocd: 2027-01-02, lmd: 2027-01-02]
+
+Each validator run in publish.py has a fixed limit of 600 s. --release-reviewed needs three: the normal gate, a clean checkout of the merged commit, and the pre-push hook. Measured on one Mac on 2027-01-02: 301 s at a load of 160 to 190, more than 600 s at a load of 290 and above. The same job takes about 3 minutes on GitHub.
+
+Merging the version bump already makes the marketplace list the new version, because its update workflow reads plugin.json on main. So merge only when a quiet machine is ready for --release-reviewed. The step can be repeated while no tag is on GitHub; tags left on the local machine are no problem. After a timeout the validator can keep running and print findings about its deleted checkout (0.1.18: MAJOR=1 MINOR=1284, missing files). That is the likely cause, not a confirmed one: run the validator again on a clean checkout before you believe them.
+
+
+^ATOM-W300-LBBF [desc: "checks that pass in --prepare and still fail on the release pull request: spelling in the regenerated changelog, and cspell reading no files in a worktree under .claude/", keywords: lint_fails_on_the_release_pull_request cspell_unknown_word_in_CHANGELOG preflight_passed_but_CI_lint_failed cspell_checked_0_files worktree_under_.claude_skipped changelog_links_to_issues_that_do_not_exist cliff.toml_link_rule job_was_not_acquired_by_Runner macOS_test_job_cancelled spelling_fails_only_at_release_time jscpd_not_found_on_PATH, type: project, ocd: 2027-01-02, lmd: 2027-01-02]
+
+The preflight lints the whole repository, CI only the changed files, so spelling (.cspell-words.txt) or bandit can fail only at release time. The other way round, in a worktree under .claude/ cspell reads no files and still reports a pass, and jscpd is skipped when it is not installed: trust the Lint check of the pull request.
+
+The regenerated changelog brings in old commit messages. Check its spelling, and check for links to issues that do not exist here, because the rule in cliff.toml links every number. A macOS job cancelled with "not acquired by Runner" had no free runner and needs only a rerun of the failed jobs.
 
 ## See also
 
