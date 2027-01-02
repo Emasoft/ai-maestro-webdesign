@@ -203,7 +203,7 @@ All notable changes to this project will be documented in this file.
 
 ### Documentation
 
-- **memory:** Add publish-pipeline-canon wikimem page + reciprocal link ([#126](https://github.com/Emasoft/ai-maestro-webdesign/issues/126)) (3269491)
+- **memory:** Add publish-pipeline-canon wikimem page + reciprocal link (#126) (3269491)
 - **trdd:** Close TRDD-MHJL3HY2 on the ai-maestro#41 ruling; open TRDD-K3N7QW82 (dc59b72)
 - **trdd:** Close TRDD-K3N7QW82 -- governance section landed at f904efc (5cdfcbd)
 
@@ -215,7 +215,7 @@ All notable changes to this project will be documented in this file.
 
 ### Bug Fixes
 
-- **pipeline:** Restore CPV canonical publish pipeline — clear RC-PIPELINE-DRIFT-001 ([#126](https://github.com/Emasoft/ai-maestro-webdesign/issues/126)) (f83f3b1)
+- **pipeline:** Restore CPV canonical publish pipeline — clear RC-PIPELINE-DRIFT-001 (#126) (f83f3b1)
 
 ## [0.1.5] — 2026-07-10
 
@@ -228,7 +228,7 @@ All notable changes to this project will be documented in this file.
 
 - Add CODE_OF_CONDUCT, CONTRIBUTING, SECURITY, ACKNOWLEDGMENTS (fb6d408)
 - **acknowledgments:** Fix Tailwind sync-script path (2c96a18)
-- **trdd:** Add TRDD-MHJL3HY2 — role-plugin conformance ([#124](https://github.com/Emasoft/ai-maestro-webdesign/issues/124)) (6f0486a)
+- **trdd:** Add TRDD-MHJL3HY2 — role-plugin conformance (#124) (6f0486a)
 - **contributing:** Document the lint commands CI actually runs (2f9e02f)
 
 ### Refactor
@@ -297,8 +297,8 @@ All notable changes to this project will be documented in this file.
 - **toc:** Complete all ref-TOC embeds + repair design-md split cross-links → CPV-clean (TRDD-18787976 / #116) (ca9b625)
 - **toc:** Repair design-md split cross-refs in agents + commands (TRDD-18787976 / #116) (eaba7ea)
 - **security:** Eliminate command injection in amw-sound-analyze.mjs ffmpeg call (a5d3e11)
-- **deps:** Drop external/hyperframes submodule; make it a runtime dependency ([#122](https://github.com/Emasoft/ai-maestro-webdesign/issues/122)) (0a207db)
-- **cpv:** Clear all CPV CRITICAL/MAJOR/MINOR to publishable ([#123](https://github.com/Emasoft/ai-maestro-webdesign/issues/123)) (40010b0)
+- **deps:** Drop external/hyperframes submodule; make it a runtime dependency (#122) (0a207db)
+- **cpv:** Clear all CPV CRITICAL/MAJOR/MINOR to publishable (#123) (40010b0)
 - **manifest:** Point homepage/repository at own repo + declare dev-browser dep (42c2518)
 - **cpv:** Pass CPV --strict validation cleanly (0 blocking findings) (ed949b1)
 - **security:** Devitalize CPV security-scan false positives to inert prose (5f060e7)
@@ -375,7 +375,7 @@ All notable changes to this project will be documented in this file.
 - **design-md-extractor:** Confidence-by-method + Open Questions discipline (anydesign AD2) (57a5454)
 - **pillars:** Adopt 3-pillars — design/ 4-zone model + initial PRRD (G1.1 + 7 silver) (461fe99)
 - **memory:** Add amw-memory-recall + amw-memory-write skills + memory-protocol (TRDD-18787976 / #117) (849ff7f)
-- **memory:** Tests for memory skills + wire recall-before-acting into main-agent ([#117](https://github.com/Emasoft/ai-maestro-webdesign/issues/117)) (2b7d8c2)
+- **memory:** Tests for memory skills + wire recall-before-acting into main-agent (#117) (2b7d8c2)
 - Bootstrap PROJECT-scope memory under .claude/project/memory + gitignore exception per ai-maestro 3-scope config (87298bf)
 - **role-plugin:** Add root ai-maestro-webdesign.agent.toml — MEMBER role profile (51ab529)
 
