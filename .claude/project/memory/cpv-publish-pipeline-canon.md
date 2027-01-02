@@ -2,7 +2,7 @@
 name: cpv-publish-pipeline-canon
 description: "how does webdesign publish / why is the release pipeline set up this way / RC-PIPELINE-DRIFT-001 / why is CPV pinned to a version / where do SBOM + attestation + SHA256SUMS come from / green CI but cross-refs did not run"
 ocd: 2026-07-13
-lmd: 2027-01-01
+lmd: 2027-01-02
 metadata:
   node_type: memory
   type: project
@@ -31,12 +31,12 @@ workflow-security job, a macOS test matrix, and SLSA supply-chain controls.
   ruff + mypy → pytest → CPV --strict → version-consistency → bump → README badge →
   git-cliff changelog → atomic push → GitHub release.
 
-^4L1PHCCN [desc: "CPV is PINNED at @v2.153.4 at ALL callsites (publish.py gate, stage_validate, install_branch_rules, ci.yml Validate, release.yml); bump the pin deliberately, in lockstep, when adopting a newer CPV", keywords: why_is_cpv_pinned_to_a_version cpv_pin_v2_153_4 where_is_cpv_pinned bump_cpv_pin_lockstep uvx_cold_build_cached_per_tag future_cpv_release_red_lights_gate cpv_version_pinning_policy when_to_upgrade_cpv_pin cpv_callsites_list deliberate_pin_bump, type: project, ocd: 2026-07-13, lmd: 2026-09-30]
-- CPV is PINNED at `@v2.153.4` at ALL callsites (publish.py gate + stage_validate +
-  install_branch_rules; ci.yml Validate; release.yml). Why: the cold `uvx --from git+…`
-  build is cached per tag, and a stricter FUTURE CPV release cannot red-light the gate
-  with no plugin change. Bump this pin deliberately, in lockstep across all callsites,
-  when adopting a newer CPV.
+^4L1PHCCN [desc: "CPV is PINNED to one version (v5.39.8 since 0.1.18) at all eight callsites: publish.py (6), ci.yml Validate, release.yml; bump the pin deliberately, in lockstep", keywords: why_is_cpv_pinned_to_a_version cpv_pin_v5_39_8 cpv_pin_v2_153_4 where_is_cpv_pinned bump_cpv_pin_lockstep uvx_cold_build_cached_per_tag future_cpv_release_red_lights_gate cpv_version_pinning_policy when_to_upgrade_cpv_pin cpv_callsites_list deliberate_pin_bump, type: project, ocd: 2026-07-13, lmd: 2027-01-02]
+- CPV is PINNED to one version at ALL callsites: six in `scripts/publish.py`, plus the Validate jobs
+  of `ci.yml` and `release.yml`. It is `@v5.39.8` since 0.1.18 (`@v5.21.1` and `@v2.153.4` before).
+  Why: the cold `uvx --from git+…` build is cached per tag, and a stricter FUTURE CPV release cannot
+  red-light the gate with no plugin change. Bump this pin deliberately, in lockstep across all
+  callsites: `grep -rn 'claude-plugins-validation@v' scripts .github git-hooks`.
 
 ^IFDF2RLO [desc: "publish.py --gate mode cannot run standalone — its G0 guard only accepts the pre-push hook's process ancestry; verify locally by running the stages directly", keywords: gate_mode_cannot_run_standalone how_to_verify_gates_locally without_the_pre_push_hook cpv_remote_validate_locally g0_guard_process_ancestry local_gate_check_commands run_ruff_mypy_pytest_manually gate_mode_refuses_standalone local_validation_without_publish strict_cpv_check_command_line, type: project, ocd: 2026-07-13, lmd: 2026-09-30]
 - `--gate` mode CANNOT be run standalone — its G0 guard only accepts the pre-push hook's
@@ -57,17 +57,19 @@ workflow-security job, a macOS test matrix, and SLSA supply-chain controls.
   one deliberately-customized canon file, so `cpv standardize --force-templates` will not
   clobber it. Preserve this array across canon re-syncs.
 
-^A277FG5D [desc: "the cross-refs workflow has a paths filter (md dirs + validate script + its own yml) — a version-bump-only push does NOT trigger it; green CI with no cross-refs run is CORRECT, not missing", keywords: green_ci_but_cross_refs_did_not_run cross_refs_workflow_paths_filter version_bump_only_push_no_cross_refs is_cross_refs_missing_or_correct last_green_cross_refs_stands what_triggers_cross_refs_workflow paths_filter_agents_skills_commands cross_refs_not_triggered_by_version_bump, type: project, ocd: 2026-07-13, lmd: 2026-09-30]
-- The `cross-refs` workflow has a `paths:` filter (`agents|skills|commands/**/*.md` +
-  `bin/amw-validate-cross-refs.sh` + its own yml). A version-bump-only or pipeline-only
-  push does NOT trigger it — that is CORRECT (not a missing run); its last green stands.
+^A277FG5D [desc: "the cross-refs workflow runs on every pull request and every push to main; its check is required, so it must have no paths filter", keywords: green_ci_but_cross_refs_did_not_run cross_refs_workflow_paths_filter version_bump_only_push_no_cross_refs is_cross_refs_missing_or_correct what_triggers_cross_refs_workflow pull_request_blocked_with_all_checks_green required_check_never_reports paths_filter_on_a_required_check cross_refs_not_triggered_by_version_bump merge_blocked_without_a_failing_check, type: project, ocd: 2026-07-13, lmd: 2027-01-02]
+- The `cross-refs` workflow runs on every pull request, on every push to `main` and on
+  `cpv-release-stage/**`. "Validate plugin cross-references" is a required check, so a missing run
+  means something is wrong. Until 2027-01-02 a paths filter skipped it (removed in pull request 10). [^2]
 
 
 
-^ATOM-9VLJ-V75U [desc: "release route since CPV 5.39.8, NOT YET PROVEN here: publish.py --prepare on a branch, merge the PR, then --release-reviewed on main; never --install-branch-rules", keywords: how_do_I_release_a_new_version publish_0.1.18 prepare_then_release-reviewed release_through_a_pull_request main_needs_a_pull_request_now merge_blocked_although_all_checks_are_green unresolved_review_threads_block_the_merge install-branch-rules_changes_live_rulesets cspell_or_bandit_blocks_the_release_only ci-preflight_lints_the_whole_repository integrity_manifest_mismatch_old_CPV_pin, type: project, ocd: 2027-01-01, lmd: 2027-01-01]
-Since 2027-01-01 (issue #7) the pipeline is CPV 5.39.8 and main needs a pull request. NOT PROVEN YET: nobody has completed this route here. The intended steps are `uv run scripts/publish.py --prepare --patch` on a branch (tests, validation, preflight, then a version and changelog commit), a merged pull request, then `uv run scripts/publish.py --release-reviewed` on an up-to-date main, which should push only the two tags. Correct this entry after the first real release.
+^ATOM-9VLJ-V75U [desc: "release route since CPV 5.39.8: publish.py --prepare on a branch, merge the PR, then --release-reviewed on main at once; needs a quiet machine; never --install-branch-rules", keywords: how_do_I_release_a_new_version publish_0.1.18 prepare_then_release-reviewed release_through_a_pull_request main_needs_a_pull_request_now merge_blocked_although_all_checks_are_green unresolved_review_threads_block_the_merge install-branch-rules_changes_live_rulesets cspell_or_bandit_blocks_the_release_only ci-preflight_lints_the_whole_repository integrity_manifest_mismatch_old_CPV_pin, type: project, ocd: 2027-01-01, lmd: 2027-01-02]
+Since 2027-01-01 (issue #7) the pipeline is CPV 5.39.8 and main needs a pull request. The route: `uv run scripts/publish.py --prepare --patch` on a branch (tests, validation, preflight, then one version and changelog commit, no push), a merged pull request, then at once `uv run scripts/publish.py --release-reviewed` on the tip of main, which pushes only the two tags. 0.1.18 was prepared and merged this way on 2027-01-02. STATE OF THE LAST STEP: the first try timed out; correct this sentence after the release.
 
-The validator step has a fixed limit of 600 s and fails on a busy machine; the validator keeps running after that, so read its verdict in the log later. A merge can be blocked with every check green: the ruleset needs each review comment resolved. The preflight lints the whole repository, CI only the changed files, so spelling (.cspell-words.txt) or bandit can fail only at release time. Do not run --install-branch-rules: it changes the live rulesets, and the guard that refused was lost in adc3b08. Known pipeline defects: claude-plugins-validation issues 377, 393, 396 (the release secret scan skips .github) and 423.
+Use a quiet machine for BOTH steps. Each validator run has a fixed limit of 600 s, and --release-reviewed needs three: the normal gate, a clean checkout of the merged commit, and the pre-push hook. Measured on one Mac: 301 s at a load of 160 to 190, more than 600 s at a load of 290 and above. The merge alone already makes the marketplace list the new version, so do not merge before such a machine is ready. After a timeout the validator keeps running; verdict lines it prints after its checkout was deleted mean nothing. The step can be repeated while no tag is on GitHub.
+
+Other traps: a merge can be blocked with every check green until each review comment is resolved. The preflight lints the whole repository, CI only the changed files, so spelling (.cspell-words.txt) or bandit can fail only at release time. In a worktree under .claude/ cspell reads no files and still reports a pass. The regenerated changelog brings in old commit messages: check its spelling, and check links to issues that do not exist here, because the rule in cliff.toml links every number. A macOS job cancelled with "not acquired by Runner" needs only a rerun of the failed jobs. Do not run --install-branch-rules: it changes the live rulesets, and the guard that refused was lost in adc3b08. Known pipeline defects: claude-plugins-validation issues 377, 393, 396 (the release secret scan skips .github) and 423.
 
 ## See also
 
@@ -83,3 +85,4 @@ The validator step has a fixed limit of 600 s and fails on a busy machine; the v
   self-report. Lesson: when taking over a background agent's uncommitted work, re-run the
   objective gate yourself before committing; a dead agent's self-report is a claim, not
   evidence.
+[^2]: [id: ATOM-P7KH-6785, status: valid, supersedes: A277FG5D, desc: "a required status check must not have a paths filter", keywords: "required_check_never_reports pull_request_stays_BLOCKED_with_every_check_green paths_filter_on_a_required_workflow cross-refs_did_not_run_on_my_pull_request merge_blocked_no_failing_check Validate_plugin_cross-references_missing release_pull_request_cannot_be_merged expected_check_not_reported path_filtered_workflow_and_branch_ruleset version_bump_only_pull_request_blocked", ocd: 2027-01-02, lmd: 2027-01-02] DO NOT put a paths filter on a workflow whose check is required on main, BECAUSE a pull request without matching files never gets the check and stays BLOCKED with every other check green (pull request 10, 2027-01-02). DO run the workflow on every pull request and push. SUPERSEDED BODY: - The `cross-refs` workflow has a `paths:` filter (`agents|skills|commands/**/*.md` + `bin/amw-validate-cross-refs.sh` + its own yml). A version-bump-only or pipeline-only push does NOT trigger it — that is CORRECT (not a missing run); its last green stands.
