@@ -1,6 +1,6 @@
 ---
 name: cpv-publish-pipeline-canon
-description: "how does webdesign publish / why is the release pipeline set up this way / RC-PIPELINE-DRIFT-001 / why is CPV pinned to a version / where do SBOM + attestation + SHA256SUMS come from / green CI but cross-refs did not run / pull request BLOCKED although every check passed, a required check never reports, paths filter on a required workflow / release validator timed out after 600s / marketplace shows a version without a release tag"
+description: "how does webdesign publish / why is the release pipeline set up this way / RC-PIPELINE-DRIFT-001 / why is CPV pinned to a version / where do SBOM + attestation + SHA256SUMS come from / green CI but cross-refs did not run / pull request BLOCKED although every check passed, a required check never reports, paths filter on a required workflow / release validator timed out after 600s / marketplace shows a version without a release tag / Lint fails on the release pull request, unknown word in CHANGELOG, cspell checked 0 files / can I push a branch"
 ocd: 2026-07-13
 lmd: 2027-01-02
 metadata:
@@ -11,12 +11,14 @@ metadata:
 publish-globally: false
 ---
 
-^9NT9EMHZ [desc: "webdesign publishes ONLY through scripts/publish.py — a pre-push hook G0 orchestrator-guard blocks any push not descended from publish.py; never bare git push", keywords: why_cant_i_git_push publish_only_through_publish.py bare_push_blocked pre_push_hook_g0_guard push_rejected_not_from_publish how_to_release_webdesign orchestrator_guard_blocks_push release_entry_point webdesign_publish_procedure push_hook_ancestry_check, type: project, ocd: 2026-07-13, lmd: 2026-09-30]
-webdesign publishes ONLY through `scripts/publish.py` — never a bare `git push` (a
-pre-push hook's G0 orchestrator-guard blocks any push not descended from publish.py).
-The pipeline is migrated to the CPV canonical pipeline to clear the CPV advisory
-**RC-PIPELINE-DRIFT-001** and satisfy 5 provenance MAJORs (done in commit f83f3b1,
-shipped v0.1.6 = f6ebf48).
+^9NT9EMHZ [desc: "main and tags are pushed ONLY through scripts/publish.py and pull requests; a feature branch may be pushed by hand: the hook scans it for secrets and validates each commit", keywords: why_cant_i_git_push publish_only_through_publish.py bare_push_blocked pre_push_hook_g0_guard push_rejected_not_from_publish how_to_release_webdesign orchestrator_guard_blocks_push release_entry_point webdesign_publish_procedure push_hook_ancestry_check, type: project, ocd: 2026-07-13, lmd: 2027-01-02]
+`main` changes only through a pull request, and release tags are pushed ONLY by
+`scripts/publish.py`: the pre-push hook runs the full `publish.py --gate` for the default branch and
+for any tag, and its G0 guard blocks a push that does not descend from publish.py. Any other branch
+may be pushed by hand: the hook scans the pushed commits with trufflehog (missing trufflehog blocks)
+and runs `publish.py --validate-commit` on each one, with the same 600 s limit as a release check.
+The hooks work only with `git config core.hooksPath git-hooks`. The pipeline follows the CPV canon
+since v0.1.6 (commit f83f3b1), which cleared the advisory **RC-PIPELINE-DRIFT-001**.
 
 ^DAIC8B34 [desc: "why the CPV canonical-pipeline migration happened: a drifted pipeline is a CPV WARNING and the provenance gaps were MAJORs (RC-PIPELINE-DRIFT-001)", keywords: rc_pipeline_drift_001 why_was_pipeline_migrated cpv_warning_drifted_pipeline provenance_majors what_is_the_canon_pipeline why_cpv_canonical_pipeline pipeline_drift_advisory cpv_advisory_webdesign migration_rationale_publish_pipeline, type: project, ocd: 2026-07-13, lmd: 2026-09-30]
 **Why:** a drifted pipeline is a CPV WARNING and the provenance gaps were MAJORs. The
@@ -32,7 +34,7 @@ workflow-security job, a macOS test matrix, and SLSA supply-chain controls.
   version-consistency → bump → README badge → git-cliff changelog → one local commit.
 - Merge its pull request, then at once on the tip of `main`:
   `uv run scripts/publish.py --release-reviewed`. It repeats the gates, pushes only the two tags,
-  handles the GitHub release, and checks CI and an installation.
+  handles the GitHub release, and checks CI and an installation (as the script is written: STATE OF THE LAST STEP, see ATOM-9VLJ-V75U).
 - The one-command form without `--prepare` also pushes to `main`. It was the route up to 0.1.17,
   before `main` required a pull request (2027-01-01).
 
