@@ -1,6 +1,6 @@
 ---
 name: cpv-publish-pipeline-canon
-description: "how does webdesign publish / why is the release pipeline set up this way / RC-PIPELINE-DRIFT-001 / why is CPV pinned to a version / where do SBOM + attestation + SHA256SUMS come from / green CI but cross-refs did not run / pull request BLOCKED although every check passed, a required check never reports, paths filter on a required workflow / release validator timed out after 600s / marketplace shows a version without a release tag / Lint fails on the release pull request, unknown word in CHANGELOG, cspell checked 0 files / can I push a branch / jscpd found too many duplicates, copy-paste check blocks the tag push"
+description: "how does webdesign publish / why is the release pipeline set up this way / RC-PIPELINE-DRIFT-001 / why is CPV pinned to a version / where do SBOM + attestation + SHA256SUMS come from / green CI but cross-refs did not run / pull request BLOCKED although every check passed, a required check never reports, paths filter on a required workflow / release validator timed out after 600s / marketplace shows a version without a release tag / Lint fails on the release pull request, unknown word in CHANGELOG, cspell checked 0 files / can I push a branch / jscpd found too many duplicates, copy-paste check blocks the tag push / HEAD is not the tip of origin/main, unexpected auto-commit during the release"
 ocd: 2026-07-13
 lmd: 2027-01-02
 metadata:
@@ -26,7 +26,7 @@ canon bundles idempotent atomic push, SHA-pinned actions, per-job `timeout-minut
 env-sanitized `run:` blocks, actionlint + commitlint gates, a dedicated zizmor
 workflow-security job, a macOS test matrix, and SLSA supply-chain controls.
 
-^PKNXDCPT [desc: "publish in two commands: publish.py --prepare --patch|--minor|--major on a branch, then --release-reviewed on main after the merge (second one not yet completed here)", keywords: how_do_i_publish_webdesign publish_command_version_bump what_stages_does_publish_run publish_py_flags_patch_minor_major auto_detect_version_bump publish_pipeline_stages ruff_mypy_pytest_cpv_gate git_cliff_changelog_step readme_badge_bump_step release_command_recipe prepare_and_release_reviewed, type: project, ocd: 2026-07-13, lmd: 2027-01-02]
+^PKNXDCPT [desc: "publish in two commands: publish.py --prepare --patch|--minor|--major on a branch, then --release-reviewed on main right after the merge (done so for 0.1.18)", keywords: how_do_i_publish_webdesign publish_command_version_bump what_stages_does_publish_run publish_py_flags_patch_minor_major auto_detect_version_bump publish_pipeline_stages ruff_mypy_pytest_cpv_gate git_cliff_changelog_step readme_badge_bump_step release_command_recipe prepare_and_release_reviewed, type: project, ocd: 2026-07-13, lmd: 2027-01-02]
 **How to apply:**
 - On a feature branch: `uv run scripts/publish.py --prepare --patch|--minor|--major` (no bump flag =
   auto-detect from conventional-commit types). Stages: bypass → clean-tree → ruff + mypy → pytest →
@@ -34,7 +34,7 @@ workflow-security job, a macOS test matrix, and SLSA supply-chain controls.
   version-consistency → bump → README badge → git-cliff changelog → one local commit.
 - Merge its pull request, then at once on the tip of `main`:
   `uv run scripts/publish.py --release-reviewed`. It repeats the gates, pushes only the two tags,
-  handles the GitHub release, and checks CI and an installation (as the script is written; not yet completed here: STATE OF THE LAST STEP, see ATOM-9VLJ-V75U).
+  handles the GitHub release, and checks CI and an installation (completed here for the first time with 0.1.18 on 2027-01-02).
 - The one-command form without `--prepare` also pushes to `main`. It was the route up to 0.1.17,
   before `main` required a pull request (2027-01-01).
 
@@ -73,7 +73,7 @@ workflow-security job, a macOS test matrix, and SLSA supply-chain controls.
 
 
 ^ATOM-9VLJ-V75U [desc: "release route since CPV 5.39.8: publish.py --prepare on a branch, merge the PR, then --release-reviewed on main at once; never --install-branch-rules", keywords: how_do_I_release_a_new_version publish_0.1.18 prepare_then_release-reviewed release_through_a_pull_request main_needs_a_pull_request_now merge_blocked_although_all_checks_are_green unresolved_review_threads_block_the_merge install-branch-rules_changes_live_rulesets cspell_or_bandit_blocks_the_release_only ci-preflight_lints_the_whole_repository integrity_manifest_mismatch_old_CPV_pin, type: project, ocd: 2027-01-01, lmd: 2027-01-02]
-Since 2027-01-01 (issue #7) the pipeline is CPV 5.39.8 and main needs a pull request. The route: `uv run scripts/publish.py --prepare --patch` on a branch, a merged pull request, then at once `uv run scripts/publish.py --release-reviewed` on the tip of main, which pushes only the two tags. 0.1.18 was prepared and merged this way on 2027-01-02. STATE OF THE LAST STEP: the first try timed out; correct this sentence after the release.
+Since 2027-01-01 (issue #7) the pipeline is CPV 5.39.8 and main needs a pull request. The route: `uv run scripts/publish.py --prepare --patch` on a branch, a merged pull request, then at once `uv run scripts/publish.py --release-reviewed` on the tip of main, which pushes only the two tags. 0.1.18 was released this way on 2027-01-02. The last step needed four tries: a validator timeout on a busy machine, the jscpd version of the push hook, an auto-commit that moved HEAD during the run, then success in 34 minutes.
 
 A merge can be blocked with every check green until each review comment is resolved. Do not run --install-branch-rules: it changes the live rulesets, and the guard that refused was lost in adc3b08. Known pipeline defects: claude-plugins-validation issues 377, 393, 396 (the release secret scan skips .github) and 423.
 
@@ -97,6 +97,13 @@ The regenerated changelog brings in old commit messages. Check its spelling, and
 On 2027-01-02 the tag push of 0.1.18 was blocked by gate G2b of the pre-push hook. It runs `npx jscpd` without a version and got 5.5.0, which counts 7.6% duplication, over the limit of 5%. GitHub's Lint uses 4.0.5 (Mega-Linter v8.8.0) and counts 2.5% on the same files. The preflight does not warn: without a jscpd on the PATH it only says SKIPPED.
 
 Before --release-reviewed, install CI's version outside the repository (`npm install jscpd@4.0.5 --ignore-scripts` in an empty folder) and put its node_modules/.bin on the PATH: the gate prefers a jscpd found there. Do not raise the limit in .jscpd.json. Remove this step when claude-plugins-validation issue 429 is fixed.
+
+
+^ATOM-6RIK-6Z9M [desc: "release stopped with 'HEAD is not the tip of origin/main': an auto-commit plugin committed a temporary file of publish.py during the run; opt the release checkout out first", keywords: HEAD_is_not_the_tip_of_origin_main the_reviewed_commit_must_be_the_merged_one Pull_the_merge_first unexpected_commit_during_the_release auto-commit_during_publish cpv-forkparity_sitecustomize_committed claude-autocommit_trailer no-auto-commit_file main_is_ahead_1_after_a_failed_release turn-end_commit_breaks_the_release, type: project, ocd: 2027-01-02, lmd: 2027-01-02]
+
+On 2027-01-02 --release-reviewed stopped with "HEAD is not the tip of origin/main ... Pull the merge first". Nobody had merged anything: the plugin claude-autocommit commits at the end of each agent turn, and it had committed `.cpv-forkparity/sitecustomize.py`, a temporary file that publish.py creates for its fork test and deletes again.
+
+Before a release, create an empty `.no-auto-commit` file at the root of the release checkout and list that name in `.git/info/exclude`, so the tree stays clean. If it has happened, do not pull: point the local main back to origin/main (`git switch -C main origin/main`) after you have checked that the extra commit holds nothing else, and run the step again.
 
 ## See also
 
